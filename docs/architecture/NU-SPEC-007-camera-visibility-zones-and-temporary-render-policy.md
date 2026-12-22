@@ -81,3 +81,23 @@ The pre-render band must be finite and configurable. If the user turns or moves 
 ### Current implementation boundary
 
 The current Scene Experience exposes FOV, guard-band classification, per-mode composition and a render-pressure movement-scale contract. This is an operational policy API, not yet object-level renderer culling: there is no complete 3D render-target registry, chunk streamer, occlusion system, terrain/building collision, or measured GPU queue. Consequently the math-only/no-draw rule becomes enforceable only when the future renderer submits objects through this API.
+
+
+## 7. Pointer experience — calibrated concentric zones (2026-12-22)
+
+The Resource Manager capability sample records viewport width/height, display dimensions and device pixel ratio. Scene Experience reads the calibration profile and also refreshes live viewport metrics on resize; camera interaction geometry is always normalized against the current shorter viewport dimension so the zones remain circular on portrait, landscape and resized windows.
+
+The visible display is the camera frame. Pointer interaction is divided into concentric circles centred on the viewport:
+
+1. **Central dead zone — radius 12% of half the shorter viewport dimension:** pointer movement has no camera effect. This is the stable resting/aiming area.
+2. **Soft-look zone — radius 12–34%:** camera eases gently toward the pointer direction. Returning to the central boundary returns the camera input to neutral; crossing inward into the dead zone disables steering.
+3. **Frame acceleration zone — radius 34–48%:** steering increases progressively toward the edge of the visible frame.
+4. **Pre-render band — radius 48–62%:** the camera reaches its bounded maximum steering response; content in the corresponding off-screen guard area is eligible for low-priority prewarm. The band is outside the visible frame and must never be confused with visible content.
+
+The four boundaries are rendered as a subtle concentric guide overlay. Pointer-lock mode maintains a virtual pointer position so it obeys the same zones as ordinary pointer input. Touch drag remains a direct gesture path. The current controller exposes the zone state and normalized steering value to the runtime policy.
+
+Natural detail policy: when stationary and the measured render queue is clear, the renderer may converge to the highest detail allowed by the allocated budget. During rapid camera movement or backlog, prioritize the leading prewarm edge, start with coarse/blurred representations, then refine as preparation completes. Camera motion may be eased only by the reversible render-backlog governor; it must not arbitrarily slow fixed simulation time.
+
+### Calibration boundary and implementation status
+
+Viewport dimensions and pixel ratio are now included in the capability profile, and the camera zone geometry/interaction is implemented in the Scene Experience preview. The current prototype still has no world-space streaming/chunk registry, measured GPU queue, object-level pre-render scheduler or real 3D draw submission. Thus the concentric pointer response and visual guides are active scaffolding; progressive coarse-to-fine rendering and guaranteed no-empty-frame prewarm await the renderer pipeline.
