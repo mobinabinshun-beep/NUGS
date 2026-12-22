@@ -45,7 +45,7 @@ impl FixedClock {
     pub fn advance(&mut self,elapsed:f64)->u32{
         if !elapsed.is_finite() || elapsed<0.0{return 0}
         let dt=1.0/self.config.hz as f64;
-        self.accumulator+=(elapsed.min(dt*self.config.max_catch_up_steps as f64));
+        self.accumulator+=elapsed.min(dt*self.config.max_catch_up_steps as f64);
         let mut steps=0;
         while self.accumulator>=dt && steps<self.config.max_catch_up_steps {self.accumulator-=dt;self.tick+=1;steps+=1;}
         steps
