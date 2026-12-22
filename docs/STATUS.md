@@ -263,3 +263,10 @@
 - Earth Environment v1.2 now uses smooth dawn/day/dusk transitions (05:00–07:00 and 17:00–19:00 local-clock proxy windows) instead of a sinusoidal curve that began daylight at 50% at sunrise/sunset. This is a presentation curve, not astronomical solar altitude.
 - No new manager, renderer, scheduler or calibration path was introduced.
 - Source-level changes only in this batch. Browser interaction, timezone/DST behavior, visual screenshots, accessibility, measured frame pacing and GitHub Pages deployment remain unverified.
+
+
+## Top camera visual correction — 2026-12-22
+
+- Replaced the old full-screen 79° CSS tilt with a dedicated overhead terrain composition (contour rings, centered ground clearing, compact avatar marker, yaw orientation).
+- Top mode now suppresses sky-only decoration to avoid a distorted horizon/space view in the overhead camera.
+- This improves visual direction only; it is not a true 3D 79° camera. Desktop/mobile browser acceptance remains pending.
