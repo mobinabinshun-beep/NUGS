@@ -14,13 +14,20 @@
 | JS game kernel | World, fixed simulation, basic physics, gameplay, AI hooks, animation state, camera, asset catalog, save adapter, UI model | Prototype/reference implementation |
 | VR / stereo / anaglyph | WebXR session adapter and output/compositor contracts | No complete native OpenXR or production renderer |
 | Audio / graphics / interaction | Browser host adapters | Native device backends not yet implemented |
-| Lighting | Renderer-independent N.U-owned light registry, directional/point/spot/hemisphere/area data, light selection, attenuation helper, layer masks, shadow scheduling and backend contract; registered in Engine Hub | No actual pixels/shaders/shadow maps until a renderer backend is attached; Node test added and CI run #10 is queued, not yet passed |
+| Lighting | Renderer-independent N.U-owned lighting core; light registry, five light types, deterministic priority/distance selection, bounded shadow scheduling tied to manager budget, layer masks, batch registration, validated configuration, renderer lifecycle contract; registered in Engine Hub | No pixels/shaders/shadow maps until a renderer backend is attached; updated Node tests are committed, latest CI result pending |
 | Native Rust core | Dependency-free world, fixed clock, gravity integration, AABB overlap, mission progress, asset manifest validation, camera, backend traits | Initial foundation only; native tests, release build, and JavaScript syntax checks passed in GitHub Actions for commit 49a6434 |
 | Native persistence | Host file-store interface only | Versioned serialization, atomic save slots, migration and recovery remain |
 | Native rendering | Graphics device trait | Vulkan/Direct3D/Metal backend and renderer remain |
 | Native audio/input/XR | Host traits | WASAPI/CoreAudio/PipeWire, SDL/native input and OpenXR implementations remain |
 | Desktop packaging | Not implemented | Windows/Linux/macOS installers remain future work |
 | Offline acceptance | Requirement and ADR documented | Must be tested with network disabled |
+
+## Latest work record (2026-12-22)
+
+- Confirmed `index.html` is a pure black, empty first-contact surface with `lang=en`, `dir=ltr`; runtime starts invisibly and explicitly sets English. No visible Persian text or controls are present in the page source.
+- Strengthened the lighting scheduler: zero budget means zero selected lights; shadow workload scales with N.U budget; deterministic tie-breaks; batch capacity validation; renderer cleanup guard.
+- Updated `tests/nu-lighting-engine.test.js` to cover the added budget and validation cases. GitHub Actions execution must be checked before calling tests passed.
+- Canonical team handoff remains the English README, project index, status and architecture specs. Persian-named architecture notes are supplemental documentation, not the launcher UI.
 
 ## Next implementation order
 
