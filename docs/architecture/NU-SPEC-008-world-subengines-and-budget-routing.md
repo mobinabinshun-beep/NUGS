@@ -157,6 +157,16 @@ function allocateWeightedBudget(parentBudget, weights) {
   );
 }
 
+function getMaxChildBudget(maxStableBudget, domainShare, childWeight, totalChildWeight) {
+  if (![maxStableBudget, domainShare, childWeight, totalChildWeight].every(Number.isFinite)) {
+    throw new TypeError("Budget capacity inputs must be finite");
+  }
+  if (maxStableBudget < 0 || domainShare < 0 || childWeight < 0 || totalChildWeight <= 0) {
+    throw new RangeError("Budget capacity inputs are outside their valid range");
+  }
+  return maxStableBudget * domainShare * childWeight / totalChildWeight;
+}
+
 function allocateNUBudget(usableBudget) {
   if (!Number.isFinite(usableBudget) || usableBudget < 0) {
     throw new TypeError("usableBudget must be finite and non-negative");
@@ -186,6 +196,7 @@ Required tests:
 - Changing a child weight never changes the World/Gameplay parent split.
 - Camera work is attributed through cameraWorld and cameraGameplay slices, not added as a third domain. The single camera consumes the sum of those two slices; neither slice may be counted again.
 - Network online/offline transitions do not rerun hardware calibration or change authoritative simulation time.
+- getMaxChildBudget matches the parent share and normalized child weight; engine quality uses actual/max child budget rather than reading a nonexistent profile quality field.
 
 **Integration warning:** current NUResourceManager flat allocator distributes a single list of subsystem weights. That is not hierarchical accounting. Do not copy the helper beside the current allocator and call the migration complete; replace the flat allocation path inside the existing manager with parent/child routing and regression tests.
 
