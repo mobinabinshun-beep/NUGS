@@ -62,3 +62,11 @@ Open the GitHub Pages URL, switch all seven camera modes, move pointer to each e
 - Corrected the existing world surface to receive pointer events while keeping decorative child layers input-transparent and the root overlay click-through. Added an application role, keyboard focus target and an explicit accessible interaction hint.
 - This is a source-level hit-testing correction. Pointer-lock permission behavior, touch capture, overlay stacking and keyboard operation still require verification in desktop and mobile browsers.
 - No production 3D projection, real depth-of-field, geometry LOD, physical weather or measured FPS capability is implied by this correction.
+
+
+## Runtime quality refinement — 2026-12-22 (v1.3)
+
+- Camera controller reliability: Home resets camera orientation and pan; resize recomputes panorama offset; window blur clears held pointer/drag steering; pointer-lock failure leaves a visible fallback instruction. Existing input routes and central Engine Hub ownership are unchanged.
+- Earth Environment v1.2 uses smoothstep dawn/day/dusk signals rather than a sinusoid with nonzero illumination at the nominal sunrise/sunset boundaries. The fixed local-clock windows are an artistic proxy only; latitude, longitude, date, season, elevation, weather and solar ephemerides are not modeled.
+- Acceptance checklist additions: test Home reset after mouse/touch/keyboard input; resize while yaw is nonzero; switch tabs while touch drag/edge steering is active; deny pointer-lock permission and confirm touch/keyboard fallback; inspect dawn/dusk transitions around the documented local hours.
+- No browser execution, automated test, screenshot or performance measurement is claimed by this source/documentation update.
