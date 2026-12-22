@@ -256,3 +256,11 @@ Do not create a second competing project index. Extend this index and link new d
 - Celestial Engine V8.6 retains the same equirectangular camera contract and publishes camera diagnostics on its overlay root.
 - The previous cloud-only CSS camera offset is disabled to prevent double motion. Cloud drift animation remains separate.
 - Limitation: terrain and character remain CSS placeholders; no true 3D perspective renderer or unified world geometry is claimed. Browser/device acceptance and deployed Pages state remain pending.
+
+
+## Engineering recovery roadmap (2026-12-22)
+
+- Active plan: `docs/NU-PLAN-001-development-roadmap.md`.
+- Current stabilization branch: `fix/sprint-0-foundation`.
+- Sprint 0 fixes JS gravity direction, rejects invalid physics time steps, and blocks runtime readiness when the required game kernel fails to start.
+- CI regression tests are being expanded. Do not mark the sprint accepted until the workflow and browser acceptance checks pass.
