@@ -51,7 +51,7 @@ Render-pressure signals can gradually reduce movement speed for bodies explicitl
 - Camera visibility is view-frustum based; audio audibility is listener/distance/occlusion based and remains 360 degrees.
 - Lighting and audio work is charged to the World or Gameplay domain that owns each source/effect.
 - Audio uses near/far/very-far/inaudible zones, priority-based voice selection and environment-driven ambient layers.
-- City ambience responds to settlement type, population/activity, weather and day phase; actual sound assets and world adapters remain pending.
+- City ambience responds to settlement type, population/activity, weather and day phase; Audio and Lighting both consume the Earth Environment day/night event. Actual sound assets and city/world adapters remain pending.
 
 ## 6. Shared world coordinates
 
