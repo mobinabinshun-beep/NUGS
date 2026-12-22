@@ -232,3 +232,8 @@ At mission creation, repository inspection indicates:
 This mission is complete only when a user can open the browser experience, enter a first-person world, orient toward a correctly computed Polaris target (or clearly labeled fallback), rotate and move using supported inputs, see a continuous atmosphere/celestial/land/ocean composition, cross the sea-level boundary into underwater space, and repeat the core experience offline. The implementation must pass documented tests and be honestly labeled by platform and fidelity.
 
 **No implementation completion is implied by acceptance of this mission document.**
+
+
+## Documentation identity and source recovery
+
+Mission ID: `NU-MISSION-001`. This mission is cataloged in the canonical [NU-DOC-REGISTRY-001](../ARCHIVE-INDEX.md). Source paths and their governing documents are cross-referenced there. Baseline source records are maintained in [NU-ARCHIVE-001](../archive/NU-ARCHIVE-001-source-baseline.md); all future code changes affecting this mission must include targeted before/after source excerpts and reciprocal links as defined by the registry.
