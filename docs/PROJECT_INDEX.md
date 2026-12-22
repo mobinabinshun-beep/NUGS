@@ -278,3 +278,9 @@ Do not create a second competing project index. Extend this index and link new d
 - The Scene Experience forwards render-pressure signals to game-kernel physics, which eases movement scale only for motionControlled bodies and preserves fixed simulation time. Actual renderer-backlog measurement and player-body activation remain pending.
 - The terrain/building collision engine and full 3D visibility/LOD renderer are not yet implemented. The current Scene Experience exposes a policy scaffold only; no true object-level culling, chunk streaming or camera collision acceptance is claimed.
 - Canonical details: `docs/architecture/NU-ADR-003-engine-domain-and-budget-architecture.md` and `docs/architecture/NU-SPEC-007-camera-visibility-zones-and-temporary-render-policy.md`.
+
+## 22. Executable world runtime roadmap (NU-PLAN-003)
+
+- Team execution plan: `docs/NU-PLAN-003-executable-world-runtime-roadmap.md`.
+- Defines the verified baseline, canonical ownership boundaries, ObserverContext/SkyPhase contracts, proposed camera and budget code, phased delivery gates, browser/native acceptance matrix and first 10 actionable tickets.
+- Explicitly distinguishes existing implementation from proposed APIs and future production features. Reconcile active PR branches with current `main` and rerun CI on the final head SHA before merging.
