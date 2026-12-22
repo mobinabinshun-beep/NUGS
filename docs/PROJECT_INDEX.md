@@ -2,7 +2,7 @@
 
 **Project ID:** NU-NUGS-001  
 **Document ID:** NU-DOC-INDEX-001  
-**Status:** Active prototype / blank first-contact surface / native foundation started  
+**Status:** Active browser visual prototype / native foundation started  
 **Repository:** https://github.com/mobinabinshun-beep/NUGS  
 **First-contact experience (GitHub Pages):** https://mobinabinshun-beep.github.io/NUGS/  
 **Default branch:** main  
@@ -11,7 +11,7 @@
 
 ## 1. Product definition
 
-NUGS is the browser-accessible development launcher and integration surface for N.U. The first page visit is the user's first product impression. Current approved state: an intentionally empty black surface while the runtime initializes invisibly. Do not add welcome copy, controls, status, atmosphere, sample scenes, or decorative content until the product owner gives explicit placement/content instructions.
+NUGS is the browser-accessible development launcher and integration surface for N.U. The first page visit is the user's first product impression. Current test state: the first-contact page mounts the interactive visual world test scene. This is a prototype surface, not production 3D gameplay. Do not add welcome copy, controls, status, atmosphere, sample scenes, or decorative content until the product owner gives explicit placement/content instructions.
 
 ## 2. Non-negotiable architecture decisions
 
@@ -50,8 +50,8 @@ NUGS is the browser-accessible development launcher and integration surface for 
 ## 4. User first-contact definition
 
 Current first-contact state:
-- Pure black empty viewport; no visible text, controls, panels, logos, sample objects, gradients, or atmosphere.
-- Runtime initializes behind the blank surface.
+- Interactive world test viewport with camera controls and runtime diagnostics; no story copy or unrequested product content.
+- Runtime engines initialize through the central Engine Hub and Resource Manager.
 - Document locale is en/ltr; language engine is forced to English at boot.
 - Do not invent content. Wait for explicit step-by-step placement instructions.
 - Keep capability claims out of the visible page until requested.
