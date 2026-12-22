@@ -2,8 +2,8 @@
 
 **Document ID:** NU-SPEC-003  
 **Subsystem:** Celestial presentation / camera projection  
-**Version:** 1.3 (V7 transparent upper-hemisphere preview)  
-**Status:** V7 preview asset committed; runtime camera adapter not implemented  
+**Version:** 1.5 (V8.3 unified XYZ and first-person camera contract)  
+**Status:** V8.3 preview asset committed; full runtime camera projection remains incomplete  
 **Last updated:** 2026-12-22  
 **Repository:** https://github.com/mobinabinshun-beep/NUGS  
 **First-contact page:** https://mobinabinshun-beep.github.io/NUGS/  
