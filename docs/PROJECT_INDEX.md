@@ -299,5 +299,5 @@ Do not create a second competing project index. Extend this index and link new d
 ## 16. Runtime budget and first-contact hardening PRs
 
 - [PR #4 — Sprint 0 foundation stabilization](https://github.com/mobinabinshun-beep/NUGS/pull/4): required-engine boot gate and JS gravity direction correction; latest recorded workflow run #103 passed.
-- [PR #9 — Hierarchical World/Gameplay budgets and scene contract fixes](https://github.com/mobinabinshun-beep/NUGS/pull/9): stacked on PR #4; workflow run #148 passed. Not merged; browser visual/offline acceptance remains open.
+- [PR #9 — Hierarchical World/Gameplay budgets and scene contract fixes](https://github.com/mobinabinshun-beep/NUGS/pull/9): stacked on PR #4; workflow run #151 passed. Not merged; browser visual/offline acceptance remains open.
 - [PR #8 — World experience and child-domain specifications](https://github.com/mobinabinshun-beep/NUGS/pull/8): documentation-only; records NU-SPEC-007/008 and NU-PLAN-001.
