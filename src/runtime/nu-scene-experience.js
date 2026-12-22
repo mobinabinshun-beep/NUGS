@@ -66,7 +66,7 @@ class NUSceneExperience{
   return {world:this.cameraBudgets.macroWorld+this.cameraBudgets.microWorld,gameplay:this.cameraBudgets.macroGameplay+this.cameraBudgets.microGameplay,
    macroWorld:this.cameraBudgets.macroWorld,macroGameplay:this.cameraBudgets.macroGameplay,microWorld:this.cameraBudgets.microWorld,microGameplay:this.cameraBudgets.microGameplay};
  }
- setRenderPressure(value){this.renderPressure=clamp(Number(value)||0,0,1);return this.getMotionScale();}
+ setRenderPressure(value){this.renderPressure=clamp(Number(value)||0,0,1);const motionScale=this.getMotionScale();if(root.dispatchEvent&&typeof root.CustomEvent==="function")root.dispatchEvent(new CustomEvent("nu:render-pressure",{detail:{pressure:this.renderPressure,motionScale}}));return motionScale;}
  getMotionScale(){
   if(this.renderPressure<=.6)return 1;
   return Number((1-Math.min(.35,(this.renderPressure-.6)*.875)).toFixed(3));
