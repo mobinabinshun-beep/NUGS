@@ -357,3 +357,6 @@ Camera, Lighting and Audio each receive virtual allocations from all four render
 - Historical launcher styling was inspected as a visual reference; old repository code was not copied. The new markup, styles and lifecycle hook were authored independently.
 - Canonical contract: docs/architecture/NU-SPEC-010-entry-window-and-box-calibration-loader.md.
 - Manual acceptance: docs/NU-TEST-005-entry-window-and-box-loader.md. Browser and deployment verification remain pending.
+
+
+- Temporary visual-review state: root page is loader-only, with a continuous two-box loop and no entry button or auto-dismiss. See NU-SPEC-010 and NU-TEST-005. Restore the final readiness-gated entry after animation approval.
