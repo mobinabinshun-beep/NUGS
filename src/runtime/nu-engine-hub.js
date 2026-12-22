@@ -11,10 +11,10 @@
     register(id,engine,options){
       if(!id||!engine)throw new TypeError("Engine id and implementation are required.");
       if(this.engines.has(id))throw new Error("Engine already registered: "+id);
-      const opts=Object.assign({weight:10,min:0,priority:10,enabled:true,resourceManaged:true},options||{});
+      const opts=Object.assign({parentId:"micro-world",weight:10,min:0,priority:10,enabled:true,resourceManaged:true},options||{});
       const record={id,engine,options:opts,state:"registered",budget:0,error:null};
       this.engines.set(id,record);
-      if(this.manager&&opts.resourceManaged)this.manager.registerSubsystem(id,{weight:opts.weight,min:opts.min,priority:opts.priority,onBudget:value=>{record.budget=value;if(typeof engine.setBudget==="function")engine.setBudget(value);this.emit("budget",{id,budget:value});}});
+      if(this.manager&&opts.resourceManaged)this.manager.registerSubsystem(id,{parentId:opts.parentId,weight:opts.weight,min:opts.min,priority:opts.priority,onBudget:value=>{record.budget=value;if(typeof engine.setBudget==="function")engine.setBudget(value);this.emit("budget",{id,budget:value});}});
       this.emit("registered",{id});
       if(this.started&&opts.enabled)this.start(id);
       return this.describe(id);
