@@ -268,3 +268,13 @@ Do not create a second competing project index. Extend this index and link new d
 - Camera Engine is a shared cross-domain service, not a third 50% pool. Its work is charged to World and/or Gameplay according to the data and processing it consumes; the Calibration Engine/Hub accounts for that work without double-counting. Camera modes are extensible and include first-person, third-person, 79-degree overhead, focus variants, cinematic and study.
 - Existing modules must be mapped into these domains through the single Engine Hub. Do not create duplicate managers or engines merely to match the new names. This is the target architecture; implementation migration and acceptance are tracked separately in STATUS.
 - Canonical detailed decision: docs/architecture/NU-ADR-003-engine-domain-and-budget-architecture.md.
+
+
+## 21. Hierarchical rendering economy and camera zones (NU-ADR-003 / NU-SPEC-007)
+
+- The Calibration Engine performs a fresh capability calibration on every normal page entry/reload while the background/world renderer remains incomplete. This is explicitly temporary; cached-profile reuse and user-controlled calibration cadence become the intended policy after the renderer and world are complete.
+- The stable N.U rendering budget is split 50/50 between Macro Rendering and Micro Rendering. Each tier splits 50/50 between World and Gameplay. Four leaf domains therefore receive 25% each of the stable rendering budget before their child engines divide their parent's allocation.
+- Camera is a shared helper with no independent budget. It classifies objects as visible, prewarm (guard band) or math-only. First-person target horizontal FOV is 45 degrees; other view modes define their own frusta.
+- If render preparation falls behind, a gradual bounded movement governor may reduce speed and restore it smoothly; this must use measured backlog and must not alter fixed simulation time.
+- The terrain/building collision engine and full 3D visibility/LOD renderer are not yet implemented. The current Scene Experience exposes a policy scaffold only; no true object-level culling, chunk streaming or camera collision acceptance is claimed.
+- Canonical details: `docs/architecture/NU-ADR-003-engine-domain-and-budget-architecture.md` and `docs/architecture/NU-SPEC-007-camera-visibility-zones-and-temporary-render-policy.md`.
