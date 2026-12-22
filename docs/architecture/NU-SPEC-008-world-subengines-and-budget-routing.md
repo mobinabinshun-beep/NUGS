@@ -7,7 +7,7 @@
 **Owner:** World Runtime / Rendering / Calibration  
 **Parent decision:** NU-ADR-003  
 **Product contract:** NU-SPEC-007  
-**Mission:** NU-PLAN-001
+**Mission:** NU-PLAN-002
 
 ## 1. Purpose
 
@@ -332,6 +332,7 @@ No child engine may call another child engine's private methods. Exchange immuta
 
 - docs/architecture/NU-ADR-003-engine-domain-and-budget-architecture.md
 - docs/architecture/NU-SPEC-007-world-experience.md
-- docs/NU-PLAN-001-world-first-contact-mission.md
+- docs/NU-PLAN-001-development-roadmap.md
+- docs/NU-PLAN-002-world-first-contact-mission.md
 - docs/STATUS.md
 - docs/PROJECT_INDEX.md
