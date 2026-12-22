@@ -247,3 +247,12 @@ Do not create a second competing project index. Extend this index and link new d
 - Celestial Engine V8.5 uses equirectangular viewBox navigation across a three-tile 360° panorama; Atmospheric Foundation V6.1 offsets cloud depth layers with parallax while retaining ambient cloud drift.
 - Canonical files: src/runtime/nu-scene-experience.js, src/celestial/celestial-engine.js, src/atmosphere/atmosphere-engine.js, src/atmosphere/atmosphere.css.
 - This improves visible sky response but does not claim true 3D projection or live astronomical positions. See NU-SPEC-006 for acceptance requirements.
+
+
+## 20. Shared world-camera correction — 2026-12-22
+
+- Scene Experience V1.6 sends one yaw/pitch camera state to the existing Celestial and Atmospheric engines and emits a nu:camera-change event.
+- Atmospheric Foundation V6.2 uses a three-tile SVG panorama and shared equirectangular viewBox for all atmospheric layers, not cloud-only parallax. Gradient, depth, cloud, haze, shadow and texture layers move with camera yaw/pitch.
+- Celestial Engine V8.6 retains the same equirectangular camera contract and publishes camera diagnostics on its overlay root.
+- The previous cloud-only CSS camera offset is disabled to prevent double motion. Cloud drift animation remains separate.
+- Limitation: terrain and character remain CSS placeholders; no true 3D perspective renderer or unified world geometry is claimed. Browser/device acceptance and deployed Pages state remain pending.
