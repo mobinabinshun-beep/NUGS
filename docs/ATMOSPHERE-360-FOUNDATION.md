@@ -190,3 +190,15 @@ The authoritative current celestial coordinate/camera contract is now **NU-SPEC-
 - The V4 asset remains a transparent preview only. It is not mounted in `index.html`.
 - Atmospheric ownership is unchanged: `NUAtmosphereEngine` owns sky, clouds, haze and atmospheric scattering; the celestial overlay owns only celestial artwork.
 - First-contact page remains blank by the accepted product contract in `docs/PROJECT_INDEX.md`.
+
+
+## Celestial V5 handoff — canonical reference (2026-12-22)
+
+- The current celestial preview asset is `src/celestial/celestial-layer-preview.svg` (V5).
+- The authoritative XYZ, sea-level, first-person camera and north/Polaris contract is `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md` version 1.1.
+- The observer horizontal reference is X=0.5609m, Z=2.0m. Y=0m is sea level only; eye height remains a separate unresolved camera parameter.
+- The preview is transparent and does not own the atmosphere's sky, clouds, haze, scattering or horizon. It is not mounted in `index.html`.
+- The star pattern is designed for horizontal 360° tiling; seam continuity still requires browser visual testing.
+- V5 removes invented physical XYZ positions from art-directed sun/moon/planet artwork. These are preview anchors, not ephemerides.
+- Runtime camera projection, latitude-derived Polaris placement, ephemerides, cloud occlusion and lighting adapter remain pending.
+- The first-contact page remains intentionally blank; do not activate visible layers there without explicit product approval.
