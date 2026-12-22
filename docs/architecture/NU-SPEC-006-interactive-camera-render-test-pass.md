@@ -147,3 +147,8 @@ Two visual layers concealed camera motion even when the shared yaw value changed
 
 ### Boundary
 This is improved shared 2D panorama and CSS terrain motion, not a unified 3D world renderer. Browser and live Pages acceptance are still required.
+
+
+## Scope correction — terrain not yet defined
+
+The earlier CSS ridge silhouettes, ground surface and overhead concentric terrain artwork were unapproved placeholders and have been removed from the runtime. No mountains, terrain, ground plane, map rings or landform appearance should be shown until their world-space definition is specified and implemented. The yaw-shift path used solely by those layers has also been removed. Camera yaw remains connected to the existing atmosphere and celestial engines. The top mode is retained without fabricated terrain artwork.
