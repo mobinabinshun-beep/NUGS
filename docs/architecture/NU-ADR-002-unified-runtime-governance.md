@@ -28,7 +28,7 @@ The 50% value is an N.U scheduling budget, not a physical reservation of half th
 ## Online and offline modes
 - Offline/local mode must not require a server, CDN, account, telemetry or network license.
 - In online mode, connection changes are runtime signals. They may trigger conservative presentation/asset choices, but must not trigger hardware recalibration.
-- Current Resource Manager exposes network tiers and conservatively scales the cooperative allocations. Per-engine network-specific asset fallback and measured FPS control are future hardening tasks.
+- The Resource Manager exposes network tiers as signals. Network changes must not scale the global local-workload budget or recalibrate hardware; network-dependent assets/presentation adapt within their existing child allocations. Per-engine network-specific asset fallback and measured FPS control are future hardening tasks.
 - Offline mode remains the baseline and must be fully usable without network access.
 
 ## Atmosphere integration
@@ -54,4 +54,4 @@ Keep the same engine contracts across browser and future Windows/Linux/macOS des
 
 
 ## Superseding domain-allocation policy
-The single-manager, cache, cooperative-budget and Engine Hub principles in this ADR remain active. The former flat subsystem-weight model is an implementation detail, not the final domain-allocation policy. Domain ownership and parent budgets are specified by NU-ADR-003: World and Gameplay each receive 50% of the usable N.U budget at baseline; shared Camera work is charged to the relevant parent domain(s), and Language is a shared service rather than a third workload pool. Runtime migration to hierarchical parent/child accounting is pending and must not be represented as implemented until tested.
+The single-manager, cache, cooperative-budget and Engine Hub principles in this ADR remain active. The former flat subsystem-weight model is an implementation detail, not the final domain-allocation policy. Domain ownership and parent budgets are specified by NU-ADR-003: World and Gameplay each receive 50% of the usable N.U budget at baseline; shared Camera work is charged to the relevant parent domain(s), and Language is a shared service rather than a third workload pool. Runtime migration to hierarchical parent/child accounting is implemented in candidate PR #9 (stacked on PR #4) with automated tests; it remains pending merge and browser/device acceptance. Main must not be described as migrated until the PR is merged.
