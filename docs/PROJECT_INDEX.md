@@ -203,3 +203,11 @@ Do not create a second competing project index. Extend this index and link new d
 - Earth Environment Engine v1.1: idempotent lifecycle, shared time subscription, smooth daylight/twilight signals and explicit local-clock proxy metadata.
 - Canonical implementation and test boundaries: `src/world/nu-time-engine.js`, `src/world/nu-earth-engine.js`, and `docs/architecture/NU-SPEC-006-interactive-camera-render-test-pass.md`.
 - These are reliability improvements to the existing engines, not proof of browser acceptance or scientific solar accuracy.
+
+## 18. Runtime input and quality refinement (2026-12-22)
+
+- Existing Scene Experience controller and stylesheet were refined in place; no parallel camera or resource manager was introduced.
+- Inputs: mouse pointer-lock, touch drag, keyboard arrows/WASD; bracket keys adjust requested render distance.
+- Scene quality now respects the budget delivered by the existing Engine Hub and defaults conservatively before budget delivery.
+- Canonical implementation: src/runtime/nu-scene-experience.js and src/runtime/nu-scene-experience.css.
+- Canonical acceptance boundary and limitations: docs/architecture/NU-SPEC-006-interactive-camera-render-test-pass.md. Browser, mobile, deployment and performance acceptance remain pending.
