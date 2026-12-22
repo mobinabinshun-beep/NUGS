@@ -514,3 +514,13 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Removed the prior toward-viewer / vertical-pop choreography from the active preview override.
 - Motion is CSS-only on the screen plane; camera and observer remain stationary.
 - Browser visual acceptance and Pages deployment remain pending owner review.
+
+
+## Loader choreography refinement (2026-12-23)
+
+- Reworked the preview to use an illustrative invisible-floor baseline.
+- The centered box rests on the baseline; its lid opens upward toward the top of the display.
+- A smaller cube springs upward, travels left toward the baseline, while the old box subtly drifts right and fades away.
+- The incoming cube reaches the baseline as the previous box disappears, then scales up at center to become the next box.
+- No toward-viewer depth motion is used. The apparent follow is a restrained screen-space tracking effect within the loader; world camera remains unchanged.
+- Owner visual approval and deployed Pages verification are pending.
