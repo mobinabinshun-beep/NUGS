@@ -47,7 +47,7 @@
     start:()=>{window.NUGameKernel.simulation.start();return window.NUGameKernel;},
     stop:()=>window.NUGameKernel.simulation.pause(),
     setBudget:()=>{}
-  },{weight:20,min:0,priority:100,resourceManaged:false});
+  },{weight:20,min:0,priority:100,required:true,resourceManaged:false});
   hub.register("vr",window.NUVREngine,{weight:8,min:0,priority:65});
   hub.register("stereo",window.NUStereoEngine,{weight:5,min:0,priority:45});
   hub.register("anaglyph",window.NUAnaglyphEngine,{weight:3,min:0,priority:25});
