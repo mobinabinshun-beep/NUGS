@@ -1,7 +1,7 @@
 html,body{background:#020711;color:#e8f1f7;font-family:system-ui,sans-serif}
 #nu-atmosphere-root{visibility:visible;z-index:0;transition:opacity .7s ease}
 #nu-scene-experience{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none;color:#f1f6fa;--nu-render-distance:1;--nu-pan-x:0;--nu-pan-y:0;--nu-detail-blur:0px}
-.nu-world{position:absolute;inset:-2%;overflow:hidden;pointer-events:none;transition:filter .7s ease,transform .9s cubic-bezier(.2,.7,.2,1);transform:translate(calc(var(--nu-pan-x)*25px),calc(var(--nu-pan-y)*18px))}
+.nu-world{position:absolute;inset:-2%;overflow:hidden;pointer-events:none;transition:filter .7s ease,transform .9s cubic-bezier(.2,.7,.2,1);transform:translate3d(calc(var(--nu-pan-x)*18vw),calc(var(--nu-pan-y)*12vh),0) rotateY(calc(var(--nu-pan-x)*18deg))}
 .nu-world-stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 28% 32%,#dceaff 60%,transparent),radial-gradient(2px 2px at 72% 14%,#fff 60%,transparent),radial-gradient(1px 1px at 88% 40%,#dceaff 60%,transparent),radial-gradient(1px 1px at 61% 57%,#dceaff 60%,transparent);background-size:230px 190px;opacity:calc(.2 + var(--nu-render-distance)*.55);filter:blur(var(--nu-detail-blur))}
 .nu-world-nebula{position:absolute;inset:5% 12% 25%;background:radial-gradient(ellipse at 30% 45%,#294c6840,transparent 55%),radial-gradient(ellipse at 75% 35%,#4c3a6540,transparent 45%);filter:blur(35px);opacity:calc(.25 + var(--nu-render-distance)*.45)}
 .nu-world-moon{position:absolute;width:72px;height:72px;right:17%;top:16%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#a9c2d4 58%,#52687c);box-shadow:0 0 42px #b8d5ed55;opacity:.7}
@@ -28,6 +28,8 @@ html,body{background:#020711;color:#e8f1f7;font-family:system-ui,sans-serif}
 #nu-scene-experience[data-mode=top] .nu-world{transform:perspective(900px) rotateX(79deg) scale(1.7) translateY(8%);transform-origin:50% 55%}
 #nu-scene-experience[data-mode=focus-first] .nu-world-focus,#nu-scene-experience[data-mode=focus-third] .nu-world-focus{opacity:1}
 #nu-scene-experience[data-mode=focus-first] .nu-world-ridge,#nu-scene-experience[data-mode=focus-third] .nu-world-ridge{filter:blur(3px)}
+#nu-scene-experience[data-mode^=focus-] .nu-world-nebula{filter:blur(42px)}
+#nu-scene-experience[data-mode=study] .nu-world-focus{opacity:0}
 #nu-scene-experience[data-mode=cinematic] .nu-world{transform:scale(1.08);filter:saturate(1.18) contrast(1.08)}
 #nu-scene-experience[data-mode=study] .nu-world{filter:grayscale(.85) brightness(.32);transform:scale(.99)}
 #nu-scene-experience[data-mode=study] .nu-world-stars,#nu-scene-experience[data-mode=study] .nu-world-moon,#nu-scene-experience[data-mode=study] .nu-world-nebula{opacity:0}
