@@ -3,7 +3,7 @@
 **Document ID:** NU-SPEC-002  
 **Project ID:** NU-NUGS-001  
 **Owner:** Runtime / Rendering  
-**Status:** Implemented as renderer-agnostic foundation; visual backend pending  
+**Status:** Renderer-independent lighting core implemented; production renderer backend pending  
 **Date:** 2026-12-22
 
 ## Product first-contact contract
@@ -28,6 +28,15 @@ N.U Lighting Engine is authored from scratch in this repository. It is renderer-
 
 A renderer adapter must implement beginLighting(frame data), applyLighting(light packet, shadow packet, context), and endLighting(). A future WebGPU/WebGL/native backend owns shader compilation, physically based BRDF evaluation, shadow maps/cascades, clustered/tiled light assignment, area-light approximation, GPU resource lifetime and device-loss recovery.
 
+## Lighting management controls
+- Runtime configuration validates maximum light count, directional-light count, shadowed-light count and shadow work budget.
+- Light selection is deterministic for equal scores (stable ID tie-break).
+- Zero/near-zero assigned budget yields zero selected lights rather than silently exceeding the manager allocation.
+- Shadow scheduling scales with the cooperative N.U budget and remains capped by configured global limits.
+- Batch registration validates capacity before mutation.
+- Renderer begin/apply/end lifecycle is protected so endLighting is called if applying a packet throws after begin succeeds.
+- The core exposes status, events, light snapshots, and frame packets for an external manager; it never owns game simulation state.
+
 ## Quality and resource governance
 - Engine Hub owns lifecycle and Resource Manager cooperative budget.
 - Light selection and shadow count are bounded by configured budgets.
@@ -48,6 +57,11 @@ A renderer adapter must implement beginLighting(frame data), applyLighting(light
 - Lighting tests cover registration, selection, attenuation, shadow limits and adapter calls.
 - No third-party lighting package or copied legacy source.
 - CI runs syntax checks and lighting tests; browser/GPU integration tests remain separate.
+
+## Language and repository handoff
+- Canonical first-contact and team-facing entry documents are English: README.md, docs/PROJECT_INDEX.md, docs/STATUS.md and this specification.
+- Persian architecture notes are supplementary historical/context material, not user-interface copy.
+- Keep the page itself empty; never place documentation text in the first-contact viewport.
 
 ## Current honest boundary
 The lighting core is implemented as a standalone data and scheduling system. No pixels are lit until a real renderer backend and scene geometry are attached. Production PBR, shadow maps/cascades, clustered lighting and native GPU integration remain future work.
