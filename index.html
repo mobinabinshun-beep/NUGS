@@ -40,33 +40,33 @@
   const language=window.NULanguageEngine;
   language.start();
   language.setLanguage("en");
-  hub.register("language",language,{weight:2,min:0,priority:70});
-  hub.register("world-time",window.NUTimeEngine,{weight:1,min:0,priority:95});
-  hub.register("earth-environment",window.NUEarthEngine,{weight:5,min:0,priority:62});
+  hub.register("language",language,{enabled:true,resourceManaged:false});
+  hub.register("world-time",window.NUTimeEngine,{parentId:"macro-world",weight:15,min:0,priority:95});
+  hub.register("earth-environment",window.NUEarthEngine,{parentId:"macro-world",weight:20,min:0,priority:62});
   hub.register("game-kernel",{
     start:()=>{window.NUGameKernel.simulation.start();return window.NUGameKernel;},
     stop:()=>window.NUGameKernel.simulation.pause(),
     setBudget:()=>{}
-  },{weight:20,min:0,priority:100,resourceManaged:false});
-  hub.register("vr",window.NUVREngine,{weight:8,min:0,priority:65});
-  hub.register("stereo",window.NUStereoEngine,{weight:5,min:0,priority:45});
-  hub.register("anaglyph",window.NUAnaglyphEngine,{weight:3,min:0,priority:25});
-  hub.register("audio",window.NUAudioEngine,{weight:8,min:0,priority:55});
-  hub.register("graphics",window.NUGraphicsEngine,{weight:12,min:0,priority:80});
-  hub.register("interaction",window.NUInteractionEngine,{weight:8,min:0,priority:85});
-  hub.register("lighting",window.NULightingEngine,{weight:12,min:0,priority:78});
+  },{parentId:"macro-gameplay",weight:100,min:0,priority:100});
+  hub.register("vr",window.NUVREngine,{parentId:"micro-gameplay",weight:10,min:0,priority:65});
+  hub.register("stereo",window.NUStereoEngine,{parentId:"micro-gameplay",weight:8,min:0,priority:45});
+  hub.register("anaglyph",window.NUAnaglyphEngine,{parentId:"micro-gameplay",weight:5,min:0,priority:25});
+  hub.register("audio",window.NUAudioEngine,{parentId:"micro-world",weight:10,min:0,priority:55});
+  hub.register("graphics",window.NUGraphicsEngine,{parentId:"micro-world",weight:15,min:0,priority:80});
+  hub.register("interaction",window.NUInteractionEngine,{parentId:"micro-gameplay",weight:12,min:0,priority:85});
+  hub.register("lighting",window.NULightingEngine,{parentId:"micro-world",weight:15,min:0,priority:78});
   hub.register("atmosphere",{
     start:()=>window.NUAtmosphere.start(manager,{profile:"A00"}),
     stop:()=>window.NUAtmosphere.destroy(),
     setBudget:budget=>{window.NUAtmosphere.budget=budget;window.NUAtmosphere.refresh();}
-  },{weight:15,min:0,priority:60,resourceManaged:false});
+  },{parentId:"macro-world",weight:35,min:0,priority:60});
   hub.register("celestial",{
     start:()=>window.NUCelestial.start(manager),
     stop:()=>window.NUCelestial.destroy(),
     setBudget:()=>window.NUCelestial.refreshQuality()
-  },{weight:5,min:0,priority:52,resourceManaged:false});
-  hub.register("scene-experience",window.NUSceneExperience,{weight:10,min:0,priority:88});
-  await manager.calibrate();
+  },{parentId:"macro-world",weight:20,min:0,priority:52});
+  hub.register("scene-experience",window.NUSceneExperience,{enabled:true,resourceManaged:false});
+  await manager.calibrate({force:true});
   await hub.startAll();
   window.NU_RUNTIME_READY=true;
   window.dispatchEvent(new CustomEvent("nu:runtime-ready",{detail:{version:"0.2.0",mode:"blank-first-contact",offlineCapableCore:true}}));
