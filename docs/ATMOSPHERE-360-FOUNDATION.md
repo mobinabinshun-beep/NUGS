@@ -178,3 +178,15 @@
 - [ ] تست seam ستاره‌ها در مرز 0°/360° و پس از چرخش کامل دوربین.
 - [ ] تست شفافیت overlay، کیفیت SVG filter، موبایل، resize، reduced-motion و FPS.
 - [ ] فعال‌سازی نور خورشید/ماه فقط پس از تکمیل Lighting Adapter و آزمون نشت نور به لایه اتمسفر.
+
+
+## Canonical celestial handoff — supersession note (2026-12-22)
+
+The authoritative current celestial coordinate/camera contract is now **NU-SPEC-003**:
+`docs/architecture/NU-SPEC-003-celestial-camera-xyz.md`.
+
+- Current visual asset: `src/celestial/celestial-layer-preview.svg` (V4).
+- The older V2/V3 notes in this file are retained as historical design records; where they differ from NU-SPEC-003, NU-SPEC-003 is authoritative.
+- The V4 asset remains a transparent preview only. It is not mounted in `index.html`.
+- Atmospheric ownership is unchanged: `NUAtmosphereEngine` owns sky, clouds, haze and atmospheric scattering; the celestial overlay owns only celestial artwork.
+- First-contact page remains blank by the accepted product contract in `docs/PROJECT_INDEX.md`.
