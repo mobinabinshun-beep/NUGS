@@ -11,7 +11,7 @@
     register(id,engine,options){
       if(!id||!engine)throw new TypeError("Engine id and implementation are required.");
       if(this.engines.has(id))throw new Error("Engine already registered: "+id);
-      const opts=Object.assign({weight:10,min:0,priority:10,enabled:true,resourceManaged:true},options||{});
+      const opts=Object.assign({weight:10,min:0,priority:10,enabled:true,required:false,resourceManaged:true},options||{});
       const record={id,engine,options:opts,state:"registered",budget:0,error:null};
       this.engines.set(id,record);
       if(this.manager&&opts.resourceManaged)this.manager.registerSubsystem(id,{weight:opts.weight,min:opts.min,priority:opts.priority,onBudget:value=>{record.budget=value;if(typeof engine.setBudget==="function")engine.setBudget(value);this.emit("budget",{id,budget:value});}});
@@ -25,7 +25,7 @@
       catch(error){r.state="error";r.error=String(error);this.emit("error",{id,error:r.error});}
       return this.describe(id);
     }
-    async startAll(){this.started=true;for(const [id,r] of this.engines){if(r.options.enabled)await this.start(id);}return this.getStatus();}
+    async startAll(){this.started=true;for(const [id,r] of this.engines){if(r.options.enabled)await this.start(id);}const status=this.getStatus();const failed=status.filter(s=>{const r=this.engines.get(s.id);return r&&r.options.required&&s.state!=="running";});if(failed.length){const detail=failed.map(s=>s.id+": "+(s.error||s.state)).join("; ");const error=new Error("Required N.U engine(s) failed to start: "+detail);error.failures=failed;this.emit("boot:error",{failures:failed});throw error;}return status;}
     async stop(id){const r=this.engines.get(id);if(!r)return false;try{if(typeof r.engine.stop==="function")await r.engine.stop();}finally{r.state="stopped";this.emit("stopped",{id});}return true;}
     async unregister(id){const r=this.engines.get(id);if(!r)return false;await this.stop(id);this.engines.delete(id);if(this.manager&&r.options.resourceManaged)this.manager.unregisterSubsystem(id);this.emit("unregistered",{id});return true;}
     get(id){const r=this.engines.get(id);return r?r.engine:null;}
