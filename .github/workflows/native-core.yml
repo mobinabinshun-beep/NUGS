@@ -1,0 +1,22 @@
+name: N.U Native Core
+on:
+  push:
+    paths:
+      - "native/**"
+      - ".github/workflows/native-core.yml"
+  pull_request:
+    paths:
+      - "native/**"
+      - ".github/workflows/native-core.yml"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run native core tests
+        working-directory: native
+        run: cargo test --locked
+      - name: Build release library
+        working-directory: native
+        run: cargo build --release --locked
