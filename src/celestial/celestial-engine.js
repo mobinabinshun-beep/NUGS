@@ -1,4 +1,4 @@
-/* N.U Celestial Engine V8.4
+/* N.U Celestial Engine V8.5
  * Transparent first-person celestial overlay for NUAtmosphereEngine.
  * Preview artwork is not ephemeris data. No sky/cloud/haze ownership.
  */
@@ -78,9 +78,12 @@
       const o=this.options;
       const yaw=norm(Number(o.yawDeg)||0),pitch=clamp(Number(o.pitchDeg)||0,-89,89);
       const latitude=Number.isFinite(Number(o.latitude))&&o.latitude!==null?clamp(Number(o.latitude),-90,90):null;
+      // Move the camera viewport through a three-tile panorama. This is more
+      // reliable than translating the clipped celestial group itself.
       const offset=yaw/360*WIDTH;
-      this.svg.setAttribute("viewBox","0 0 "+WIDTH+" "+HEIGHT);
-      if(this.panorama)this.panorama.setAttribute("transform","translate("+(-offset)+" "+(pitch/180*HEIGHT)+")");
+      const viewY=-(pitch/180*HEIGHT);
+      this.svg.setAttribute("viewBox",offset+" "+viewY+" "+WIDTH+" "+HEIGHT);
+      if(this.panorama)this.panorama.removeAttribute("transform");
       this.svg.querySelector("#nu-celestial-layer")?.setAttribute("data-camera-yaw-deg",String(yaw));
       this.svg.querySelector("#nu-celestial-layer")?.setAttribute("data-camera-pitch-deg",String(pitch));
       this.svg.querySelector("#nu-celestial-layer")?.setAttribute("data-camera-forward",yaw===0?"north":"rotated-from-north");
@@ -110,7 +113,7 @@
       this.root.style.setProperty("--nu-ce-opacity",String(.55+q*.045));
     }
     getStatus(){
-      return {version:"8.4",started:this.started,projection:"equirectangular-360x180",camera:"first-person",forward:"north",yawDeg:norm(Number(this.options.yawDeg)||0),pitchDeg:Number(this.options.pitchDeg)||0,observer:{x:this.options.x,y:this.options.y,z:this.options.z,seaLevelY:0},latitude:this.options.latitude,ephemeris:"not-implemented",previewOnly:true,budget:this.budget};
+      return {version:"8.5",started:this.started,projection:"equirectangular-360x180",camera:"first-person",forward:"north",yawDeg:norm(Number(this.options.yawDeg)||0),pitchDeg:Number(this.options.pitchDeg)||0,observer:{x:this.options.x,y:this.options.y,z:this.options.z,seaLevelY:0},latitude:this.options.latitude,ephemeris:"not-implemented",previewOnly:true,budget:this.budget};
     }
     destroy(){
       this.listeners.forEach(fn=>{try{fn();}catch(_){}});this.listeners=[];
