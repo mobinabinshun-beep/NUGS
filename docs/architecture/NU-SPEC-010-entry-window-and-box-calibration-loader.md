@@ -74,3 +74,18 @@ The root page is temporarily held in **loader-only preview** at the owner's requ
 ## Motion correction — right-to-left handoff (2026-12-23)
 
 Owner clarified the intended choreography: a centered source box opens; a smaller cube emerges to its right; the visual focus follows that cube as it travels horizontally from right to left into the center; the original box shrinks/fades away; the incoming cube grows to become the next full-size box and opens. The cycle repeats. The transfer is on the screen plane (X axis) and must not move toward the viewer (Z axis). The preview loader was widened to provide visible horizontal travel. This is a CSS-only revision; no camera or world movement is involved.
+
+
+## Owner clarification — invisible floor and tracking composition (2026-12-23)
+
+The intended scene is not two cubes simply swapping horizontal positions. It is staged on an invisible floor / baseline:
+1. One full-size box rests at screen center on the baseline.
+2. Its lid opens upward, toward the top edge of the display.
+3. A smaller cube springs upward out of the open box.
+4. The small cube travels left along the screen plane toward the baseline.
+5. During that travel, the old box drifts subtly toward the right edge and fades, as if the view is gently following the incoming cube.
+6. By the time the incoming cube reaches the baseline, the old box is fully gone.
+7. The incoming cube grows to full size at center and becomes the next box; its lid opens and the loop repeats.
+8. No cube travels toward the viewer / into screen depth. The camera remains still in depth; only the loader's staged screen-space follow-pan is animated.
+
+The current CSS preview uses a faint illustrative baseline (not a world object), upward lid rotation, a jump arc, leftward travel, old-box rightward fade and a follow-pan return of the incoming cube to center. Owner visual approval remains pending.
