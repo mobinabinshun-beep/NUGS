@@ -47,3 +47,8 @@ A fully black image contains no visual reference points. Therefore, 360-degree c
 ## Implementation note — shared camera controller syntax
 
 The existing Scene Experience controller had a malformed listener-cleanup expression. It now registers pointer and keyboard listener removals in the controller's existing cleanup list. This is a lifecycle correction only; camera ownership and behavior are unchanged. Follow-up CI is pending.
+
+
+## Amendment — first-contact gate (2026-12-23)
+
+The black-void scene remains the first world stage, but a minimal entry gate now precedes it. The gate is specified by NU-SPEC-010. After the user activates «ورود به دنیا», the gate is removed and the visible scene is the pure black void described above. No world geometry or additional UI is introduced into the void itself.
