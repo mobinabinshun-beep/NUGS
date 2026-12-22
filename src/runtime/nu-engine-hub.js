@@ -11,7 +11,7 @@
     register(id,engine,options){
       if(!id||!engine)throw new TypeError("Engine id and implementation are required.");
       if(this.engines.has(id))throw new Error("Engine already registered: "+id);
-      const opts=Object.assign({parentId:"micro-world",weight:10,min:0,priority:10,enabled:true,resourceManaged:true},options||{});
+      const opts=Object.assign({parentId:"micro-world",weight:10,min:0,priority:10,enabled:true,resourceManaged:true,required:false},options||{});
       const record={id,engine,options:opts,state:"registered",budget:0,error:null};
       this.engines.set(id,record);
       if(this.manager&&opts.resourceManaged)this.manager.registerSubsystem(id,{parentId:opts.parentId,weight:opts.weight,min:opts.min,priority:opts.priority,onBudget:value=>{record.budget=value;if(typeof engine.setBudget==="function")engine.setBudget(value);this.emit("budget",{id,budget:value});}});
@@ -25,11 +25,29 @@
       catch(error){r.state="error";r.error=String(error);this.emit("error",{id,error:r.error});}
       return this.describe(id);
     }
-    async startAll(){this.started=true;for(const [id,r] of this.engines){if(r.options.enabled)await this.start(id);}return this.getStatus();}
+    async startAll(){
+      this.started=true;
+      for(const [id,r] of this.engines){if(r.options.enabled)await this.start(id);}
+      const failures=this.getStatus().filter(item=>{const record=this.engines.get(item.id);return record&&record.options.required&&item.state!=="running";});
+      if(failures.length){
+        this.started=false;
+        const rollbackErrors=[];
+        for(const [id,r] of Array.from(this.engines.entries()).reverse()){
+          if(r.state!=="running")continue;
+          try{await this.stop(id);}catch(error){rollbackErrors.push({id,error:String(error)});}
+        }
+        const error=new Error("Required N.U engines failed to start: "+failures.map(x=>x.id+" ("+x.error+")").join(", "));
+        error.failures=failures;
+        error.rollbackErrors=rollbackErrors;
+        this.emit("required-start-failed",{failures,rollbackErrors});
+        throw error;
+      }
+      return this.getStatus();
+    }
     async stop(id){const r=this.engines.get(id);if(!r)return false;try{if(typeof r.engine.stop==="function")await r.engine.stop();}finally{r.state="stopped";this.emit("stopped",{id});}return true;}
     async unregister(id){const r=this.engines.get(id);if(!r)return false;await this.stop(id);this.engines.delete(id);if(this.manager&&r.options.resourceManaged)this.manager.unregisterSubsystem(id);this.emit("unregistered",{id});return true;}
     get(id){const r=this.engines.get(id);return r?r.engine:null;}
-    describe(id){const r=this.engines.get(id);return r?{id,state:r.state,budget:r.budget,priority:r.options.priority,error:r.error}:null;}
+    describe(id){const r=this.engines.get(id);return r?{id,state:r.state,budget:r.budget,priority:r.options.priority,required:r.options.required,error:r.error}:null;}
     getStatus(){return Array.from(this.engines.keys()).map(id=>this.describe(id));}
     async destroy(){for(const id of Array.from(this.engines.keys()))await this.stop(id);if(this.unsubscribeBudget)this.unsubscribeBudget();this.unsubscribeBudget=null;this.started=false;this.events.clear();}
   }
