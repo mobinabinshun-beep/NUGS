@@ -226,7 +226,7 @@
       }
       const totalShare = Array.from(this.domains.values()).reduce((sum, domain) => sum + domain.share, 0) + config.share;
       if (totalShare > 1 + 1e-9) throw new RangeError("Domain shares cannot exceed the global N.U budget.");
-      const domain = { id, share: config.share, children, onBudget: typeof config.onBudget === "function" ? config.onBudget : null };
+      const domain = { id, share: config.share, children, baseChildren: Object.assign({}, children), onBudget: typeof config.onBudget === "function" ? config.onBudget : null };
       this.domains.set(id, domain);
       this._allocate();
       return { id, share: domain.share, children: Object.assign({}, domain.children) };
@@ -258,6 +258,37 @@
       });
       this._allocate();
       return this.getSubsystem(id);
+    }
+
+    setDomainChildWeights(domainId, weights) {
+      const domain = this.domains.get(domainId);
+      if (!domain) throw new Error("Unknown budget domain: " + domainId);
+      if (!weights || typeof weights !== "object" || Array.isArray(weights)) {
+        throw new TypeError("Domain child weights must be a weight map.");
+      }
+      const keys = Object.keys(domain.children);
+      const nextKeys = Object.keys(weights);
+      if (keys.length !== nextKeys.length || keys.some(key => !Object.prototype.hasOwnProperty.call(weights, key))) {
+        throw new Error("Dynamic child weights must preserve the registered child keys.");
+      }
+      const next = {};
+      for (const key of keys) {
+        const weight = weights[key];
+        if (!Number.isFinite(weight) || weight < 0) throw new TypeError("Child weights must be finite and non-negative.");
+        next[key] = weight;
+      }
+      if (Object.values(next).every(weight => weight === 0)) throw new RangeError("At least one child weight must be positive.");
+      domain.children = next;
+      this._allocate();
+      return Object.assign({}, domain.children);
+    }
+
+    resetDomainChildWeights(domainId) {
+      const domain = this.domains.get(domainId);
+      if (!domain) throw new Error("Unknown budget domain: " + domainId);
+      domain.children = Object.assign({}, domain.baseChildren);
+      this._allocate();
+      return Object.assign({}, domain.children);
     }
 
     unregisterSubsystem(id) {
