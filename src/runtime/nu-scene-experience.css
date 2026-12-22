@@ -117,3 +117,29 @@ html,body{background:#000!important;color:#000!important}
 #nu-scene-experience .nu-world>*,
 #nu-scene-experience .nu-scene-panel,
 #nu-scene-experience .nu-runtime-hud{display:none!important;visibility:hidden!important;opacity:0!important}
+
+
+/* NU-SPEC-010 — first-contact entry window and lightweight calibration loader. */
+.nu-entry-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:#000;opacity:1;transition:opacity .36s ease}
+.nu-entry-window{width:min(440px,calc(100vw - 40px));min-height:220px;display:grid;place-items:center;padding:28px;border:1px solid rgba(140,222,245,.28);border-radius:18px;background:linear-gradient(145deg,rgba(18,39,55,.94),rgba(7,17,28,.96));box-shadow:0 18px 58px #000b,0 0 34px rgba(89,207,255,.07);backdrop-filter:blur(12px)}
+.nu-box-loader{position:relative;width:76px;height:76px;perspective:420px;transition:opacity .28s ease,transform .28s ease}
+.nu-box-loader.nu-loader-complete{opacity:0;transform:scale(.72)}
+.nu-box{position:absolute;left:50%;top:50%;width:36px;height:36px;transform:translate(-50%,-50%);transform-style:preserve-3d}
+.nu-box i,.nu-box b,.nu-box span{position:absolute;display:block;box-sizing:border-box}
+.nu-box i{left:0;top:0;width:36px;height:36px;border:1px solid #8cdef5;background:linear-gradient(145deg,#244f65,#102a3b);box-shadow:inset 0 0 12px #9deaff22,0 0 14px #61c6e622;transform:rotateX(0deg);transform-origin:50% 0}
+.nu-box b{left:0;top:0;width:36px;height:9px;border:1px solid #a9eaff;background:linear-gradient(90deg,#39728a,#1b455b);transform-origin:50% 0;transform:translateY(-1px) rotateX(0deg)}
+.nu-box span{left:7px;top:7px;width:22px;height:22px;border:1px solid #b5e9f8aa;background:#8cdef522;transform:translateZ(1px)}
+.nu-box-main{animation:nu-box-open 2.8s cubic-bezier(.45,0,.2,1) infinite}
+.nu-box-main b{animation:nu-box-lid 2.8s ease-in-out infinite}
+.nu-box-emerge{opacity:0;animation:nu-box-emerge 2.8s cubic-bezier(.18,.72,.24,1) infinite}
+.nu-box-emerge i{background:linear-gradient(145deg,#9deaff,#4d91aa);box-shadow:0 0 22px #65cbe888}
+.nu-box-emerge b{background:#a9eaff}
+.nu-enter-world{min-width:190px;padding:13px 24px;border:1px solid rgba(140,222,245,.7);border-radius:12px;background:linear-gradient(145deg,#153c50,#0a1c2a);color:#eafaff;font:600 16px/1.2 system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 0 24px rgba(89,207,255,.12);transition:background .2s ease,box-shadow .2s ease,transform .2s ease}
+.nu-enter-world:hover{background:#1b4b62;box-shadow:0 0 30px rgba(89,207,255,.2);transform:translateY(-1px)}
+.nu-enter-world:focus-visible{outline:2px solid #b5e9f8;outline-offset:4px}
+.nu-entry-leaving{opacity:0;pointer-events:none}
+@keyframes nu-box-open{0%,8%{transform:translate(-50%,-50%) rotateY(0)}18%,68%{transform:translate(-50%,-50%) rotateY(12deg)}84%,100%{transform:translate(-50%,-50%) rotateY(0)}}
+@keyframes nu-box-lid{0%,10%{transform:translateY(-1px) rotateX(0)}22%,66%{transform:translateY(-1px) rotateX(-112deg)}82%,100%{transform:translateY(-1px) rotateX(0)}}
+@keyframes nu-box-emerge{0%,18%{opacity:0;transform:translate(-50%,-12%) scale(.2) rotateX(-22deg)}32%{opacity:1;transform:translate(-50%,-92%) scale(1.02) rotateX(0)}52%{opacity:1;transform:translate(-50%,-92%) scale(1.02) rotateX(0)}66%,100%{opacity:0;transform:translate(-50%,-128%) scale(.82) rotateX(14deg)}}
+@media(max-width:600px){.nu-entry-window{min-height:190px;padding:22px;border-radius:16px}.nu-enter-world{width:100%;max-width:260px}}
+@media(prefers-reduced-motion:reduce){.nu-box-main,.nu-box-main b,.nu-box-emerge{animation:none!important}.nu-box-emerge{display:none}.nu-box-loader.nu-loader-complete,.nu-entry-gate,.nu-enter-world{transition:none!important}}
