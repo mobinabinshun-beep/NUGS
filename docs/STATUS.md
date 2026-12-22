@@ -351,7 +351,7 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 ## World first-contact mission — 2026-12-22
 
 - Product owner explicitly approved a visible, observer-centered world experience as the website first-contact target, superseding the earlier blank black viewport rule. This is a product-contract update, not proof that the deployed site has changed.
-- Added `docs/architecture/NU-SPEC-007-world-definition-and-player-experience.md` and `docs/NU-PLAN-001-world-first-contact-mission.md`.
+- Added `docs/architecture/NU-SPEC-007-world-experience.md` and `docs/NU-PLAN-001-world-first-contact-mission.md`.
 - First orientation: true north / world -Z; Polaris is centered as the first celestial target only when astronomically visible. The north meridian is the truthful fallback.
 - World model: Player at the logical observer origin; conceptual enclosing cosmic darkness; atmosphere and weather between observer and celestial sphere. The ground/Earth local surface remains undefined and must not be fabricated.
 - Restrictions retained: offline-first; no mandatory remote services/CDN/telemetry/auth/licensing; explicit location consent; no false scientific claims; one Engine Hub/Resource Manager/shared Camera and authoritative Atmosphere/Celestial/Lighting owners; English default and no automatic Persian; World/Gameplay 50/50 cooperative budget; no copied legacy source; no claims of 3D/performance/acceptance without tests.
