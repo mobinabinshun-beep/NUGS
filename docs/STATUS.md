@@ -358,3 +358,10 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Location is permission-based; online weather is optional; offline-first, local fallback, centralized resource governance and English-default localization remain mandatory.
 - Current implementation baseline remains prototype-level: CSS/SVG presentation, no production 3D renderer, no complete terrain/ocean/underwater engine, and no validated live ephemeris. The mission document does not mark these systems implemented.
 - This documentation batch changes no runtime code and makes no browser/device acceptance claim.
+
+
+### Priority debug findings recorded for NU-MISSION-001
+
+- JavaScript physics currently applies positive Y gravity (+9.81) while the project coordinate contract defines +Y as up; the native Rust implementation uses downward gravity. Fix the JS sign/contract and add tests before expanding physics or terrain.
+- Engine Hub startup failures are captured as per-engine error states, but `startAll()` still resolves; the launcher then sets `NU_RUNTIME_READY=true` without validating required engines. Introduce required/optional engine policy and gate readiness on required engines only.
+- These are source-inspection findings. They have not been patched or runtime-tested in this documentation batch.
