@@ -139,9 +139,9 @@
       this.profile = {
         version: VERSION,
         mode: "web",
-        capacity: Number(rawCapacity.toFixed(3)),
+        capacity: Number(rawCapacity.toFixed(4)),
         budgetRatio: this.options.budgetRatio,
-        stableBudget: Number(budget.toFixed(3)),
+        stableBudget: Number(budget.toFixed(4)),
         locked: true,
         environment: measured,
         createdAt: Date.now()
@@ -155,13 +155,12 @@
 
     _allocate() {
       if (!this.profile) return;
-      const tierFactor = this.networkTier === "limited" ? 0.65 : this.networkTier === "degraded" ? 0.82 : 1;
       const total = this.profile.stableBudget;
       const groups = {};
       const domains = {};
       const next = {};
       Object.entries(RENDER_GROUPS).forEach(([groupId, group]) => {
-        const groupBudget = total * group.share * tierFactor;
+        const groupBudget = total * group.share;
         groups[groupId] = groupBudget;
         group.children.forEach(domainId => {
           const domainBudget = groupBudget / group.children.length;
