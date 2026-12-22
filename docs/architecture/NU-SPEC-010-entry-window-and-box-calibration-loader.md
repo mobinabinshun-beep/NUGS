@@ -89,3 +89,18 @@ The intended scene is not two cubes simply swapping horizontal positions. It is 
 8. No cube travels toward the viewer / into screen depth. The camera remains still in depth; only the loader's staged screen-space follow-pan is animated.
 
 The current CSS preview uses a faint illustrative baseline (not a world object), upward lid rotation, a jump arc, leftward travel, old-box rightward fade and a follow-pan return of the incoming cube to center. Owner visual approval remains pending.
+
+
+## Latest owner direction — repeating right-to-left relay (2026-12-23)
+
+This replaces the previous floor/baseline interpretation. The floor was only a verbal analogy and MUST NOT be drawn: no line, platform, ground plane or ground shadow.
+
+- Initial composition: one box alone, centered in the frame, viewed at a slight three-quarter / side angle.
+- Lid: cardboard-carton style, with attached side tabs/flaps. It sweeps in a visible semicircular path: left side, upward, then right side. It is not a simple lid flip toward camera.
+- Ejection: a smaller next box springs from inside the open predecessor, rising upward first and following a curved arc.
+- Relay direction: the sequence of boxes advances consistently from right to left across the viewer's frame. As the new box travels left and rises, the predecessor drifts subtly right and fades away.
+- Landing and identity handoff: the incoming box reaches the central focus, lands, grows to the predecessor's full size, and becomes the next predecessor. It then opens its own lid and ejects another smaller box. The same box role repeats indefinitely; this is a relay loop, not a two-box swap that resets to the original visual state.
+- Optical feel: slight semi-profile perspective and restrained screen-space tracking/illusion, while keeping the visual center of attention anchored. No movement toward the viewer and no world camera movement.
+- Current CSS preview implements a two-element visual relay approximation, timed so the incoming element becomes the next centered source at loop reset. The previous visible baseline is explicitly disabled.
+
+Owner visual approval and actual deployed-browser inspection remain pending.
