@@ -115,3 +115,22 @@
 5. Add observer latitude/location/time and ephemerides if scientific sky placement is required.
 6. Implement atmospheric cloud occlusion and controlled lighting adapters.
 7. Obtain explicit product approval before mounting any visible scene on the first-contact page.
+
+
+## Celestial V7 preview work record (2026-12-22)
+
+- Replaced the existing celestial preview asset in place with V7; stable path remains `src/celestial/celestial-layer-preview.svg`.
+- V7 uses a transparent overlay, 360° × 180° equirectangular metadata, upper-hemisphere clipping at preview horizon y=540, north-centered first-person defaults, and a latitude-dependent Polaris contract.
+- Improved visual preview with a periodic star tile, repeated Milky Way/nebula art-direction bands, restrained sun/moon/planet anchors, namespaced SVG IDs and disabled semantic light channels.
+- Kept the atmosphere engine as sole owner of sky, clouds, haze, scattering, atmospheric depth and horizon. No celestial content was mounted in `index.html`; first-contact remains blank.
+- Kept observer reference X=0.5609m, Z=2.0m; Y=0m is sea level only, negative Y underwater; eye-height remains unresolved.
+- Updated `NU-SPEC-003`, `PROJECT_INDEX.md` and the atmosphere handoff document in the same work batch.
+- Validation still required: XML parser, browser rendering, horizontal seam, desktop/mobile comparison, performance, runtime camera, ephemeris, cloud occlusion and lighting adapter. Do not mark visual acceptance complete.
+
+### Next celestial work order
+1. Run XML validation and standalone SVG rendering in target browsers.
+2. Compare V7 over the V6.1 atmosphere and inspect the 0°/360° seam.
+3. Specify camera eye-height offset and observer latitude/longitude.
+4. Implement `NUCelestialCameraAdapter` and latitude/time-based ephemerides.
+5. Add cloud occlusion and controlled atmospheric lighting through separate adapters.
+6. Obtain explicit approval before mounting V7 in the first-contact page.
