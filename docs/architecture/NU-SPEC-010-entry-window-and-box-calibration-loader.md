@@ -59,3 +59,13 @@ Historical reference inspected: the archived N.U Launcher calibration window and
 - [ ] Desktop, mobile/touch, keyboard and deployed GitHub Pages behavior are manually verified.
 
 **Current test status:** source changes committed; deployment and human visual acceptance pending.
+
+
+## Temporary visual-review mode (2026-12-23)
+
+The root page is temporarily held in **loader-only preview** at the owner's request:
+- The centered window remains visible and the two-box animation loops continuously from initial paint.
+- The runtime-ready transition, auto-hide, and **Enter World** action are temporarily removed from the visible flow.
+- The page's existing runtime boot still runs behind the preview; the overlay does not add another engine or renderer.
+- The reduced-motion override is intentionally bypassed only for this short visual-review mode so the owner can inspect the exact loop.
+- This is not the final entry lifecycle. Restore the readiness-gated **Enter World** action after the owner approves the animation.
