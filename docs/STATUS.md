@@ -324,3 +324,25 @@
 - Removed the camera-yaw translation that existed only to move those placeholder terrain layers. Camera yaw continues to drive the atmosphere and celestial presentation through their existing adapters.
 - The top camera mode remains a camera mode, but no fabricated overhead terrain/map is displayed. The actual terrain, mountains, ground materials, scale and world coordinates remain undefined and are not represented in the UI.
 - The atmospheric cloud-panorama improvement is retained; it does not define landforms or terrain.
+
+
+
+## Canonical engine architecture decision (2026-12-22)
+
+Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architecture.md (accepted target architecture).
+
+- Calibration Engine: single authority for host capability estimation, calibration/cache, resource allocation, monitoring and fixing. No per-engine hardware calibration.
+- Language Engine: shared localization service. English is the project/site default. Persian is never auto-selected and is enabled only on explicit user request. Other locales are opt-in; user-facing strings remain keyed and local dictionaries remain offline-capable.
+- World Engine: baseline allocation 50% of the usable N.U cooperative budget. Owns time/calendar/seasons/location, world events and historical observances, cosmos/celestial bodies, lighting, atmosphere/weather/clouds, environmental detail and ambient sound.
+- Gameplay Engine: baseline allocation 50% of the usable N.U cooperative budget. Owns interactions, economies, actions/reactions, gameplay rules, behavior and game events.
+- Camera Engine: shared cross-domain service with no independent third budget. Charge camera work to World, Gameplay or both according to the work/data consumed; prevent double counting. Modes remain extensible.
+- The 50/50 split is a cooperative scheduling policy, not physical CPU/GPU/RAM reservation. The host/runtime safety overhead is outside the split. Calibration Engine may temporarily rebalance under pressure with a recorded reason and baseline restoration.
+- Existing modules are to be mapped into these domains through the existing single Engine Hub; do not create duplicate engines. Documentation decision is accepted; runtime budget grouping/migration and browser/native acceptance are not yet claimed complete.
+
+### Architecture alignment work still required
+1. Audit Engine Hub registrations and map each existing engine/subsystem to World, Gameplay, shared Camera or platform/core services.
+2. Implement explicit parent-domain accounting so World and Gameplay receive the baseline split and child engines share their parent's allocation without double-counting.
+3. Attribute Camera Engine workload to the relevant parent domain(s), with bounded shared accounting.
+4. Ensure the Language Engine boots in English regardless of browser locale or stored Persian preference; Persian requires an explicit user action/request.
+5. Add tests for 50/50 accounting, temporary rebalance/restoration, no duplicate allocations, language boot behavior and offline locale availability.
+6. Verify cache reuse, recalibration, network degradation, browser/device behavior and native-host parity before marking acceptance.
