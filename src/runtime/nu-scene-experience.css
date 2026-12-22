@@ -292,3 +292,46 @@ html,body{background:#000!important;color:#000!important}
   88%,98%{filter:brightness(1.3)}
   100%{filter:brightness(.88)}
 }
+
+/* Continuous relay revision: hide/reset only off-stage; never teleport a visible predecessor to center. */
+.nu-loader-preview-only .nu-box-main{animation:nu-relay-continuous-old 8.4s linear infinite!important}
+.nu-loader-preview-only .nu-box-main b{animation:nu-relay-carton-lid 8.4s ease-in-out infinite!important}
+.nu-loader-preview-only .nu-box-emerge{animation:nu-relay-continuous-new 8.4s cubic-bezier(.36,.02,.2,1) infinite!important}
+.nu-loader-preview-only .nu-box-emerge b{animation:nu-relay-tongue 8.4s ease-in-out infinite!important}
+.nu-loader-preview-only .nu-box-emerge i{animation:nu-relay-shell 8.4s ease-in-out infinite!important}
+@keyframes nu-relay-continuous-old{
+  0%,3%{opacity:1;transform:translate(-50%,-100%) translateX(0) scale(1) rotateY(-22deg)}
+  18%{opacity:1;transform:translate(-50%,-100%) translateX(8px) scale(1) rotateY(-22deg)}
+  35%{opacity:.94;transform:translate(-50%,-100%) translateX(34px) scale(.96) rotateY(-22deg)}
+  52%{opacity:.65;transform:translate(-50%,-100%) translateX(76px) scale(.88) rotateY(-22deg)}
+  68%,82%{opacity:0;transform:translate(-50%,-100%) translateX(128px) scale(.76) rotateY(-22deg)}
+  100%{opacity:0;transform:translate(-50%,-100%) translateX(128px) scale(.76) rotateY(-22deg)}
+}
+@keyframes nu-relay-continuous-new{
+  0%,12%{opacity:0;transform:translate(-50%,-100%) translate(128px,0) scale(.16) rotateY(-22deg)}
+  24%{opacity:1;transform:translate(-50%,-100%) translate(84px,-31px) scale(.25) rotateY(-22deg)}
+  38%{opacity:1;transform:translate(-50%,-100%) translate(45px,-53px) scale(.38) rotateY(-22deg)}
+  52%{opacity:1;transform:translate(-50%,-100%) translate(8px,-37px) scale(.58) rotateY(-22deg)}
+  66%{opacity:1;transform:translate(-50%,-100%) translate(-12px,-12px) scale(.82) rotateY(-22deg)}
+  78%,88%{opacity:1;transform:translate(-50%,-100%) translate(0,0) scale(1) rotateY(-22deg)}
+  100%{opacity:1;transform:translate(-50%,-100%) translate(0,0) scale(1) rotateY(-22deg)}
+}
+@keyframes nu-relay-carton-lid{
+  0%,13%{transform:translate(0,0) rotateX(0) rotateZ(0)}
+  18%{transform:translate(-5px,-3px) rotateX(-24deg) rotateZ(-24deg)}
+  23%{transform:translate(-8px,-9px) rotateX(-66deg) rotateZ(-38deg)}
+  29%,39%{transform:translate(7px,-12px) rotateX(-112deg) rotateZ(35deg)}
+  45%,100%{transform:translate(0,0) rotateX(0) rotateZ(0)}
+}
+@keyframes nu-relay-tongue{
+  0%,39%{transform:translate(0,0) scale(1)}
+  43%{transform:translate(-1px,-2px) scale(1.02)}
+  49%{transform:translate(-2px,-7px) scale(1.08)}
+  54%,61%{transform:translate(-3px,-10px) scale(1.12)}
+  67%,100%{transform:translate(0,0) scale(1)}
+}
+@keyframes nu-relay-shell{
+  0%,43%{filter:brightness(.9)}
+  54%,65%{filter:brightness(1.18)}
+  78%,100%{filter:brightness(1)}
+}
