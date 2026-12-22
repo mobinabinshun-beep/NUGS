@@ -2,17 +2,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"
  viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"
  role="img" aria-labelledby="nu-ce-title nu-ce-desc">
- <title id="nu-ce-title">N.U Celestial Engine V8.2 — North-facing 360° preview</title>
+ <title id="nu-ce-title">N.U Celestial Engine V8.3 — North-facing 360° preview</title>
  <desc id="nu-ce-desc">Transparent celestial overlay. Atmospheric Foundation owns sky, clouds, haze, scattering and horizon. Artwork anchors are illustrative, not live ephemerides.</desc>
  <metadata>
-  <nu-engine xmlns="urn:nu:engine:celestial:8" id="NU-CE-001" version="8.2"
+  <nu-engine xmlns="urn:nu:engine:celestial:8" id="NU-CE-001" version="8.3"
    status="visual-preview-not-ephemeris" projection="equirectangular"
    horizontal-span-deg="360" vertical-span-deg="180"
    render-contract="transparent-celestial-overlay">
    <coordinate-system axes="XYZ" handedness="right-handed" unit="meter"
     x-axis="east" y-axis="up" z-axis="south" north-direction="-Z"/>
    <observer-reference x="0.5609" y="0" z="2.0"
-    y-status="sea-level-datum-not-eye-height" eye-height="pending"/>
+    y-status="sea-level-datum-not-eye-height" eye-height="pending" eye-height-source="separate-camera-offset"/>
    <sea-level axis="Y" value="0" unit="meter"/>
    <underwater axis="Y" direction="negative"/>
    <above-water axis="Y" direction="positive"/>
@@ -103,7 +103,7 @@
   </pattern>
   <clipPath id="nu-ce-upper-hemisphere"><rect x="0" y="0" width="1920" height="540"/></clipPath>
  </defs>
- <g id="nu-celestial-layer" data-engine="N.U" data-layer="celestial" data-version="8.2"
+ <g id="nu-celestial-layer" data-engine="N.U" data-layer="celestial" data-version="8.3"
   data-projection="equirectangular-360x180" data-camera-mode="first-person"
   data-camera-forward="north" data-camera-forward-axis="-Z" data-camera-yaw-deg="0"
   data-camera-pitch-deg="0" data-camera-roll-deg="0" data-north-screen-x="960"
