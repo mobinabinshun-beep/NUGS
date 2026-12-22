@@ -1,17 +1,14 @@
-/* N.U Atmospheric Foundation Engine V6 */
-#nu-atmosphere-root{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#071321;isolation:isolate}
-#nu-atmosphere-root svg{display:block;width:100%;height:100%;min-width:100%;min-height:100%}
+/* N.U Atmospheric Foundation Engine V6.1 — seamless 360 panorama */
+#nu-atmosphere-root{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:0;overflow:hidden;pointer-events:none;background:#071321;isolation:isolate;contain:strict}
+#nu-atmosphere-root svg{display:block;width:100%;height:100%;min-width:100%;min-height:100%;overflow:hidden}
 #nu-atmosphere-root .nu-layer{transition:opacity 900ms ease}
 #nu-atmosphere-root .nu-cloud-far{opacity:var(--nu-far,.30)}
 #nu-atmosphere-root .nu-cloud-mid{opacity:var(--nu-mid,.52)}
 #nu-atmosphere-root .nu-cloud-near{opacity:var(--nu-near,.34)}
-#nu-atmosphere-root .nu-weather{opacity:var(--nu-weather,0)}
-#nu-atmosphere-root .nu-motion{transform-box:fill-box;transform-origin:center;animation:nu-cloud-drift var(--nu-drift,180s) ease-in-out infinite alternate}
-#nu-atmosphere-root .nu-motion-reverse{animation-direction:alternate-reverse}
-#nu-atmosphere-root[data-paused="true"] .nu-motion,
-#nu-atmosphere-root[data-paused="true"] .nu-motion-reverse{animation-play-state:paused!important}
-#nu-atmosphere-root[data-motion="off"] .nu-motion,
-#nu-atmosphere-root[data-motion="off"] .nu-motion-reverse{animation:none!important}
+#nu-atmosphere-root .nu-panorama{width:200%;animation:nu-360-wrap var(--nu-drift,240s) linear infinite}
+#nu-atmosphere-root .nu-panorama-reverse{animation-name:nu-360-wrap-reverse}
+#nu-atmosphere-root[data-paused="true"] .nu-panorama{animation-play-state:paused!important}
+#nu-atmosphere-root[data-motion="off"] .nu-panorama{animation:none!important;transform:translateX(-25%)}
 #nu-atmosphere-root[data-quality="1"] .nu-texture{display:none}
 #nu-atmosphere-root[data-quality="2"] .nu-texture{opacity:.08}
 #nu-atmosphere-root[data-quality="3"] .nu-texture{opacity:.12}
@@ -23,6 +20,7 @@
 #nu-atmosphere-root[data-quality="9"] .nu-texture{opacity:.36}
 #nu-atmosphere-root[data-quality="10"] .nu-texture{opacity:.40}
 #nu-atmosphere-root[data-quality="1"] .nu-cloud-near{display:none}
-@keyframes nu-cloud-drift{from{transform:translate3d(-1.2%,0,0)}to{transform:translate3d(1.2%,0,0)}}
-@media(prefers-reduced-motion:reduce){#nu-atmosphere-root .nu-motion,#nu-atmosphere-root .nu-motion-reverse{animation:none!important}}
-@media(max-width:640px){#nu-atmosphere-root .nu-motion{animation-duration:260s}}
+@keyframes nu-360-wrap{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes nu-360-wrap-reverse{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){#nu-atmosphere-root .nu-panorama{animation:none!important;transform:translateX(-25%)}}
+@media(max-width:640px){#nu-atmosphere-root .nu-panorama{animation-duration:300s}}
