@@ -45,7 +45,6 @@
   }});
   manager.registerDomain("gameplay",{share:0.5,children:{simulation:70,interaction:15,cameraGameplay:15}});
   language.start();
-  language.setLanguage("en");
   hub.register("language",language,{resourceManaged:false});
   hub.register("world-time",window.NUTimeEngine,{weight:8,min:0,priority:95,domain:"world",budgetKey:"observerTime",required:true});
   hub.register("earth-environment",window.NUEarthEngine,{weight:8,min:0,priority:62,domain:"world",budgetKey:"observerTime",required:true});
