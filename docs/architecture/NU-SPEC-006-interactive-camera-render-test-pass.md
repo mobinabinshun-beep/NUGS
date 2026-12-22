@@ -1,6 +1,6 @@
 # NU-SPEC-006 — Interactive Camera and Render Test Pass
 
-**Status:** Browser visual prototype implemented; browser acceptance pending  
+**Status:** Interactive browser visual prototype implemented; browser acceptance pending  
 **Date:** 2026-12-22
 
 ## Implemented test experience
