@@ -316,3 +316,16 @@
 - Scene Experience CSS now pans the wide far/mid terrain silhouettes and ground opposite camera yaw. Top-down map mode is excluded and retains its own yaw-oriented composition.
 - This remains a 2D panoramic/CSS presentation. No true 3D world-space rotation or physical camera projection is claimed.
 - Acceptance: rotate in 15° increments through a full 360°; verify clouds, galactic artwork, ridge silhouettes and ground respond; check no blank edge at 0°/360°; compare all camera modes and mobile widths. Browser and deployed Pages acceptance remain pending.
+
+
+## Sprint 0 foundation stabilization — 2026-12-22
+
+- Working branch: `fix/sprint-0-foundation`; team roadmap: `docs/NU-PLAN-001-development-roadmap.md`.
+- Corrected the JavaScript physics gravity default to -9.81 m/s² for the documented +Y-up world convention; native Rust already uses -9.81 on Y.
+- JavaScript physics now rejects non-finite, zero and negative delta times.
+- Engine Hub now supports required engines. `startAll()` rejects when a required engine fails; the boot marks `game-kernel` as required before publishing `NU_RUNTIME_READY`.
+- Added Node regression tests for gravity direction, invalid delta time, required-engine failure and optional-engine failure. Existing browser regression pages were also extended.
+- Fixed stale CI SVG assertions: the canonical asset is Celestial Engine NU-CE-009 (namespace 9), not NU-CE-001 (namespace 7).
+- CI run #90 for commit `85654ba6e1ba820da39cdd2bb9f1f01989280700` passed: JavaScript syntax, 24 lighting assertions, 3 runtime-foundation tests, SVG/XML metadata validation, 11 Rust unit tests, and release build.
+- A Rust lighting test fixture was corrected: it previously configured the hard maximum light count as 1 and then attempted to register 2 lights. The test now uses max_lights=2 and a 0.06 budget to verify a one-light selection cap. Also removed an unnecessary-parentheses compiler warning in FixedClock.
+- Browser/device acceptance, deployed GitHub Pages behavior, offline network capture, and full user-flow verification remain pending. Sprint 0 is not yet declared fully accepted.
