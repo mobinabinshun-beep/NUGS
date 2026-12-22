@@ -41,7 +41,7 @@ The first-person 45-degree target is a product default, not a measured physical 
 
 When measured preparation/render backlog rises, the Gameplay movement adapter may apply a gradual motion scale below 1.0. The slowdown must be bounded, smooth and reversible, designed to feel like deliberate focus rather than a hitch. When backlog falls, restore speed gradually. Never change fixed simulation time, skip authoritative state transitions or silently freeze user input.
 
-The governor must consume actual renderer queue/frame-pacing signals once available. The current Scene Experience exposes a bounded policy API only; it does not yet receive a real GPU/render queue backlog and therefore does not automatically slow a player.
+The Scene Experience emits a bounded render-pressure signal; the launcher forwards its motion scale to the game kernel. Physics applies it only to bodies marked motionControlled and eases toward the target without changing fixed simulation dt. The actual renderer queue/frame-pacing pressure source and player-body movement integration are still pending, so automatic slowdown is not yet active.
 
 ## Temporary entry calibration
 
@@ -57,7 +57,7 @@ Current scaffold:
 Not yet implemented:
 - World-space target registry and per-object culling.
 - GPU occlusion, chunk streaming, LOD and real prewarm queues.
-- Player movement adapter connected to motion scale.
+- Measured render backlog source and player-body movement configuration for motion scale.
 - Terrain/building collision and camera obstruction.
 - Measured render backlog source.
 - Production 3D projection.
