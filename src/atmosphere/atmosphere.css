@@ -1,4 +1,4 @@
-/* N.U Atmospheric Foundation Engine V6.1 — seamless 360 panorama */
+/* N.U Atmospheric Foundation Engine V6.2 — shared 360×180 camera panorama */
 #nu-atmosphere-root{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:0;overflow:hidden;pointer-events:none;background:#071321;isolation:isolate;contain:strict}
 #nu-atmosphere-root svg{display:block;width:100%;height:100%;min-width:100%;min-height:100%;overflow:hidden}
 #nu-atmosphere-root .nu-layer{transition:opacity 900ms ease}
@@ -34,3 +34,10 @@
 #nu-atmosphere-root .nu-cloud-far .nu-panorama{translate:var(--nu-camera-shift-far,0px) 0}
 #nu-atmosphere-root .nu-cloud-mid .nu-panorama{translate:var(--nu-camera-shift-mid,0px) 0}
 #nu-atmosphere-root .nu-cloud-near{translate:var(--nu-camera-shift-near,0px) 0}
+
+
+/* Shared camera projection: the complete SVG panorama is moved by viewBox.
+   Avoid a second cloud-only camera translation; cloud drift stays independent. */
+#nu-atmosphere-root .nu-cloud-far .nu-panorama,
+#nu-atmosphere-root .nu-cloud-mid .nu-panorama,
+#nu-atmosphere-root .nu-cloud-near{translate:none!important}
