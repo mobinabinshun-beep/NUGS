@@ -77,7 +77,7 @@ Audio is listener-centred and 360-degree; it does not inherit the camera's visua
 - Partial occlusion attenuates the sound. Fully blocked sources are excluded.
 - When the voice budget is exceeded, the scheduler selects sources by audibility, priority and stable ID. Non-selected sources are not played.
 - Ambient sound is composed from world state: biome, settlement density/activity, weather, wind and day phase. City traffic and human activity vary with settlement/population/activity; rain, wind, wildlife and interior tone are separate mix layers.
-- World/environment, listener and gameplay events enter through explicit event contracts. Background state may update soundscape descriptors without starting audio playback.
+- World/environment, listener and gameplay events enter through explicit event contracts. Audio and Lighting consume the existing Earth Environment event for a shared day/night phase; Audio updates its ambient mix descriptor, while Lighting exposes daylight/twilight/phase to its renderer packet. Background state may update soundscape descriptors without starting audio playback.
 - Web Audio context creation is deferred until a user gesture. Audio assets are local/injected buffers; no remote audio is required for boot.
 
 Audio policy and voice selection are implemented in src/engines/nu-audio-engine.js. A real game/world adapter must still provide listener transforms, source transforms, environment updates and decoded sound assets. This core does not claim that a complete city sound library or automatic world simulation is present.
