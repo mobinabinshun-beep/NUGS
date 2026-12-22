@@ -210,3 +210,13 @@
 - Observer reference remains provisional (X=0.5609m, Y=0m datum placeholder, Z=2.0m). Eye height is separate and pending. Y<0 is underwater; Y>0 is above sea level.
 - Source audit: `index.html` wires Atmosphere, Celestial and Scene Experience to Engine Hub. Legacy Scene Experience CSS still has independent star/nebula/moon visuals; duplicate ownership must be resolved. Deployed first-contact appearance requires browser verification.
 - No XML parser/CI, browser screenshot, 360° seam, mobile, performance, ephemeris, camera-projection or cloud-occlusion test was run in this work batch. Do not mark visual acceptance complete.
+
+
+## Interactive camera and world runtime expansion (2026-12-22)
+
+- Expanded the existing Scene Experience controller in place with pointer-lock mouse look, yaw/pitch camera steering, edge-pointer fallback, live local clock/date, engine-count and yaw diagnostics.
+- Added N.U-owned local time/calendar engine at `src/world/nu-time-engine.js` and Earth day-phase engine at `src/world/nu-earth-engine.js`; both are loaded and registered once through the existing Engine Hub.
+- Extended the existing scene styles with a runtime HUD and day/night brightness response. Existing first/third/top-79/focus/cinematic/study modes and render-distance control remain.
+- First-person/third-person and top-down views are presentation prototypes. Scene/avatar are CSS placeholders; mouse-look rotates the visual scene, not a production 3D world camera. Focus is not depth-buffer DOF; render distance is not world-space LOD/chunk streaming; Earth phase follows device-local time, not geographic solar ephemeris.
+- The 50% budget remains cooperative N.U workload policy, not physical reservation of hardware resources.
+- Browser runtime, pointer-lock compatibility, mobile/touch, visual screenshots, performance/FPS, GitHub Pages deployment and console tests are still pending. Do not mark visual acceptance as passed.
