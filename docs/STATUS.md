@@ -9,8 +9,8 @@
 |---|---|---|
 | First-contact page | Interactive visual world test scene with camera controls and runtime HUD | GitHub Pages deployment and browser acceptance remain unverified |
 | Language engine | 11 locale codes; common launcher strings extended with local translations | Not every arbitrary game-content string is translated; no remote provider is required |
-| Resource calibration | Browser capability estimate and internal 50% budget | Not OS-level CPU/GPU reservation |
-| Engine hub | Module registration, lifecycle, cooperative budget routing | Production lifecycle hardening remains |
+| Resource calibration | Fresh-on-entry browser estimate; 50% stable budget; macro/micro and World/Gameplay hierarchical allocation | Cooperative policy only; not OS-level CPU/GPU reservation; per-entry policy is temporary |
+| Engine hub | Module registration, lifecycle, explicit four-leaf parent routing and budget callbacks | Production lifecycle hardening remains |
 | JS game kernel | World, fixed simulation, basic physics, gameplay, AI hooks, animation state, camera, asset catalog, save adapter, UI model | Prototype/reference implementation |
 | VR / stereo / anaglyph | WebXR session adapter and output/compositor contracts | No complete native OpenXR or production renderer |
 | Audio / graphics / interaction | Browser host adapters | Native device backends not yet implemented |
@@ -392,3 +392,11 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 
 - Camera policy now publishes distinct composition priorities: first-person forward world, third-person avatar/near-ground with horizon at 0.34 and reduced sky, overhead ground/world-map priority, and study reading-surface mode.
 - Browser assertions cover third-person and overhead policy metadata. Actual 3D framing remains dependent on the future world renderer.
+
+
+### Verification snapshot (2026-12-22)
+
+- The Resource Manager browser-test script was executed in an isolated JavaScript runtime with a minimal mocked DOM/storage host: all 22 assertions passed, including exact budget ratios, callback lifecycle, camera zones, camera budget attribution, and gradual movement scaling. This is not a real target-browser test.
+- GitHub Actions JavaScript syntax checks and the updated Celestial V9 XML metadata validation passed on the latest completed native-core run before the final test-only update.
+- The same workflow then failed during the pre-existing Rust native-core test step; the Rust source tree was not modified in this work batch. Native test/build acceptance is therefore not passed.
+- GitHub Pages deployment for the latest source/docs state was still in progress at the last status check. Do not claim the public site has received or visually accepted this update until deployment completes and the browser is checked.
