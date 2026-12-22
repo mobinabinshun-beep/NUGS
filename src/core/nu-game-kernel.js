@@ -24,8 +24,9 @@ class FixedSimulation{
  start(){this.running=true;}pause(){this.running=false;}getStatus(){return {stepHz:this.stepHz,tick:this.tick,alpha:this.alpha,running:this.running,systems:this.systems.map(s=>s.name)};}
 }
 class PhysicsSystem{
- constructor(opts={}){this.gravity=opts.gravity??9.81;this.iterations=opts.iterations||1;}
- step(world,dt){for(const id of world.query("body","transform")){const b=world.get(id,"body"),t=world.get(id,"transform");if(b.kinematic||b.mass<=0)continue;b.vy=(b.vy||0)+this.gravity*(b.gravityScale??1)*dt;t.x+=(b.vx||0)*dt;t.y+=(b.vy||0)*dt;if(b.bounds){const q=b.bounds;if(t.x<q.minX||t.x>q.maxX){t.x=clamp(t.x,q.minX,q.maxX);b.vx=-(b.vx||0)*(b.restitution||0);}if(t.y<q.minY||t.y>q.maxY){t.y=clamp(t.y,q.minY,q.maxY);b.vy=-(b.vy||0)*(b.restitution||0);}}}}
+ constructor(opts={}){this.gravity=opts.gravity??9.81;this.iterations=opts.iterations||1;this.motionScale=1;this.motionScaleTarget=1;}
+ setMotionScale(value){this.motionScaleTarget=clamp(Number(value)||1,.65,1);return this.motionScaleTarget;}
+ step(world,dt){this.motionScale+=(this.motionScaleTarget-this.motionScale)*clamp(dt*4,0,1);for(const id of world.query("body","transform")){const b=world.get(id,"body"),t=world.get(id,"transform");if(b.kinematic||b.mass<=0)continue;b.vy=(b.vy||0)+this.gravity*(b.gravityScale??1)*dt;const moveScale=b.motionControlled?this.motionScale:1;t.x+=(b.vx||0)*moveScale*dt;t.y+=(b.vy||0)*dt;t.z=(t.z||0)+(b.vz||0)*moveScale*dt;if(b.bounds){const q=b.bounds;if(t.x<q.minX||t.x>q.maxX){t.x=clamp(t.x,q.minX,q.maxX);b.vx=-(b.vx||0)*(b.restitution||0);}if(t.y<q.minY||t.y>q.maxY){t.y=clamp(t.y,q.minY,q.maxY);b.vy=-(b.vy||0)*(b.restitution||0);}}}}
 }
 class GameplayRules{
  constructor(){this.rules=new Map();this.missions=new Map();this.events=new EventBus();this.score=0;this.inventory=new Map();this.flags=new Map();}
@@ -76,8 +77,9 @@ class UIModel{
 }
 class NUGameKernel{
  constructor(){this.world=new EntityWorld();this.simulation=new FixedSimulation();this.physics=new PhysicsSystem();this.gameplay=new GameplayRules();this.ai=new BehaviorAI();this.animation=new AnimationStateMachine();this.camera=new CameraRig();this.assets=new AssetCatalog();this.saves=new LocalSaveStore();this.ui=new UIModel("en");this.simulation.addSystem("physics",(dt)=>this.physics.step(this.world,dt),10);this.simulation.addSystem("ai",(dt)=>this.ai.update(this.world,dt,{game:this}),20);this.simulation.addSystem("animation",(dt)=>this.animation.update(dt),30);}
+ setRenderMotionScale(value){return this.physics.setMotionScale(value);}
  update(realSeconds){return this.simulation.advance(realSeconds);}
- getStatus(){return {version:"1.0.0",platformIndependent:true,systems:["world","simulation","physics","gameplay","ai","animation","camera","assets","save","ui"],simulation:this.simulation.getStatus(),entities:this.world.entities.size,assets:this.assets.manifest.size};}
+ getStatus(){return {version:"1.0.0",platformIndependent:true,systems:["world","simulation","physics","gameplay","ai","animation","camera","assets","save","ui"],simulation:this.simulation.getStatus(),motionScale:this.physics.motionScale,motionScaleTarget:this.physics.motionScaleTarget,entities:this.world.entities.size,assets:this.assets.manifest.size};}
 }
 root.NUGameKernelClass=NUGameKernel;root.NUGameKernel=root.NUGameKernel||new NUGameKernel();
 })(typeof globalThis!=="undefined"?globalThis:this);
