@@ -39,3 +39,22 @@
 5. Implement native filesystem, input, audio, graphics, XR and window adapters.
 6. Build renderer and asset pipeline; connect mono/stereo/anaglyph/XR.
 7. Package a no-network desktop build and test installation, saves, and launch with network disabled.
+
+
+## Celestial preview work record (2026-12-22)
+
+- Upgraded `src/celestial/celestial-layer-preview.svg` to V4: transparent overlay, north-centered first-person preview metadata, XYZ convention, sea-level semantics, Polaris anchor, seamless star pattern, nebula/galaxy and illustrative sun/moon/planet artwork.
+- Added `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md` and indexed it in `docs/PROJECT_INDEX.md`.
+- The atmosphere engine remains the sole owner of sky color, clouds, haze and atmospheric effects.
+- The preview is **not mounted in the live runtime**. The first-contact page remains intentionally blank per the product index.
+- Camera adapter, latitude-derived Polaris projection, live ephemerides, cloud occlusion and lighting adapter are pending. SVG screen positions and sample world coordinates are art-direction placeholders, not scientific positions.
+- No browser visual regression, seam, mobile, or performance test has been run for this change.
+
+### Next celestial implementation order
+
+1. Validate SVG/XML and preview rendering independently.
+2. Define camera eye-height offset separately from sea-level Y=0.
+3. Implement and test `NUCelestialCameraAdapter` using XYZ and yaw/pitch/roll.
+4. Add observer latitude/location/time for Polaris and ephemerides.
+5. Add atmosphere cloud-occlusion output and a controlled lighting adapter.
+6. Obtain explicit approval before mounting any visible scene on the first-contact page.
