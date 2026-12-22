@@ -1,135 +1,94 @@
-# NU-ADR-003 — Engine Domain and Budget Architecture
+# NU-ADR-003 — Engine Domains, Rendering Economy and Camera Governance
 
 **Document ID:** NU-ADR-003  
-**Status:** Accepted target architecture; runtime migration pending  
+**Status:** Accepted architecture; hierarchical runtime migration in progress  
 **Date:** 2026-12-22  
-**Project:** NU-NUGS-001  
-**Owner:** NUGS runtime architecture
+**Project:** NU-NUGS-001
 
-## 1. Decision summary
+## 1. Decision
 
-N.U has one central Calibration Engine, one shared Language Engine, two primary workload domains (World and Gameplay), and one shared cross-domain Camera Engine.
+N.U uses one Calibration Engine, one shared Language Engine, two rendering tiers, two workload domains within each tier, and one shared Camera Engine.
 
-The Calibration Engine governs all resource policy. At baseline, the usable N.U cooperative workload budget is divided equally:
-- World Engine: 50%.
-- Gameplay Engine: 50%.
+The Calibration Engine is the sole authority for calibration, resource allocation, monitoring and fixing. The default stable N.U rendering budget is 50% of the browser-estimated device capacity. This is a cooperative software budget, not a physical reservation of CPU/GPU cores, RAM, power or operating-system resources.
 
-Camera has no independent third budget. Camera work is attributed to World, Gameplay or both according to the source data and processing being consumed. Language is a shared service and is not counted as a third 50% workload domain.
+## 2. Calibration Engine and temporary entry policy
 
-This is an internal cooperative scheduling policy. It does not reserve physical CPU/GPU cores, RAM, power or operating-system resources.
+Until the background renderer and world are complete and user-facing rendering controls are ready, calibration is deliberately performed afresh on every page entry/reload. The entry sequence is: start the minimal host/runtime shell; sample browser-visible CPU concurrency, approximate memory, WebGL limits and reduced-motion capability; derive and lock the current N.U rendering budget at 50% of evaluated capacity; allocate hierarchically; then start engines.
 
-## 2. Calibration Engine — central authority
+The local profile cache remains available for diagnostics and controlled non-entry reuse, but normal page-entry boot intentionally bypasses the cached profile. Each refresh therefore carries the calibration workload. This is a temporary development policy, not the intended final user-controlled experience. Once the world/background renderer is complete, the owner can expose calibration cadence, cached-profile reuse, quality and render-distance controls. At that stage, repeated reloads should not force full calibration unless requested or invalidated by a meaningful host/runtime change.
 
-The Calibration Engine is responsible for:
-- Host capability estimation and calibration.
-- Reusing a valid cached profile and recalibrating only when required or explicitly requested.
-- Establishing the usable N.U workload budget after accounting for essential host/runtime safety overhead.
-- Allocating and monitoring domain and child-engine budgets.
-- Detecting overload, applying quality/update-rate reductions, and coordinating recovery/fixing.
-- Recording allocation changes, reasons, errors and recovery state.
+Browser APIs do not expose exact GPU throughput or permit a reliable heavy benchmark in a hidden page. Current calibration is a capability estimate, not a stress test or OS-level reservation. Probe failures must fail soft and never block boot.
 
-No child engine may independently benchmark/calibrate the host or create a competing global budget. Engines report workload/health signals and obey the allocations supplied by the central manager.
+## 3. Hierarchical rendering economy
 
-## 3. Language Engine — shared project service
+The stable rendering budget is allocated in two nested levels:
+- Rendering tier split: 50% Macro Rendering, 50% Micro Rendering.
+- Domain split inside each tier: 50% World, 50% Gameplay.
 
-The Language Engine provides one localization service to the website, launcher, runtime and all engines.
+| Rendering tier | World domain | Gameplay domain | Tier total |
+|---|---:|---:|---:|
+| Macro Rendering | 25% of render budget | 25% of render budget | 50% |
+| Micro Rendering | 25% of render budget | 25% of render budget | 50% |
+| Total | 50% | 50% | 100% |
 
-Policy:
-1. English (en) is the unconditional project and website default.
-2. Browser language, operating-system language, geolocation and stored legacy preferences must not silently select another language.
-3. Persian (fa) is prohibited as an automatic default and may be activated only after an explicit user request.
-4. Other supported languages are opt-in. Detection may inform a suggestion but cannot silently change the active language.
-5. All user-facing strings use stable localization keys; engines do not embed their own language defaults.
-6. Locale dictionaries ship locally. Core launch, menus, saves and gameplay must not depend on a remote translation service.
-7. RTL direction is applied only when an RTL locale is explicitly selected.
+These are nested shares. The four leaf domains together equal 100% of the N.U rendering budget; they are not added on top of it. Engine children receive normalized portions of their parent leaf allocation. Unused allocation remains idle or may be temporarily lent only by Calibration Engine policy with a recorded cause and reclaim path.
 
-The current supported locale inventory remains defined by NU-SPEC-001.
+Macro Rendering covers broad scene composition, distant/background world state, coarse environmental layers and high-level gameplay scene composition. Micro Rendering covers local visible detail, close-range effects, fine lighting, near-field audio/interaction presentation and detailed gameplay feedback. The same authoritative world/gameplay state feeds both tiers.
 
-## 4. World Engine — 50% baseline domain
+## 4. World and Gameplay domains
 
-World Engine owns persistent environmental and world-context simulation/presentation. Its baseline parent allocation is 50% of the usable N.U budget.
+Each tier has two child domains:
+- **World:** environmental factors not directly caused by a particular game: time, date, seasons, observer location, world events and historical observances, cosmos/celestial bodies, lighting, atmosphere/weather/clouds, environmental detail and ambient sound.
+- **Gameplay:** factors applied directly to a running game: player and object interactions, game economies, actions/reactions, gameplay rules, objectives, progression, agents/behaviors and game events.
 
-Child domains:
-- **Time, calendar, seasons and observer location:** local/world time abstractions, date, season and observer context. Scientific location/time calculations must distinguish real data from visual approximations.
-- **World events and historical observances:** scheduled world events, anniversaries and historically grounded observances, with provenance/time-zone rules where relevant.
-- **Cosmos and celestial bodies:** astronomical/world-sky state and celestial object data.
-- **Lighting:** ambient, directional, point, spot and other world illumination policy. There must be one authoritative lighting owner; do not duplicate lighting sub-engines.
-- **Atmosphere and weather:** sky, haze, scattering, clouds, precipitation and atmospheric particles. Clouds are atmospheric phenomena and belong here, not under celestial bodies.
-- **Environmental detail:** world/environment detail, visibility and quality levels, subject to the parent budget.
-- **Ambient sound:** environmental audio state and soundscape cues. Shared audio-device/output infrastructure remains a platform service; world ambience content belongs to World.
+World owns one authoritative lighting policy and one atmosphere owner. Clouds are atmospheric phenomena. Duplicate ownership of lighting or sky layers is prohibited.
 
-World child engines receive bounded portions of the World parent budget. Their allocations must sum to no more than the World allocation.
+## 5. Camera Engine — shared assistance
 
-## 5. Gameplay Engine — 50% baseline domain
+Camera is a cross-domain helper, not a fifth budget pool. Camera work is charged to the World and/or Gameplay domain whose data and processing it consumes; the same operation must never be charged twice.
 
-Gameplay Engine owns the playable simulation and game-specific experience.
+Camera modes include first-person, third-person, 79-degree overhead, focus variants, cinematic and study. Each mode publishes a horizontal/vertical view frustum and a small pre-render guard band:
+- **Visible:** inside the current camera frustum; eligible for visual rendering.
+- **Prewarm:** outside the frustum but inside the guard band; eligible for bounded preparation.
+- **Math-only:** outside the guard band or occluded; retain only minimal state/simulation calculations and submit no visual draw work.
 
-Child domains:
-- Player and world interactions.
-- Game economies and exchange/resource rules.
-- Actions, reactions and event consequences.
-- Gameplay rules, objectives, progression and state.
-- Behavior, agents and game logic.
-- Game events and experience orchestration.
+First-person begins with a 45-degree horizontal view target. Third-person gives more of the character and nearby ground greater screen share; the horizon and upper sky occupy less of the frame. Overhead mode prioritizes ground/world-map content. Actual visibility must also respect occlusion and collision boundaries.
 
-Gameplay child engines receive bounded portions of the Gameplay parent budget. Their allocations must sum to no more than the Gameplay allocation.
+Camera must not enter solid terrain/buildings. The terrain/building collision and world-geometry engine is not yet defined; full collision enforcement is pending.
 
-## 6. Camera Engine — shared cross-domain service
+When render preparation cannot keep pace with movement, Gameplay may request a gradual, bounded motion-scale reduction. It must feel like smooth focus/reading rather than a hitch and recover gradually when preparation catches up. It must be driven by measured render backlog/frame pacing and must not corrupt simulation time or silently freeze the user.
 
-Camera is a single shared service. It has no separate fixed percentage and must not create a third pool or duplicate the World/Gameplay budgets.
+## 6. Language Engine
 
-Its work is attributed as follows:
-- World-facing camera work (environment panorama/projection, celestial and atmosphere view, world visibility) is charged to World.
-- Gameplay-facing camera work (player follow, gameplay targeting, interaction framing and game-specific camera logic) is charged to Gameplay.
-- A camera operation that serves both domains may be split by measured/estimated work weights, but the same work must never be charged twice.
+Language is a shared service, not a rendering budget domain:
+- English (en) is the unconditional project/site/runtime default.
+- Browser locale, OS locale, geolocation and legacy preferences must not silently change the language.
+- Persian (fa) is prohibited unless the user explicitly requests it.
+- Other supported locales are opt-in.
+- Core strings and dictionaries ship locally; no remote translation provider is required for boot.
+- RTL is enabled only after explicit selection of an RTL locale.
 
-Camera modes are extensible. Initial named modes include:
-- First-person.
-- Third-person.
-- Overhead with a 79-degree target angle.
-- Focus-first-person and focus-third-person.
-- Cinematic.
-- Study/read mode.
-- Future modes may be added through the same Camera Engine contract.
+## 7. Runtime mapping and accounting invariants
 
-The camera may request quality/visibility changes, but Calibration Engine remains the authority over final budgets and safety limits.
+1. One Calibration Engine and one global profile.
+2. One stable rendering budget; macro/micro each receive half.
+3. Within each tier, World/Gameplay each receive half.
+4. Child engines split only their parent's allocation; no flat global competition and no double counting.
+5. Camera has no independent pool.
+6. Language and platform services are shared support services, not extra rendering domains.
+7. Network changes may lower network-dependent presentation quality but do not trigger hardware recalibration.
+8. Quality/detail/range/update rates are reduced before blocking or hanging.
+9. Fixed simulation time remains independent of visual frame rate.
+10. Browser-level measurements are estimates and cannot claim physical resource reservation.
 
-## 7. Platform and core services
+## 8. Migration and acceptance
 
-Host adapters, filesystem, windowing, input-device access, graphics/audio device backends, persistence and networking transport are platform/core services. They do not become additional World or Gameplay domains merely because they support those domains.
+Map every existing Engine Hub module to one of the four leaf domains, or mark it as a shared non-rendering service. Register child engines with an explicit parent domain. Calibrate freshly on every normal page entry while this temporary policy is active. Test exact tier/domain splits, child caps, cache read path, network degradation and recovery. Validate camera frustum/guard-band classification and motion-governor behavior once real world objects and movement are connected. Confirm English boot under different browser locales; verify Persian is never automatic. Browser, mobile, performance and native-host tests must be reported separately.
 
-Their unavoidable runtime overhead is accounted for before calculating the usable N.U workload budget. Optional work must be explicitly budgeted and attributed to its consuming domain. Online transport quality may reduce network-dependent presentation/asset work, but network changes must not trigger hardware recalibration.
+## 9. Related documents
 
-## 8. Hierarchical accounting invariants
-
-1. One calibration profile and one authoritative global budget.
-2. Baseline World + Gameplay allocations equal 100% of the usable N.U budget (50% each).
-3. Child allocations are nested within their parent and never added again to the global total.
-4. Camera has no standalone allocation; its work is attributed to one or both parent domains.
-5. Language is a shared service with bounded overhead, not a third workload domain.
-6. Any temporary rebalance is performed only by Calibration Engine, has a recorded cause and duration/condition, respects safety floors/caps, and returns to 50/50 when the condition clears.
-7. If one domain is idle, unused capacity may be lent temporarily to the other only under Calibration Engine control; baseline ownership remains 50/50 and borrowed capacity is reclaimable.
-8. Quality reduction, optional-feature suspension and update-rate adaptation are preferred over blocking/hanging the experience.
-9. Simulation correctness/time must not be changed merely to preserve visual frame rate.
-10. No engine may claim physical CPU/GPU/RAM reservation from browser-level measurements.
-
-## 9. Migration and acceptance plan
-
-The architecture is accepted as the target contract. Existing implementations are not presumed to satisfy hierarchical accounting until migrated and tested.
-
-Required sequence:
-1. Inventory existing Engine Hub registrations and Resource Manager subsystem IDs.
-2. Map every module to Calibration, Language, World, Gameplay, shared Camera or platform/core service.
-3. Add explicit parent-domain allocation and child-budget routing. Ensure child weights normalize within the parent instead of competing in one flat global pool.
-4. Attribute Camera work to World/Gameplay without duplicate accounting.
-5. Verify English boot under different browser locales and with legacy Persian preferences; verify Persian only after explicit request.
-6. Add automated tests for exact baseline split, nested child caps, borrowing/reclaim, temporary rebalancing, camera attribution and no double counting.
-7. Verify cache reuse, explicit recalibration, online/offline transitions and safe degradation.
-8. Validate browser and native hosts separately; do not infer desktop acceptance from browser tests.
-
-## 10. Related canonical documents
-
-- docs/architecture/NU-ADR-002-unified-runtime-governance.md — calibration, cache, single manager and Engine Hub governance.
-- docs/architecture/NU-SPEC-001-first-contact-and-i18n.md — first-contact and localization rules.
-- docs/PROJECT_INDEX.md — project handoff and navigation.
-- docs/STATUS.md — implementation status and remaining migration work.
+- `docs/architecture/NU-SPEC-007-camera-visibility-zones-and-temporary-render-policy.md`
+- `docs/architecture/NU-ADR-002-unified-runtime-governance.md`
+- `docs/architecture/NU-SPEC-001-first-contact-and-i18n.md`
+- `docs/PROJECT_INDEX.md`
+- `docs/STATUS.md`
