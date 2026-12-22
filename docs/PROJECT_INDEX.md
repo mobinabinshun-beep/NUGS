@@ -2,7 +2,7 @@
 
 **Project ID:** NU-NUGS-001  
 **Document ID:** NU-DOC-INDEX-001  
-**Status:** Active browser visual prototype / native foundation started  
+**Status:** Observer-centered world experience defined; browser prototype active / native foundation started  
 **Repository:** https://github.com/mobinabinshun-beep/NUGS  
 **First-contact experience (GitHub Pages):** https://mobinabinshun-beep.github.io/NUGS/  
 **Default branch:** main  
@@ -11,7 +11,7 @@
 
 ## 1. Product definition
 
-NUGS is the browser-accessible development launcher and integration surface for N.U. The first page visit is the user's first product impression. Current test state: the first-contact page mounts the interactive visual world test scene. This is a prototype surface, not production 3D gameplay. Do not add welcome copy, controls, status, atmosphere, sample scenes, or decorative content until the product owner gives explicit placement/content instructions.
+NUGS is the browser-first user entry into the N.U observer-centered world. The player enters at a local observer origin inside a conceptual enclosing world volume; the first view targets Polaris when it is astronomically visible. The scene is composed from distant cosmos, celestial references, atmosphere, weather/near-air layers and a lower world whose terrain/water design remains pending. The current implementation is still a browser visual prototype, not production 3D gameplay. Canonical product contract: docs/architecture/NU-SPEC-007-world-experience.md.
 
 ## 2. Non-negotiable architecture decisions
 
@@ -36,25 +36,29 @@ NUGS is the browser-accessible development launcher and integration surface for 
 - `src/engines/`: browser host adapters for VR, stereo, anaglyph, audio, graphics, interaction, and renderer-independent lighting core.
 - `src/platform/nu-platform-adapter.js`: host adapter contract.
 - `src/atmosphere/`: atmosphere presentation subsystem.
-- `src/celestial/celestial-layer-preview.svg`: V6 transparent 360° celestial visual-preview asset (not loaded by the blank first-contact page).
+- `src/celestial/celestial-layer-preview.svg`: canonical transparent celestial visual-preview asset; production camera projection and live ephemerides remain pending.
 - `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md`: canonical V1.2 XYZ, sea-level, north-facing first-person camera and celestial handoff contract.
 - `native/`: dependency-free Rust native foundation.
 - `tests/`: browser and native tests.
 - `docs/PROJECT_INDEX.md`: this handoff index.
 - `docs/architecture/nu-offline-native-architecture-fa.md`: offline/native architecture decision record.
-- `docs/architecture/NU-SPEC-002-blank-surface-and-lighting.md`: canonical blank first-contact contract and lighting-engine specification (JS + native Rust).
+- `docs/architecture/NU-SPEC-002-blank-surface-and-lighting.md`: renderer-independent lighting-engine specification (JS + native Rust); its blank-entry presentation rule is superseded by NU-SPEC-007.
 - `docs/STATUS.md`: implementation truth table and next steps.
-- `docs/architecture/NU-SPEC-001-first-contact-and-i18n.md`: first-contact and localization acceptance criteria.
+- `docs/architecture/NU-SPEC-001-first-contact-and-i18n.md`: historical first-contact rule; localization requirements remain active and the presentation rule is superseded by NU-SPEC-007.
+- `docs/architecture/NU-SPEC-007-world-experience.md`: canonical observer-centered world, first Polaris view, atmosphere/celestial ownership, movement, offline and forbidden-shortcut contract.
 - `docs/architecture/NU-ADR-001-offline-native-first.md`: accepted offline-first native architecture decision.
 
 ## 4. User first-contact definition
 
-Current first-contact state:
-- Interactive world test viewport with camera controls and runtime diagnostics; no story copy or unrequested product content.
-- Runtime engines initialize through the central Engine Hub and Resource Manager.
-- Document locale is en/ltr; language engine is forced to English at boot.
-- Do not invent content. Wait for explicit step-by-step placement instructions.
-- Keep capability claims out of the visible page until requested.
+The approved product direction is the observer-centered world experience in NU-SPEC-007:
+- Open directly into the world view; the initial camera targets Polaris when valid observer/time data says it is visible.
+- The observer is at the local scene origin, not Earth's physical center. Geographic location and camera eye height are separate.
+- Atmosphere owns sky/cloud/haze/scattering/horizon; Celestial owns transparent celestial objects only.
+- Mouse/touch/keyboard/controller look and movement are distinct; radial movement and camera-follow behavior are specified in NU-SPEC-007.
+- Ground/terrain/water appearance remains undefined and must not be invented.
+- Runtime engines remain coordinated by the existing Engine Hub and Resource Manager.
+- Locale defaults to en/ltr unless a later approved localization flow changes it.
+- Earlier blank-first-contact rules are superseded only for visible product presentation; offline/native and engine-governance rules remain active.
 
 ## 5. Handoff protocol for future chats
 
