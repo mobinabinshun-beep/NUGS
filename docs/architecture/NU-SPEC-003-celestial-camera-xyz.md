@@ -2,7 +2,7 @@
 
 **Document ID:** NU-SPEC-003  
 **Subsystem:** Celestial presentation / camera projection  
-**Version:** 1.5 (V8.3 unified XYZ and first-person camera contract)  
+**Version:** 1.6 (V8.4 unified XYZ and first-person camera contract)  
 **Status:** V8.3 preview asset committed; full runtime camera projection remains incomplete  
 **Last updated:** 2026-12-22  
 **Repository:** https://github.com/mobinabinshun-beep/NUGS  
@@ -189,3 +189,16 @@ Never infer that a preview asset is runtime-integrated merely because it exists 
 - Atmosphere remains sole owner of sky, clouds, haze, scattering, atmospheric depth, horizon and lighting. Celestial remains a transparent upper-hemisphere overlay.
 - Current `index.html` wires Atmosphere, Celestial and Scene Experience through Engine Hub. Legacy scene CSS still contains separate star/nebula/moon artwork; resolve this duplication and verify the deployed first-contact appearance before acceptance.
 - Full camera-space projection, cloud occlusion, scientific ephemerides, XML CI validation, visual seam/browser/mobile tests and first-contact approval remain pending.
+
+
+## V1.6 — V8.4 celestial preview and vertical-world semantics (2026-12-22)
+
+- Canonical preview updated in place at `src/celestial/celestial-layer-preview.svg`; no parallel celestial asset or camera controller was created.
+- Preview version is V8.4. It remains a transparent upper-hemisphere overlay, with Atmospheric Foundation retaining exclusive ownership of sky, clouds, haze, scattering, depth, horizon and lighting.
+- The SVG metadata explicitly records the intended world bands: upper sky, middle land/horizon, lower sea/ocean. This is a world-layout contract only; the celestial SVG does not render land or water.
+- World axes remain right-handed metres: +X east, +Y up, +Z south, north=-Z. Sea/ocean datum Y=0m; negative Y is underwater; positive Y is above sea level.
+- Observer remains X=0.5609m, Y=0m datum placeholder, Z=2.0m. Eye height remains a separate unresolved offset.
+- First-person default faces north/-Z, yaw/pitch/roll 0°, north at x=960. Polaris remains a latitude-dependent preview reference, not a fixed universal screen coordinate.
+- Repeating star, dust, Milky Way and nebula patterns are authored for the 1920px horizontal panorama tile. Seam verification is still pending.
+- The current camera engine continues to provide partial panorama panning only. No full 3D XYZ projection, cloud occlusion, live ephemerides or lighting response is claimed.
+- The public first-contact experience must follow the current product decision in PROJECT_INDEX and be browser-verified separately; updating a preview asset does not authorize changing page composition.
