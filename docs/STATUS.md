@@ -220,3 +220,14 @@
 - First-person/third-person and top-down views are presentation prototypes. Scene/avatar are CSS placeholders; mouse-look rotates the visual scene, not a production 3D world camera. Focus is not depth-buffer DOF; render distance is not world-space LOD/chunk streaming; Earth phase follows device-local time, not geographic solar ephemeris.
 - The 50% budget remains cooperative N.U workload policy, not physical reservation of hardware resources.
 - Browser runtime, pointer-lock compatibility, mobile/touch, visual screenshots, performance/FPS, GitHub Pages deployment and console tests are still pending. Do not mark visual acceptance as passed.
+
+
+## Celestial V8.4 preview update (2026-12-22)
+
+- Updated the existing canonical SVG asset `src/celestial/celestial-layer-preview.svg` in place to V8.4; no parallel engine, duplicate preview path or new camera controller was created.
+- Refined the transparent upper-hemisphere composition with periodic 360° star, dust, Milky Way and nebula tiles. Atmospheric Foundation remains the sole owner of sky, clouds, haze, scattering, horizon and lighting.
+- Recorded the unified world contract: +X east, +Y up, +Z south, north=-Z; sea/ocean datum Y=0m; negative Y underwater; positive Y above sea level. Observer remains (0.5609, 0, 2.0)m with eye height pending.
+- Default preview camera remains first-person, facing north/-Z at yaw/pitch/roll 0°. Polaris is latitude-dependent; its fixed SVG anchor is preview-only.
+- Updated the existing canonical documents: NU-SPEC-003 V1.6, the Celestial V8.4 integration record, PROJECT_INDEX and ATMOSPHERE-360-FOUNDATION.
+- Updated only the existing engine/style version labels to V8.4; runtime camera behavior remains the existing partial panorama pan.
+- Validation in this work batch: source structure reviewed; no live browser render, XML CI run, screenshot, 0°/360° seam test, mobile test, camera-space projection, cloud occlusion, ephemeris or lighting test has been executed. Do not mark visual acceptance as passed.
