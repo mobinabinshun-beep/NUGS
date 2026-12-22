@@ -1,57 +1,62 @@
-# راهنمای موتور مدیریت منابع N.U
+# N.U Resource Manager — Implementation Notes
 
-وضعیت: نسخه اولیه 1.0.0 پیاده‌سازی شده؛ آماده آزمون مرورگری و اتصال تدریجی زیرموتورها.
+**Status:** Hierarchical Resource Manager v1.1.0 implemented; browser/device acceptance pending.  
+**Canonical architecture:** docs/architecture/NU-ADR-003-engine-domain-and-budget-architecture.md and docs/architecture/NU-SPEC-007-camera-visibility-zones-and-temporary-render-policy.md.
 
-## فایل‌ها
-- `src/runtime/nu-resource-manager.js`: هسته کالیبراسیون، پروفایل، کش، تقسیم سهمیه و واکنش به شبکه.
-- `index.html`: صفحه آزمایشی برای مشاهده پروفایل و سهمیه‌ها و درخواست کالیبراسیون مجدد.
-- `tests/resource-manager.test.html`: آزمون‌های پایه مرورگر.
-- `docs/architecture/unified-calibration-budget-model-fa.md`: نیازمندی و معماری مصوب/در حال تکمیل.
-- `docs/discovery/sky-engine-and-calibration-findings-fa.md`: گزارش کشف منطق تاریخی.
+## Runtime files
 
-## قابلیت‌های پیاده‌سازی‌شده
-1. کالیبراسیون مرکزی با اطلاعات قابل دسترس مرورگر: تعداد هسته منطقی، حافظه تقریبی گزارش‌شده، قابلیت‌های پایه WebGL و وضعیت شبکه.
-2. تعیین بودجه داخلی N.U برابر ۵۰٪ امتیاز ظرفیت ارزیابی‌شده.
-3. قفل پروفایل پایدار و جلوگیری از کالیبراسیون کامل تکراری در صورت معتبر بودن کش.
-4. کش محلی با کلید وابسته به نسخه موتور، مبدأ و مسیر صفحه و مشخصات اصلی محیط؛ اعتبار پیش‌فرض هفت روز.
-5. درخواست کالیبراسیون مجدد از طریق `recalibrate()` که کش قبلی را پاک و ارزیابی تازه اجرا می‌کند.
-6. سهمیه پیش‌فرض برای هسته اصلی، رابط کاربری، آسمان، افکت‌ها، بارگذاری دارایی‌ها و سایر زیرسیستم‌ها.
-7. ثبت زیرموتور جدید، اعلام سهمیه به callback و دریافت گزارش مصرف.
-8. واکنش به تغییر اتصال و انتخاب سطح شبکه normal / degraded / limited؛ سهمیه‌های بصری به‌صورت محافظه‌کارانه کاهش می‌یابند.
-9. رویدادهای قابل اشتراک برای calibrated، budget، usage، network، visibility و error.
-10. صفحه آزمایشی فارسی برای مشاهده نتیجه.
+- src/runtime/nu-resource-manager.js: central capability calibration, profile cache, hierarchical allocation and runtime signals.
+- src/runtime/nu-engine-hub.js: single engine lifecycle and budget router.
+- index.html: launcher boot; normal entry forces fresh calibration.
+- tests/resource-manager.test.html: browser assertions for the hierarchy and camera visibility policy.
 
-## رابط اتصال زیرموتورها
-نمونه:
-```js
-const manager = window.NUResourceManager;
+## Calibration behavior
 
-manager.registerSubsystem("sky", {
-  weight: 15,
-  min: 0,
-  priority: 60,
-  onBudget(budget, profile) {
-    // موتور آسمان باید کیفیت و نرخ به‌روزرسانی خود را با budget تنظیم کند.
-  }
-});
+- Normal page entry calls calibrate with force enabled, deliberately bypassing cached-profile reuse.
+- The browser-visible capability estimate includes logical CPU concurrency, approximate memory, WebGL limits and reduced-motion preference.
+- The stable N.U rendering budget is 50% of the evaluated capability score.
+- This per-entry calibration burden is temporary until the background/world renderer and user-controlled calibration settings are complete.
+- The profile cache remains available for controlled non-entry reuse and future final behavior.
 
-manager.reportUsage("sky", 0.12);
-const current = manager.getStatus();
-```
+## Hierarchical rendering economy
 
-زیرموتور باید در زمان راه‌اندازی فقط یک بار ثبت شود و تغییر کیفیت را از سهمیه مرکزی دریافت کند؛ نباید خودش کالیبراسیون کامل اجرا کند.
+The stable rendering budget is divided:
+1. Macro Rendering: 50%; Micro Rendering: 50%.
+2. Inside each tier, World: 50%; Gameplay: 50%.
+3. Each leaf therefore owns 25% of the stable rendering budget.
+4. Child engines split only their own parent leaf by normalized registration weights.
 
-## نکات مهم و محدودیت‌ها
-- «۵۰٪» یک بودجه نرمال‌شده داخلی است، نه اندازه‌گیری دقیق ۵۰٪ توان الکتریکی یا CPU و نه رزرو واقعی نصف هسته‌های سیستم.
-- مرورگر اجازه قفل سخت‌افزاری CPU/GPU یا تقسیم اجباری هسته‌های سیستم‌عامل را نمی‌دهد. اجرای واقعی زیر سقف، نیازمند همکاری هر زیرموتور است.
-- سنجش WebGL و مشخصات دستگاه تقریبی و محدود به قابلیت‌هایی است که مرورگر افشا می‌کند.
-- کیفیت شبکه از Network Information API در صورت پشتیبانی مرورگر استفاده می‌کند و در غیر این صورت به online/offline و اطلاعات محدود تکیه دارد.
-- در نسخه فعلی، سهمیه‌بندی و تغییر سطح شبکه پیاده‌سازی شده، اما انتخاب خودکار فایل‌های جایگزین و بارگذاری مجدد دارایی‌ها باید در اتصال موتور دارایی‌ها تکمیل شود.
-- این نسخه هنوز موتور آسمان یا همه رندرهای لانچر را کنترل نمی‌کند؛ قرارداد مرکزی آماده است، اما هر موتور باید به آن متصل شود.
-- صفحه روی GitHub ثبت شده است؛ فعال بودن GitHub Pages و انتشار عمومی سایت از طریق تنظیمات مخزن هنوز تأیید نشده است.
+Parent IDs:
+- macro-world
+- macro-gameplay
+- micro-world
+- micro-gameplay
 
-## آزمون
-در مرورگر، فایل `tests/resource-manager.test.html` را باز کنید. آزمون‌ها قفل پروفایل، سهم ۵۰٪، جمع سهمیه‌ها، ثبت زیرموتور، callback، گزارش مصرف و بازیابی کش را بررسی می‌کنند.
+The Camera Engine is a shared helper. Its virtual workload entries are charged to the four leaf domains; it has no independent pool. Language is a shared service outside the rendering budget.
 
-## گام بعدی
-اتصال موتور آسمان و آداپتور رندر لانچر به `NUResourceManager`؛ سپس افزودن آزمون‌های واقعی FPS، مصرف حافظه، افت شبکه و بازگشت کنترل‌شده به کیفیت بالاتر.
+## Browser API limits
+
+The 50% figure is a normalized N.U cooperative budget, not physical CPU/GPU/RAM reservation. Browser APIs do not expose exact GPU throughput. The current probe is not a stress benchmark. Engines must cooperate by honoring their budgets and reporting usage.
+
+Network changes publish quality signals but do not change the base 50/50 hierarchy or trigger hardware recalibration.
+
+## Camera policy scaffold
+
+The Scene Experience exposes mode-specific frusta, first-person 45-degree horizontal FOV, a 15-degree pre-render guard band, and a target-classification API with these states:
+- visible
+- prewarm
+- math-only
+
+A bounded render-pressure/motion-scale contract is present, but no real renderer backlog source or player movement adapter is connected yet. Object-level culling, chunk streaming, GPU occlusion, terrain/building collision and true 3D rendering remain future implementation.
+
+## Tests
+
+Open tests/resource-manager.test.html in a browser. It checks:
+- Stable 50% budget precision.
+- 50/50 Macro/Micro split.
+- 50/50 World/Gameplay split inside each tier.
+- Child engine registration and budget callbacks.
+- Cache read path for controlled non-entry use.
+- Camera view-frame, guard-band, math-only and camera-pool attribution.
+
+Do not mark browser/device acceptance as complete until the test page and real target browsers have been exercised.
