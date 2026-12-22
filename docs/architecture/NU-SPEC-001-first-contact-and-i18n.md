@@ -2,21 +2,10 @@
 
 **Document ID:** NU-SPEC-001  
 **Project:** NU-NUGS-001  
-**Status:** Superseded first-contact presentation by NU-SPEC-002; localization requirements remain active.
+**Status:** First-contact presentation superseded by NU-SPEC-007; localization requirements remain active.
 
-## Current first-load contract
-- The public GitHub Pages URL is the user's first encounter with N.U.
-- Current approved presentation is a completely empty black viewport.
-- No text, logo, panel, controls, status, sample geometry, gradients, decorative atmosphere, or placeholder content.
-- Runtime initialization is invisible and runs behind the blank surface.
-- Document starts with lang=en and dir=ltr. Boot explicitly selects English so a legacy Persian local preference cannot leak into this first-contact state.
-- When the owner later asks for visible content, every visible string must use a stable localization key.
-
-## Language selection policy
-- English (`en`) is the default language for the entire project and website, independent of browser locale, operating-system locale or inferred user preference.
-- Persian (`fa`) must not be auto-selected. It may be activated only after an explicit user request.
-- Other supported languages are opt-in through an explicit language choice; locale detection may suggest a choice but must not silently switch the interface.
-- The shared Language Engine owns localization for the website, launcher and all engines. Engines must not maintain independent default languages.
+## Historical first-load contract (superseded)
+The former empty black viewport requirement is superseded by NU-SPEC-007 following explicit product-owner approval on 2026-12-22. The current target is an observer-centered world first-contact experience. The localization rules below remain active: English is the unconditional default; no locale is auto-selected from browser/device/location; visible strings use stable keys and local dictionaries.
 
 ## Supported locale codes
 en, zh, hi, es, ru, pt, ko, fr, ja, fa, ar.
