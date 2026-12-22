@@ -1,0 +1,53 @@
+# NU-SPEC-002 — Blank first-contact surface and native lighting system
+
+**Document ID:** NU-SPEC-002  
+**Project ID:** NU-NUGS-001  
+**Owner:** Runtime / Rendering  
+**Status:** Implemented as renderer-agnostic foundation; visual backend pending  
+**Date:** 2026-12-22
+
+## Product first-contact contract
+The public GitHub Pages URL is the user's first encounter with N.U. Until the product owner supplies scene content, the page must be an intentionally empty black surface: no welcome copy, panels, controls, status text, cards, sample scene, decorative atmosphere, gradients, or placeholder geometry. The runtime may initialize invisibly behind this surface. Do not invent content or visual composition; wait for explicit direction.
+
+## Language contract
+- Document language is English (en), direction left-to-right.
+- The blank surface has no user-visible strings.
+- Locale engine remains bundled and available for later UI work, but the first-contact boot must not restore a legacy Persian locale into the empty page.
+- When UI is introduced later, every string must use locale keys; English is default and dictionaries remain local/offline.
+
+## Lighting engine goals
+N.U Lighting Engine is authored from scratch in this repository. It is renderer-independent and must not depend on third-party lighting packages. The core owns:
+- Light registry and lifecycle.
+- Directional, point, spot, hemisphere and area-light data models.
+- Color/intensity/range/decay/cone/area parameters.
+- Layer masks and channels.
+- Camera-distance and priority-based light selection.
+- Bounded shadow scheduling and per-light shadow configuration.
+- Ambient contribution and exposure settings.
+- Renderer adapter contract; the core does not pretend to draw pixels without a backend.
+
+A renderer adapter must implement beginLighting(frame data), applyLighting(light packet, shadow packet, context), and endLighting(). A future WebGPU/WebGL/native backend owns shader compilation, physically based BRDF evaluation, shadow maps/cascades, clustered/tiled light assignment, area-light approximation, GPU resource lifetime and device-loss recovery.
+
+## Quality and resource governance
+- Engine Hub owns lifecycle and Resource Manager cooperative budget.
+- Light selection and shadow count are bounded by configured budgets.
+- The lighting system may lower shadow quality or the number of selected lights, but must never modify simulation time or gameplay state.
+- Resource budget is a scheduling hint, not an OS hardware reservation.
+
+## Offline/native portability
+- No network, CDN, cloud API, telemetry, external runtime dependency or mandatory remote assets.
+- Core lighting code has no DOM/WebGL/WebGPU dependency.
+- Browser and native renderers are injected adapters.
+- Native backends are planned for Vulkan/Direct3D/Metal; browser backend can later use WebGPU/WebGL.
+- All shader sources, lookup tables and assets must ship locally with the app.
+
+## Acceptance checks
+- Empty page renders black and contains no visible text or controls.
+- First load has lang=en and dir=ltr.
+- Boot initializes Resource Manager, Engine Hub, game kernel, platform contract and lighting without visible demo content.
+- Lighting tests cover registration, selection, attenuation, shadow limits and adapter calls.
+- No third-party lighting package or copied legacy source.
+- CI runs syntax checks and lighting tests; browser/GPU integration tests remain separate.
+
+## Current honest boundary
+The lighting core is implemented as a standalone data and scheduling system. No pixels are lit until a real renderer backend and scene geometry are attached. Production PBR, shadow maps/cascades, clustered lighting and native GPU integration remain future work.
