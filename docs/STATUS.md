@@ -493,7 +493,7 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 
 - Added the first-contact entry window before the black-void scene. It uses the existing runtime-ready signal and waits for both browser load and N.U runtime readiness.
 - Added a CSS-only repeating box-open / box-emerge / fade / close animation. No new engine, renderer, calibration manager, external dependency, image or network request was introduced.
-- After readiness, the only visible text is «ورود به دنیا». Explicit activation removes the window and reveals the existing black void.
+- After readiness, the only visible text is “Enter World”. Explicit activation removes the window and reveals the existing black void.
 - Historical N.U Launcher calibration styling was inspected for visual direction; no old source files or code were transferred.
 - Added NU-SPEC-010 and NU-TEST-005 and indexed them in PROJECT_INDEX.
 - GitHub Pages deployment, browser visual acceptance, mobile/touch, keyboard and reduced-motion checks remain pending.
