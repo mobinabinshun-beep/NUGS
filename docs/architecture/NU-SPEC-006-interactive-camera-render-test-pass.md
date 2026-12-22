@@ -94,3 +94,12 @@ Open the GitHub Pages URL, switch all seven camera modes, move pointer to each e
 - Connected the existing Scene Experience camera to the existing Celestial Engine. Initial camera state, pointer-lock mouse-look, touch drag, keyboard steering, Home reset and the smoothed edge-steering frame loop now forward yaw/pitch to NUCeIestial.setCamera(); no duplicate camera or celestial engine was added.
 - The Celestial Engine's current equirectangular panorama translation now responds to yaw, so celestial artwork should move across the viewport as the view turns. Pitch is still a vertical panorama offset, not a perspective-correct 3D projection. The SVG objects remain art-direction preview anchors, not live astronomical ephemerides. Terrain is still CSS presentation and is not yet a unified 3D world.
 - Acceptance required: verify 0°/90°/180°/270°/360° and seam continuity; confirm stars/galaxy/illustrative bodies move with camera; test pointer-lock, touch, keyboard and Home reset; inspect top/study mode, resize and mobile; confirm no duplicate sky ownership. No browser execution or deployed-page verification is claimed by this source update.
+
+
+## Camera-to-world motion correction — 2026-12-22 (V1.5 integration)
+
+- Scene Experience sends one normalized yaw/pitch camera state to both existing sky presentation engines on initialization and every camera update.
+- Celestial Engine uses viewBox navigation across three adjacent equirectangular tiles. Camera yaw changes the horizontal view origin; pitch changes the vertical view origin. This avoids relying on a transform applied to the clipped celestial group.
+- Atmospheric Foundation applies depth-scaled horizontal parallax to far/mid/near cloud layers using CSS translate, which composes separately from the existing cloud-drift transform animation.
+- Validate 0°, 90°, 180°, 270°, 359°, 360° seam continuity; stars, Milky Way and illustrative bodies; cloud depth parallax; pitch limits; pointer-lock/touch/keyboard/Home; mobile/resize; and top/study mode.
+- Limitation: this is a shared 2D equirectangular/panoramic presentation adapter, not a perspective-correct 3D camera. It does not yet rotate terrain geometry or compute live astronomical ephemerides. Browser and deployed Pages acceptance are pending.
