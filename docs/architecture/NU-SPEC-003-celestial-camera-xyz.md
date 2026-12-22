@@ -57,7 +57,7 @@ Right-handed XYZ coordinates, metres:
 
 - Preview projection: equirectangular, 360° horizontal and 180° vertical.
 - At default yaw, north is centered at x=960. A production adapter must map celestial directions to camera-space and then to equirectangular screen coordinates.
-- The V7 star field uses a horizontally repeating SVG pattern with paired boundary stars at x=0 and x=1920; the Milky Way band is repeated at +/-1920px so the horizontal wrap has matching artwork.
+- The V7 star field uses a horizontally repeating SVG pattern with paired boundary stars at x=0 and x=1920. The Milky Way curve is repeated at +/-1920px and its endpoints/tangents are authored to meet at the wrap; nebula artwork uses a periodic 1920px pattern whose shapes fade before the tile edges.
 - The SVG itself does not implement camera rotation, world-to-screen transforms, spherical geometry or live ephemerides.
 - Seamlessness is a design intention, not a verified test result until rendered at the 0°/360° wrap in target browsers.
 - This is not a WebGL sky sphere or infinite physical space.
