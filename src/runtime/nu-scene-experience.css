@@ -57,3 +57,10 @@ body.nu-study-mode #nu-scene-experience .nu-world{background:#07090d}
 #nu-scene-experience .nu-world{transform:translate3d(calc(var(--nu-pan-x)*18vw),calc(var(--nu-pan-y)*12vh),0)}
 #nu-scene-experience .nu-world-stars,#nu-scene-experience .nu-world-nebula,#nu-scene-experience .nu-world-moon,#nu-scene-experience .nu-world-ridge{transform:translateX(var(--nu-yaw-shift,0px))}
 #nu-scene-experience[data-mode=top] .nu-world{transform:perspective(900px) rotateX(79deg) scale(1.7) translateY(8%)}
+
+/* Input reliability: direct touch-drag and keyboard camera navigation. */
+#nu-scene-experience .nu-world{touch-action:none;user-select:none;-webkit-user-select:none}
+#nu-scene-experience .nu-world:focus-visible{outline:2px solid #a9d8f4;outline-offset:-4px}
+#nu-scene-experience .nu-view-buttons button:focus-visible,
+#nu-scene-experience input:focus-visible{outline:2px solid #a9d8f4;outline-offset:2px}
+@media(hover:none){#nu-scene-experience .nu-world{cursor:grab}#nu-scene-experience.nu-pointer-locked .nu-world{cursor:grabbing}}
