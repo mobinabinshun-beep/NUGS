@@ -72,7 +72,7 @@
     $("source").textContent = source === "cache" ? language.t("cache") : language.t("fresh");
     const e = profile.environment;
     $("profile").innerHTML = [
-      [[language.t("capacity"),Math.round(profile.capacity*100)+"%"],
+      [language.t("capacity"),Math.round(profile.capacity*100)+"%"],
       [language.t("nuBudget"),Math.round(profile.stableBudget*100)+"%"],
       [language.t("processors"),e.cores+" cores"],
       [language.t("memory"),e.memoryGb+" GB"],
