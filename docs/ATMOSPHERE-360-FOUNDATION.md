@@ -266,3 +266,12 @@ The current coordinate, camera, Polaris, projection, compositing and team handof
 
 ## اتصال به موتور اجرام کیهانی
 موتور اجرام در سند [CELESTIAL-ENGINE-FOUNDATION.md](./CELESTIAL-ENGINE-FOUNDATION.md) تعریف شده است. این موتور یک overlay شفاف بالای اتمسفر است و مالکیت آسمان، ابرها، مه، افق و scattering را تغییر نمی‌دهد. ترتیب بارگذاری در `index.html`: CSS اتمسفر، CSS اجرام؛ سپس موتور اتمسفر و موتور اجرام؛ در مرحله boot ابتدا سرویس‌های اصلی و سپس Celestial Engine از طریق Engine Hub فعال می‌شوند.
+
+
+## Celestial V8.2 composition handoff (2026-12-22)
+
+- Canonical overlay asset: `src/celestial/celestial-layer-preview.svg`; integration contract: `docs/CELESTIAL-ENGINE-V8.2.md`.
+- Composite order for a separately approved scene is Atmosphere Foundation first, Celestial Overlay second. The celestial SVG is transparent and must not draw sky color, clouds, haze, scattering or horizon.
+- Atmospheric cloud occlusion/depth output is not yet available; until implemented, celestial art can appear in front of cloud pixels. No lighting signal is enabled.
+- The atmosphere's world sea-level convention is documented by the celestial contract as Y=0m; this is a world datum and not the SVG horizon pixel row.
+- This handoff does not authorize mounting the scene on the public first-contact page. Browser seam, mobile, composition and performance tests remain pending.
