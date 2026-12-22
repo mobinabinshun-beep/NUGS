@@ -136,3 +136,13 @@
 6. Obtain explicit approval before mounting V7 in the first-contact page.
 
 - Follow-up seam refinement: made the Milky Way path periodic at both horizontal boundaries and moved nebula artwork into a 1920px repeating pattern with edge-fading shapes. Visual seam validation remains pending.
+
+
+## Unified runtime governance work record (2026-12-22)
+
+- Confirmed the existing Resource Manager, Engine Hub, modular language engine, VR/stereo/anaglyph, audio, graphics, interaction, lighting, game kernel and Atmospheric Foundation; no duplicate engines were created.
+- Updated the hardware cache identity to exclude network connection quality, so network changes do not force hardware recalibration.
+- Connected the existing Atmospheric Foundation to the launcher through the existing Engine Hub. The atmosphere is initialized and centrally budget-managed but its visual root remains hidden to preserve the approved blank first-contact viewport.
+- Added `docs/architecture/NU-ADR-002-unified-runtime-governance.md` and indexed it in the single project index.
+- Browser execution, GitHub Pages deployment, network-transition tests and visual verification have not been performed in this work batch. Do not mark them passed.
+- The 50% value is a cooperative N.U workload budget, not a physical reservation of CPU/GPU cores or system memory. Native Windows/Linux/macOS packaging and production graphics/audio/XR backends remain future work.
