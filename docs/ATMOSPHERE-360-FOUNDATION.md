@@ -202,3 +202,32 @@ The authoritative current celestial coordinate/camera contract is now **NU-SPEC-
 - V5 removes invented physical XYZ positions from art-directed sun/moon/planet artwork. These are preview anchors, not ephemerides.
 - Runtime camera projection, latitude-derived Polaris placement, ephemerides, cloud occlusion and lighting adapter remain pending.
 - The first-contact page remains intentionally blank; do not activate visible layers there without explicit product approval.
+
+
+## Celestial V6 — atmosphere handoff (2026-12-22)
+
+**Canonical companion specification:** `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md` (V1.2).  
+**Current overlay:** `src/celestial/celestial-layer-preview.svg` (V6).
+
+- The atmospheric engine remains the sole owner of sky color, clouds, haze, scattering, atmospheric depth and horizon treatment.
+- The celestial overlay is transparent and owns only celestial artwork. It must not draw a sky background, cloud geometry, haze, scattering or horizon.
+- Composite order for a future scene is atmosphere first, celestial overlay second. Correct rendering of stars/objects behind clouds requires a future atmospheric occlusion/depth pass.
+- World axes: right-handed XYZ metres; +X east, +Y up, +Z south; north is -Z. Sea/ocean level is Y=0m; negative Y is underwater.
+- Observer horizontal reference is X=0.5609m, Z=2.0m. Y=0m remains a sea-level placeholder and is not the camera eye height.
+- Default first-person orientation is north / -Z, yaw=0°, pitch=0°, roll=0°. The preview's x=960 is the north bearing.
+- Polaris is a north-celestial reference. Its x position is centered in the preview, but its runtime elevation must be computed from observer latitude; preview y=230 is not a physical or universal screen coordinate.
+- The star pattern is designed for horizontal 360° repetition. Seam continuity remains unverified until tested in target browsers.
+- V6 is preview-only and is not mounted in `index.html`. The GitHub Pages first-contact surface remains blank under the current product contract.
+- Runtime camera adapter, scientific ephemerides, cloud occlusion, lighting adapter and browser/mobile performance validation remain pending.
+
+### V6 acceptance status
+
+- [x] Asset and canonical specification registered in the repository.
+- [x] Transparent-overlay ownership contract documented.
+- [x] XYZ, sea-level and north-facing first-person defaults documented.
+- [ ] XML parser validation and standalone browser render.
+- [ ] 0°/360° visual seam validation.
+- [ ] Compare overlay against current atmosphere at desktop and mobile sizes.
+- [ ] Implement camera projection and latitude-derived Polaris elevation.
+- [ ] Implement cloud occlusion and controlled lighting adapters.
+- [ ] Explicit product approval before any first-contact page activation.
