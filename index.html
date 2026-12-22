@@ -3,51 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <title>N.U | Unified Resource & Engine Manager</title>
-  <link rel="stylesheet" href="./src/atmosphere/atmosphere.css">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <title>N.U</title>
   <style>
-    :root{color-scheme:dark;font-family:Tahoma,Arial,sans-serif;background:#101827;color:#e8eef8}
-    *{box-sizing:border-box}
-    body{margin:0;padding:28px 16px;min-height:100vh;background:transparent;position:relative}
-    main{max-width:900px;margin:auto;position:relative;z-index:1}
-    .panel{background:rgba(23,35,55,.82);backdrop-filter:blur(12px);border:1px solid rgba(95,125,158,.42);border-radius:16px;padding:20px;margin:14px 0}
-    h1{font-size:clamp(24px,5vw,36px);margin:0 0 8px}h2{font-size:18px;margin:0 0 14px}.muted{color:#a9bad0;line-height:1.9}
-    button{border:0;border-radius:10px;padding:12px 18px;background:#7cc4ff;color:#092038;font-weight:bold;cursor:pointer}
-    button:disabled{opacity:.55;cursor:wait}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-    .pill{padding:5px 10px;border-radius:99px;background:#243b59;color:#cfe7ff;font-size:13px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-    .item{padding:13px;background:rgba(16,27,43,.78);border-radius:10px}.item strong{display:block;margin-bottom:8px}
-    .track{height:8px;border-radius:9px;background:#2c405b;overflow:hidden}.bar{height:100%;background:#7cc4ff;width:0}
-    code{color:#b9e2ff;direction:ltr;display:inline-block}footer{font-size:12px;color:#90a4bd;line-height:1.8}
+    html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000}
+    body{min-height:100vh}
   </style>
 </head>
 <body>
-<main>
-  <section class="panel">
-    <div class="row"><span class="pill" data-i18n="firstBuild">Development Preview</span><span class="pill" id="state">Starting</span><span class="pill" id="sky-state">Atmosphere engine starting</span></div>
-    <h1 data-i18n="welcome">Welcome to N.U</h1>
-    <p class="muted" data-i18n="welcomeText">A locally minded game runtime. Explore the N.U development launcher and its systems.</p>
-    <p class="muted" data-i18n="launchStatus">Browser preview · Native offline runtime in development</p>
-    <div class="row"><button id="recalibrate" data-i18n="recalibrate">Recalibrate</button><span class="muted" id="source">Checking saved profile…</span></div>
-  </section>
-  <section class="panel">
-    <h2 data-i18n="profile">Device profile</h2>
-    <div class="grid" id="profile"><div class="item">Waiting for calibration…</div></div>
-  </section>
-  <section class="panel">
-    <h2 data-i18n="budget">Stable resource budget (50% of evaluated capacity)</h2>
-    <p class="muted" data-i18n="budgetNote">Internal N.U budget units; not actual CPU/GPU usage or hardware reservation.</p>
-    <div class="grid" id="budgets"></div>
-  </section>
-  <section class="panel">
-    <h2 data-i18n="network">Network status</h2><p class="muted" id="network">Checking…</p>
-  </section>
-  <section class="panel">
-    <h2 data-i18n="gameEngines">Game systems</h2><div class="row"><button id="enter-vr" disabled data-i18n="enterVR">Enter VR</button><button id="unlock-audio" data-i18n="enableAudio">Enable audio</button><select id="display-mode" aria-label="Display mode"><option value="mono" data-i18n="mono">Standard display</option><option value="stereo" data-i18n="stereo">Stereoscopic display</option><option value="anaglyph" data-i18n="anaglyph">Red–cyan glasses</option></select></div><p class="muted" id="engine-status" data-i18n="detecting">Detecting engine capabilities…</p><div class="grid" id="engine-list"></div>
-  </section>
-  <footer data-i18n="footer">Browser-managed cooperative budgets; no operating-system CPU core reservation.</footer>
-</main>
 <script src="./src/runtime/nu-resource-manager.js"></script>
 <script src="./src/runtime/nu-engine-hub.js"></script>
 <script src="./src/runtime/nu-language-engine.js"></script>
@@ -59,93 +23,36 @@
 <script src="./src/engines/nu-audio-engine.js"></script>
 <script src="./src/engines/nu-graphics-engine.js"></script>
 <script src="./src/engines/nu-interaction-engine.js"></script>
-<script src="./src/atmosphere/atmosphere-engine.js"></script>
+<script src="./src/engines/nu-lighting-engine.js"></script>
 <script>
-(async function(){
-  const manager = window.NUResourceManager;
-  const labels = {core:"Core",ui:"User interface",sky:"Atmosphere",effects:"Effects",assets:"Assets",other:"Other",language:"Language",vr:"VR",stereo:"Stereoscopic",anaglyph:"Anaglyph",audio:"Audio",graphics:"Graphics",interaction:"Interaction"};
-  const language = window.NULanguageEngine.start();
-  const hub = window.NUEngineHub;
-  const $ = id => document.getElementById(id);
-  function render(profile, source){
-    $("state").textContent = profile.locked ? language.t("ready") : language.t("starting");
-    $("source").textContent = source === "cache" ? language.t("cache") : language.t("fresh");
-    const e = profile.environment;
-    $("profile").innerHTML = [
-      [language.t("capacity"),Math.round(profile.capacity*100)+"%"],
-      [language.t("nuBudget"),Math.round(profile.stableBudget*100)+"%"],
-      [language.t("processors"),e.cores+" cores"],
-      [language.t("memory"),e.memoryGb+" GB"],
-      [language.t("graphicsScore"),Math.round(e.gpuScore*100)+"%"],
-      [language.t("reducedMotion"),e.reducedMotion?"On":"Off"]
-    ].map(([k,v])=>'<div class="item"><strong>'+k+'</strong>'+v+'</div>').join("");
-    const budgets = manager.getBudgets();
-    $("budgets").innerHTML = Object.keys(budgets).map(id=>{
-      const value=budgets[id], pct=Math.round(value*100);
-      return '<div class="item"><strong>'+labels[id]+'</strong><div>'+pct+' units of 100</div><div class="track"><div class="bar" style="width:'+pct+'%"></div></div></div>';
-    }).join("");
-    updateNetwork();
-  }
-  function updateNetwork(){
-    const s=manager.getStatus();
-    const names={normal:language.t("normal"),degraded:language.t("degraded"),limited:language.t("weak")};
-    $("network").textContent=language.t("network")+": "+(names[s.networkTier]||s.networkTier);
-  }
-  manager.on("calibrated", e=>render(e.profile,e.source));
-  manager.on("network",updateNetwork);
-  $("recalibrate").addEventListener("click",async()=>{
-    $("recalibrate").disabled=true;
-    $("source").textContent=language.t("calibrating");
-    try{await manager.recalibrate();}finally{$("recalibrate").disabled=false;}
-  });
-  const picker=document.createElement("select");picker.id="language-picker";picker.setAttribute("aria-label","Language");picker.style.cssText="padding:10px;border-radius:9px;background:#243b59;color:#e8eef8;border:1px solid #58708d";
-  language.getLanguages().forEach(item=>{const option=document.createElement("option");option.value=item.code;option.textContent=item.name;picker.appendChild(option);});
-  picker.value=language.getStatus().language;$("recalibrate").parentElement.appendChild(picker);
-  picker.addEventListener("change",()=>{language.setLanguage(picker.value);render(manager.getProfile(), "cache");renderEngines();});
-  hub.register("language",language,{weight:4,min:0,priority:70});
-  hub.register("game-kernel",{start:()=>{window.NUGameKernel.simulation.start();return window.NUGameKernel;},stop:()=>window.NUGameKernel.simulation.pause(),setBudget:()=>{}},{weight:20,min:0,priority:100,resourceManaged:false});
-  hub.register("atmosphere-engine",{start:ctx=>window.NUAtmosphere.start(ctx.manager,{profile:"A00",role:"default"}),stop:()=>window.NUAtmosphere.destroy()},{weight:8,min:0,priority:55,resourceManaged:false});
-  hub.register("vr",window.NUVREngine,{weight:10,min:0,priority:65});
-  hub.register("stereo",window.NUStereoEngine,{weight:8,min:0,priority:45});
-  hub.register("anaglyph",window.NUAnaglyphEngine,{weight:4,min:0,priority:25});
+(async function bootNU(){
+  "use strict";
+  const manager=window.NUResourceManager;
+  const hub=window.NUEngineHub;
+  const language=window.NULanguageEngine;
+  language.start();
+  language.setLanguage("en");
+  hub.register("language",language,{weight:2,min:0,priority:70});
+  hub.register("game-kernel",{
+    start:()=>{window.NUGameKernel.simulation.start();return window.NUGameKernel;},
+    stop:()=>window.NUGameKernel.simulation.pause(),
+    setBudget:()=>{}
+  },{weight:20,min:0,priority:100,resourceManaged:false});
+  hub.register("vr",window.NUVREngine,{weight:8,min:0,priority:65});
+  hub.register("stereo",window.NUStereoEngine,{weight:5,min:0,priority:45});
+  hub.register("anaglyph",window.NUAnaglyphEngine,{weight:3,min:0,priority:25});
   hub.register("audio",window.NUAudioEngine,{weight:8,min:0,priority:55});
   hub.register("graphics",window.NUGraphicsEngine,{weight:12,min:0,priority:80});
   hub.register("interaction",window.NUInteractionEngine,{weight:8,min:0,priority:85});
+  hub.register("lighting",window.NULightingEngine,{weight:12,min:0,priority:78});
   await manager.calibrate();
   await hub.startAll();
-  const vrButton=$("enter-vr"), audioButton=$("unlock-audio"), modePicker=$("display-mode");
-  const engineLabels={"game-kernel":"Native game kernel",vr:"VR",stereo:"Stereoscopic output",anaglyph:"Red–cyan glasses",audio:"Audio",graphics:"Graphics",interaction:"Interaction","atmosphere-engine":"Atmosphere",language:"Language"};
-  function renderEngines(){
-    const statuses=hub.getStatus();
-    $("engine-list").innerHTML=statuses.map(s=>'<div class="item"><strong>'+ (engineLabels[s.id]||s.id) +'</strong><span>'+s.state+'</span><div class="muted">Budget: '+Math.round(s.budget*100)+' · Priority: '+s.priority+'</div></div>').join("");
-    const vr=window.NUVREngine.getStatus();
-    vrButton.disabled=!vr.supported;
-    vrButton.textContent=vr.active?language.t("exitVR"):(vr.supported?language.t("enterVR"):language.t("vrUnavailable"));
-    $("engine-status").textContent="VR: "+vr.reason+" · Graphics: "+JSON.stringify(window.NUGraphicsEngine.getStatus().capabilities)+" · Audio: "+window.NUAudioEngine.getStatus().state;
-  }
-  vrButton.addEventListener("click",async()=>{
-    try{if(window.NUVREngine.getStatus().active)await window.NUVREngine.exit();else await window.NUVREngine.enter();}
-    catch(error){$("engine-status").textContent="VR: "+error.message;}
-    renderEngines();
-  });
-  audioButton.addEventListener("click",async()=>{
-    try{await window.NUAudioEngine.unlock();audioButton.textContent=language.t("audioEnabled");}
-    catch(error){$("engine-status").textContent="Audio: "+error.message;}
-    renderEngines();
-  });
-  modePicker.addEventListener("change",()=>{
-    const mode=modePicker.value;
-    window.NUStereoEngine.setMode(mode==="anaglyph"?"stereo":mode);
-    window.NUAnaglyphEngine.enabled=mode==="anaglyph";
-    $("engine-status").textContent=language.t("modeSet",{mode:mode})+" "+language.t("rendererNeeded");
-    renderEngines();
-  });
-  hub.on("budget",renderEngines);hub.on("started",renderEngines);hub.on("stopped",renderEngines);
-  renderEngines();
-  $("sky-state").textContent=language.t("engine")+" · "+language.t("active")+" · "+window.NUAtmosphere.getStatus().profile+" · quality "+window.NUAtmosphere.getStatus().quality;
-  manager.on("budget",()=>{const s=window.NUAtmosphere.getStatus();$("sky-state").textContent=language.t("engine")+" · "+language.t("active")+" · "+s.profile+" · quality "+s.quality;});
-  updateNetwork();
-})();
+  window.NU_RUNTIME_READY=true;
+  window.dispatchEvent(new CustomEvent("nu:runtime-ready",{detail:{version:"0.2.0",mode:"blank-first-contact",offlineCapableCore:true}}));
+})().catch(error=>{
+  window.NU_RUNTIME_ERROR=String(error);
+  window.dispatchEvent(new CustomEvent("nu:runtime-error",{detail:{message:String(error)}}));
+});
 </script>
 </body>
 </html>
