@@ -1,13 +1,13 @@
 # N.U / NUGS — Implementation Status
 
 **Document ID:** NU-STATUS-001  
-**Last updated:** 2026-12-22  
+**Last updated:** 2026-12-23  
 **Repository:** https://github.com/mobinabinshun-beep/NUGS  
 **Public entry:** https://mobinabinshun-beep.github.io/NUGS/
 
 | Area | Current state | Truthful boundary |
 |---|---|---|
-| First-contact page | Interactive visual world test scene with camera controls and runtime HUD | GitHub Pages deployment and browser acceptance remain unverified |
+| First-contact page | Owner-approved black void only; existing first-person camera input surface retained; Atmosphere and Celestial registrations disabled for this stage | GitHub Pages deployment and browser/touch acceptance remain unverified |
 | Language engine | 11 locale codes; common launcher strings extended with local translations | Not every arbitrary game-content string is translated; no remote provider is required |
 | Resource calibration | Cache-first device profile reuse on normal entry; fresh estimate on cache miss/expiry/environment mismatch or explicit recalibration; 50% stable budget and hierarchical allocation | Cooperative policy only; not OS-level CPU/GPU reservation; deployed browser acceptance pending |
 | Engine hub | Module registration, lifecycle, explicit four-leaf parent routing and budget callbacks | Production lifecycle hardening remains |
@@ -474,3 +474,14 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Open World is the eventual game direction; its game content and launcher entry are separate future work and must not be inferred from this engine test surface.
 - Existing camera, calibration, atmosphere, celestial, lighting, audio and runtime modules remain in place. No source was copied from other repositories.
 - This change intentionally removes only the undefined game experiment; it does not delete defined engine systems or the standalone Cosmos Lab preview route.
+
+
+## Latest work record (2026-12-23) — NU-SPEC-009
+
+- Applied the requested first stage: the root page is configured to display only a pure black void.
+- Reused the existing Scene Experience camera surface. No new camera or rendering engine was created.
+- Atmosphere and Celestial remain registered in the existing Engine Hub but are disabled at startup for this stage; their source files and assets are retained.
+- Hidden all Scene Experience visual children, controls, and runtime HUD while keeping the full-screen camera input surface.
+- Observer translation is not introduced. The existing camera look path remains the only intended movement.
+- Added docs/architecture/NU-SPEC-009-black-void-first-person-stage.md and docs/NU-TEST-004-black-void-first-person.md.
+- Browser deployment, refresh, touch input, and runtime acceptance have not yet been verified.
