@@ -6,52 +6,49 @@
 **Owner:** NUGS runtime architecture
 
 ## Decision
-NUGS uses one central Resource Manager and one Engine Hub. The Resource Manager calibrates the host once, locks a normalized internal budget at 50% of its estimated device-capability score, and distributes that budget among registered engines. Engines must adapt their own work to the allocation; they must not independently recalibrate hardware.
 
-The 50% value is an N.U scheduling budget, not a physical reservation of half the CPU/GPU, cores, RAM, or power. Browser APIs cannot reserve operating-system resources.
+NUGS uses one central Calibration/Resource Manager and one Engine Hub. The Resource Manager estimates browser-visible host capability, establishes the stable N.U rendering budget at 50% of evaluated capacity, and allocates it through the hierarchical policy in NU-ADR-003. The Engine Hub owns engine registration, lifecycle, errors and budget routing.
 
-## Calibration and cache
-- A valid cached profile is reused on reload for the same origin, path, browser/device identity and calibration version.
-- Network connection type is excluded from hardware-profile identity. Network changes must not invalidate hardware calibration.
-- A user-requested recalibration is explicit through `NUResourceManager.recalibrate()`.
-- Cache expiry and browser storage availability remain graceful fallbacks.
-- The profile is an estimate based on browser-visible signals, not a hardware benchmark guarantee.
+This is a cooperative software budget, not a physical reservation of CPU/GPU cores, RAM, power or operating-system resources. Browser APIs cannot reserve operating-system resources.
+
+## Temporary calibration-on-entry policy
+
+Until the background renderer and world are complete and user-facing calibration/render controls are available, the normal launcher boot forces a fresh capability estimate on every page entry/reload. The normal entry path intentionally bypasses the valid local profile cache and overwrites it with the latest profile.
+
+This repeated calibration burden is temporary. After the world/background renderer is complete, the intended user-facing policy is cached-profile reuse on unchanged environments, with recalibration on explicit request or meaningful profile invalidation. The cache implementation remains available for controlled reuse and diagnostics.
+
+The browser probe uses logical CPU concurrency, approximate device memory, WebGL limits and reduced-motion preference. It is not a GPU stress benchmark and must fail soft. It cannot measure or reserve exact hardware throughput.
 
 ## Budget and engine contract
-- The manager owns the single stable budget and allocation table.
-- The Engine Hub owns engine registration, lifecycle, errors and budget routing.
-- Engines register once, receive `setBudget(budget)`, and adapt quality, update rate, optional features and resource use.
-- No engine may create a second calibration loop.
-- The current implementation is cooperative: it cannot forcibly stop arbitrary engine work or reserve physical CPU/GPU cores.
-- Simulation time is independent from presentation quality and frame rate.
+
+- The stable rendering budget is split 50/50 between Macro Rendering and Micro Rendering.
+- Each tier is split 50/50 between World and Gameplay.
+- Each of the four leaf domains therefore owns 25% of the stable rendering budget before its child engines divide that parent allocation.
+- Engines register under an explicit parent domain. There is no flat global competition between unrelated engines.
+- Shared Camera work is charged through four virtual camera workload entries across the macro/micro World/Gameplay leaves. Camera has no independent pool.
+- Language is a shared service outside the rendering budget.
+- Engines receive a budget callback and adapt quality, update rate and optional features. No engine may create a second hardware calibration loop.
+- Fixed simulation time remains independent of presentation quality and frame rate.
 
 ## Online and offline modes
-- Offline/local mode must not require a server, CDN, account, telemetry or network license.
-- In online mode, connection changes are runtime signals. They may trigger conservative presentation/asset choices, but must not trigger hardware recalibration.
-- Current Resource Manager exposes network tiers and conservatively scales the cooperative allocations. Per-engine network-specific asset fallback and measured FPS control are future hardening tasks.
-- Offline mode remains the baseline and must be fully usable without network access.
 
-## Atmosphere integration
-- The existing Atmospheric Foundation is registered in the existing Engine Hub as `atmosphere`.
-- Its internal `sky` allocation is still supplied by the single Resource Manager; the hub registration is marked `resourceManaged:false` to avoid a duplicate budget account.
-- Atmosphere CSS and JS are loaded by the launcher.
-- Its visual root is deliberately hidden until explicit scene activation approval. This preserves the approved empty first-contact viewport while allowing the engine to initialize and receive budgets.
-- Atmosphere remains the sole owner of sky, clouds, haze, scattering and horizon.
+Offline/local mode must not require a server, CDN, account, telemetry or network license. Network changes are quality and asset-delivery signals; they do not trigger hardware recalibration and do not alter the baseline hierarchical 50/50 allocations. Network-sensitive engines may select lighter assets or lower network-dependent presentation quality.
 
-## Existing engine inventory
-The launcher already registers language, game kernel, VR, stereo, anaglyph, audio, graphics, interaction and lighting. This decision does not create parallel engines. VR/stereo/anaglyph are presentation paths over one world; production native OpenXR and renderer backends remain future work.
+Quality/detail/range/update rates should be reduced before blocking or hanging. Network conditions must not change simulation rules or fixed simulation time.
 
-## Offline-native direction
-Keep the same engine contracts across browser and future Windows/Linux/macOS desktop hosts. Native adapters will supply filesystem, graphics, audio, input and XR implementations. The browser launcher is the current public test surface; it is not proof that desktop packaging is complete.
+## Atmosphere and world integration
+
+Atmosphere and Celestial are registered through the existing Engine Hub under the macro-world domain. Lighting, audio and graphics presentation are mapped under micro-world. Their current visual and rendering capabilities remain prototype-level; receiving a budget does not imply a production GPU renderer exists.
+
+## Language policy
+
+English (en) is the unconditional project/site/runtime default. Browser locale, OS locale and stored preferences must not silently switch language. Persian (fa) is enabled only after an explicit user request. Other locales are opt-in. See NU-SPEC-001.
 
 ## Validation still required
-1. Browser reload/cache reuse and explicit recalibration.
-2. Network online/offline transitions without hardware recalibration.
-3. Every registered engine receives bounded budgets and degrades safely.
-4. Atmosphere initializes while remaining visually hidden.
-5. GitHub Pages deployment and browser console verification.
-6. Native offline build and desktop packaging are separate future milestones.
 
-
-## Superseding domain-allocation policy
-The single-manager, cache, cooperative-budget and Engine Hub principles in this ADR remain active. The former flat subsystem-weight model is an implementation detail, not the final domain-allocation policy. Domain ownership and parent budgets are specified by NU-ADR-003: World and Gameplay each receive 50% of the usable N.U budget at baseline; shared Camera work is charged to the relevant parent domain(s), and Language is a shared service rather than a third workload pool. Runtime migration to hierarchical parent/child accounting is pending and must not be represented as implemented until tested.
+1. Browser reload confirms a fresh calibration event on every normal entry.
+2. Hierarchical split and child-budget assertions pass in browser tests.
+3. Network online/offline transitions preserve the base allocation ratios.
+4. Every registered engine receives a bounded parent allocation and degrades safely.
+5. Camera view-zone classification, real render backlog and movement-governor integration are validated when the world renderer exists.
+6. GitHub Pages deployment, browser console, desktop/mobile performance and native-host behavior are checked separately.
