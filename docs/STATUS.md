@@ -156,3 +156,11 @@
 - Added canonical specification `docs/architecture/NU-SPEC-004-interactive-view-render-experience.md` and indexed it in `docs/PROJECT-ENGINE-INDEX.md`.
 - Current scene geometry/avatar are illustrative CSS placeholders, not production 3D assets. Focus is a vignette/softening effect, not true depth of field. Render distance is a visual scale policy, not chunk streaming/LOD. Study mode currently suppresses presentation but is not yet wired to pause the game kernel simulation.
 - No browser/Pages visual acceptance test has been executed in this work batch. Verify deployed page and console before treating as passed.
+
+
+## Camera/render preview update (2026-12-22)
+- Added the 79-degree top-down view and subtle pointer-edge panning to the existing Scene Experience controller; refined smooth transitions.
+- Updated the canonical interactive-view specification and project engine index.
+- Existing modes retained: first person, third person, focus first/third, cinematic, study and render-distance control.
+- The prototype uses CSS terrain/avatar presentation. Production 3D camera, actual world/avatar integration, real LOD/chunk streaming, depth-of-field, full game simulation pause and native VR rendering remain unimplemented.
+- No browser or deployed Pages acceptance test has been run in this batch; user testing is required.
