@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>آزمون اتصال موتور اتمسفر</title></head>
+<body>
+<h1>آزمون اتصال موتور اتمسفر به مدیر منابع</h1>
+<p id="status">در حال آزمون…</p><ol id="results"></ol>
+<script src="../src/runtime/nu-resource-manager.js"></script>
+<script src="../src/atmosphere/atmosphere-engine.js"></script>
+<script>
+(async function(){
+ const out=document.getElementById("results"),status=document.getElementById("status");
+ let passed=0,failed=0;
+ function check(name,condition){const li=document.createElement("li");li.textContent=(condition?"موفق: ":"ناموفق: ")+name;out.appendChild(li);if(condition)passed++;else failed++;}
+ const manager=window.NUResourceManager;
+ await manager.calibrate();
+ const sky=window.NUAtmosphere;
+ sky.start(manager,{profile:"A00"});
+ check("ثبت خودکار زیرسیستم sky",!!manager.getSubsystem("sky"));
+ check("دریافت سهمیه از مدیر منابع",Math.abs(sky.getStatus().budget-manager.getSubsystem("sky").budget)<0.00001);
+ check("کیفیت رندر در بازه ۱ تا ۱۰",sky.getStatus().quality>=1&&sky.getStatus().quality<=10);
+ manager.registerSubsystem("sky",{weight:0,min:0,priority:60,onBudget:b=>{sky.budget=b;sky.refresh();}});
+ check("بودجه صفر باعث انتخاب کیفیت حداقلی می‌شود",sky.getStatus().quality===1);
+ sky.destroy();
+ check("آزادسازی ثبت زیرسیستم هنگام توقف",manager.getSubsystem("sky")===null);
+ status.textContent=failed?"نتیجه: "+passed+" موفق، "+failed+" ناموفق":"همه آزمون‌ها موفق بودند ("+passed+")";
+})();
+</script>
+</body></html>
