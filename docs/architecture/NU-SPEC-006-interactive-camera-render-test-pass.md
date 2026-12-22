@@ -126,3 +126,24 @@ Camera yaw was forwarded to the celestial panorama, but atmospheric camera movem
 
 ### Explicit boundary
 This is a unified 2D equirectangular panorama camera, not perspective-correct 3D geometry. Terrain/avatar remain CSS placeholders and do not yet rotate as world-space 3D objects. No browser/device execution or live Pages acceptance is claimed by this source update.
+
+
+## Full-scene camera motion correction — 2026-12-22
+
+### Cause
+Two visual layers concealed camera motion even when the shared yaw value changed: the atmospheric cloud pattern repeated identically every 1920 SVG units, and the CSS terrain/ground did not use the controller's existing yaw-shift variable.
+
+### Correction
+- Atmospheric Foundation V6.3 expands its cloud pattern to 3840 units and introduces a distinct second 180-degree cloud sector. The shared equirectangular viewBox continues to provide the same normalized 360-degree camera heading.
+- Scene Experience applies the yaw-shift to wide terrain ridges and ground, moving the environment opposite the camera. The overhead map remains separately oriented and is not translated by this first-person panorama rule.
+- No new camera, sky engine or manager is introduced.
+
+### Acceptance
+1. Rotate by 15-degree increments and compare 0°, 90°, 180°, 270°, 359° and wrap to 0°.
+2. Confirm cloud formations, celestial artwork, ridge silhouettes and ground all visibly respond to yaw.
+3. Confirm no blank viewport edges at the 0°/360° seam.
+4. Repeat in first, third, focus, cinematic, top and study modes; test mouse, touch, keyboard, resize and mobile.
+5. Inspect console and confirm one atmosphere/celestial owner.
+
+### Boundary
+This is improved shared 2D panorama and CSS terrain motion, not a unified 3D world renderer. Browser and live Pages acceptance are still required.
