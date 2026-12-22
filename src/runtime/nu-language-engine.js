@@ -34,6 +34,41 @@ const EXTRA={
  fa:{welcome:"به N.U خوش آمدید",welcomeText:"محیط اجرای بازی با هدف اجرای محلی. لانچر توسعه و سامانه‌های N.U را بررسی کنید.",firstBuild:"پیش‌نمایش توسعه",launchStatus:"پیش‌نمایش مرورگر · نسخه بومی آفلاین در حال توسعه است",gameEngines:"سامانه‌های بازی",enterVR:"ورود به VR",enableAudio:"فعال‌سازی صدا",mono:"نمایش استاندارد",stereo:"نمایش دوچشمی",anaglyph:"عینک قرمز–آبی",capacity:"ظرفیت ارزیابی‌شده",nuBudget:"بودجه پایدار N.U",processors:"پردازنده‌های منطقی",memory:"برآورد حافظه در دسترس",graphicsScore:"توان گرافیکی",reducedMotion:"کاهش حرکت",vrUnavailable:"واقعیت مجازی در این مرورگر یا دستگاه پشتیبانی نمی‌شود",audioEnabled:"صدا فعال شد",modeSet:"حالت نمایش: {mode}",rendererNeeded:"برای خروجی سه‌بعدی به رندرر سازگار نیاز است."},
  ar:{welcome:"مرحباً بك في N.U",welcomeText:"بيئة ألعاب مصممة للتشغيل المحلي. استكشف مشغّل N.U وأنظمته.",firstBuild:"معاينة التطوير",launchStatus:"معاينة المتصفح · بيئة التشغيل الأصلية دون اتصال قيد التطوير",gameEngines:"أنظمة اللعبة",enterVR:"دخول الواقع الافتراضي",enableAudio:"تفعيل الصوت",mono:"عرض قياسي",stereo:"عرض مجسّم",anaglyph:"نظارات أحمر-سماوي",capacity:"السعة المقدّرة",nuBudget:"ميزانية N.U المستقرة",processors:"المعالجات المنطقية",memory:"تقدير الذاكرة المتاحة",graphicsScore:"قدرات الرسوميات",reducedMotion:"تقليل الحركة",vrUnavailable:"الواقع الافتراضي غير متاح في هذا المتصفح/الجهاز",audioEnabled:"تم تفعيل الصوت",modeSet:"وضع العرض: {mode}",rendererNeeded:"يلزم محرك عرض متوافق للإخراج ثلاثي الأبعاد."}
 };
+
+const SCENE_STRINGS={
+ en:{
+  sceneWorldView:"N.U · WORLD VIEW",sceneLive:"LIVE",sceneRuntime:"RUNTIME",
+  sceneFirstPerson:"First person",sceneThirdPerson:"Third person",sceneOverhead:"Overhead 79°",
+  sceneFocusFirstPerson:"Focus first person",sceneFocusThirdPerson:"Focus third person",
+  sceneCinematic:"Cinematic",sceneStudy:"Study",sceneStudyPaused:"Study · rendering paused",
+  sceneApplicationLabel:"Interactive N.U world preview. Click to control the view.",
+  sceneCameraControls:"Camera controls",sceneDistanceInitial:"View distance: 100%",
+  sceneQuotaInitial:"Budget: —",sceneRenderDistance:"Render distance",
+  sceneInputHelp:"Mouse: click and move · Touch: drag · Keyboard: arrows / WASD",
+  sceneNetworkPending:"Network: —",scenePointerLockFallback:"Pointer lock is unavailable; use touch drag or keyboard controls.",
+  sceneCalibrationPending:"Waiting for calibration",sceneDistanceValue:"View distance: {value}%",
+  sceneQuotaValue:"Budget: {value}%",sceneNetworkValue:"Network: {value}",
+  sceneEarthPhase:"EARTH · --",sceneYawInitial:"YAW 000°",sceneEnginesInitial:"ENGINES --",
+  sceneYawValue:"YAW {value}°",sceneEnginesValue:"ENGINES {running}/{total}"
+ },
+ fa:{
+  sceneWorldView:"N.U · نمای جهان",sceneLive:"زنده",sceneRuntime:"زمان اجرا",
+  sceneFirstPerson:"اول‌شخص",sceneThirdPerson:"سوم‌شخص",sceneOverhead:"نمای بالا ۷۹°",
+  sceneFocusFirstPerson:"فوکوس اول‌شخص",sceneFocusThirdPerson:"فوکوس سوم‌شخص",
+  sceneCinematic:"سینمایی",sceneStudy:"مطالعه",sceneStudyPaused:"مطالعه · رندر متوقف",
+  sceneApplicationLabel:"پیش‌نمایش تعاملی جهان N.U. برای کنترل نما کلیک کنید.",
+  sceneCameraControls:"کنترل دوربین",sceneDistanceInitial:"فاصله دید: ۱۰۰٪",
+  sceneQuotaInitial:"بودجه: —",sceneRenderDistance:"فاصله رندر",
+  sceneInputHelp:"ماوس: کلیک و حرکت · لمس: کشیدن · صفحه‌کلید: جهت‌ها / WASD",
+  sceneNetworkPending:"شبکه: —",scenePointerLockFallback:"قفل ماوس در دسترس نیست؛ از لمس یا صفحه‌کلید استفاده کنید.",
+  sceneCalibrationPending:"در انتظار کالیبراسیون",sceneDistanceValue:"فاصله دید: {value}٪",
+  sceneQuotaValue:"بودجه: {value}٪",sceneNetworkValue:"شبکه: {value}",
+  sceneEarthPhase:"زمین · --",sceneYawInitial:"جهت ۰۰۰°",sceneEnginesInitial:"موتورها --",
+  sceneYawValue:"جهت {value}°",sceneEnginesValue:"موتورها {running}/{total}"
+ }
+};
+Object.keys(SCENE_STRINGS).forEach(code=>Object.assign(M[code],SCENE_STRINGS[code]));
+
 Object.keys(EXTRA).forEach(code=>{Object.assign(M[code],EXTRA[code]);if(!M[code].detecting)M[code].detecting=EXTRA.en.detecting;if(!M[code].exitVR)M[code].exitVR=EXTRA.en.exitVR;});
 class NULanguageEngine{
  constructor(opts){this.options=opts||{};this.language="en";this.provider=null;this.cache=new Map();this.observer=null;this.started=false;}
@@ -42,7 +77,7 @@ class NULanguageEngine{
  setProvider(provider){this.provider=typeof provider==="function"?provider:null;this.cache.clear();return !!this.provider;}
  setLanguage(code){if(!LANGUAGES[code])throw new RangeError("Unsupported language: "+code);this.language=code;if(root.document){root.document.documentElement.lang=code;root.document.documentElement.dir=LANGUAGES[code].dir;}if(this.options.persist!==false&&root.localStorage){try{root.localStorage.setItem("nu.language.v2",code);}catch(_){}}this.apply(root.document);return this.getStatus();}
  t(key){return (M[this.language]&&M[this.language][key])||(M.en[key])||key;}
- apply(scope){if(!scope||!scope.querySelectorAll)return;const nodes=[];if(scope.nodeType===1&&scope.hasAttribute("data-i18n"))nodes.push(scope);nodes.push(...scope.querySelectorAll("[data-i18n]"));nodes.forEach(el=>{const key=el.getAttribute("data-i18n");if(key)el.textContent=this.t(key);});}
+ apply(scope){if(!scope||!scope.querySelectorAll)return;const nodes=[];if(scope.nodeType===1&&scope.hasAttribute("data-i18n"))nodes.push(scope);nodes.push(...scope.querySelectorAll("[data-i18n]"));nodes.forEach(el=>{const key=el.getAttribute("data-i18n");if(key)el.textContent=this.t(key);});const ariaNodes=[];if(scope.nodeType===1&&scope.hasAttribute("data-i18n-aria-label"))ariaNodes.push(scope);ariaNodes.push(...scope.querySelectorAll("[data-i18n-aria-label]"));ariaNodes.forEach(el=>{const key=el.getAttribute("data-i18n-aria-label");if(key)el.setAttribute("aria-label",this.t(key));});}
  async translate(value,context){if(typeof value!=="string"||this.language==="en")return value;if(!this.provider)return value;const key=this.language+"|"+value;if(this.cache.has(key))return this.cache.get(key);try{const result=await this.provider(value,{language:this.language,sourceLanguage:"en",context:context||null});if(typeof result==="string"){this.cache.set(key,result);return result;}}catch(error){}return value;}
  async localize(data,context){if(typeof data==="string")return this.translate(data,context);if(Array.isArray(data))return Promise.all(data.map(v=>this.localize(v,context)));if(data&&typeof data==="object"){const out={};for(const k of Object.keys(data))out[k]=await this.localize(data[k],context);return out;}return data;}
  getLanguages(){return Object.keys(LANGUAGES).map(code=>({code,name:LANGUAGES[code].name,direction:LANGUAGES[code].dir}));}
