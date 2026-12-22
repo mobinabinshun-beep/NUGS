@@ -46,3 +46,11 @@ Open the GitHub Pages URL, switch all seven camera modes, move pointer to each e
 - Earth Environment now guards duplicate starts, reuses the shared Time Engine, emits `nu:earth-environment`, and publishes smooth daylight/twilight CSS signals plus explicit source metadata.
 - The Earth illumination curve is deliberately a local-clock visual proxy (fixed approximate sunrise/sunset), not solar altitude, season, geolocation or astronomical ephemeris.
 - Validation still required in real browsers: background-tab suspension/resume, timezone/DST changes, long-running drift, reduced-motion, mobile thermal behavior and console monitoring. No measured performance or visual acceptance is claimed.
+
+## Input and budget refinement — 2026-12-22
+
+- Camera input now has three routes: mouse pointer-lock, touch drag on the scene surface, and keyboard navigation (arrows/WASD; Shift increases turn/pitch step). Bracket keys decrease/increase requested render distance.
+- Touch drag changes yaw/pitch directly and clamps pitch to ±80°. Pointer-lock is requested from a non-touch pointer-down; teardown exits pointer-lock when this scene owns it.
+- Keyboard controls ignore form fields. Scene surface uses touch-action:none to avoid browser page gestures while directly manipulating the viewport.
+- Render quality now has a conservative floor/cap derived from the scene's actual central-manager budget. If no budget has arrived, the scene uses a low-quality safe fallback rather than silently presenting full quality.
+- This remains a CSS presentation prototype: camera projection, real scene geometry, depth-of-field, GPU LOD/culling and physical atmosphere are not implemented. Touch/keyboard behavior, real-device compatibility, measured frame pacing and deployed Pages appearance still require browser/device acceptance.
