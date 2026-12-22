@@ -302,3 +302,9 @@ Camera, Lighting and Audio each receive virtual allocations from all four render
 - Camera visibility zones and limitations: `docs/architecture/NU-SPEC-007-camera-visibility-zones-and-temporary-render-policy.md`.
 - Spatial sound and speed handoff: `docs/architecture/NU-SPEC-008-spatial-audio-and-environmental-soundscape.md`.
 - Canonical ownership and accounting: `docs/architecture/NU-ADR-003-engine-domain-and-budget-architecture.md`.
+
+
+## Concentric camera zones
+
+- Runtime input and calibrated viewport metrics: `src/runtime/nu-scene-experience.js` and `src/runtime/nu-resource-manager.js`.
+- Canonical zone geometry, interaction rules and progressive-render boundary: `docs/architecture/NU-SPEC-007-camera-visibility-zones-and-temporary-render-policy.md`.
