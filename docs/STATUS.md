@@ -14,7 +14,7 @@
 | JS game kernel | World, fixed simulation, basic physics, gameplay, AI hooks, animation state, camera, asset catalog, save adapter, UI model | Prototype/reference implementation |
 | VR / stereo / anaglyph | WebXR session adapter and output/compositor contracts | No complete native OpenXR or production renderer |
 | Audio / graphics / interaction | Browser host adapters | Native device backends not yet implemented |
-| Lighting | Renderer-independent N.U-owned lighting core; light registry, five light types, deterministic priority/distance selection, bounded shadow scheduling tied to manager budget, layer masks, batch registration, validated configuration, renderer lifecycle contract; registered in Engine Hub | No pixels/shaders/shadow maps until a renderer backend is attached; updated Node tests are committed, latest CI result pending |
+| Lighting | Browser JS and dependency-free native Rust cores; five light kinds, validated data, deterministic selection, layer masks, central budget and bounded shadow scheduling; JS core registered in Engine Hub | GPU shaders, PBR, shadow maps/cascades and native graphics-device backend remain unimplemented; CI for JS tests passed on commit 80a8cfd; native Rust lighting tests added and awaiting CI |
 | Native Rust core | Dependency-free world, fixed clock, gravity integration, AABB overlap, mission progress, asset manifest validation, camera, backend traits | Initial foundation only; native tests, release build, and JavaScript syntax checks passed in GitHub Actions for commit 49a6434 |
 | Native persistence | Host file-store interface only | Versioned serialization, atomic save slots, migration and recovery remain |
 | Native rendering | Graphics device trait | Vulkan/Direct3D/Metal backend and renderer remain |
@@ -26,6 +26,7 @@
 
 - Confirmed `index.html` is a pure black, empty first-contact surface with `lang=en`, `dir=ltr`; runtime starts invisibly and explicitly sets English. No visible Persian text or controls are present in the page source.
 - Strengthened the lighting scheduler: zero budget means zero selected lights; shadow workload scales with N.U budget; deterministic tie-breaks; batch capacity validation; renderer cleanup guard.
+- Added `native/src/lighting.rs`, a dependency-free Rust lighting policy core exported from `native/src/lib.rs`; it includes four unit tests and is designed to work without GPU/network/browser.
 - Updated `tests/nu-lighting-engine.test.js` to cover the added budget and validation cases. GitHub Actions execution must be checked before calling tests passed.
 - Canonical team handoff remains the English README, project index, status and architecture specs. Persian-named architecture notes are supplemental documentation, not the launcher UI.
 
