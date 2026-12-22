@@ -2,8 +2,10 @@
 "use strict";
 const assert = require("node:assert/strict");
 require("../src/runtime/nu-resource-manager.js");
+require("../src/runtime/nu-engine-hub.js");
 
 const ResourceManager = globalThis.NUResourceManagerClass;
+const EngineHub = globalThis.NUEngineHubClass;
 const worldChildren = {
   observerTime: 8, cosmos: 18, lighting: 12, atmosphere: 20,
   weather: 18, nearAir: 7, ocean: 9, terrain: 5, ambientAudio: 3, cameraWorld: 15
@@ -48,6 +50,11 @@ async function main() {
   assert.ok(close(budgets.cameraWorld, domainBudgets.world * 15 / 115), "World-facing camera work is charged inside World");
   assert.ok(close(budgets.cameraGameplay, domainBudgets.gameplay * 15 / 100), "Gameplay-facing camera work is charged inside Gameplay");
   assert.ok(budgets.cameraWorld > 0 && budgets.cameraGameplay > 0, "shared Camera receives both attributed slices");
+  const cameraHub = new EngineHub(manager);
+  cameraHub.register("shared-camera", {}, { resourceManaged: false, budgetKeys: ["cameraWorld", "cameraGameplay"] });
+  manager._allocate();
+  assert.ok(close(cameraHub.describe("shared-camera").budget, budgets.cameraWorld + budgets.cameraGameplay),
+    "Engine Hub diagnostics report the sum of shared Camera attribution slices");
   assert.equal(Object.prototype.hasOwnProperty.call(budgets, "camera"), false, "Camera has no third independent budget pool");
   assert.ok(close(observerBudget, budgets.observerTime), "subsystems sharing one child key receive the same child budget");
   assert.ok(close(manager.getSubsystem("earth-phase").budget, observerBudget), "child budget lookup uses the shared budget key");
