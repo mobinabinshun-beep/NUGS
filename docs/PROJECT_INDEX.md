@@ -7,7 +7,7 @@
 **First-contact experience (GitHub Pages):** https://mobinabinshun-beep.github.io/NUGS/  
 **Default branch:** main  
 **Default interface language:** English (en)  
-**Runtime goal:** Offline-first, locally installed desktop runtime; web page is the public development launcher.
+**Runtime goal:** Browser-first observer-centered world experience with an offline-first shared runtime; desktop packaging and XR follow after the browser vertical slice.
 
 ## 1. Product definition
 
