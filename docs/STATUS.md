@@ -87,3 +87,25 @@
 5. Add observer latitude/location/time and ephemerides if scientific sky placement is required.
 6. Add atmospheric cloud occlusion and controlled lighting adapters.
 7. Obtain explicit product approval before mounting any visible scene on the first-contact page.
+
+
+## Celestial V6 visual-preview record (2026-12-22)
+
+- Upgraded `src/celestial/celestial-layer-preview.svg` from V5 to V6 in place; the existing asset path remains stable for team handoff.
+- V6 adds refined layered star accents, a soft Milky Way band, restrained nebula/galaxy artwork, sun/moon/planet preview artwork, namespaced SVG IDs, transparent compositing and metadata for the canonical XYZ / north-facing camera contract.
+- Updated `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md` to V1.2, indexed the V6 asset/spec in `docs/PROJECT_INDEX.md`, and added the atmosphere handoff to `docs/ATMOSPHERE-360-FOUNDATION.md`.
+- Observer horizontal reference remains X=0.5609m, Z=2.0m. Y=0m is sea level, not eye height. Negative Y is underwater.
+- Default first-person heading remains north / -Z with yaw=0°, pitch=0°, roll=0°. Polaris is centered horizontally in the preview; runtime elevation remains latitude-derived.
+- Atmospheric Foundation continues to own sky, clouds, haze, scattering and horizon. Celestial preview is transparent and does not inject lighting.
+- The V6 asset is **not mounted** in `index.html`; GitHub Pages first-contact remains intentionally blank under the current approved product contract.
+- The GitHub commits record the asset and documentation updates. No browser XML parser, screenshot, visual seam, mobile, camera-runtime, occlusion, lighting or FPS test has been executed in this work batch. Do not mark visual acceptance complete.
+
+### Next celestial work order
+
+1. Run XML validation and standalone rendering in target browsers.
+2. Compare the overlay against the current atmosphere at matching viewport dimensions; verify the 0°/360° seam.
+3. Specify camera eye-height offset separately from sea-level Y=0.
+4. Implement `NUCelestialCameraAdapter` for XYZ and yaw/pitch/roll projection.
+5. Add observer latitude/location/time and ephemerides if scientific sky placement is required.
+6. Implement atmospheric cloud occlusion and controlled lighting adapters.
+7. Obtain explicit product approval before mounting any visible scene on the first-contact page.
