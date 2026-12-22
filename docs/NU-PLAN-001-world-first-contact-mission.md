@@ -6,7 +6,7 @@
 **Date:** 2026-12-22  
 **Base commit:** 5db6e63655a6c4fad13d86430602dec1c96ebee4  
 **Working branch:** mission/world-first-contact-v2  
-**Specification:** docs/architecture/NU-SPEC-007-world-definition-and-player-experience.md
+**Specification:** docs/architecture/NU-SPEC-007-world-experience.md
 
 ## Mission
 
