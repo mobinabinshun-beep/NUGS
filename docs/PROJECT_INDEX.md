@@ -38,12 +38,11 @@ NUGS is the browser-accessible development launcher and integration surface for 
 - `src/atmosphere/`: atmosphere presentation subsystem.
 - `src/celestial/celestial-layer-preview.svg`: V5 transparent 360° celestial visual-preview asset (not loaded by the blank first-contact page).
 - `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md`: canonical V1.1 XYZ, sea-level, north-facing first-person camera and celestial handoff contract.
-- `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md`: XYZ, sea-level, north-facing first-person camera and celestial integration contract.
 - `native/`: dependency-free Rust native foundation.
 - `tests/`: browser and native tests.
 - `docs/PROJECT_INDEX.md`: this handoff index.
 - `docs/architecture/nu-offline-native-architecture-fa.md`: offline/native architecture decision record.
-- `docs/architecture/NU-SPEC-002-blank-surface-and-lighting.md`: blank first-contact contract and lighting engine specification.
+- `docs/architecture/NU-SPEC-002-blank-surface-and-lighting.md`: canonical blank first-contact contract and lighting-engine specification (JS + native Rust).
 - `docs/STATUS.md`: implementation truth table and next steps.
 - `docs/architecture/NU-SPEC-001-first-contact-and-i18n.md`: first-contact and localization acceptance criteria.
 - `docs/architecture/NU-ADR-001-offline-native-first.md`: accepted offline-first native architecture decision.
