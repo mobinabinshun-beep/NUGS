@@ -1,4 +1,4 @@
-name: N.U Native Core
+name: N.U Native Core # Sprint 0 regression and schema validation
 on:
   push:
     paths:
