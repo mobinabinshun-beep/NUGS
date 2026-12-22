@@ -255,3 +255,11 @@
 - Added an accessible role, keyboard focus target and a clear mouse interaction hint to the world surface.
 - This improves the existing Scene Experience prototype without adding another camera controller or resource manager.
 - Source and documentation were updated together. No live browser, mobile device, pointer-lock, accessibility audit, Pages deployment or FPS test has been executed in this work batch; runtime acceptance remains pending.
+
+
+## Runtime quality refinement — 2026-12-22 (v1.3)
+
+- Scene Experience input hardening: added a Home-key camera reset, viewport-resize yaw alignment, blur-safe pointer/drag reset, and an explicit pointer-lock failure fallback message. Existing mouse, touch and keyboard routes remain under the same controller.
+- Earth Environment v1.2 now uses smooth dawn/day/dusk transitions (05:00–07:00 and 17:00–19:00 local-clock proxy windows) instead of a sinusoidal curve that began daylight at 50% at sunrise/sunset. This is a presentation curve, not astronomical solar altitude.
+- No new manager, renderer, scheduler or calibration path was introduced.
+- Source-level changes only in this batch. Browser interaction, timezone/DST behavior, visual screenshots, accessibility, measured frame pacing and GitHub Pages deployment remain unverified.
