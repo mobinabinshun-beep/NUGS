@@ -1,4 +1,4 @@
-# N.U Celestial Engine V8.3 — Unified Visual Preview & Integration Contract
+# N.U Celestial Engine V8.4 — Unified Visual Preview & Integration Contract
 
 **Document ID:** NUGS-DOC-CE-0083  
 **Specification:** NU-SPEC-003, version 1.5  
@@ -85,3 +85,48 @@ Astronomical placement requires geographic latitude and longitude, date-time wit
 
 ## 10. Change control
 Any change to axes, handedness, observer reference, sea datum, camera orientation, projection or atmosphere ownership must be reflected in the SVG metadata, this document, NU-SPEC-003 and the project index. Never mark an item accepted without its corresponding test evidence.
+
+
+## V8.4 — Unified first-person celestial preview (2026-12-22)
+
+**Change record:** NU-CE-0084  
+**Canonical asset:** `src/celestial/celestial-layer-preview.svg` (updated in place; no parallel asset)  
+**Status:** visual preview updated; production camera/ephemeris and visual acceptance remain pending.
+
+### Render and ownership contract
+- The canonical SVG is a transparent overlay clipped to the upper hemisphere of a 360° × 180° equirectangular preview.
+- Atmospheric Foundation remains the sole owner of sky color, clouds, haze, scattering, atmospheric depth, horizon and lighting.
+- Celestial owns only star field, Polaris reference, Sun/Moon/planet art-direction anchors, Milky Way and nebula artwork.
+- Star, dust, Milky Way and nebula artwork use periodic 1920-unit horizontal tiles for the panorama wrapper. This is authored wrap continuity, not browser-verified seam acceptance.
+- The SVG does not draw the middle land band or lower sea/ocean band. Those belong to the world/terrain/water renderer. The coordinate metadata records their vertical relationship without pretending that SVG pixels are metres.
+
+### World and observer contract
+- Right-handed XYZ metres: +X east, +Y up, +Z south; north is -Z.
+- Observer horizontal reference remains X=0.5609m, Z=2.0m.
+- Sea/ocean datum is Y=0m; Y<0 is underwater; Y>0 is above sea level.
+- Observer Y=0 is a sea-level datum placeholder, not eye height. Eye-height offset remains pending and must be applied by the camera/world adapter.
+- The observer reference is not a celestial object's world coordinate. Preview anchors are screen-space only.
+
+### First-person north entry
+- Default camera metadata: first-person, forward north/-Z, yaw/pitch/roll 0°.
+- North meridian is centered at x=960 in the 1920px preview.
+- Polaris remains a preview anchor at (960,230) until observer latitude is supplied. Runtime altitude is latitude-dependent; the fixed preview y is not a universal astronomical placement.
+- Current engine pan remains a partial horizontal preview transform. Full XYZ camera-space projection, physical pitch/roll and eye-height handling are not claimed.
+
+### Scientific and visual limitations
+- Sun, Moon and planet anchors are independent art-direction examples, not a simultaneous real sky or live ephemerides.
+- Milky Way and nebula are stylized design layers, not a claim of naked-eye visibility in an ordinary Earth sky.
+- Live astronomy requires observer latitude/longitude, date-time, timezone/UTC normalization and an ephemeris adapter.
+- Cloud occlusion and celestial lighting remain disabled until explicit atmosphere depth/lighting adapters are implemented and tested.
+
+### V8.4 acceptance record
+- [x] Existing canonical SVG path updated in place; no duplicate celestial asset introduced.
+- [x] Transparent celestial-only ownership retained.
+- [x] Upper-hemisphere clip retained; no celestial artwork below the preview horizon.
+- [x] XYZ, sea-level, negative underwater and north-facing defaults encoded in metadata.
+- [x] Repeating star/dust/galactic patterns authored for horizontal panorama use.
+- [ ] XML parser validation in CI.
+- [ ] Browser screenshot and 0°/360° seam verification.
+- [ ] Camera adapter tests for yaw/pitch/roll, eye height and latitude-derived Polaris.
+- [ ] Cloud occlusion, scientific ephemerides and lighting adapter.
+- [ ] Mobile/desktop resize and performance tests.
