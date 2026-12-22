@@ -51,10 +51,10 @@
   hub.register("vr",window.NUVREngine,{parentId:"micro-gameplay",weight:10,min:0,priority:65});
   hub.register("stereo",window.NUStereoEngine,{parentId:"micro-gameplay",weight:8,min:0,priority:45});
   hub.register("anaglyph",window.NUAnaglyphEngine,{parentId:"micro-gameplay",weight:5,min:0,priority:25});
-  hub.register("audio",window.NUAudioEngine,{parentId:"micro-world",weight:10,min:0,priority:55});
+  hub.register("audio",window.NUAudioEngine,{enabled:true,resourceManaged:false});
   hub.register("graphics",window.NUGraphicsEngine,{parentId:"micro-world",weight:15,min:0,priority:80});
   hub.register("interaction",window.NUInteractionEngine,{parentId:"micro-gameplay",weight:12,min:0,priority:85});
-  hub.register("lighting",window.NULightingEngine,{parentId:"micro-world",weight:15,min:0,priority:78});
+  hub.register("lighting",window.NULightingEngine,{enabled:true,resourceManaged:false});
   hub.register("atmosphere",{
     start:()=>window.NUAtmosphere.start(manager,{profile:"A00"}),
     stop:()=>window.NUAtmosphere.destroy(),
@@ -66,17 +66,20 @@
     setBudget:()=>window.NUCelestial.refreshQuality()
   },{parentId:"macro-world",weight:20,min:0,priority:52});
   hub.register("scene-experience",window.NUSceneExperience,{enabled:true,resourceManaged:false});
-  const cameraBudgetIds=[
-    ["camera-macro-world","macro-world",8],
-    ["camera-macro-gameplay","macro-gameplay",8],
-    ["camera-micro-world","micro-world",8],
-    ["camera-micro-gameplay","micro-gameplay",8]
+  const sharedWorkloadIds=[
+    ["camera-macro-world","macro-world",8],["camera-macro-gameplay","macro-gameplay",8],["camera-micro-world","micro-world",8],["camera-micro-gameplay","micro-gameplay",8],
+    ["audio-macro-world","macro-world",10],["audio-macro-gameplay","macro-gameplay",10],["audio-micro-world","micro-world",10],["audio-micro-gameplay","micro-gameplay",10],
+    ["lighting-macro-world","macro-world",10],["lighting-macro-gameplay","macro-gameplay",10],["lighting-micro-world","micro-world",10],["lighting-micro-gameplay","micro-gameplay",10]
   ];
-  cameraBudgetIds.forEach(([id,parentId,weight])=>manager.registerSubsystem(id,{parentId,weight,min:0,priority:88}));
-  manager.on("budget",budgets=>window.NUSceneExperience.setDomainBudgets({
-    macroWorld:budgets["camera-macro-world"],macroGameplay:budgets["camera-macro-gameplay"],
-    microWorld:budgets["camera-micro-world"],microGameplay:budgets["camera-micro-gameplay"]
-  }));
+  sharedWorkloadIds.forEach(([id,parentId,weight])=>manager.registerSubsystem(id,{parentId,weight,min:0,priority:88}));
+  const syncSharedBudgets=budgets=>{
+    const domains={macroWorld:budgets["camera-macro-world"],macroGameplay:budgets["camera-macro-gameplay"],microWorld:budgets["camera-micro-world"],microGameplay:budgets["camera-micro-gameplay"]};
+    window.NUSceneExperience.setDomainBudgets(domains);
+    window.NUAudioEngine.setDomainBudgets({macroWorld:budgets["audio-macro-world"],macroGameplay:budgets["audio-macro-gameplay"],microWorld:budgets["audio-micro-world"],microGameplay:budgets["audio-micro-gameplay"]});
+    window.NULightingEngine.setBudget(["lighting-macro-world","lighting-macro-gameplay","lighting-micro-world","lighting-micro-gameplay"].reduce((sum,id)=>sum+(budgets[id]||0),0));
+  };
+  manager.on("budget",syncSharedBudgets);
+  manager.on("calibrated",()=>syncSharedBudgets(manager.getBudgets()));
   window.addEventListener("nu:render-pressure",event=>window.NUGameKernel.setRenderMotionScale(event.detail.motionScale));
   await manager.calibrate({force:true});
   await hub.startAll();
