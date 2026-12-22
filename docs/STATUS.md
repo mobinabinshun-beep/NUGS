@@ -316,3 +316,11 @@
 - Scene Experience CSS now pans the wide far/mid terrain silhouettes and ground opposite camera yaw. Top-down map mode is excluded and retains its own yaw-oriented composition.
 - This remains a 2D panoramic/CSS presentation. No true 3D world-space rotation or physical camera projection is claimed.
 - Acceptance: rotate in 15° increments through a full 360°; verify clouds, galactic artwork, ridge silhouettes and ground respond; check no blank edge at 0°/360°; compare all camera modes and mobile widths. Browser and deployed Pages acceptance remain pending.
+
+
+## Placeholder terrain removal — 2026-12-22
+
+- Removed the invented ridge silhouettes, ground disc and top-view terrain rings from the Scene Experience. These were visual placeholders, not defined or approved world/terrain content.
+- Removed the camera-yaw translation that existed only to move those placeholder terrain layers. Camera yaw continues to drive the atmosphere and celestial presentation through their existing adapters.
+- The top camera mode remains a camera mode, but no fabricated overhead terrain/map is displayed. The actual terrain, mountains, ground materials, scale and world coordinates remain undefined and are not represented in the UI.
+- The atmospheric cloud-panorama improvement is retained; it does not define landforms or terrain.
