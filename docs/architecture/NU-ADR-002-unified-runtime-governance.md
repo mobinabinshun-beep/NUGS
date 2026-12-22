@@ -51,3 +51,7 @@ Keep the same engine contracts across browser and future Windows/Linux/macOS des
 4. Atmosphere initializes while remaining visually hidden.
 5. GitHub Pages deployment and browser console verification.
 6. Native offline build and desktop packaging are separate future milestones.
+
+
+## Superseding domain-allocation policy
+The single-manager, cache, cooperative-budget and Engine Hub principles in this ADR remain active. The former flat subsystem-weight model is an implementation detail, not the final domain-allocation policy. Domain ownership and parent budgets are specified by NU-ADR-003: World and Gameplay each receive 50% of the usable N.U budget at baseline; shared Camera work is charged to the relevant parent domain(s), and Language is a shared service rather than a third workload pool. Runtime migration to hierarchical parent/child accounting is pending and must not be represented as implemented until tested.
