@@ -121,3 +121,20 @@ body.nu-study-mode #nu-scene-experience .nu-world{background:#07090d}
 /* v1.4 visual declutter: atmosphere/celestial own the sky; scene owns terrain only. */
 #nu-scene-experience .nu-world{background:transparent}
 #nu-scene-experience[data-mode=top] .nu-world{background:radial-gradient(ellipse at 50% 48%,#294b45 0%,#1b3938 34%,#10252d 68%,#07131d 100%)}
+
+
+/* Shared yaw response for the ground scene.
+   The ridge/ground layers are wide enough to remain continuous while sliding
+   opposite the camera through a full 360-degree turn. */
+#nu-scene-experience:not([data-mode="top"]) .nu-world-ridge{
+  left:-115%;
+  width:330%;
+  translate:var(--nu-yaw-shift,0px) 0;
+}
+#nu-scene-experience:not([data-mode="top"]) .nu-world-ground{
+  left:-130%;
+  width:360%;
+  translate:var(--nu-yaw-shift,0px) 0;
+}
+#nu-scene-experience[data-mode="top"] .nu-world-ridge,
+#nu-scene-experience[data-mode="top"] .nu-world-ground{translate:none}
