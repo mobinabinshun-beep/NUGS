@@ -5,7 +5,7 @@
 (function(root){
   "use strict";
   class NUEngineHub{
-    constructor(manager){this.manager=manager||root.NUResourceManager;this.engines=new Map();this.started=false;this.events=new Map();}
+    constructor(manager){this.manager=manager||root.NUResourceManager;this.engines=new Map();this.started=false;this.events=new Map();this.unsubscribeBudget=this.manager&&this.manager.on("budget",budgets=>{this.engines.forEach((record,id)=>{record.budget=Number(budgets[id])||0;if(typeof record.engine.setBudget==="function")record.engine.setBudget(record.budget);this.emit("budget",{id,budget:record.budget});});});}
     on(name,fn){if(!this.events.has(name))this.events.set(name,new Set());this.events.get(name).add(fn);return()=>this.events.get(name).delete(fn);}
     emit(name,data){(this.events.get(name)||[]).forEach(fn=>{try{fn(data);}catch(e){setTimeout(()=>{throw e;},0);}});}
     register(id,engine,options){
@@ -31,7 +31,7 @@
     get(id){const r=this.engines.get(id);return r?r.engine:null;}
     describe(id){const r=this.engines.get(id);return r?{id,state:r.state,budget:r.budget,priority:r.options.priority,error:r.error}:null;}
     getStatus(){return Array.from(this.engines.keys()).map(id=>this.describe(id));}
-    async destroy(){for(const id of Array.from(this.engines.keys()))await this.stop(id);this.started=false;this.events.clear();}
+    async destroy(){for(const id of Array.from(this.engines.keys()))await this.stop(id);if(this.unsubscribeBudget)this.unsubscribeBudget();this.unsubscribeBudget=null;this.started=false;this.events.clear();}
   }
   root.NUEngineHubClass=NUEngineHub;
   root.NUEngineHub=root.NUEngineHub||new NUEngineHub(root.NUResourceManager);
