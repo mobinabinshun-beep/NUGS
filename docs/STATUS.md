@@ -239,3 +239,11 @@
 - Earth Environment Engine advanced to v1.1: idempotent lifecycle, shared-clock subscription, smooth daylight/twilight signals and a documented local-time visual-proxy boundary. It is not a geolocated or scientific solar model.
 - Both engines retain the existing Engine Hub registration; no parallel scheduler or resource manager was introduced.
 - Browser execution, DST/timezone edge cases, background-tab recovery, mobile behavior and GitHub Pages deployment are not yet verified. These remain acceptance gates, not completed claims.
+
+## Runtime quality refinement — 2026-12-22
+
+- Scene Experience input was extended in place: mouse pointer-lock, touch-drag yaw/pitch, and keyboard navigation (arrows/WASD; bracket keys adjust requested render distance). Pitch is clamped and pointer-lock is released during teardown.
+- Render detail is now capped by the scene's central Engine Hub budget, with a conservative low-quality fallback before a budget is available.
+- Added touch-safe and keyboard-focus styling. These are source-level changes; no browser/device test or measured FPS claim is made in this work batch.
+- The world remains a CSS-based visual prototype. True 3D projection, production renderer, depth-buffer focus, geometry LOD/culling, scientifically located sun/sky and weather simulation remain unimplemented.
+- Canonical test boundary: docs/architecture/NU-SPEC-006-interactive-camera-render-test-pass.md.
