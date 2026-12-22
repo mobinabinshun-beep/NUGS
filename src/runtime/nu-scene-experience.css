@@ -143,3 +143,14 @@ html,body{background:#000!important;color:#000!important}
 @keyframes nu-box-emerge{0%,18%{opacity:0;transform:translate(-50%,-12%) scale(.2) rotateX(-22deg)}32%{opacity:1;transform:translate(-50%,-92%) scale(1.02) rotateX(0)}52%{opacity:1;transform:translate(-50%,-92%) scale(1.02) rotateX(0)}66%,100%{opacity:0;transform:translate(-50%,-128%) scale(.82) rotateX(14deg)}}
 @media(max-width:600px){.nu-entry-window{min-height:190px;padding:22px;border-radius:16px}.nu-enter-world{width:100%;max-width:260px}}
 @media(prefers-reduced-motion:reduce){.nu-box-main,.nu-box-main b,.nu-box-emerge{animation:none!important}.nu-box-emerge{display:none}.nu-box-loader.nu-loader-complete,.nu-entry-gate,.nu-enter-world{transition:none!important}}
+
+/* NU-SPEC-010 temporary visual-review mode: animation stays in a continuous loop. */
+.nu-loader-preview-only .nu-box-loader{opacity:1!important;transform:none!important}
+.nu-loader-preview-only .nu-box-main{animation:nu-box-open 2.8s cubic-bezier(.45,0,.2,1) infinite!important}
+.nu-loader-preview-only .nu-box-main b{animation:nu-box-lid 2.8s ease-in-out infinite!important}
+.nu-loader-preview-only .nu-box-emerge{display:block!important;animation:nu-box-emerge 2.8s cubic-bezier(.18,.72,.24,1) infinite!important}
+@media(prefers-reduced-motion:reduce){
+  .nu-loader-preview-only .nu-box-main{animation:nu-box-open 2.8s cubic-bezier(.45,0,.2,1) infinite!important}
+  .nu-loader-preview-only .nu-box-main b{animation:nu-box-lid 2.8s ease-in-out infinite!important}
+  .nu-loader-preview-only .nu-box-emerge{animation:nu-box-emerge 2.8s cubic-bezier(.18,.72,.24,1) infinite!important}
+}
