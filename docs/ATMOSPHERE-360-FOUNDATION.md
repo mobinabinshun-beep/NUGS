@@ -275,3 +275,8 @@ The current coordinate, camera, Polaris, projection, compositing and team handof
 - Atmospheric cloud occlusion/depth output is not yet available; until implemented, celestial art can appear in front of cloud pixels. No lighting signal is enabled.
 - The atmosphere's world sea-level convention is documented by the celestial contract as Y=0m; this is a world datum and not the SVG horizon pixel row.
 - This handoff does not authorize mounting the scene on the public first-contact page. Browser seam, mobile, composition and performance tests remain pending.
+
+
+## Celestial V8.3 handoff — 2026-12-22
+
+The canonical celestial preview is `src/celestial/celestial-layer-preview.svg` (V8.3), governed by `docs/CELESTIAL-ENGINE-V8.3.md` and `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md` V1.5. Atmosphere remains the only owner of sky color, clouds, haze, scattering, atmospheric depth, horizon and lighting. Celestial is a transparent upper-hemisphere overlay. World sea level is Y=0m; negative Y is underwater; positive Y is above sea level. The provisional observer reference is (0.5609, 0, 2.0)m; Y=0 is not eye height. First-person default faces north (-Z), yaw/pitch/roll 0°, with north at preview x=960. Polaris screen elevation is latitude-dependent; its fixed SVG y is preview-only. Current runtime panorama pan is partial, not a complete 3D camera. Legacy Scene Experience sky decorations and the deployed first-contact surface require reconciliation/browser verification. No ephemerides, cloud occlusion, or visual seam acceptance is claimed.
