@@ -18,7 +18,7 @@ class NUSceneExperience{
  <nav class="nu-view-buttons">
  <button data-mode="first">First person</button><button data-mode="third">Third person</button><button data-mode="top">Overhead 79°</button>
  <button data-mode="focus-first">Focus first person</button><button data-mode="focus-third">Focus third person</button><button data-mode="cinematic">Cinematic</button><button data-mode="study">Study</button>
- </nav><div class="nu-scene-readout"><span data-mode-label>اول‌شخص</span><span data-distance>View distance: ۱۰۰٪</span><span data-quality>Budget: —</span></div>
+ </nav><div class="nu-scene-readout"><span data-mode-label>First person</span><span data-distance>View distance: 100%</span><span data-quality>Budget: —</span></div>
  <label class="nu-distance-control">Render distance <input data-distance-input type="range" min="15" max="100" value="100"></label>
  <footer><span data-camera-help>Mouse: click and move · Touch: drag · Keyboard: arrows / WASD</span><span data-network>Network: —</span></footer></section><aside class="nu-runtime-hud"><b>RUNTIME</b><span data-clock>--:--:--</span><span data-date>----</span><span data-phase>EARTH · --</span><span data-yaw>YAW 000°</span><span data-engines>ENGINES --</span></aside>`;
  d.body.appendChild(this.root);
