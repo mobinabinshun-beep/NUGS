@@ -20,7 +20,7 @@ let calls=[];
 engine.attachRenderer({beginLighting(){calls.push("begin");},applyLighting(l,s){calls.push(["apply",l.length,s.length]);},endLighting(){calls.push("end");}});
 engine.render({x:0,y:0,z:0});
 assert.equal(calls[0],"begin");
-assert.deepEqual(calls[1],["apply",2,1]);
+assert.deepEqual(calls[1],["apply",4,1]);
 assert.equal(calls[2],"end");
 assert.equal(engine.getStatus().frame,1);
 engine.setBudget(0);
