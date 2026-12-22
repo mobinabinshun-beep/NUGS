@@ -24,6 +24,7 @@ N.U Lighting Engine is authored from scratch in this repository. It is renderer-
 - Camera-distance and priority-based light selection.
 - Bounded shadow scheduling and per-light shadow configuration.
 - Ambient contribution and exposure settings.
+- Point-light distance attenuation, spotlight cone falloff, directional diffuse response and hemisphere influence evaluation for CPU-side policy/debug queries.
 - Renderer adapter contract; the core does not pretend to draw pixels without a backend.
 
 A renderer adapter must implement beginLighting(frame data), applyLighting(light packet, shadow packet, context), and endLighting(). A future WebGPU/WebGL/native backend owns shader compilation, physically based BRDF evaluation, shadow maps/cascades, clustered/tiled light assignment, area-light approximation, GPU resource lifetime and device-loss recovery.
@@ -67,4 +68,4 @@ The dependency-free Rust implementation is `native/src/lighting.rs`, exported as
 - Keep the page itself empty; never place documentation text in the first-contact viewport.
 
 ## Current honest boundary
-The lighting core is implemented as a standalone data and scheduling system. No pixels are lit until a real renderer backend and scene geometry are attached. Production PBR, shadow maps/cascades, clustered lighting and native GPU integration remain future work.
+The lighting core is implemented as a standalone data and scheduling system. JavaScript v1.1 adds directional and spot influence evaluation; this is a CPU-side helper and not a substitute for the renderer's physically based BRDF. No pixels are lit until a real renderer backend and scene geometry are attached. Production PBR, shadow maps/cascades, clustered lighting and native GPU integration remain future work.
