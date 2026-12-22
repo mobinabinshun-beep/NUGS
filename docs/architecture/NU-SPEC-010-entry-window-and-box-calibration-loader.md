@@ -69,3 +69,8 @@ The root page is temporarily held in **loader-only preview** at the owner's requ
 - The page's existing runtime boot still runs behind the preview; the overlay does not add another engine or renderer.
 - The reduced-motion override is intentionally bypassed only for this short visual-review mode so the owner can inspect the exact loop.
 - This is not the final entry lifecycle. Restore the readiness-gated **Enter World** action after the owner approves the animation.
+
+
+## Motion correction — right-to-left handoff (2026-12-23)
+
+Owner clarified the intended choreography: a centered source box opens; a smaller cube emerges to its right; the visual focus follows that cube as it travels horizontally from right to left into the center; the original box shrinks/fades away; the incoming cube grows to become the next full-size box and opens. The cycle repeats. The transfer is on the screen plane (X axis) and must not move toward the viewer (Z axis). The preview loader was widened to provide visible horizontal travel. This is a CSS-only revision; no camera or world movement is involved.
