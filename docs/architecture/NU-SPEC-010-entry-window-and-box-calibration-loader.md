@@ -104,3 +104,16 @@ This replaces the previous floor/baseline interpretation. The floor was only a v
 - Current CSS preview implements a two-element visual relay approximation, timed so the incoming element becomes the next centered source at loop reset. The previous visible baseline is explicitly disabled.
 
 Owner visual approval and actual deployed-browser inspection remain pending.
+
+
+## Continuity correction — no visible return/reset (2026-12-23)
+
+Owner rejected the previous loop because the first box visibly jumped back to center. The loop must read as one ongoing relay, not a repeating two-box trick.
+
+- A predecessor that has been replaced must continue drifting out to the right and fade completely; it must never reappear at center.
+- The next box becomes the new central box and repeats the same opening/ejection role.
+- The lid is read in three-quarter side view: the rear/right lid section lifts and floats; carton side flaps articulate with it. Once the lid is fully raised, an inner cardboard tongue/flap extends outward toward the viewer.
+- The new box emerges from inside, rises, follows the leftward relay path, and becomes the next central box.
+- No floor, ground line, platform or baseline is visible.
+- Keep the focal point visually anchored and avoid any depth jump toward the viewer except the small inner tongue's deliberate outward extension.
+- Latest CSS attempt: commit dfac2d841863a2e35aa692a747ad39028158b523. This is a new timing/trajectory pass, not owner-approved. Browser review is required; if a reset remains perceptible, the animation must be restructured as staggered box instances rather than patched with another single-cycle reset.
