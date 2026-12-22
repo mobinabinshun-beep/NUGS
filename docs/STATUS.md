@@ -146,3 +146,13 @@
 - Added `docs/architecture/NU-ADR-002-unified-runtime-governance.md` and indexed it in the single project index.
 - Browser execution, GitHub Pages deployment, network-transition tests and visual verification have not been performed in this work batch. Do not mark them passed.
 - The 50% value is a cooperative N.U workload budget, not a physical reservation of CPU/GPU cores or system memory. Native Windows/Linux/macOS packaging and production graphics/audio/XR backends remain future work.
+
+
+## Interactive view prototype work record (2026-12-22)
+
+- Added `src/runtime/nu-scene-experience.js` and its stylesheet; registered it with the existing Engine Hub.
+- Added first-person, third-person, focus-first, focus-third, cinematic and study presentation modes, view transition ramp, and a render-distance preview control.
+- Revealed the existing Atmosphere Foundation for the first visual test; it remains the only sky/cloud/haze renderer.
+- Added canonical specification `docs/architecture/NU-SPEC-004-interactive-view-render-experience.md` and indexed it in `docs/PROJECT-ENGINE-INDEX.md`.
+- Current scene geometry/avatar are illustrative CSS placeholders, not production 3D assets. Focus is a vignette/softening effect, not true depth of field. Render distance is a visual scale policy, not chunk streaming/LOD. Study mode currently suppresses presentation but is not yet wired to pause the game kernel simulation.
+- No browser/Pages visual acceptance test has been executed in this work batch. Verify deployed page and console before treating as passed.
