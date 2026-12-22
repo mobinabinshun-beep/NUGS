@@ -8,28 +8,31 @@
 
   <metadata>
     <nu-engine xmlns="urn:nu:engine:celestial:7"
-      id="NU-CE-001" version="7.0"
-      status="standalone-visual-preview"
+      id="NU-CE-001" version="7.1"
+      status="visual-preview-not-ephemeris"
       projection="equirectangular"
       horizontal-span-deg="360" vertical-span-deg="180"
       visible-hemisphere="above-horizon">
       <coordinate-system axes="XYZ" handedness="right-handed" unit="meter"
         x-axis="east" y-axis="up" z-axis="south" north-direction="-Z"/>
       <observer-reference x="0.5609" y="0" z="2.0"
-        y-status="sea-level-placeholder" eye-height="pending"/>
+        y-status="sea-level-reference-not-eye-height" eye-height="pending"/>
       <sea-level axis="Y" value="0" unit="meter"/>
       <underwater axis="Y" direction="negative"/>
       <above-water axis="Y" direction="positive"/>
       <camera type="first-person" default-forward="north" forward-axis="-Z"
         yaw-deg="0" pitch-deg="0" roll-deg="0" north-screen-x="960"/>
       <north-reference bearing="true-north" azimuth-deg="0" anchor="Polaris"/>
-      <polaris azimuth-deg="approximately-0"
+      <polaris azimuth-deg="0"
         elevation-source="observer-latitude"
-        preview-x="960" preview-y="230" preview-only="true"/>
+        preview-x="960" preview-y="230" preview-only="true"
+        runtime-position="requires-observer-latitude-and-camera-adapter"/>
       <projection-adapter name="NUCelestialCameraAdapter"
-        status="not-implemented" world-to-screen="pending"/>
+        status="not-implemented" world-to-screen="pending"
+        camera-origin="observer-reference" north-center-x="960"/>
       <ephemeris status="art-direction-only"
-        requires="observer-latitude,observer-longitude,date-time"/>
+        requires="observer-latitude,observer-longitude,date-time"
+        coordinate-frame="XYZ-right-handed-meters"/>
       <compositing base="NUAtmosphereEngine" mode="transparent-overlay"
         owns-sky="false" owns-clouds="false" owns-haze="false"
         owns-scattering="false" owns-horizon="false" owns-lighting="false"/>
