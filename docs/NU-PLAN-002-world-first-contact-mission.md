@@ -4,7 +4,7 @@
 **Project:** NU-NUGS-001  
 **Status:** Active world sub-plan under NU-PLAN-001; Phase 0 code candidates are in PR #4 and stacked PR #9; not yet merged or browser-accepted  
 **Date:** 2026-12-22  
-**Base commit:** 5db6e63655a6c4fad13d86430602dec1c96ebee4  
+**Base commit:** 23288e9346a5e6e53536f20cbe720ba49274b8c4  
 **Working branch:** mission/world-first-contact-v2  
 **Specification:** docs/architecture/NU-SPEC-007-world-experience.md
 
