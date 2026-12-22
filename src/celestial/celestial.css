@@ -1,0 +1,9 @@
+/* N.U Celestial overlay V8.1 — transparent layer above atmosphere */
+#nu-celestial-root{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:1;overflow:hidden;pointer-events:none;isolation:isolate;contain:strict;opacity:var(--nu-ce-opacity,.86)}
+#nu-celestial-root svg{display:block;width:100%;height:100%;overflow:hidden}
+#nu-celestial-root [data-visual-class="art-direction-only"]{opacity:.42}
+#nu-celestial-root [data-position-mode="art-direction-preview"]{opacity:.68}
+#nu-celestial-root[data-quality="1"] #nu-ce-nebula,
+#nu-celestial-root[data-quality="2"] #nu-ce-nebula{display:none}
+#nu-celestial-root[data-paused="true"]{visibility:hidden}
+@media(prefers-reduced-motion:reduce){#nu-celestial-root *{animation:none!important;transition:none!important}}
