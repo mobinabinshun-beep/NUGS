@@ -97,5 +97,5 @@ Do not create a second competing project index. Extend this index and link new d
 - JavaScript core: `src/engines/nu-lighting-engine.js`; native policy core: `native/src/lighting.rs`.
 - The JS lighting core is N.U-authored and renderer-independent. It manages five light types, light lifecycle, validated properties, deterministic selection, layer masks, render channels, color temperature, partial updates, and bounded shadow scheduling under the central resource budget.
 - Renderer backends are not yet present. PBR/BRDF shaders, GPU clustered/tiled assignment, shadow maps/cascades, area-light LTC, volumetrics and GPU resource/device-loss handling remain future work.
-- Tests: `tests/nu-lighting-engine.test.js` (24 assertions currently committed; GitHub Actions run 50974385410 was queued at last check, so do not mark this test update passed yet).
+- Tests: `tests/nu-lighting-engine.test.js` (24 assertions currently committed; run #25 exposed a test-fixture order error and commit `00c5374` corrected it; run #26 (50974442038) was queued at last check, so do not mark the test update passed until it completes).
 - The public first-contact page remains a pure black empty surface. No sample lights, geometry, controls, copy, logos, status or demo scene may be mounted until the product owner gives explicit placement instructions.
