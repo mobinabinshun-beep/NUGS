@@ -71,11 +71,11 @@
     $("source").textContent = source === "cache" ? language.t("cache") : language.t("fresh");
     const e = profile.environment;
     $("profile").innerHTML = [
-      ["Evaluated capacity",Math.round(profile.capacity*100)+"٪"],
-      ["N.U budget",Math.round(profile.stableBudget*100)+"٪"],
+      ["Evaluated capacity",Math.round(profile.capacity*100)+"%"],
+      ["N.U budget",Math.round(profile.stableBudget*100)+"%"],
       ["Logical processors",e.cores+" cores"],
       ["Reported memory",e.memoryGb+" GB"],
-      ["Graphics score",Math.round(e.gpuScore*100)+"٪"],
+      ["Graphics score",Math.round(e.gpuScore*100)+"%"],
       ["Reduced motion",e.reducedMotion?"Enabled":"Disabled"]
     ].map(([k,v])=>'<div class="item"><strong>'+k+'</strong>'+v+'</div>').join("");
     const budgets = manager.getBudgets();
