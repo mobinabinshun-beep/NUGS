@@ -7,7 +7,7 @@
 
 | Area | Current state | Truthful boundary |
 |---|---|---|
-| First-contact page | Minimal pure-black empty surface; runtime boots invisibly; no UI or decorative content | GitHub Pages deployment is asynchronous; verify deployed Pages URL and browser console |
+| First-contact page | Interactive visual world test scene with camera controls and runtime HUD | GitHub Pages deployment and browser acceptance remain unverified |
 | Language engine | 11 locale codes; common launcher strings extended with local translations | Not every arbitrary game-content string is translated; no remote provider is required |
 | Resource calibration | Browser capability estimate and internal 50% budget | Not OS-level CPU/GPU reservation |
 | Engine hub | Module registration, lifecycle, cooperative budget routing | Production lifecycle hardening remains |
