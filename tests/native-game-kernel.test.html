@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><title>N.U Kernel Tests</title><body><pre id="result">Running…</pre><script src="../src/core/nu-game-kernel.js"></script><script>
-(()=>{const out=[];const assert=(name,ok)=>out.push((ok?"PASS ":"FAIL ")+name);const K=window.NUGameKernelClass;const game=new K();
+(()=>{const out=[];const assert=(name,ok)=>out.push((ok?"PASS ":"FAIL ")+name);const K=window.NUGameKernelClass;const game=new K();game.simulation.start();
 const id=game.world.create(["player"]);game.world.add(id,"transform",{x:0,y:0});game.world.add(id,"body",{mass:1,vx:2,vy:0,gravityScale:0});
 game.update(1/30);assert("fixed-step simulation advances two 60Hz ticks",game.simulation.tick===2);assert("physics updates entity transform",game.world.get(id,"transform").x>0);
 const npc=game.world.create(["npc"]);game.world.add(npc,"ai",{behavior:"idle"});let aiRan=false;game.ai.register("idle",()=>{aiRan=true;});game.update(1/60);assert("AI behavior system executes",aiRan);
