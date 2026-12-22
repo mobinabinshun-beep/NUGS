@@ -100,6 +100,7 @@
       if(this.manager){
         this.manager.registerSubsystem("sky",{weight:15,min:0,priority:60,onBudget:(budget)=>{this.budget=budget;this.refresh();}});
         this.listeners.push(this.manager.on("network",()=>this.refresh()));
+        this.listeners.push(this.manager.on("budget",()=>{const sub=this.manager.getSubsystem("sky");if(sub){this.budget=sub.budget;this.refresh();}}));
         this.listeners.push(this.manager.on("visibility",e=>{if(this.root)this.root.dataset.paused=String(!!e.hidden);}));
         const env=this.manager.getProfile()&&this.manager.getProfile().environment;
         if(env&&env.reducedMotion)this.options.motion="off";
@@ -118,7 +119,7 @@
     setQuality(level){this.options.quality=clamp(Math.round(Number(level)||7),1,10);this.refresh();}
     destroy(){
       this.listeners.forEach(fn=>{try{fn();}catch(_){}});this.listeners=[];
-      if(this.manager)this.manager.unregisterSubsystem("sky");
+      if(this.manager)this.manager.registerSubsystem("sky",{weight:15,min:0,priority:60,onBudget:null});
       if(this.root)this.root.remove();
       this.root=null;this.started=false;this.destroyed=true;
     }
