@@ -15,7 +15,7 @@ Provide one restrained first-contact window before revealing the approved black-
 - Full-screen black backdrop.
 - One centered, dark translucent window with a fine cyan-blue border, rounded corners and restrained glow.
 - The window contains no heading, logo, progress percentage, status, metrics, helper copy or secondary controls.
-- The only visible text is the single action **«ورود به دنیا»**, shown only after both the browser load event and the existing N.U runtime-ready event have completed.
+- The only visible text is the single action **“Enter World”**, shown only after both the browser load event and the existing N.U runtime-ready event have completed.
 - Before readiness, the window shows only a small geometric box animation.
 
 ## 3. Loader motion
@@ -30,7 +30,7 @@ Provide one restrained first-contact window before revealing the approved black-
 
 1. Show the gate immediately on page entry and refresh.
 2. Keep the loader active while the browser is loading or the existing Resource Manager / Engine Hub boot is incomplete.
-3. Reveal the sole «ورود به دنیا» action only when both browser load and N.U runtime readiness have occurred.
+3. Reveal the sole “Enter World” action only when both browser load and N.U runtime readiness have occurred.
 4. On explicit activation, fade out and remove the gate, revealing the existing black-void scene and its existing first-person camera surface.
 5. The gate does not move the observer, start gameplay, or add another camera, renderer, calibration manager or engine.
 
@@ -53,7 +53,7 @@ Historical reference inspected: the archived N.U Launcher calibration window and
 - [ ] Before readiness, only the box animation is visible; no text is visible.
 - [ ] The box opens, the second box emerges/grows/fades, and the loop repeats.
 - [ ] The action appears only after both browser and runtime readiness.
-- [ ] The only visible text is «ورود به دنیا».
+- [ ] The only visible text is “Enter World”.
 - [ ] Activating the action removes the window and reveals the pure black void.
 - [ ] Reduced-motion mode suppresses the animation.
 - [ ] Desktop, mobile/touch, keyboard and deployed GitHub Pages behavior are manually verified.
