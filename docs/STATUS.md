@@ -446,3 +446,13 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Added subtle concentric on-screen guides and a live zone readout. Pointer-lock mode uses a virtual pointer and follows the same zone logic; touch drag remains direct.
 - This implements camera input zoning, not world object streaming. Coarse-to-fine pre-render, actual GPU queue measurement, and object-level no-draw enforcement remain renderer dependencies.
 - Updated NU-SPEC-007 as the canonical interaction and viewport calibration contract. Browser/mobile/Pages acceptance remains pending.
+
+
+## Cosmos Lab WebGL preview — 2026-12-22
+
+- Added a standalone user-test route at `cosmos.html`; the existing main launcher is not replaced.
+- Added `src/cosmos/nu-cosmos-preview.js`: WebGL 1 GPU point rendering, deterministic seeded 3D star positions, perspective/view matrices, pointer/touch look, wheel and keyboard zoom, density control, fullscreen and WebGL-unavailable fallback.
+- Added `tests/nu-cosmos-preview.test.js` for deterministic star generation, finite geometry, perspective matrix and camera view translation.
+- Added `docs/NU-TEST-002-cosmos-preview.md` with scope, limitations, automated checks and manual browser/device acceptance steps.
+- Updated the native-core workflow to syntax-check and run the Cosmos core test on relevant PRs.
+- Current status: implementation committed to feature branch; GitHub Actions and real-browser/Pages acceptance pending. The point cloud is procedural, not a scientific star catalogue or a production astronomy/renderer system.
