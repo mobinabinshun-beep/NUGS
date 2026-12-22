@@ -5,7 +5,6 @@ require("../src/core/nu-game-kernel.js");
 require("../src/runtime/nu-engine-hub.js");
 
 const {NUGameKernelClass,NUEngineHubClass}=globalThis;
-
 function makeWorld(){
  const game=new NUGameKernelClass();
  const id=game.world.create(["test"]);
@@ -13,37 +12,35 @@ function makeWorld(){
  game.world.add(id,"body",{mass:1,vy:0});
  return {game,id};
 }
-
-{
- const {game,id}=makeWorld();
- game.physics.step(game.world,1/60);
- const body=game.world.get(id,"body");
- const transform=game.world.get(id,"transform");
- assert.ok(body.vy<0,"positive-Y-up convention requires gravity to accelerate toward negative Y");
- assert.ok(transform.y<0,"a body released from rest must fall toward negative Y");
-}
-{
- const {game,id}=makeWorld();
- game.world.get(id,"body").kinematic=true;
- game.physics.step(game.world,1/60);
- assert.equal(game.world.get(id,"body").vy,0,"kinematic bodies must not be gravity-integrated");
- assert.equal(game.world.get(id,"transform").y,0);
-}
-{
- const {game,id}=makeWorld();
- game.physics.step(game.world,0);
- game.physics.step(game.world,-1);
- assert.equal(game.world.get(id,"body").vy,0,"non-positive time steps must be ignored");
-}
-{
- const manager={on:()=>()=>{},registerSubsystem:()=>{},unregisterSubsystem:()=>{}};
- const hub=new NUEngineHubClass(manager);
- hub.register("required-core",{start:()=>{throw new Error("boot failure");}},{required:true});
- hub.register("optional-ui",{start:()=>{throw new Error("optional failure");}});
- await hub.startAll().then(()=>assert.fail("required engine failure must reject startAll"),error=>{
-  assert.match(error.message,/required-core/);
+async function main(){
+ {
+  const {game,id}=makeWorld();
+  game.physics.step(game.world,1/60);
+  assert.ok(game.world.get(id,"body").vy<0,"+Y-up gravity must accelerate toward negative Y");
+  assert.ok(game.world.get(id,"transform").y<0,"a body released from rest must fall toward negative Y");
+ }
+ {
+  const {game,id}=makeWorld();
+  game.world.get(id,"body").kinematic=true;
+  game.physics.step(game.world,1/60);
+  assert.equal(game.world.get(id,"body").vy,0,"kinematic bodies must not be gravity-integrated");
+  assert.equal(game.world.get(id,"transform").y,0);
+ }
+ {
+  const {game,id}=makeWorld();
+  game.physics.step(game.world,0);
+  game.physics.step(game.world,-1);
+  assert.equal(game.world.get(id,"body").vy,0,"non-positive time steps must be ignored");
+ }
+ {
+  const manager={on:()=>()=>{},registerSubsystem:()=>{},unregisterSubsystem:()=>{}};
+  const hub=new NUEngineHubClass(manager);
+  hub.register("required-core",{start:()=>{throw new Error("boot failure");}},{required:true});
+  hub.register("optional-ui",{start:()=>{throw new Error("optional failure");}});
+  await assert.rejects(hub.startAll(),/required-core/,"required engine failure must reject startAll");
   assert.equal(hub.describe("required-core").state,"error");
   assert.equal(hub.describe("optional-ui").state,"error");
- });
+ }
+ console.log("N.U Sprint 0 foundation regression tests: PASS");
 }
-console.log("N.U Sprint 0 foundation regression tests: PASS");
+main().catch(error=>{console.error(error);process.exitCode=1;});
