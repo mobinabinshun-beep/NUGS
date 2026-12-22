@@ -62,3 +62,10 @@ Implemented in Audio Engine v2.0: source registry and validation; listener posit
 Pending integration: real player/listener transform feed; world geometry occlusion queries; actual city, traffic, crowd, weather, nature and interior sound assets; automatic city/environment state feed and event-to-source mapping; native audio backends (WASAPI, CoreAudio, PipeWire) and spatial/HRTF output; browser/device latency, voice-stealing, memory and long-session tests.
 
 The first-contact launcher remains silent until the user explicitly interacts and audio is intentionally requested by the running experience.
+
+
+## 8. Speed scheduling handoff
+
+The shared Speed Engine publishes a normalized 100% pacing envelope split evenly: 50% visual scheduling allowance and 50% audio scheduling allowance. The visual allowance covers camera/render/lighting work; the audio allowance covers audible-source evaluation, voice scheduling and playback updates. This is not a second resource pool and does not replace the four World/Gameplay × Macro/Micro allocations already assigned by the Resource Manager.
+
+Audio remains listener-centred and 360-degree; visual camera frustum culling must never silence a source by itself. Audio audibility is independently decided by distance, occlusion, priority and the audio-domain allocation. The browser playback adapter currently applies voice caps; the Speed Engine publishes pacing metadata, while precise audio queue time-slicing awaits a measured workload adapter.
