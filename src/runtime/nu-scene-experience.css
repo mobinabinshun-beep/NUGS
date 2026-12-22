@@ -1,7 +1,7 @@
 html,body{background:#030912;color:#e8f1f7;font-family:system-ui,sans-serif}
 #nu-atmosphere-root{visibility:visible;z-index:0;transition:opacity .7s ease}
-#nu-scene-experience{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none;color:#f1f6fa;--nu-render-distance:1}
-.nu-world{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:filter .65s ease,transform .9s ease}
+#nu-scene-experience{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none;color:#f1f6fa;--nu-render-distance:1;--nu-pan-x:0;--nu-pan-y:0}
+.nu-world{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:filter .65s ease,transform .9s cubic-bezier(.2,.7,.2,1);transform:translate(calc(var(--nu-pan-x)*18px),calc(var(--nu-pan-y)*12px))}
 .nu-world-stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 28% 32%,#dceaff 60%,transparent),radial-gradient(2px 2px at 72% 14%,#fff 60%,transparent),radial-gradient(1px 1px at 88% 40%,#dceaff 60%,transparent);background-size:230px 190px;opacity:.5}
 .nu-world-moon{position:absolute;width:62px;height:62px;right:17%;top:16%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#a9c2d4 58%,#52687c);box-shadow:0 0 42px #b8d5ed55;opacity:.7}
 .nu-world-ridge{position:absolute;left:-5%;width:110%;bottom:18%;clip-path:polygon(0 70%,12% 38%,24% 62%,38% 18%,53% 58%,67% 26%,81% 64%,92% 35%,100% 65%,100% 100%,0 100%);transition:filter .5s ease,transform .7s ease}
@@ -23,6 +23,7 @@ html,body{background:#030912;color:#e8f1f7;font-family:system-ui,sans-serif}
 .nu-distance-control input{flex:1;accent-color:#9bc9e5}
 .nu-scene-panel footer{border-top:1px solid #ffffff18;padding-top:9px}
 #nu-scene-experience[data-mode=third] .nu-world-character,#nu-scene-experience[data-mode=focus-third] .nu-world-character{display:block}
+#nu-scene-experience[data-mode=top] .nu-world{transform:perspective(900px) rotateX(79deg) scale(1.7) translateY(8%);transform-origin:50% 55%}
 #nu-scene-experience[data-mode=focus-first] .nu-world-focus,#nu-scene-experience[data-mode=focus-third] .nu-world-focus{opacity:1}
 #nu-scene-experience[data-mode=focus-first] .nu-world-ridge,#nu-scene-experience[data-mode=focus-third] .nu-world-ridge{filter:blur(2.5px)}
 #nu-scene-experience[data-mode=cinematic] .nu-world{transform:scale(1.08);filter:saturate(1.18) contrast(1.08)}
