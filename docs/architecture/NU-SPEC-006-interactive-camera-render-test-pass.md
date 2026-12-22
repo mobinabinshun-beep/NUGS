@@ -37,3 +37,12 @@ Open the GitHub Pages URL, switch all seven camera modes, move pointer to each e
 - Existing camera modes remain: first person, third person, 79-degree top, focus-first, focus-third, cinematic and study. Render-distance control remains capped by the central resource budget.
 - Visual world remains CSS-based. The 360-degree control is a prototype visual steering effect, not a true 3D camera projection or full panoramic world. Avatar is illustrative. Earth day phase uses the device-local clock and is not geolocation-based.
 - Browser and GitHub Pages verification remains pending, including pointer lock, keyboard Escape, mobile/touch fallback, visual quality, console errors and measured frame rate.
+
+
+## Reliability refinement — 2026-12-22 (v1.1)
+
+- World Time now schedules ticks against wall-clock second boundaries instead of a drifting fixed interval; it suspends its timer while the document is hidden and immediately refreshes on return.
+- Time payload includes local calendar day-of-year, timezone name/offset and milliseconds. Listener exceptions are isolated and surfaced as `nu:engine-error`; status exposes tick/error counts.
+- Earth Environment now guards duplicate starts, reuses the shared Time Engine, emits `nu:earth-environment`, and publishes smooth daylight/twilight CSS signals plus explicit source metadata.
+- The Earth illumination curve is deliberately a local-clock visual proxy (fixed approximate sunrise/sunset), not solar altitude, season, geolocation or astronomical ephemeris.
+- Validation still required in real browsers: background-tab suspension/resume, timezone/DST changes, long-running drift, reduced-motion, mobile thermal behavior and console monitoring. No measured performance or visual acceptance is claimed.
