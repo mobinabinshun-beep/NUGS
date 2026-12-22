@@ -43,6 +43,9 @@ A renderer adapter must implement beginLighting(frame data), applyLighting(light
 - The lighting system may lower shadow quality or the number of selected lights, but must never modify simulation time or gameplay state.
 - Resource budget is a scheduling hint, not an OS hardware reservation.
 
+## Native core implementation
+The dependency-free Rust implementation is `native/src/lighting.rs`, exported as `nu_native_core::lighting`. It provides validated light models, five light kinds, deterministic priority/distance selection, layer filtering, and budget-bounded shadow scheduling. It is designed to compile and test without a GPU, browser, network or third-party crate. The JavaScript implementation in `src/engines/nu-lighting-engine.js` is the browser-side adapter/core counterpart. Both emit renderer-consumable light packets; neither claims to render pixels.
+
 ## Offline/native portability
 - No network, CDN, cloud API, telemetry, external runtime dependency or mandatory remote assets.
 - Core lighting code has no DOM/WebGL/WebGPU dependency.
