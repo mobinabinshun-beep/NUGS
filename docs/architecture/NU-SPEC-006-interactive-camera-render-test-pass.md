@@ -27,3 +27,13 @@ No new calibration engine, camera manager, renderer manager or atmosphere manage
 
 ## Test
 Open the GitHub Pages URL, switch all seven camera modes, move pointer to each edge and leave, test distance slider, enter/exit Study, hide/show tab, and inspect browser console.
+
+
+## Interactive world runtime expansion — 2026-12-22
+
+- Scene Experience now supports pointer-lock mouse-look with yaw/pitch diagnostics; click the world preview to capture the pointer and press Escape to release it. Edge-pointer steering remains available without pointer lock.
+- Added a small runtime HUD for local clock/date, Earth day phase, yaw and running-engine count.
+- Added local-only World Time/Calendar and Earth Environment engines; both are registered with the existing Engine Hub, not a parallel manager.
+- Existing camera modes remain: first person, third person, 79-degree top, focus-first, focus-third, cinematic and study. Render-distance control remains capped by the central resource budget.
+- Visual world remains CSS-based. The 360-degree control is a prototype visual steering effect, not a true 3D camera projection or full panoramic world. Avatar is illustrative. Earth day phase uses the device-local clock and is not geolocation-based.
+- Browser and GitHub Pages verification remains pending, including pointer lock, keyboard Escape, mobile/touch fallback, visual quality, console errors and measured frame rate.
