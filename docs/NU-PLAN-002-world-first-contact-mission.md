@@ -37,7 +37,7 @@ The child-domain ownership and budget-routing contract is defined in [NU-SPEC-00
 - Atmosphere owns sky/scattering/clouds/haze/horizon. Near-air phenomena may render birds, insects, dust, droplets and vapor but cannot own a second cloud system.
 - Mouse look and player locomotion are distinct input channels; radial dead-zone and camera-follow thresholds remain tunable until acceptance.
 - NU-SPEC-008 includes proposed JS allocation, observer/weather contracts, sky visibility policy and radial movement code with required tests.
-- PR #9 implements the first hierarchical budget router, 50/50 parent split, shared Camera attribution, explicit Atmosphere/Cosmos child registration, English-default scene localization and removal of unapproved terrain/avatar placeholders. CI run #126 passed; PR is stacked on PR #4 and is not merged.
+- PR #9 implements the first hierarchical budget router, 50/50 parent split, shared Camera attribution, explicit Atmosphere/Cosmos child registration, English-default scene localization and removal of unapproved terrain/avatar placeholders. CI run #132 passed; PR is stacked on PR #4 and is not merged.
 
 ## Phases and exit gates
 
