@@ -176,6 +176,7 @@
       this.budgets = next;
       this.emit("budget", this.getBudgets());
       this.emit("allocation", this.getAllocationTree());
+      this.subsystems.forEach((_, id) => this._notifySubsystem(id));
     }
 
     registerSubsystem(id, options) {
@@ -190,7 +191,7 @@
         usage: 0
       });
       this._allocate();
-      this._notifySubsystem(id);
+      if (!this.profile) this._notifySubsystem(id);
       return this.getSubsystem(id);
     }
 
@@ -273,7 +274,6 @@
       this.networkTier = next;
       this._allocate();
       this.emit("network", { tier: next, online: nav.onLine !== false, effectiveType: type });
-      this.subsystems.forEach((_, id) => this._notifySubsystem(id));
     }
 
     getStatus() {
