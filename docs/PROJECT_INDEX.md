@@ -239,3 +239,11 @@ Do not create a second competing project index. Extend this index and link new d
 - Connected the existing Scene Experience camera to the existing Celestial Engine. Initial camera state, pointer-lock mouse-look, touch drag, keyboard steering, Home reset and the smoothed edge-steering frame loop now forward yaw/pitch to NUCeIestial.setCamera(); no duplicate camera or celestial engine was added.
 - The Celestial Engine's current equirectangular panorama translation now responds to yaw, so celestial artwork should move across the viewport as the view turns. Pitch is still a vertical panorama offset, not a perspective-correct 3D projection. The SVG objects remain art-direction preview anchors, not live astronomical ephemerides. Terrain is still CSS presentation and is not yet a unified 3D world.
 - Acceptance required: verify 0°/90°/180°/270°/360° and seam continuity; confirm stars/galaxy/illustrative bodies move with camera; test pointer-lock, touch, keyboard and Home reset; inspect top/study mode, resize and mobile; confirm no duplicate sky ownership. No browser execution or deployed-page verification is claimed by this source update.
+
+
+## Camera-to-world motion correction — 2026-12-22
+
+- Shared camera yaw/pitch now drives both the Celestial Engine and Atmospheric Foundation through Scene Experience.
+- Celestial Engine V8.5 uses equirectangular viewBox navigation across a three-tile 360° panorama; Atmospheric Foundation V6.1 offsets cloud depth layers with parallax while retaining ambient cloud drift.
+- Canonical files: src/runtime/nu-scene-experience.js, src/celestial/celestial-engine.js, src/atmosphere/atmosphere-engine.js, src/atmosphere/atmosphere.css.
+- This improves visible sky response but does not claim true 3D projection or live astronomical positions. See NU-SPEC-006 for acceptance requirements.
