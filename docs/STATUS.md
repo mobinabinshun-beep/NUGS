@@ -58,3 +58,25 @@
 4. Add observer latitude/location/time for Polaris and ephemerides.
 5. Add atmosphere cloud-occlusion output and a controlled lighting adapter.
 6. Obtain explicit approval before mounting any visible scene on the first-contact page.
+
+
+## Celestial V5 visual preview record (2026-12-22)
+
+- Upgraded `src/celestial/celestial-layer-preview.svg` from V4 to V5: transparent full-viewport overlay, layered star field, subtle Milky Way/nebula artwork, Polaris north reference, and art-direction samples for sun, moon and planet.
+- V5 removes fabricated physical XYZ coordinates from the illustrative bodies. Their positions are preview anchors only; they are not astronomical ephemerides.
+- Canonical coordinate/camera contract updated in `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md` (V1.1) and linked from `docs/PROJECT_INDEX.md` and `docs/ATMOSPHERE-360-FOUNDATION.md`.
+- Observer horizontal reference remains X=0.5609m, Z=2.0m. Y=0m means sea level; negative Y is underwater. Actual camera eye height is not yet specified.
+- Default first-person orientation is north / -Z, yaw=0°, pitch=0°, roll=0°. Polaris preview anchor is centered horizontally; runtime elevation must be calculated from observer latitude.
+- The overlay does not own sky, clouds, haze, scattering, horizon or lighting. The atmosphere engine remains authoritative for those layers.
+- The preview is not loaded by `index.html`; the public first-contact page remains intentionally blank.
+- No XML parser/browser screenshot, 360° seam, mobile, performance or live camera test has been run in this work batch. Do not mark visual acceptance complete.
+
+### Next celestial work
+
+1. Run XML validation and render the standalone SVG in target browsers.
+2. Compare the overlay against the V6.1 atmosphere at matching viewport dimensions and confirm visual seam at 0°/360°.
+3. Specify camera eye-height offset separately from sea-level Y=0.
+4. Implement and test `NUCelestialCameraAdapter` with XYZ and yaw/pitch/roll.
+5. Add observer latitude/location/time and ephemerides if scientific sky placement is required.
+6. Add atmospheric cloud occlusion and controlled lighting adapters.
+7. Obtain explicit product approval before mounting any visible scene on the first-contact page.
