@@ -89,3 +89,13 @@ Do not create a second competing project index. Extend this index and link new d
 - The V6 SVG is a transparent preview overlay. Atmospheric Foundation remains the sole owner of sky, clouds, haze, scattering and horizon.
 - The V6 asset is not mounted by `index.html`. Preserve the intentionally blank first-contact page until explicit product approval.
 - Runtime camera projection, latitude/time-based astronomy, cloud occlusion, lighting adapter and browser/mobile seam/performance tests remain pending.
+
+
+## 8. Lighting engine handoff (2026-12-22)
+
+- Canonical specification: `docs/architecture/NU-SPEC-002-blank-surface-and-lighting.md`.
+- JavaScript core: `src/engines/nu-lighting-engine.js`; native policy core: `native/src/lighting.rs`.
+- The JS lighting core is N.U-authored and renderer-independent. It manages five light types, light lifecycle, validated properties, deterministic selection, layer masks, render channels, color temperature, partial updates, and bounded shadow scheduling under the central resource budget.
+- Renderer backends are not yet present. PBR/BRDF shaders, GPU clustered/tiled assignment, shadow maps/cascades, area-light LTC, volumetrics and GPU resource/device-loss handling remain future work.
+- Tests: `tests/nu-lighting-engine.test.js` (24 assertions currently committed; GitHub Actions run 50974385410 was queued at last check, so do not mark this test update passed yet).
+- The public first-contact page remains a pure black empty surface. No sample lights, geometry, controls, copy, logos, status or demo scene may be mounted until the product owner gives explicit placement instructions.
