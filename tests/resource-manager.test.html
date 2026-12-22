@@ -4,6 +4,7 @@
 <style>body{font:15px system-ui;background:#101827;color:#e8eef8;padding:24px;line-height:1.7}pre{white-space:pre-wrap;background:#172337;padding:16px;border-radius:10px}</style>
 <h1>N.U Resource Manager — Browser Tests</h1><p>Automated checks for hierarchical rendering budgets and calibration cache behavior.</p><pre id="out">Running…</pre>
 <script src="../src/runtime/nu-resource-manager.js"></script>
+<script src="../src/runtime/nu-scene-experience.js"></script>
 <script>
 (async()=>{
  const out=document.getElementById("out"), lines=[];
@@ -25,6 +26,13 @@
   assert("New child engine registers under a named parent",a.getSubsystem("test-plugin").parentId==="micro-world");
   assert("Budget callback is delivered",notified);
   assert("Usage reports are accepted",a.reportUsage("test-plugin",.1).usage===.1);
+  const camera=new NUSceneExperienceClass();
+  assert("First-person horizontal field of view is 45 degrees",camera.getRenderPolicy().horizontalFovDeg===45);
+  assert("Objects in the camera frame are visible",camera.classifyRenderTarget({yawDeg:20,pitchDeg:0}).state==="visible");
+  assert("Objects in the guard band are prewarmed",camera.classifyRenderTarget({yawDeg:30,pitchDeg:0}).state==="prewarm");
+  assert("Objects outside the guard band are math-only",camera.classifyRenderTarget({yawDeg:50,pitchDeg:0}).state==="math-only");
+  assert("Occluded objects are not visually rendered",camera.classifyRenderTarget({yawDeg:0,pitchDeg:0,occluded:true}).state==="math-only");
+  assert("Render pressure produces a bounded movement scale",camera.setRenderPressure(1)<1&&camera.getMotionScale()>=.65);
   const b=new NUResourceManagerClass({cache:true,budgetRatio:.5});
   const cached=await b.calibrate();
   assert("Valid profile cache remains readable for non-entry reuse",cached.createdAt===p.createdAt);
