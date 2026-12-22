@@ -244,3 +244,5 @@ The authoritative current celestial coordinate/camera contract is now **NU-SPEC-
 - Celestial light channels remain disabled. The celestial layer does not change atmosphere profile colors or illumination.
 - V7 remains standalone and is not mounted in the first-contact page. The blank first-contact contract is unchanged.
 - Star and galactic bands are authored for horizontal periodicity; visual seam verification is pending in actual browsers.
+
+- V7 seam refinement: the celestial Milky Way curve is authored with matching horizontal boundary position/tangents; nebula art uses a 1920px periodic tile. These measures reduce likely wrap seams but do not replace browser visual validation.
