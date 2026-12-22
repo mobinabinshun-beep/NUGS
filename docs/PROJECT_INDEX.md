@@ -171,3 +171,13 @@ Do not create a second competing project index. Extend this index and link new d
 - Atmosphere owns sky/clouds/haze/scattering/horizon; Celestial is transparent overlay only. Current full camera projection, cloud occlusion, live ephemerides and visual acceptance remain pending.
 - Source audit found `index.html` starts Atmosphere, Celestial and Scene Experience; legacy Scene Experience CSS still includes separate stars/nebula/moon. Verify deployed first-contact appearance and reconcile duplicate visual ownership before marking the first-contact experience accepted.
 - Team reading order: PROJECT_INDEX → STATUS → ATMOSPHERE-360-FOUNDATION → NU-SPEC-003 → CELESTIAL-ENGINE-V8.3.
+
+
+## 15. Interactive world runtime expansion (2026-12-22)
+
+- Scene/camera controller: `src/runtime/nu-scene-experience.js`; styles: `src/runtime/nu-scene-experience.css`.
+- Local time/calendar engine: `src/world/nu-time-engine.js`.
+- Earth day-phase engine: `src/world/nu-earth-engine.js`.
+- Both are registered in the existing Engine Hub from `index.html`. No parallel manager or duplicate camera controller was created.
+- Browser visual test entry: https://mobinabinshun-beep.github.io/NUGS/
+- Prototype limitations and outstanding verification are documented in `docs/STATUS.md` and `docs/architecture/NU-SPEC-006-interactive-camera-render-test-pass.md`.
