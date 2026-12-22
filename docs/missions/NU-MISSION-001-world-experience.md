@@ -208,6 +208,8 @@ At mission creation, repository inspection indicates:
 - Atmosphere is a layered SVG/CSS foundation, not a physically based volumetric atmosphere or a real weather simulation.
 - Celestial artwork and camera overlay exist, but live ephemeris and fully validated Polaris projection are incomplete.
 - The Earth environment phase is a local-clock visual proxy, not geolocation/season-aware solar physics.
+- Source audit identified a coordinate-contract defect to fix before gameplay expansion: the JavaScript `PhysicsSystem` defaults gravity to positive `9.81` and increments Y, while the project defines positive Y as up and the native Rust core uses downward gravity. Align the JS default/integration with the canonical +Y-up convention and add cross-implementation tests.
+- Source audit identified a boot-readiness defect: `NUEngineHub.start()` records engine startup errors but resolves with a status instead of rejecting, while `index.html` sets `NU_RUNTIME_READY=true` after `startAll()` without checking required-engine states. Define required vs optional engines and only signal ready after all required engines are running.
 - The player/terrain visuals are placeholders; a canonical 3D player transform, terrain system and ocean/underwater system are not complete.
 - Lighting policy cores exist, but production GPU rendering and PBR/shadow maps do not.
 - Browser and GitHub Pages acceptance, visual QA and real-device performance must be run before claiming completion.
