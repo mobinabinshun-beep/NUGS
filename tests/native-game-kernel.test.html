@@ -2,6 +2,8 @@
 (()=>{const out=[];const assert=(name,ok)=>out.push((ok?"PASS ":"FAIL ")+name);const K=window.NUGameKernelClass;const game=new K();game.simulation.start();
 const id=game.world.create(["player"]);game.world.add(id,"transform",{x:0,y:0});game.world.add(id,"body",{mass:1,vx:2,vy:0,gravityScale:0});
 game.update(1/30);assert("fixed-step simulation advances two 60Hz ticks",game.simulation.tick===2);assert("physics updates entity transform",game.world.get(id,"transform").x>0);
+const gravityGame=new K();const falling=gravityGame.world.create(["falling"]);gravityGame.world.add(falling,"transform",{x:0,y:0});gravityGame.world.add(falling,"body",{mass:1,vx:0,vy:0,gravityScale:1});gravityGame.physics.step(gravityGame.world,1/60);assert("default gravity follows +Y-up world convention",gravityGame.world.get(falling,"body").vy<0&&gravityGame.world.get(falling,"transform").y<0);
+let invalidDeltaRejected=false;try{gravityGame.physics.step(gravityGame.world,0);}catch(error){invalidDeltaRejected=error instanceof RangeError;}assert("physics rejects non-positive delta time",invalidDeltaRejected);
 const npc=game.world.create(["npc"]);game.world.add(npc,"ai",{behavior:"idle"});let aiRan=false;game.ai.register("idle",()=>{aiRan=true;});game.update(1/60);assert("AI behavior system executes",aiRan);
 game.gameplay.defineMission("intro",{objectives:[{id:"find",target:2}]});game.gameplay.progress("intro","find",2);assert("mission objective and completion state",game.gameplay.missions.get("intro").complete);
 game.animation.addClip("walk",{duration:1,loop:true});game.animation.play(id,"walk");game.animation.update(.25);assert("animation state advances",game.animation.get(id).time===.25);
