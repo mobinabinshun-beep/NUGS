@@ -1,5 +1,12 @@
 # N.U / NUGS — Implementation Status
 
+## Latest work record (2026-12-23) — Animation Lab
+
+- Added `animation-lab.html`, a standalone HTML/CSS live editor with an isolated sandboxed preview, automatic refresh, manual update, and reset controls.
+- Added `docs/NU-TEST-004-animation-lab.md` and indexed the page in `docs/PROJECT_INDEX.md`.
+- The first-contact launcher, runtime files, and existing animation stylesheet were not modified. Edits inside the lab stay in the browser and do not write to GitHub.
+- GitHub Pages deployment and real-browser visual acceptance remain pending; owner review is required.
+
 **Document ID:** NU-STATUS-001  
 **Last updated:** 2026-12-23  
 **Repository:** https://github.com/mobinabinshun-beep/NUGS  
