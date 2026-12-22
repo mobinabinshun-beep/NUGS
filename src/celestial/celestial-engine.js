@@ -35,7 +35,7 @@
       this.svg=this.root.querySelector("svg");
       this.preparePanorama();
       if(this.manager){
-        this.manager.registerSubsystem("celestial",{weight:5,min:0,priority:52,onBudget:b=>{this.budget=b;this.refreshQuality();}});
+        this.manager.registerSubsystem("celestial",{domain:"world",budgetKey:"cosmos",weight:18,min:0,priority:52,onBudget:b=>{this.budget=b;this.refreshQuality();}});
         this.listeners.push(this.manager.on("visibility",e=>{if(this.root)this.root.dataset.paused=String(!!e.hidden);}));
       }
       this.applyCamera();
@@ -108,8 +108,9 @@
     }
     refreshQuality(){
       if(!this.root)return;
-      const level=this.manager&&this.manager.getProfile?this.manager.getProfile().quality: null;
-      const q=clamp(Math.round(Number(level)||7),1,10);
+      const maxBudget=this.manager&&this.manager.getMaxChildBudget?this.manager.getMaxChildBudget("world","cosmos"):0;
+      const ratio=maxBudget>0?clamp(this.budget/maxBudget,0,1):.7;
+      const q=clamp(Math.round(1+ratio*9),1,10);
       this.root.dataset.quality=String(q);
       this.root.style.setProperty("--nu-ce-opacity",String(.55+q*.045));
     }

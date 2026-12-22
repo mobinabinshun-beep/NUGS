@@ -76,7 +76,7 @@
       const profile=PROFILES[c.profile]?c.profile:(c.role==="content"?"A01":c.role==="cinematic"?"A02":c.role==="landing"?"A00":"A00");
       const env=this.manager&&this.manager.getProfile()?this.manager.getProfile().environment:{};
       const budget=Number.isFinite(this.budget)?this.budget:0;
-      const budgetQuality=clamp(Math.round(1+(budget/.075)*6),1,10);
+      const maxBudget=this.manager&&this.manager.getMaxChildBudget?this.manager.getMaxChildBudget("world","atmosphere"):0;const budgetQuality=maxBudget>0?clamp(Math.round(1+(budget/maxBudget)*9),1,10):7;
       const quality=clamp(Math.round(c.quality==null?budgetQuality:Number(c.quality)||budgetQuality),1,10);
       const reduced=!!(env&&env.reducedMotion)||c.motion==="off"||(c.motion==="auto"&&root.matchMedia&&root.matchMedia("(prefers-reduced-motion: reduce)").matches);
       return {profile,quality,motion:reduced?"off":"on",weather:c.weather||PROFILES[profile].weather,celestialObjects:false};
@@ -115,7 +115,7 @@
       root.document.body.prepend(this.root);
       this.applyCamera();
       if(this.manager){
-        this.manager.registerSubsystem("sky",{weight:15,min:0,priority:60,onBudget:(budget)=>{this.budget=budget;this.refresh();}});
+        this.manager.registerSubsystem("sky",{domain:"world",budgetKey:"atmosphere",weight:20,min:0,priority:60,onBudget:(budget)=>{this.budget=budget;this.refresh();}});
         this.listeners.push(this.manager.on("network",()=>this.refresh()));
         this.listeners.push(this.manager.on("budget",()=>{const sub=this.manager.getSubsystem("sky");if(sub){this.budget=sub.budget;this.refresh();}}));
         this.listeners.push(this.manager.on("visibility",e=>{if(this.root)this.root.dataset.paused=String(!!e.hidden);}));
