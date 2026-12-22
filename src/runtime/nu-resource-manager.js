@@ -280,7 +280,8 @@
       return {
         version: VERSION, calibrated: !!this.profile,
         locked: !!(this.profile && this.profile.locked),
-        profile: this.getProfile(), budgets: this.getBudgets(),
+        profile: this.getProfile(), budgets: this.getBudgets(), groupBudgets: this.getGroupBudgets(),
+        domainBudgets: this.getDomainBudgets(), allocationTree: this.getAllocationTree(),
         networkTier: this.networkTier,
         subsystems: Array.from(this.subsystems.keys()).map(id => this.getSubsystem(id))
       };
