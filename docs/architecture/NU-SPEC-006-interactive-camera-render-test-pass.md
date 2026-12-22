@@ -103,3 +103,26 @@ Open the GitHub Pages URL, switch all seven camera modes, move pointer to each e
 - Atmospheric Foundation applies depth-scaled horizontal parallax to far/mid/near cloud layers using CSS translate, which composes separately from the existing cloud-drift transform animation.
 - Validate 0°, 90°, 180°, 270°, 359°, 360° seam continuity; stars, Milky Way and illustrative bodies; cloud depth parallax; pitch limits; pointer-lock/touch/keyboard/Home; mobile/resize; and top/study mode.
 - Limitation: this is a shared 2D equirectangular/panoramic presentation adapter, not a perspective-correct 3D camera. It does not yet rotate terrain geometry or compute live astronomical ephemerides. Browser and deployed Pages acceptance are pending.
+
+
+## Shared world-camera correction — 2026-12-22 (V1.6)
+
+### Root cause
+Camera yaw was forwarded to the celestial panorama, but atmospheric camera movement only translated selected cloud layers. The base sky gradient, depth, haze, shadow and texture layers stayed fixed to the viewport, making the world appear stationary.
+
+### Implementation
+- Atmospheric Foundation V6.2 tiles each top-level SVG atmosphere layer into left/center/right adjacent panorama copies. Definitions remain shared; duplicate element IDs are stripped from the two copies.
+- Camera yaw selects the horizontal equirectangular view origin across the 360° panorama; pitch selects the vertical view origin. The entire atmospheric SVG is driven through one viewBox.
+- Cloud-only CSS camera translations are disabled to avoid applying yaw twice. Independent cloud drift animation remains intact.
+- Celestial Engine V8.6 reports the same yaw/pitch camera state on its overlay root.
+- Scene Experience V1.6 forwards one camera object to both existing engines and emits nu:camera-change.
+
+### Acceptance tests
+1. Compare camera at yaw 0°, 90°, 180°, 270°, 359° and 360°.
+2. Confirm base sky gradient, far/mid/near clouds, haze, shadow, texture, stars and Milky Way all move with the camera.
+3. Confirm no blank panorama seams at 0°/360° and no doubled cloud movement.
+4. Test pitch limits, Home reset, mouse pointer-lock, touch drag, keyboard, resize, mobile and reduced-motion.
+5. Check browser console for SVG DOM/ID/clip-path errors and confirm only one atmosphere and celestial owner exists.
+
+### Explicit boundary
+This is a unified 2D equirectangular panorama camera, not perspective-correct 3D geometry. Terrain/avatar remain CSS placeholders and do not yet rotate as world-space 3D objects. No browser/device execution or live Pages acceptance is claimed by this source update.
