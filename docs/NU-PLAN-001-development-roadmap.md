@@ -52,7 +52,7 @@ The Sprint 0 implementation stack is split into reviewable PRs:
 
 **PR #4 validation:** workflow run #103 passed JavaScript syntax/regression checks, celestial SVG validation, Rust tests and release build. PR #4 remains open and unmerged.
 
-**PR #9** adds hierarchical World/Gameplay budgeting, shared Camera attribution, explicit Atmosphere/Cosmos child registration, English-default scene localization and placeholder removal. Workflow run #148 passed JavaScript, localization, XML, Rust test and release-build steps. PR #9 is stacked on PR #4 and remains unmerged. Browser/device acceptance is still pending.
+**PR #9** adds hierarchical World/Gameplay budgeting, shared Camera attribution, explicit Atmosphere/Cosmos child registration, English-default scene localization and placeholder removal. Workflow run #151 passed JavaScript, localization, XML, Rust test and release-build steps. PR #9 is stacked on PR #4 and remains unmerged. Browser/device acceptance is still pending.
 
 ## 5. Target architecture
 
@@ -211,7 +211,7 @@ The World parent is currently a logical budget domain in the existing Resource M
 
 - [PR #8 — product contract and mission documentation](https://github.com/mobinabinshun-beep/NUGS/pull/8): documentation-only; includes canonical NU-SPEC-007/008 and NU-PLAN-001/002.
 - [PR #4 — Sprint 0 foundation](https://github.com/mobinabinshun-beep/NUGS/pull/4): base code stabilization; CI run #103 passed.
-- [PR #9 — hierarchical budgets and scene hardening](https://github.com/mobinabinshun-beep/NUGS/pull/9): stacked on PR #4; CI run #148 passed. Review and merge after PR #4 baseline.
+- [PR #9 — hierarchical budgets and scene hardening](https://github.com/mobinabinshun-beep/NUGS/pull/9): stacked on PR #4; CI run #151 passed. Review and merge after PR #4 baseline.
 
 Do not merge the superseded PR #3 or PR #6. Their unique roadmap/spec material has been consolidated into this master plan and NU-SPEC-007; their duplicate pull requests are to be closed as superseded.
 
