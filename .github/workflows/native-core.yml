@@ -34,7 +34,8 @@ jobs:
           node --check src/engines/nu-vr-engine.js
           node --check src/engines/nu-stereo-engine.js
           node --check src/engines/nu-anaglyph-engine.js
-          node --check src/engines/nu-audio-engine.js\n          node tests/nu-audio-engine.test.js
+          node --check src/engines/nu-audio-engine.js
+          node tests/nu-audio-engine.test.js
           node --check src/engines/nu-graphics-engine.js
           node --check src/engines/nu-interaction-engine.js
           node --check src/engines/nu-lighting-engine.js
