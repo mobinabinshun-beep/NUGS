@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>N.U Kernel Tests</title><body><pre id="result">Running…</pre><script src="../src/core/nu-game-kernel.js"></script><script>
+(()=>{const out=[];const assert=(name,ok)=>out.push((ok?"PASS ":"FAIL ")+name);const K=window.NUGameKernelClass;const game=new K();
+const id=game.world.create(["player"]);game.world.add(id,"transform",{x:0,y:0});game.world.add(id,"body",{mass:1,vx:2,vy:0,gravityScale:0});
+game.update(1/30);assert("fixed-step simulation advances two 60Hz ticks",game.simulation.tick===2);assert("physics updates entity transform",game.world.get(id,"transform").x>0);
+const npc=game.world.create(["npc"]);game.world.add(npc,"ai",{behavior:"idle"});let aiRan=false;game.ai.register("idle",()=>{aiRan=true;});game.update(1/60);assert("AI behavior system executes",aiRan);
+game.gameplay.defineMission("intro",{objectives:[{id:"find",target:2}]});game.gameplay.progress("intro","find",2);assert("mission objective and completion state",game.gameplay.missions.get("intro").complete);
+game.animation.addClip("walk",{duration:1,loop:true});game.animation.play(id,"walk");game.animation.update(.25);assert("animation state advances",game.animation.get(id).time===.25);
+game.camera.setProjection({fov:80,near:.1,far:500});assert("camera validates and stores projection",game.camera.fov===80&&game.camera.far===500);
+game.assets.define("mesh",{path:"assets/mesh.bin",type:"binary"});assert("asset catalog accepts local relative asset paths",game.assets.manifest.has("mesh"));
+game.world.add(id,"health",{value:100});const snapshot=game.world.snapshot();game.world.destroy(id);game.world.restore(snapshot);assert("world snapshot restore",!!game.world.get(id,"health"));
+game.ui.addLocale("en",{hello:"Hello {name}"});assert("UI localization and parameter interpolation",game.ui.t("hello",{name:"N.U"})==="Hello N.U");
+assert("kernel declares platform-independent systems",game.getStatus().platformIndependent&&game.getStatus().systems.length>=10);
+document.getElementById("result").textContent=out.join("\n");
+})();
+</script></body></html>
