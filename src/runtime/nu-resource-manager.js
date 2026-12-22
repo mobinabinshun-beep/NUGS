@@ -235,6 +235,7 @@
     registerSubsystem(id, options) {
       if (!id || typeof id !== "string") throw new TypeError("Subsystem id must be a non-empty string.");
       const config = Object.assign({ weight: 10, min: 0, priority: 10, onBudget: null, domain: null, budgetKey: id }, options || {});
+      if (typeof config.budgetKey !== "string" || !config.budgetKey) throw new TypeError("budgetKey must be a non-empty string.");
       if (this.domains.size && !config.domain) {
         throw new Error("Subsystem must belong to a registered budget domain: " + id);
       }
