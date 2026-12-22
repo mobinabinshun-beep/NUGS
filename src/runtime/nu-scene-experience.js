@@ -1,4 +1,4 @@
-/* N.U Scene Experience Controller v1.3.0
+/* N.U Scene Experience Controller v1.4.0
  * Central-hub-managed camera presentation and render governor.
  * Visual prototype: no duplicate calibration or engine manager.
  */
@@ -11,10 +11,10 @@ class NUSceneExperience{
  start(ctx){this.manager=ctx&&ctx.manager||root.NUResourceManager;this.hub=ctx&&ctx.hub||root.NUEngineHub;this.mount();this.apply();this.startCameraLoop();return this.getStatus();}
  setBudget(v){this.budget=clamp(Number(v)||0,0,1);this.applyQuality();}
  mount(){if(this.root)return;const d=root.document;this.root=d.createElement("main");this.root.id="nu-scene-experience";this.root.innerHTML=`<div class="nu-world" role="application" tabindex="0" aria-label="پیش‌نمایش تعاملی جهان N.U؛ برای کنترل با ماوس کلیک کنید">
- <div class="nu-world-stars"></div><div class="nu-world-nebula"></div><div class="nu-world-moon"></div>
+ 
  <div class="nu-world-ridge nu-ridge-far"></div><div class="nu-world-ridge nu-ridge-mid"></div><div class="nu-world-ground"></div>
  <div class="nu-world-character" aria-hidden="true"><i></i><b></b><span></span></div>
- <div class="nu-world-focus"></div><div class="nu-world-vignette"></div>
+ <div class="nu-world-focus"></div>
  </div><section class="nu-scene-panel" aria-label="کنترل دوربین">
  <header><strong>N.U · WORLD VIEW</strong><span data-state>LIVE</span></header>
  <nav class="nu-view-buttons">
