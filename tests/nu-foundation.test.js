@@ -41,6 +41,14 @@ async function main(){
   assert.equal(hub.describe("required-core").state,"error");
   assert.equal(hub.describe("optional-ui").state,"error");
  }
+ {
+  const manager={on:()=>()=>{},registerSubsystem:()=>{},unregisterSubsystem:()=>{}};
+  const hub=new NUEngineHubClass(manager);
+  hub.register("optional-preview",{start:()=>{throw new Error("optional failure");}},{required:false,resourceManaged:false});
+  const status=await hub.startAll();
+  assert.equal(status[0].state,"error","optional engine failure is recorded");
+  assert.equal(hub.started,true,"optional engine failure does not block runtime startup");
+ }
  console.log("N.U Sprint 0 foundation regression tests: PASS");
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});
