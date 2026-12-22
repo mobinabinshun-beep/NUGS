@@ -154,3 +154,43 @@ html,body{background:#000!important;color:#000!important}
   .nu-loader-preview-only .nu-box-main b{animation:nu-box-lid 2.8s ease-in-out infinite!important}
   .nu-loader-preview-only .nu-box-emerge{animation:nu-box-emerge 2.8s cubic-bezier(.18,.72,.24,1) infinite!important}
 }
+
+/* NU-SPEC-010 motion revision: cube transfers right-to-left, not toward the viewer. */
+.nu-loader-preview-only .nu-box-loader{width:220px;height:90px;perspective:none;overflow:visible}
+.nu-loader-preview-only .nu-box{left:50%;top:50%;width:36px;height:36px;transform:translate(-50%,-50%);transform-style:flat}
+.nu-loader-preview-only .nu-box-main{animation:nu-box-source 5.2s ease-in-out infinite!important}
+.nu-loader-preview-only .nu-box-main b{animation:nu-box-source-lid 5.2s ease-in-out infinite!important}
+.nu-loader-preview-only .nu-box-emerge{animation:nu-box-transfer 5.2s cubic-bezier(.2,.72,.24,1) infinite!important}
+.nu-loader-preview-only .nu-box-emerge b{animation:nu-box-next-lid 5.2s ease-in-out infinite!important}
+.nu-loader-preview-only .nu-box-emerge i{animation:nu-box-next-glow 5.2s ease-in-out infinite!important}
+@keyframes nu-box-source{
+  0%,8%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  15%,28%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  48%{opacity:.9;transform:translate(calc(-50% - 24px),-50%) scale(.82)}
+  58%,88%{opacity:0;transform:translate(calc(-50% - 42px),-50%) scale(.55)}
+  96%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+}
+@keyframes nu-box-source-lid{
+  0%,10%{transform:translateY(-1px) rotateX(0)}
+  18%,32%{transform:translateY(-1px) rotateX(-118deg)}
+  48%,100%{transform:translateY(-1px) rotateX(0)}
+}
+@keyframes nu-box-transfer{
+  0%,15%{opacity:0;transform:translate(-50%,-50%) scale(.18)}
+  23%{opacity:1;transform:translate(calc(-50% + 66px),-50%) scale(.28)}
+  38%{opacity:1;transform:translate(calc(-50% + 34px),-50%) scale(.48)}
+  54%{opacity:1;transform:translate(calc(-50% - 8px),-50%) scale(.88)}
+  64%,78%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}
+  84%,90%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  96%,100%{opacity:0;transform:translate(-50%,-50%) scale(.18)}
+}
+@keyframes nu-box-next-lid{
+  0%,62%{transform:translateY(-1px) rotateX(0)}
+  72%,88%{transform:translateY(-1px) rotateX(-118deg)}
+  96%,100%{transform:translateY(-1px) rotateX(0)}
+}
+@keyframes nu-box-next-glow{
+  0%,60%{filter:brightness(.85)}
+  70%,90%{filter:brightness(1.35)}
+  100%{filter:brightness(.85)}
+}
