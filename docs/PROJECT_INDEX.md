@@ -134,3 +134,11 @@ Do not create a second competing project index. Extend this index and link new d
 - The first-contact URL remains the public first encounter. V8 defines the target visual/camera contract, but the currently deployed page remains blank until the camera adapter, scene activation and product acceptance are complete. Do not claim that V8 is live on GitHub Pages.
 - The atmosphere owns sky/clouds/haze/scattering/horizon; celestial preview is transparent and must be composited above atmosphere only in an approved scene.
 - Scientific positions require geographic latitude/longitude and date-time; preview object positions are art-direction anchors only.
+
+
+## 11. Camera and render preview (2026-12-22)
+
+- Canonical specification: `docs/architecture/NU-SPEC-005-camera-modes-and-render-governance.md`.
+- Controller: `src/runtime/nu-scene-experience.js` (v1.2.0).
+- Styles: `src/runtime/nu-scene-experience.css`.
+- Existing Engine Hub registration in `index.html` remains the only coordinator path.
