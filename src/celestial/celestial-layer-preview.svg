@@ -164,15 +164,40 @@
     </g>
 
     <g id="nu-ce-milky-way" opacity=".46" data-art-direction-only="true">
-      <path d="M-90 650 C190 500 390 340 650 405 S1040 650 1280 520 S1650 250 2010 275"
-        fill="none" stroke="#9bb6d7" stroke-width="190" stroke-opacity=".052"
-        filter="url(#nu-ce-blur-30)"/>
-      <path d="M-90 650 C190 500 390 340 650 405 S1040 650 1280 520 S1650 250 2010 275"
-        fill="none" stroke="#d7d9f0" stroke-width="62" stroke-opacity=".045"
-        filter="url(#nu-ce-blur-18)"/>
-      <path d="M-90 650 C190 500 390 340 650 405 S1040 650 1280 520 S1650 250 2010 275"
-        fill="none" stroke="#edf2ff" stroke-width="8" stroke-opacity=".035"
-        filter="url(#nu-ce-blur-8)"/>
+      <!-- Repeat the band at +/- one panorama width so both horizontal edges describe the same sky. -->
+      <g transform="translate(-1920 0)">
+        <path d="M-90 650 C190 500 390 340 650 405 S1040 650 1280 520 S1650 250 2010 275"
+          fill="none" stroke="#9bb6d7" stroke-width="190" stroke-opacity=".052"
+          filter="url(#nu-ce-blur-30)"/>
+        <path d="M-90 650 C190 500 390 340 650 405 S1040 650 1280 520 S1650 250 2010 275"
+          fill="none" stroke="#d7d9f0" stroke-width="62" stroke-opacity=".045"
+          filter="url(#nu-ce-blur-18)"/>
+        <path d="M-90 650 C190 500 390 340 650 405 S1040 650 1280 520 S1650 250 2010 275"
+          fill="none" stroke="#edf2ff" stroke-width="8" stroke-opacity=".035"
+          filter="url(#nu-ce-blur-8)"/>
+      </g>
+      <g>
+        <path d="M-90 650 C190 500 390 340 650 405 S1040 650 1280 520 S1650 250 2010 275"
+          fill="none" stroke="#9bb6d7" stroke-width="190" stroke-opacity=".052"
+          filter="url(#nu-ce-blur-30)"/>
+        <path d="M-90 650 C190 500 390 340 650 405 S1040 650 1280 520 S1650 250 2010 275"
+          fill="none" stroke="#d7d9f0" stroke-width="62" stroke-opacity=".045"
+          filter="url(#nu-ce-blur-18)"/>
+        <path d="M-90 650 C190 500 390 340 650 405 S1040 650 1280 520 S1650 250 2010 275"
+          fill="none" stroke="#edf2ff" stroke-width="8" stroke-opacity=".035"
+          filter="url(#nu-ce-blur-8)"/>
+      </g>
+      <g transform="translate(1920 0)">
+        <path d="M-90 650 C190 500 390 340 650 405 S1040 650 1280 520 S1650 250 2010 275"
+          fill="none" stroke="#9bb6d7" stroke-width="190" stroke-opacity=".052"
+          filter="url(#nu-ce-blur-30)"/>
+        <path d="M-90 650 C190 500 390 340 650 405 S1040 650 1280 520 S1650 250 2010 275"
+          fill="none" stroke="#d7d9f0" stroke-width="62" stroke-opacity=".045"
+          filter="url(#nu-ce-blur-18)"/>
+        <path d="M-90 650 C190 500 390 340 650 405 S1040 650 1280 520 S1650 250 2010 275"
+          fill="none" stroke="#edf2ff" stroke-width="8" stroke-opacity=".035"
+          filter="url(#nu-ce-blur-8)"/>
+      </g>
     </g>
 
     <g id="nu-ce-nebula" opacity=".78" data-art-direction-only="true">
