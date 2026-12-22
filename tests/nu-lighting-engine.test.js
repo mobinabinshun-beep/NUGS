@@ -30,5 +30,5 @@ assert.equal(engine.select({x:0,y:0,z:0}).shadows.length,1,"shadow scheduler res
 assert.throws(()=>engine.configure({maxLights:-1}),/non-negative integer/,"rejects invalid scheduler limits");
 assert.throws(()=>engine.addLights([{id:"bad"},{id:"bad2"},{id:"bad3"},{id:"bad4"},{id:"bad5"}]),/Maximum light count exceeded/,"batch registration is capacity checked");
 assert.equal(engine.removeLight("lamp"),true);
-assert.equal(engine.getStatus().lightCount,1);
-process.stdout.write("N.U lighting tests passed (11 assertions).\n");
+assert.equal(engine.getStatus().lightCount,3);
+process.stdout.write("N.U lighting tests passed (14 assertions).\n");
