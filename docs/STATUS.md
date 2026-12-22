@@ -184,3 +184,10 @@
 - Preserved XYZ: +X east, +Y up, +Z south, north=-Z; observer X=0.5609m, Z=2.0m; sea datum Y=0m; negative Y underwater. Eye height remains pending.
 - This is a quality-discovery preview, not a live astronomical sky. Latitude/longitude/date-time, ephemerides, full camera projection (including roll), cloud occlusion and lighting adapter remain pending.
 - Validation still required: XML parser, browser rendering, 0°/360° visual seam, mobile/desktop comparison, resize, performance and GitHub Pages acceptance. Do not mark visual acceptance complete. The public first-contact page remains unchanged/blank under the current product contract.
+
+
+### Runtime activation audit note — 2026-12-22
+
+- Source inspection of `index.html` shows Engine Hub registration and `hub.startAll()` for Atmosphere, Celestial and Scene Experience. The Celestial loader therefore appears wired to start at runtime; do not state that the public page is blank or that the celestial asset is unmounted without a deployed-browser check.
+- `src/runtime/nu-scene-experience.css` also contains legacy decorative star/nebula/moon presentation classes. These may duplicate the canonical Celestial overlay. Their runtime visibility and stacking must be checked before visual acceptance.
+- The source-level activation path is confirmed by inspection; the actual GitHub Pages appearance has not been browser-verified in this work batch. Resolve the product decision and remove duplicate decorative sky ownership in a separately tested change.
