@@ -15,7 +15,7 @@
 | Macro Rendering / Gameplay | NUGameKernel | High-level gameplay simulation, rules, physics, agents and state | Platform-neutral JS kernel; game content and movement adapters pending |
 | Micro Rendering / World | lighting, audio, graphics | Local environmental detail, lighting and ambient output | Policy/adapters exist; production GPU/audio backends incomplete |
 | Micro Rendering / Gameplay | interaction, VR, stereo, anaglyph | Near-field interactions and gameplay presentation adapters | Browser adapters; production compositor/backends pending |
-| Camera Engine | NUSceneExperience + camera workload entries | Shared view modes, view-zone classification, World/Gameplay budget attribution and render-pressure movement signal | Policy scaffold implemented; real 3D culling/backlog source pending |
+| Camera Engine | NUSceneExperience + four virtual budget entries | Shared view modes, view-zone classification and render-pressure movement signal | Policy scaffold; world-space culling/backlog source pending |\n| Lighting Engine | NULightingEngine + four virtual budget entries | World and gameplay illumination, light selection, shadow scheduling | Renderer-independent policy core; GPU backend pending |\n| Audio Engine | NUAudioEngine + four virtual budget entries | Spatial audibility, voice selection, environmental soundscape and local Web Audio playback | v2 policy/playback adapter; world/game source, listener and audio assets pending |
 
 ## 2. Hierarchical resource economy
 
@@ -25,7 +25,7 @@ The stable N.U rendering budget is 50% of the browser-estimated device capabilit
 - Micro Rendering: 50% of the stable rendering budget.
 - Inside each tier, World: 50%; Gameplay: 50%.
 - The four leaf domains therefore receive 25% each before their child engines divide their parent allocation.
-- Camera has no independent pool. Its workload is attributed through virtual entries across macro/micro World and Gameplay.
+- Camera, Lighting and Audio have no independent pools. Each receives four virtual entries across macro/micro World and Gameplay and combines only the allocations assigned to its own workload.
 - Language is a shared service outside the rendering budget.
 
 ## 3. Temporary calibration policy
@@ -46,7 +46,14 @@ The browser probe uses exposed capability signals. It is not a GPU stress benchm
 
 Render-pressure signals can gradually reduce movement speed for bodies explicitly marked motionControlled. The game kernel eases the scale and preserves fixed simulation time. Automatic activation still requires a real renderer backlog source and a connected player body.
 
-## 5. Shared world coordinates
+## 5. Shared support-engine behavior
+
+- Camera visibility is view-frustum based; audio audibility is listener/distance/occlusion based and remains 360 degrees.
+- Lighting and audio work is charged to the World or Gameplay domain that owns each source/effect.
+- Audio uses near/far/very-far/inaudible zones, priority-based voice selection and environment-driven ambient layers.
+- City ambience responds to settlement type, population/activity, weather and day phase; actual sound assets and world adapters remain pending.
+
+## 6. Shared world coordinates
 
 - Right-handed XYZ, metres.
 - +X east, +Y up, +Z south; north is -Z.
@@ -54,14 +61,14 @@ Render-pressure signals can gradually reduce movement speed for bodies explicitl
 - Eye height remains a separate unresolved parameter.
 - Scientific celestial positions require real observer location and timestamp; preview art anchors are not ephemerides.
 
-## 6. Canonical documents
+## 7. Canonical documents
 
 - NU-ADR-002: unified runtime calibration and engine governance.
 - NU-ADR-003: engine domains and hierarchical rendering economy.
-- NU-SPEC-007: camera visibility zones and temporary render policy.
+- NU-SPEC-007: camera visibility zones and temporary render policy.\n- NU-SPEC-008: spatial audio, audibility zones and environmental soundscape.
 - PROJECT_INDEX.md: canonical project handoff and navigation.
 - STATUS.md: implementation truth table and pending acceptance.
 
-## 7. Acceptance boundary
+## 8. Acceptance boundary
 
 JavaScript syntax and isolated runtime smoke checks have passed for the new allocation and camera-policy APIs. Browser UI execution, GitHub Pages deployment, target-device performance, true 3D object culling, terrain/building collision, measured renderer backlog and native desktop acceptance remain pending. Do not treat policy scaffolding as a production renderer.
