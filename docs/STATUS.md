@@ -7,7 +7,8 @@
 
 | Area | Current state | Truthful boundary |
 |---|---|---|
-| First-contact page | Interactive visual world test scene with camera controls and runtime HUD | GitHub Pages deployment and browser acceptance remain unverified |
+| First-contact page | Observer-centered world product contract approved; existing browser visual prototype remains the current implementation | Polaris targeting, true 3D camera, location/time astronomy, weather, radial movement and terrain remain incomplete; deployed browser acceptance is unverified |
+| World experience | NU-SPEC-007 defines observer origin, Polaris-first orientation, atmosphere/celestial ownership, movement model and offline/privacy boundaries | Product contract documented; implementation and browser/device acceptance pending |
 | Language engine | 11 locale codes; common launcher strings extended with local translations | Not every arbitrary game-content string is translated; no remote provider is required |
 | Resource calibration | Browser capability estimate and internal 50% budget | Not OS-level CPU/GPU reservation |
 | Engine hub | Module registration, lifecycle, cooperative budget routing | Production lifecycle hardening remains |
@@ -316,3 +317,12 @@
 - Scene Experience CSS now pans the wide far/mid terrain silhouettes and ground opposite camera yaw. Top-down map mode is excluded and retains its own yaw-oriented composition.
 - This remains a 2D panoramic/CSS presentation. No true 3D world-space rotation or physical camera projection is claimed.
 - Acceptance: rotate in 15° increments through a full 360°; verify clouds, galactic artwork, ridge silhouettes and ground respond; check no blank edge at 0°/360°; compare all camera modes and mobile widths. Browser and deployed Pages acceptance remain pending.
+
+
+## World experience mission record (2026-12-22)
+
+- Added `docs/architecture/NU-SPEC-007-world-experience.md` from the product owner's current brief: observer-centered conceptual sphere, Polaris-first entry, atmospheric/celestial/weather layers, separate look/movement controls, radial dead zone and camera-follow threshold.
+- The new spec supersedes the old blank-first-contact presentation rule only. Offline-first architecture, single Engine Hub/Resource Manager, coordinate conventions and exclusive Atmosphere/Celestial ownership remain mandatory.
+- GitHub Issue #5 tracks the implementation mission. Sprint 0 stabilization remains in PR #4 and is not duplicated.
+- No runtime code or visible deployment was changed in this documentation batch. Terrain, weather provider, geolocation policy details, camera eye height and movement tuning remain open decisions.
+- Source inspection confirms the current Scene Experience and Celestial systems are prototypes; fixed local-clock dawn/dusk is not astronomical solar geometry, and the terrain layer is intentionally undefined. Do not claim production 3D, live weather or ephemerides.
