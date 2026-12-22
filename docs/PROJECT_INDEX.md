@@ -44,7 +44,7 @@ NUGS is the browser-first user entry into the N.U observer-centered world. The P
 - `docs/architecture/nu-offline-native-architecture-fa.md`: offline/native architecture decision record.
 - `docs/architecture/NU-SPEC-002-blank-surface-and-lighting.md`: renderer-independent lighting-engine specification (JS + native Rust); its earlier blank-entry presentation rule is superseded by NU-SPEC-007.
 - `docs/STATUS.md`: implementation truth table and next steps.
-- `docs/architecture/NU-SPEC-001-first-contact-and-i18n.md`: first-contact and localization acceptance criteria.
+- `docs/architecture/NU-SPEC-001-first-contact-and-i18n.md`: historical first-contact and localization acceptance criteria; English-default localization rules remain active, while the blank-entry presentation rule is superseded by NU-SPEC-007.
 - `docs/architecture/NU-ADR-001-offline-native-first.md`: accepted offline-first native architecture decision.
 - docs/architecture/NU-ADR-003-engine-domain-and-budget-architecture.md: canonical engine hierarchy, 50/50 World/Gameplay budget split, shared Camera Engine policy, and English-first language governance.
 
