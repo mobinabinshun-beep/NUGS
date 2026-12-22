@@ -285,3 +285,19 @@ Do not create a second competing project index. Extend this index and link new d
 - Existing CSS/SVG scene, atmosphere and celestial layers are prototypes. Production renderer, real terrain, ocean, underwater and scientifically validated astronomy remain implementation work.
 - This mission supersedes only the previous blank first-contact presentation for the approved scene. Offline-first, no-legacy-copy, single-manager/engine ownership, centralized budgets, English-first localization and honest test reporting remain binding.
 - Work branch: `mission/world-experience-001`; no runtime code was changed in this documentation-only batch.
+
+
+## 22. Repository minimalism and anti-duplication rules (owner-approved)
+
+These rules are mandatory for every future implementation, documentation, asset, test and release change:
+
+10. **No parallel or duplicate branches:** do not create a second branch for the same task, feature, fix or release line. Continue the existing authorized work branch; create another branch only when the owner explicitly requests independent work or repository policy requires a short-lived isolation branch. Close/merge completed work rather than leaving stale branches.
+11. **No parallel equivalents:** do not add another engine, manager, service, API, component, data model, pipeline or document when an existing authoritative one can be extended. Search the repository and its registry/index before creating a new artifact. Extend the existing owner and contract; if a genuinely new subsystem is necessary, record why reuse is unsuitable and define a single owner before implementation.
+12. **No clones:** do not clone, fork-copy, mirror, vendor, duplicate or reproduce existing project files, modules, assets, generated outputs or legacy code inside this repository. Do not create renamed copies or near-identical variants. Reuse the canonical implementation by reference/import; introduce third-party code only where explicitly permitted by the existing license and architecture rules, with provenance and a documented necessity.
+13. **No repository bloat:** add only the smallest useful change that directly serves an approved requirement. Avoid duplicate documentation, unused abstractions, speculative frameworks, redundant assets, generated bundles, checked-in build output, unnecessary dependencies, large fixtures and copied media. Prefer editing the canonical file over adding another file. Keep large generated or cache data out of Git. Every new dependency or large asset requires a clear need, size/provenance review and owner approval.
+
+**Repository size principle:** the repository must contain the minimum clean, working, documented source and assets required to deliver the approved product—not more. Repository size is not a progress metric. Before adding a file/dependency/asset, verify that an existing item cannot serve the need; after changes, review the diff and report added/removed files and the net size impact when measurable. Remove obsolete artifacts only after confirming they are not referenced or required. Do not delete or rewrite history merely to reduce size without explicit owner approval.
+
+**Required pre-change check:** search existing files, engine registry, project index, package/dependency manifests and Git history for an existing equivalent. If found, extend it. If no equivalent exists, document the reason for a new artifact in the same change. PRs must explain why each new file, dependency or asset is necessary and list any intentionally retained prototype/legacy item.
+
+These rules are additive to the existing no-legacy-copy, single-Engine-Hub, single-Resource-Manager and single-owner architecture constraints; they do not authorize a second implementation of those constraints.
