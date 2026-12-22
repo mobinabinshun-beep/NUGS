@@ -25,7 +25,7 @@
 ## Latest work record (2026-12-22)
 
 - Extended the existing renderer-independent lighting core in place (no duplicate engine): partial light updates now preserve unspecified fields; per-light enable/disable, clear, channel filtering, and 1000–20000 K color-temperature controls were added. Light metadata records supported photometric unit labels; the renderer remains responsible for physically correct unit interpretation.
-- Expanded `tests/nu-lighting-engine.test.js` to 24 assertions covering partial updates, channel filtering, warm color temperature, runtime toggles and clearing. **Not executed in this work batch**; CI must confirm.
+- Expanded `tests/nu-lighting-engine.test.js` to 24 assertions covering partial updates, channel filtering, warm color temperature, runtime toggles and clearing. The first CI attempt exposed a test-order mistake (the fixture removed `lamp` before testing partial updates); the fixture was corrected in commit `00c5374`. The follow-up CI run #26 was queued at last check; final result pending.
 - Reconfirmed the first-contact `index.html` remains intentionally empty: English document metadata, black viewport, no visible text, buttons, sample scene, logo, or status UI. The runtime boots behind the blank surface; no extra content was added.
 - Canonical lighting/first-contact contract remains `docs/architecture/NU-SPEC-002-blank-surface-and-lighting.md`; team navigation remains `docs/PROJECT_INDEX.md`. The JS and Rust lighting cores are N.U-authored and renderer-independent. Neither draws pixels without a backend.
 
