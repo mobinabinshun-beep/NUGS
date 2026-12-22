@@ -36,8 +36,8 @@ NUGS is the browser-accessible development launcher and integration surface for 
 - `src/engines/`: browser host adapters for VR, stereo, anaglyph, audio, graphics, interaction, and renderer-independent lighting core.
 - `src/platform/nu-platform-adapter.js`: host adapter contract.
 - `src/atmosphere/`: atmosphere presentation subsystem.
-- `src/celestial/celestial-layer-preview.svg`: V5 transparent 360° celestial visual-preview asset (not loaded by the blank first-contact page).
-- `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md`: canonical V1.1 XYZ, sea-level, north-facing first-person camera and celestial handoff contract.
+- `src/celestial/celestial-layer-preview.svg`: V6 transparent 360° celestial visual-preview asset (not loaded by the blank first-contact page).
+- `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md`: canonical V1.2 XYZ, sea-level, north-facing first-person camera and celestial handoff contract.
 - `native/`: dependency-free Rust native foundation.
 - `tests/`: browser and native tests.
 - `docs/PROJECT_INDEX.md`: this handoff index.
@@ -77,3 +77,15 @@ All durable project documents use a stable ID, owner area, status, and last-upda
 - `NU-TEST-###` for test records.
 
 Do not create a second competing project index. Extend this index and link new documents here.
+
+
+## 7. Celestial V6 handoff (2026-12-22)
+
+- Current visual asset: `src/celestial/celestial-layer-preview.svg` (V6).
+- Canonical specification: `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md` (V1.2).
+- Coordinate convention: right-handed XYZ in metres; +X east, +Y above sea level, +Z south; north is -Z.
+- Observer horizontal reference: X=0.5609m, Z=2.0m. Y=0m is sea level only; camera eye height is still a separate pending value.
+- Default first-person heading: north, yaw=0°, pitch=0°, roll=0°. Polaris is centered horizontally as a preview north reference; its runtime elevation must be derived from observer latitude.
+- The V6 SVG is a transparent preview overlay. Atmospheric Foundation remains the sole owner of sky, clouds, haze, scattering and horizon.
+- The V6 asset is not mounted by `index.html`. Preserve the intentionally blank first-contact page until explicit product approval.
+- Runtime camera projection, latitude/time-based astronomy, cloud occlusion, lighting adapter and browser/mobile seam/performance tests remain pending.
