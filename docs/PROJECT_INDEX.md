@@ -44,18 +44,21 @@ NUGS is the browser-accessible development launcher and first integration surfac
 - `docs/architecture/nu-offline-native-architecture-fa.md`: offline/native architecture decision record.
 - `docs/architecture/NU-SPEC-002-blank-surface-and-lighting.md`: canonical blank first-contact contract and lighting-engine specification (JS + native Rust).
 - `docs/STATUS.md`: implementation truth table and next steps.
+- `docs/missions/NU-MISSION-001-world-experience.md`: product-approved immersive world, Polaris-first entry, atmosphere, camera/movement, terrain, ocean and delivery mission.
 - `docs/architecture/NU-SPEC-001-first-contact-and-i18n.md`: first-contact and localization acceptance criteria.
 - `docs/architecture/NU-ADR-001-offline-native-first.md`: accepted offline-first native architecture decision.
 - docs/architecture/NU-ADR-003-engine-domain-and-budget-architecture.md: canonical engine hierarchy, 50/50 World/Gameplay budget split, shared Camera Engine policy, and English-first language governance.
 
 ## 4. User first-contact definition
 
-Current first-contact state:
-- Interactive world test viewport with camera controls and runtime diagnostics; no story copy or unrequested product content.
-- Runtime engines initialize through the central Engine Hub and Resource Manager.
-- Document locale is en/ltr; language engine is forced to English at boot.
-- Do not invent content. Wait for explicit step-by-step placement instructions.
-- Keep capability claims out of the visible page until requested.
+Current first-contact direction (product-approved; implementation pending):
+- Enter directly into a first-person world scene, initially aiming at Polaris using its latitude-dependent apparent direction when observer data is available.
+- Compose the cosmic field, translucent atmosphere, weather, horizon, terrain and ocean as distinct layers with single-owner subsystem contracts.
+- Separate camera look from player locomotion; support mouse, touch and keyboard, with a radial dead zone, progressive movement speed and camera follow threshold.
+- Runtime engines continue through the central Engine Hub and Resource Manager.
+- Document locale remains en/ltr; Persian is never auto-selected and requires explicit user choice.
+- Location access is permission-based; online weather is optional; offline launch and local fallback remain mandatory.
+- Existing CSS/SVG scene remains a prototype, not production 3D gameplay. The former blank first-contact presentation is superseded for this approved scene only; all other architecture and privacy constraints remain active.
 
 ## 5. Handoff protocol for future chats
 
