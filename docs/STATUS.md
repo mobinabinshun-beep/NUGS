@@ -270,3 +270,12 @@
 - Replaced the old full-screen 79° CSS tilt with a dedicated overhead terrain composition (contour rings, centered ground clearing, compact avatar marker, yaw orientation).
 - Top mode now suppresses sky-only decoration to avoid a distorted horizon/space view in the overhead camera.
 - This improves visual direction only; it is not a true 3D 79° camera. Desktop/mobile browser acceptance remains pending.
+
+
+## Visual declutter and render-cost reduction — 2026-12-22 (v1.4)
+
+- Removed the Scene Experience's duplicate stars, nebula and moon decorations. The Atmospheric Foundation and Celestial overlay remain the sole owners of sky/celestial presentation.
+- Removed the extra full-screen vignette and the Scene Experience's competing opaque sky gradient in first/third-person views; the scene background is transparent so the canonical sky layers remain visible.
+- Kept terrain silhouettes/ground and the optional third-person avatar marker because they communicate the active camera/world view. Overhead mode retains its dedicated terrain-map composition.
+- This reduces redundant DOM layers, gradients, blur/filter work and competing visual layers. No numeric FPS/GPU saving is claimed; measure on target devices.
+- Browser screenshots, visual acceptance and deployed Pages state remain unverified.
