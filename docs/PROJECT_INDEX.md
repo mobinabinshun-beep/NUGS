@@ -211,3 +211,10 @@ Do not create a second competing project index. Extend this index and link new d
 - Scene quality now respects the budget delivered by the existing Engine Hub and defaults conservatively before budget delivery.
 - Canonical implementation: src/runtime/nu-scene-experience.js and src/runtime/nu-scene-experience.css.
 - Canonical acceptance boundary and limitations: docs/architecture/NU-SPEC-006-interactive-camera-render-test-pass.md. Browser, mobile, deployment and performance acceptance remain pending.
+
+
+## 19. Runtime quality refinement — 2026-12-22
+
+- Scene Experience controller advanced in place to v1.3.0: Home resets yaw/pitch/pan; viewport resize preserves panorama alignment; window blur clears stale edge-steering/touch-drag state; pointer-lock failure displays a fallback hint.
+- Earth Environment advanced in place to v1.2.0 with smooth local-clock dawn/day/dusk curves. This remains a fixed local-time visual proxy, not a geographic or scientific solar model.
+- No duplicate manager/controller was added. Browser/device acceptance and deployed Pages verification remain pending.
