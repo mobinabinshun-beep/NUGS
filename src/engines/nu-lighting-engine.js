@@ -19,7 +19,7 @@ class NULightingEngine{
  on(name,fn){if(!this.events.has(name))this.events.set(name,new Set());this.events.get(name).add(fn);return()=>this.events.get(name).delete(fn);}
  emit(name,data){for(const fn of this.events.get(name)||[])try{fn(data);}catch(_){}}
  start(){this.running=true;return this.getStatus();}
- setBudget(v){this.budget=clamp(finite(v),0,1);this.emit("budget",{budget:this.budget});this.emit("capacity-changed",{budget:this.budget,selected:this.stats.selected,shadowed:this.stats.shadowed});}
+ setBudget(v){this.budget=clamp(finite(v),0,1);if(this.budget>0&&Object.values(this.domainBudgets).every(value=>value===0))this.domainBudgets.microWorld=this.budget;this.emit("budget",{budget:this.budget});this.emit("capacity-changed",{budget:this.budget,selected:this.stats.selected,shadowed:this.stats.shadowed});}
  setDomainBudgets(values={}){this.domainBudgets={macroWorld:Math.max(0,finite(values.macroWorld)),macroGameplay:Math.max(0,finite(values.macroGameplay)),microWorld:Math.max(0,finite(values.microWorld)),microGameplay:Math.max(0,finite(values.microGameplay))};this.setBudget(Object.values(this.domainBudgets).reduce((a,b)=>a+b,0));return Object.assign({},this.domainBudgets);}
  _domainCapacity(light){const key=light.tier+(light.scope==="world"?"World":"Gameplay"),share=this.domainBudgets[key]||0;return share<=0?0:Math.min(this.options.maxLights,Math.max(1,Math.floor(this.options.maxLights*clamp(share/.12,0,1))));}
  attachRenderer(renderer){const required=["beginLighting","applyLighting","endLighting"];for(const m of required)if(!renderer||typeof renderer[m]!=="function")throw new TypeError("Lighting backend must implement "+required.join(", "));this.renderer=renderer;this.emit("renderer-attached",{});return true;}
