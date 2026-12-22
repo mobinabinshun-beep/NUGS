@@ -246,3 +246,8 @@ The authoritative current celestial coordinate/camera contract is now **NU-SPEC-
 - Star and galactic bands are authored for horizontal periodicity; visual seam verification is pending in actual browsers.
 
 - V7 seam refinement: the celestial Milky Way curve is authored with matching horizontal boundary position/tangents; nebula art uses a 1920px periodic tile. These measures reduce likely wrap seams but do not replace browser visual validation.
+
+
+## Celestial Engine V7.1 — canonical handoff
+
+The current coordinate, camera, Polaris, projection, compositing and team handoff contract is maintained in [CELESTIAL-ENGINE-V7.1.md](./CELESTIAL-ENGINE-V7.1.md). The matching XML/SVG quality-discovery preview is [celestial-layer-preview.svg](../src/celestial/celestial-layer-preview.svg). Keep this atmosphere document as the authority for sky/cloud/haze ownership; the celestial document is the authority for observer coordinates, camera and celestial rendering. The preview is not a live ephemeris or a production camera adapter.
