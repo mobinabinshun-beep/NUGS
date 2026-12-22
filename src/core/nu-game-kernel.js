@@ -24,8 +24,8 @@ class FixedSimulation{
  start(){this.running=true;}pause(){this.running=false;}getStatus(){return {stepHz:this.stepHz,tick:this.tick,alpha:this.alpha,running:this.running,systems:this.systems.map(s=>s.name)};}
 }
 class PhysicsSystem{
- constructor(opts={}){this.gravity=opts.gravity??9.81;this.iterations=opts.iterations||1;}
- step(world,dt){for(const id of world.query("body","transform")){const b=world.get(id,"body"),t=world.get(id,"transform");if(b.kinematic||b.mass<=0)continue;b.vy=(b.vy||0)+this.gravity*(b.gravityScale??1)*dt;t.x+=(b.vx||0)*dt;t.y+=(b.vy||0)*dt;if(b.bounds){const q=b.bounds;if(t.x<q.minX||t.x>q.maxX){t.x=clamp(t.x,q.minX,q.maxX);b.vx=-(b.vx||0)*(b.restitution||0);}if(t.y<q.minY||t.y>q.maxY){t.y=clamp(t.y,q.minY,q.maxY);b.vy=-(b.vy||0)*(b.restitution||0);}}}}
+ constructor(opts={}){this.gravity=opts.gravity??-9.81;this.iterations=opts.iterations||1;}
+ step(world,dt){if(!Number.isFinite(dt)||dt<=0)throw new RangeError("Physics delta time must be a positive finite number");for(const id of world.query("body","transform")){const b=world.get(id,"body"),t=world.get(id,"transform");if(b.kinematic||b.mass<=0)continue;b.vy=(b.vy||0)+this.gravity*(b.gravityScale??1)*dt;t.x+=(b.vx||0)*dt;t.y+=(b.vy||0)*dt;if(b.bounds){const q=b.bounds;if(t.x<q.minX||t.x>q.maxX){t.x=clamp(t.x,q.minX,q.maxX);b.vx=-(b.vx||0)*(b.restitution||0);}if(t.y<q.minY||t.y>q.maxY){t.y=clamp(t.y,q.minY,q.maxY);b.vy=-(b.vy||0)*(b.restitution||0);}}}}
 }
 class GameplayRules{
  constructor(){this.rules=new Map();this.missions=new Map();this.events=new EventBus();this.score=0;this.inventory=new Map();this.flags=new Map();}
