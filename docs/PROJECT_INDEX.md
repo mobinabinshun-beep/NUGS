@@ -328,3 +328,11 @@ Camera, Lighting and Audio each receive virtual allocations from all four render
 - No game UI, character movement, mission, quest, pickups, economy, tutorials or additional layout is to be introduced until the owner completes and confirms the root-page composition.
 - The Open World game is a separate future experience. Its launcher/menu and gameplay must not be mounted on the root first-contact page.
 - Keep defined engines and their existing integration; remove only duplicated or unapproved experiments after checking dependencies and documenting the decision.
+
+
+## 12. Cache-first calibration handoff (2026-12-23)
+
+- Canonical decision: `docs/architecture/NU-ADR-004-calibration-cache-first.md`; it supersedes the temporary force-on-every-entry policy in NU-ADR-002.
+- Normal launcher entry reuses a valid cached device profile. Fresh calibration occurs only on cache miss/expiry/environment mismatch or explicit recalibration.
+- Explicit recalibration uses the existing Resource Manager `recalibrate()` operation; no second calibration engine or cache was added.
+- Browser acceptance checklist: `docs/NU-TEST-003-calibration-cache.md`. Deployed Pages verification remains pending.
