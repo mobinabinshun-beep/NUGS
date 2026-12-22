@@ -54,23 +54,23 @@
     stop:()=>window.NUGameKernel.simulation.pause(),
     setBudget:()=>{}
   },{weight:70,min:0,priority:100,domain:"gameplay",budgetKey:"simulation",required:true});
-  hub.register("vr",window.NUVREngine,{weight:8,min:0,priority:65});
-  hub.register("stereo",window.NUStereoEngine,{weight:5,min:0,priority:45});
-  hub.register("anaglyph",window.NUAnaglyphEngine,{weight:3,min:0,priority:25});
-  hub.register("audio",window.NUAudioEngine,{weight:8,min:0,priority:55});
-  hub.register("graphics",window.NUGraphicsEngine,{weight:12,min:0,priority:80});
+  hub.register("vr",window.NUVREngine,{resourceManaged:false});
+  hub.register("stereo",window.NUStereoEngine,{resourceManaged:false});
+  hub.register("anaglyph",window.NUAnaglyphEngine,{resourceManaged:false});
+  hub.register("audio",window.NUAudioEngine,{resourceManaged:false});
+  hub.register("graphics",window.NUGraphicsEngine,{resourceManaged:false});
   hub.register("interaction",window.NUInteractionEngine,{weight:30,min:0,priority:85,domain:"gameplay",budgetKey:"interaction"});
   hub.register("lighting",window.NULightingEngine,{weight:12,min:0,priority:78,domain:"world",budgetKey:"lighting"});
   hub.register("atmosphere",{
     start:()=>window.NUAtmosphere.start(manager,{profile:"A00"}),
     stop:()=>window.NUAtmosphere.destroy(),
     setBudget:budget=>{window.NUAtmosphere.budget=budget;window.NUAtmosphere.refresh();}
-  },{resourceManaged:false});
+  },{resourceManaged:false,budgetKey:"atmosphere"});
   hub.register("celestial",{
     start:()=>window.NUCelestial.start(manager),
     stop:()=>window.NUCelestial.destroy(),
     setBudget:()=>window.NUCelestial.refreshQuality()
-  },{resourceManaged:false});
+  },{resourceManaged:false,budgetKey:"cosmos"});
   hub.register("scene-experience",window.NUSceneExperience,{resourceManaged:false});
   await manager.calibrate();
   await hub.startAll();
