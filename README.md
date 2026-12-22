@@ -37,7 +37,7 @@ NUGS is the current website entry and integration host for the N.U world experie
 - Baseline World/Gameplay budget split is 50/50. Child budgets are nested inside their parent; never create a third Camera pool. The one Camera consumes World-facing and Gameplay-facing attribution slices.
 - Atmosphere owns sky scattering, cloud/haze/horizon pixels; Celestial owns astronomical objects; Lighting has one owner and includes the Sky Phase Controller.
 - Local assets and save data; no mandatory cloud/CDN/network dependency. Location and live weather require explicit consent and offline-safe fallback.
-- English is the default interface language; bundled localization keys are used, and a saved locale is not overwritten at startup.
+- English is the default interface language; bundled localization keys are used. PR #9 removes the forced-English startup override so an explicitly saved locale can persist; this candidate is not merged yet.
 - Renderer quality may reduce visual detail, never authoritative simulation time or world state.
 - Resource budgets are cooperative scheduler values, not OS-level CPU/GPU reservations.
 
