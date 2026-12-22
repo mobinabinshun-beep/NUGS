@@ -370,3 +370,12 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 ### Repository governance update
 
 - Owner-approved repository rules 10–13 are now canonical in `docs/PROJECT_INDEX.md`: no duplicate work branches, no parallel equivalent components, no clones/copied variants, and no unnecessary repository bloat. The world mission references this policy. This change is documentation-only; runtime code and assets were not added.
+
+
+## Documentation and source archive infrastructure
+
+- [NU-DOC-REGISTRY-001](ARCHIVE-INDEX.md) is the canonical document identity/catalog and source-to-document cross-reference map.
+- [NU-ARCHIVE-001](archive/NU-ARCHIVE-001-source-baseline.md) stores a verbatim text baseline of 35 tracked executable/source/config/test assets from baseline commit `c6e9486ec7080e63694c59698c19a7ae4ca4fc7c`.
+- Source-change policy: archive the exact affected region before and after each code change, with path, blob SHAs, commit, test results, and two-way links; do not duplicate unchanged files for minor changes.
+- No runtime source was changed in this documentation/archive task.
+- Recovery limitation: this archive is inside the same repository. Independent disaster recovery still requires an externally controlled repository/storage destination and a verified restore; none was provisioned in this task.
