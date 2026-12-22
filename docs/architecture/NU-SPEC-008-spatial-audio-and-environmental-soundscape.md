@@ -30,7 +30,7 @@ Partial occlusion attenuates sound. Fully blocked sources are removed from the a
 
 ## 3. Voice scheduling and playback
 
-The engine ranks audible candidates using gain, priority and stable ID. Only the highest-ranked candidates up to the currently allocated voice capacity are selected. Each source is capped by its own Macro/Micro and World/Gameplay leaf allocation, so one domain cannot consume another domain's share. Non-selected sources are not played. The engine can synchronize selected looping buffers and play selected one-shot events.
+The engine ranks audible candidates using gain, priority and stable ID. Only the highest-ranked candidates up to the currently allocated voice capacity are selected. Each source is capped by its own Macro/Micro and World/Gameplay leaf allocation, so one domain cannot consume another domain's share. Lighting sources use the same four-leaf cap through their declared scope and tier. Non-selected sources are not played. The engine can synchronize selected looping buffers and play selected one-shot events.
 
 - AudioContext is created only from explicit user-gesture unlock.
 - Buffers are injected by the local asset pipeline; the engine performs no network fetch.
