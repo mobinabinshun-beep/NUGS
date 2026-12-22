@@ -47,8 +47,8 @@
   language.start();
   language.setLanguage("en");
   hub.register("language",language,{resourceManaged:false});
-  hub.register("world-time",window.NUTimeEngine,{weight:8,min:0,priority:95,domain:"world",budgetKey:"observerTime"});
-  hub.register("earth-environment",window.NUEarthEngine,{weight:8,min:0,priority:62,domain:"world",budgetKey:"observerTime"});
+  hub.register("world-time",window.NUTimeEngine,{weight:8,min:0,priority:95,domain:"world",budgetKey:"observerTime",required:true});
+  hub.register("earth-environment",window.NUEarthEngine,{weight:8,min:0,priority:62,domain:"world",budgetKey:"observerTime",required:true});
   hub.register("game-kernel",{
     start:()=>{window.NUGameKernel.simulation.start();return window.NUGameKernel;},
     stop:()=>window.NUGameKernel.simulation.pause(),
@@ -65,17 +65,17 @@
     start:()=>window.NUAtmosphere.start(manager,{profile:"A00"}),
     stop:()=>window.NUAtmosphere.destroy(),
     setBudget:budget=>{window.NUAtmosphere.budget=budget;window.NUAtmosphere.refresh();}
-  },{resourceManaged:false,budgetKey:"atmosphere"});
+  },{resourceManaged:false,budgetKey:"atmosphere",required:true});
   hub.register("celestial",{
     start:()=>window.NUCelestial.start(manager),
     stop:()=>window.NUCelestial.destroy(),
     setBudget:()=>window.NUCelestial.refreshQuality()
-  },{resourceManaged:false,budgetKey:"cosmos"});
-  hub.register("scene-experience",window.NUSceneExperience,{resourceManaged:false});
+  },{resourceManaged:false,budgetKey:"cosmos",required:true});
+  hub.register("scene-experience",window.NUSceneExperience,{resourceManaged:false,required:true});
   await manager.calibrate();
   await hub.startAll();
   window.NU_RUNTIME_READY=true;
-  window.dispatchEvent(new CustomEvent("nu:runtime-ready",{detail:{version:"0.2.0",mode:"blank-first-contact",offlineCapableCore:true}}));
+  window.dispatchEvent(new CustomEvent("nu:runtime-ready",{detail:{version:"0.2.0",mode:"observer-world-prototype",offlineCapableCore:true}}));
 })().catch(error=>{
   window.NU_RUNTIME_READY=false;
   window.NU_RUNTIME_ERROR=String(error);
