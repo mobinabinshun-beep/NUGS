@@ -149,7 +149,7 @@
     </g>
 
     <g id="nu-celestial-planet" transform="translate(1220 625)" opacity=".76"
-       data-world-x="6500" data-world-y="-1800" data-world-z="-28000"
+       data-world-x="6500" data-world-y="1800" data-world-z="-28000"
        data-world-unit="meter" data-light-channel="reflected-only">
       <circle r="122" fill="#78a8c5" opacity=".08" filter="url(#celestial-blur-18)"/>
       <circle r="86" fill="url(#celestial-planet-disc)"/>
