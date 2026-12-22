@@ -89,7 +89,8 @@
         this.svg.querySelectorAll('[data-object-type="reference-star"]').forEach(el=>{
           el.setAttribute("transform","translate(960 "+y+")");
           el.setAttribute("data-runtime-elevation-deg",String(latitude));
-          el.setAttribute("data-preview-only","false");
+          el.setAttribute("data-position-mode","latitude-derived-preview");
+          el.setAttribute("data-preview-only","true");
         });
       }
       this.svg.querySelectorAll('[data-position-mode="art-direction-preview"]').forEach(el=>{
