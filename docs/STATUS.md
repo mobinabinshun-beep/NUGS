@@ -387,3 +387,6 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Network-tier changes no longer multiply the global local-workload budget; network-dependent presentation receives a signal and must adapt locally.
 - Scene Experience now consumes the combined Camera attribution slices, uses localization keys, and no longer mounts fabricated terrain/avatar placeholders.
 - CI run #132 passed JavaScript syntax/regression tests, localization/placeholder tests, celestial XML validation, Rust tests and Rust release build. PR #9 remains unmerged; target-browser visual/offline acceptance is still pending.
+
+
+- Architecture clarification: PR #9 implements a logical World budget parent inside the existing Resource Manager. A standalone World Engine coordinator class is still future work; the Engine Hub remains the only module lifecycle coordinator.
