@@ -86,3 +86,11 @@ Open the GitHub Pages URL, switch all seven camera modes, move pointer to each e
 - Removed the extra vignette and opaque default scene sky gradient. First-/third-person view now leaves the sky transparent to reveal the canonical layers beneath; terrain/ground and third-person avatar marker remain.
 - Top view keeps its purpose-built terrain-map background. This is a layer-count and visual-ownership cleanup, not a production renderer optimization claim.
 - Acceptance: verify there is one sky/atmosphere owner and one celestial owner; confirm no duplicate moon/star/nebula artwork; inspect first/third/top views at desktop and mobile sizes; measure frame pacing before claiming performance improvement.
+
+
+## Camera-to-celestial integration correction — 2026-12-22
+
+- Root cause of stationary celestial artwork: NUCelestialEngine already exposed setCamera({yawDeg,pitchDeg}), but the Scene Experience controller never forwarded its live camera state to it. The scene controller moved its own CSS terrain preview while the separately mounted celestial overlay retained its default north-facing camera.
+- Connected the existing Scene Experience camera to the existing Celestial Engine. Initial camera state, pointer-lock mouse-look, touch drag, keyboard steering, Home reset and the smoothed edge-steering frame loop now forward yaw/pitch to NUCeIestial.setCamera(); no duplicate camera or celestial engine was added.
+- The Celestial Engine's current equirectangular panorama translation now responds to yaw, so celestial artwork should move across the viewport as the view turns. Pitch is still a vertical panorama offset, not a perspective-correct 3D projection. The SVG objects remain art-direction preview anchors, not live astronomical ephemerides. Terrain is still CSS presentation and is not yet a unified 3D world.
+- Acceptance required: verify 0°/90°/180°/270°/360° and seam continuity; confirm stars/galaxy/illustrative bodies move with camera; test pointer-lock, touch, keyboard and Home reset; inspect top/study mode, resize and mobile; confirm no duplicate sky ownership. No browser execution or deployed-page verification is claimed by this source update.
