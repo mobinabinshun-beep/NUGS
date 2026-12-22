@@ -109,6 +109,7 @@
       const rtt = safeNumber(connection.rtt, 0);
       const downlink = safeNumber(connection.downlink, 0);
       const reducedMotion = !!(root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      const viewport = { width: root.innerWidth || 0, height: root.innerHeight || 0, pixelRatio: clamp(safeNumber(root.devicePixelRatio, 1), 1, 4), screenWidth: safeNumber(root.screen && root.screen.width, 0), screenHeight: safeNumber(root.screen && root.screen.height, 0) };
       const cpuScore = clamp(cores / 8, 0.15, 1);
       const memoryScore = clamp(memoryGb / 8, 0.15, 1);
       const deviceScore = clamp(cpuScore * 0.4 + memoryScore * 0.3 + gpuScore * 0.3, 0.15, 1);
@@ -118,7 +119,7 @@
       return {
         cores, memoryGb, gpuScore: Number(gpuScore.toFixed(3)),
         deviceScore: Number(deviceScore.toFixed(3)),
-        networkPenalty, effectiveType, rtt, downlink, saveData, reducedMotion,
+        networkPenalty, effectiveType, rtt, downlink, saveData, reducedMotion, viewport,
         sampledAt: new Date().toISOString()
       };
     }
