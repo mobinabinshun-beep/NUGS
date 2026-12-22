@@ -7,14 +7,14 @@
 
 | Area | Current state | Truthful boundary |
 |---|---|---|
-| First-contact page | Updated to N.U welcome and English-first copy | Browser preview only; verify on deployed Pages URL |
+| First-contact page | Updated to N.U welcome and English-first copy; legacy saved locale key was versioned so old Persian preference does not override the new English-first default | Browser preview only; verify on deployed Pages URL |
 | Language engine | 11 locale codes; common launcher strings extended with local translations | Not every arbitrary game-content string is translated; no remote provider is required |
 | Resource calibration | Browser capability estimate and internal 50% budget | Not OS-level CPU/GPU reservation |
 | Engine hub | Module registration, lifecycle, cooperative budget routing | Production lifecycle hardening remains |
 | JS game kernel | World, fixed simulation, basic physics, gameplay, AI hooks, animation state, camera, asset catalog, save adapter, UI model | Prototype/reference implementation |
 | VR / stereo / anaglyph | WebXR session adapter and output/compositor contracts | No complete native OpenXR or production renderer |
 | Audio / graphics / interaction | Browser host adapters | Native device backends not yet implemented |
-| Native Rust core | Dependency-free world, fixed clock, gravity integration, AABB overlap, mission progress, asset manifest validation, camera, backend traits | Initial foundation only; CI has been added but results are not yet verified |
+| Native Rust core | Dependency-free world, fixed clock, gravity integration, AABB overlap, mission progress, asset manifest validation, camera, backend traits | Initial foundation only; native tests, release build, and JavaScript syntax checks passed in GitHub Actions for commit 49a6434 |
 | Native persistence | Host file-store interface only | Versioned serialization, atomic save slots, migration and recovery remain |
 | Native rendering | Graphics device trait | Vulkan/Direct3D/Metal backend and renderer remain |
 | Native audio/input/XR | Host traits | WASAPI/CoreAudio/PipeWire, SDL/native input and OpenXR implementations remain |
