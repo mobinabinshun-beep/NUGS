@@ -397,6 +397,6 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 ### Verification snapshot (2026-12-22)
 
 - The Resource Manager browser-test script was executed in an isolated JavaScript runtime with a minimal mocked DOM/storage host: all 22 assertions passed, including exact budget ratios, callback lifecycle, camera zones, camera budget attribution, and gradual movement scaling. This is not a real target-browser test.
-- GitHub Actions JavaScript syntax checks and the updated Celestial V9 XML metadata validation passed on the latest completed native-core run before the final test-only update.
-- The same workflow then failed during the pre-existing Rust native-core test step; the Rust source tree was not modified in this work batch. Native test/build acceptance is therefore not passed.
+- GitHub Actions JavaScript syntax checks, resource-manager test-page script syntax, and the updated Celestial V9 XML metadata validation passed in native-core run 51131740609.
+- That workflow failed during the Rust native-core test step and skipped the release build; the Rust source tree was not modified in this work batch. Native test/build acceptance is therefore not passed.
 - GitHub Pages deployment for the latest source/docs state was still in progress at the last status check. Do not claim the public site has received or visually accepted this update until deployment completes and the browser is checked.
