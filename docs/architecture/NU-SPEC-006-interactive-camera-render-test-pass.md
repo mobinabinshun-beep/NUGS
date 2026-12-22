@@ -54,3 +54,11 @@ Open the GitHub Pages URL, switch all seven camera modes, move pointer to each e
 - Keyboard controls ignore form fields. Scene surface uses touch-action:none to avoid browser page gestures while directly manipulating the viewport.
 - Render quality now has a conservative floor/cap derived from the scene's actual central-manager budget. If no budget has arrived, the scene uses a low-quality safe fallback rather than silently presenting full quality.
 - This remains a CSS presentation prototype: camera projection, real scene geometry, depth-of-field, GPU LOD/culling and physical atmosphere are not implemented. Touch/keyboard behavior, real-device compatibility, measured frame pacing and deployed Pages appearance still require browser/device acceptance.
+
+
+## Operational input correction — 2026-12-22
+
+- Source audit found the world surface inherited `pointer-events:none`, which prevented its own pointer-down handler from reliably receiving mouse/touch input even though the control panel remained interactive.
+- Corrected the existing world surface to receive pointer events while keeping decorative child layers input-transparent and the root overlay click-through. Added an application role, keyboard focus target and an explicit accessible interaction hint.
+- This is a source-level hit-testing correction. Pointer-lock permission behavior, touch capture, overlay stacking and keyboard operation still require verification in desktop and mobile browsers.
+- No production 3D projection, real depth-of-field, geometry LOD, physical weather or measured FPS capability is implied by this correction.
