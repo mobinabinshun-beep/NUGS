@@ -138,3 +138,10 @@ body.nu-study-mode #nu-scene-experience .nu-world{background:#07090d}
 }
 #nu-scene-experience[data-mode="top"] .nu-world-ridge,
 #nu-scene-experience[data-mode="top"] .nu-world-ground{translate:none}
+
+
+/* Product guard: do not display unapproved terrain or avatar placeholders. */
+#nu-scene-experience .nu-world-ridge,
+#nu-scene-experience .nu-world-ground,
+#nu-scene-experience .nu-world-character{display:none!important}
+#nu-scene-experience[data-mode=top] .nu-world{background:transparent!important}
