@@ -386,3 +386,9 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 
 - Resource Manager status now exposes group budgets, domain budgets and the full allocation tree for diagnostics and future user-facing controls.
 - Camera changes now publish the active frustum/guard-band policy so world renderers can consume the same camera visibility contract.
+
+
+### Mode-specific camera composition (2026-12-22)
+
+- Camera policy now publishes distinct composition priorities: first-person forward world, third-person avatar/near-ground with horizon at 0.34 and reduced sky, overhead ground/world-map priority, and study reading-surface mode.
+- Browser assertions cover third-person and overhead policy metadata. Actual 3D framing remains dependent on the future world renderer.
