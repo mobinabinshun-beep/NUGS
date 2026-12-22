@@ -1,0 +1,13 @@
+[package]
+name = "nu-native-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Dependency-free native foundation for the N.U game runtime"
+
+[lib]
+name = "nu_native_core"
+path = "src/lib.rs"
+
+[features]
+default = []
