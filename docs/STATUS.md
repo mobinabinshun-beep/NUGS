@@ -497,3 +497,12 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Historical N.U Launcher calibration styling was inspected for visual direction; no old source files or code were transferred.
 - Added NU-SPEC-010 and NU-TEST-005 and indexed them in PROJECT_INDEX.
 - GitHub Pages deployment, browser visual acceptance, mobile/touch, keyboard and reduced-motion checks remain pending.
+
+
+## Temporary loader-only visual review (2026-12-23)
+
+- Root page now holds the entry window open and runs the two-box CSS animation continuously from first paint.
+- Removed the visible Enter World action and readiness-based auto-dismiss temporarily so the owner can inspect only the loop.
+- Runtime continues booting behind the overlay; no extra engine was added.
+- This is a temporary review state, not the final entry experience. Restore readiness-gated entry only after owner approves the animation.
+- Deployment and actual browser visual acceptance remain pending.
