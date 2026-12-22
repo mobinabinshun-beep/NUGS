@@ -368,9 +368,18 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 
 - Added proposed child-domain contract NU-SPEC-008. It defines Void as passive/non-interactive, Cosmos as continuously available through day/night, Atmosphere as sole owner of scattering/cloud/haze/horizon, and Near-atmosphere Phenomena as a separate owner for birds/dust/droplets/vapor rather than a second cloud system.
 - Proposed World child relative weights are documented in NU-SPEC-008 and remain provisional pending profiling. The World/Gameplay parent split remains 50/50 per NU-ADR-003.
-- Source audit on main commit 23288e9346a5e6e53536f20cbe720ba49274b8c4 confirms Resource Manager still uses flat subsystem allocation; hierarchical parent/child routing is not implemented.
-- Scene Experience contains hard-coded Persian labels/ARIA copy, contrary to English-default/localization-key policy. It is CSS/SVG panorama presentation, not a production 3D camera/renderer.
+- Source audit on main commit 23288e9346a5e6e53536f20cbe720ba49274b8c4 confirms main still uses flat subsystem allocation. Stacked runtime PR #9 implements hierarchical World/Gameplay parent-child routing and shared Camera attribution; GitHub Actions run #126 passed on its head commit, but the code is not merged yet.
+- Main Scene Experience contains hard-coded Persian labels/ARIA copy, contrary to English-default/localization-key policy. PR #9 routes these labels through localization keys (English default; Persian only by explicit selection), removes unapproved ground/ridge/avatar placeholders and disables overhead/third-person modes pending real world/avatar geometry. It remains CSS/SVG panorama presentation, not a production 3D camera/renderer.
 - Celestial camera code currently manipulates an equirectangular SVG viewBox and uses a latitude-derived preview anchor; this is not a scientific ephemeris or a perspective 3D projection.
 - World Time is device-local civil time. Earth Environment uses a fixed local-clock phase proxy; neither currently establishes accurate season/solar geometry.
 - Sprint 0 PR #4 is still open, but its latest workflow run #103 completed successfully: JavaScript syntax/regression checks, celestial XML validation, Rust tests and release build. The branch is not yet merged into main.
-- The new World sub-engine spec and this status update are documentation changes only; no runtime behavior was changed in this PR.
+- PR #8 is documentation-only. Runtime work is isolated in stacked PR #9; no runtime changes are part of this documentation branch.
+
+
+### Hierarchical runtime implementation candidate — 2026-12-22
+
+- PR #9, stacked on Sprint 0 PR #4, adds hierarchical allocation to the existing Resource Manager: World and Gameplay parent shares are 50/50; child weights remain nested; unimplemented child domains retain their declared share.
+- The single Camera is charged through cameraWorld and cameraGameplay attribution slices, not a third pool. Atmosphere and Celestial register under World.
+- Network-tier changes no longer multiply the global local-workload budget; network-dependent presentation receives a signal and must adapt locally.
+- Scene Experience now consumes the combined Camera attribution slices, uses localization keys, and no longer mounts fabricated terrain/avatar placeholders.
+- CI run #126 passed JavaScript syntax/regression tests, localization/placeholder tests, celestial XML validation, Rust tests and Rust release build. PR #9 remains unmerged; target-browser visual/offline acceptance is still pending.
