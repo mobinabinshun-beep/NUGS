@@ -25,5 +25,5 @@
 @media(prefers-reduced-motion:reduce){#nu-atmosphere-root .nu-panorama{animation:none!important;transform:translateX(-25%)}}
 @media(max-width:640px){#nu-atmosphere-root .nu-panorama{animation-duration:300s}}
 
-/* Runtime is connected and budget-managed, but remains visually hidden until scene activation is approved. */
-#nu-atmosphere-root{visibility:hidden}
+/* Atmosphere is visible under the approved interactive scene preview. */
+#nu-atmosphere-root{visibility:visible}
