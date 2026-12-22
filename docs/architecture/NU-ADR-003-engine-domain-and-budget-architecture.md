@@ -56,7 +56,7 @@ First-person begins with a 45-degree horizontal view target. Third-person gives 
 
 Camera must not enter solid terrain/buildings. The terrain/building collision and world-geometry engine is not yet defined; full collision enforcement is pending.
 
-When render preparation cannot keep pace with movement, Gameplay may request a gradual, bounded motion-scale reduction. It must feel like smooth focus/reading rather than a hitch and recover gradually when preparation catches up. It must be driven by measured render backlog/frame pacing and must not corrupt simulation time or silently freeze the user.
+When render preparation cannot keep pace with movement, Gameplay may request a gradual, bounded motion-scale reduction. The Scene Experience currently forwards a render-pressure signal to the game kernel, whose physics eases the target scale only for bodies marked motionControlled; gravity and fixed simulation time remain unchanged. The actual renderer backlog/frame-pacing source and player-body wiring are still pending. The experience must feel like smooth focus/reading rather than a hitch and recover gradually; it must not corrupt simulation time or silently freeze the user.
 
 ## 6. Language Engine
 
