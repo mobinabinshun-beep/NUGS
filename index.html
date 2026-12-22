@@ -89,7 +89,7 @@
     window.NUGameKernel.setRenderMotionScale(event.detail.motionScale);
     speed.setPressure(event.detail.pressure);
   });
-  await manager.calibrate({force:true,reason:"page-entry-temporary-policy"});
+  await manager.calibrate({reason:"page-entry-cache-policy"});
   await hub.startAll();
   window.NU_RUNTIME_READY=true;
   window.dispatchEvent(new CustomEvent("nu:runtime-ready",{detail:{version:"0.2.0",mode:"blank-first-contact",offlineCapableCore:true}}));
