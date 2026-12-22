@@ -280,3 +280,14 @@ The current coordinate, camera, Polaris, projection, compositing and team handof
 ## Celestial V8.3 handoff — 2026-12-22
 
 The canonical celestial preview is `src/celestial/celestial-layer-preview.svg` (V8.3), governed by `docs/CELESTIAL-ENGINE-V8.3.md` and `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md` V1.5. Atmosphere remains the only owner of sky color, clouds, haze, scattering, atmospheric depth, horizon and lighting. Celestial is a transparent upper-hemisphere overlay. World sea level is Y=0m; negative Y is underwater; positive Y is above sea level. The provisional observer reference is (0.5609, 0, 2.0)m; Y=0 is not eye height. First-person default faces north (-Z), yaw/pitch/roll 0°, with north at preview x=960. Polaris screen elevation is latitude-dependent; its fixed SVG y is preview-only. Current runtime panorama pan is partial, not a complete 3D camera. Legacy Scene Experience sky decorations and the deployed first-contact surface require reconciliation/browser verification. No ephemerides, cloud occlusion, or visual seam acceptance is claimed.
+
+
+## Celestial V8.4 — atmosphere handoff and vertical world contract (2026-12-22)
+
+- Canonical celestial overlay: `src/celestial/celestial-layer-preview.svg` (V8.4), loaded through the existing `src/celestial/celestial-engine.js` path.
+- Render ownership is strict: Atmospheric Foundation owns sky color, cloud layers, haze, scattering, atmospheric depth, horizon treatment and atmospheric lighting. Celestial owns only transparent celestial artwork.
+- Composite order for an approved scene is Atmosphere first, Celestial second. The Celestial SVG clips artwork to the upper hemisphere and does not draw a sky background, clouds, haze, scattering, horizon, land or ocean.
+- World vertical convention: upper = sky, middle = land/horizon, lower = sea/ocean. Sea/ocean surface is world Y=0m; Y<0 is underwater and Y>0 is above sea level. The atmosphere SVG's screen-space horizon coordinate must never be treated as a metre coordinate.
+- First-person default faces true north/-Z, yaw/pitch/roll 0°, north centered at preview x=960. Observer reference remains X=0.5609m, Y=0m sea-datum placeholder, Z=2.0m; eye height is a separate pending offset.
+- Polaris altitude requires observer latitude. Preview anchor is illustrative. Full camera projection, cloud occlusion and lighting adapter remain pending.
+- The celestial overlay's star/dust/galactic tiles are authored for horizontal 360° repetition; browser seam verification remains an open test.
