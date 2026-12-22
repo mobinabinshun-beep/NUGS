@@ -380,3 +380,9 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Resource Manager now notifies every registered child callback whenever hierarchical allocations are recalculated, including calibration and network-tier changes.
 - Engine Hub records the new allocation without redundantly calling setBudget a second time; resource-managed engines receive one authoritative budget callback from the manager.
 - Browser assertions now verify callback delivery across registration and allocation.
+
+
+### Diagnostics exposure (2026-12-22)
+
+- Resource Manager status now exposes group budgets, domain budgets and the full allocation tree for diagnostics and future user-facing controls.
+- Camera changes now publish the active frustum/guard-band policy so world renderers can consume the same camera visibility contract.
