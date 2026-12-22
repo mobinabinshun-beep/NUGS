@@ -116,3 +116,23 @@ Map every existing Engine Hub module to one of the four leaf domains, or mark it
 - `docs/architecture/NU-SPEC-001-first-contact-and-i18n.md`
 - `docs/PROJECT_INDEX.md`
 - `docs/STATUS.md`
+
+
+## 12. Hierarchical render economy — clarified implementation contract (2026-12-22)
+
+The calibration budget is 50% of the device capability score and is the complete N.U rendering-work envelope. It is then divided hierarchically:
+
+1. Macro Rendering receives 50% of the stable N.U rendering envelope.
+2. Micro Rendering receives the other 50%.
+3. Within each tier, World receives 50% and Gameplay receives 50%.
+4. Child engines divide only their own parent leaf allocation by declared weights. They cannot borrow another leaf's allocation without an explicit Calibration Engine reallocation.
+
+Therefore Macro World, Macro Gameplay, Micro World and Micro Gameplay each begin with 25% of the stable N.U rendering envelope. Camera, Lighting and Audio are shared support engines; their work is attributed to the domain/tier that causes it and is never added as an independent pool.
+
+### Temporary entry calibration
+
+While the background renderer and complete world are unfinished, every page entry/reload must bypass the profile cache and perform a fresh capability estimate. This intentionally repeats calibration on refresh. The runtime must record the source and reason. This policy is temporary: after the world/background renderer is complete and user controls are exposed, valid cached profiles should be reused and recalibration should occur only on explicit request or meaningful hardware/environment invalidation.
+
+### Speed Engine
+
+The Speed Engine receives a normalized 100% pacing envelope (not an additional hardware budget). It publishes a 50% visual / 50% audio scheduling allowance. This is a scheduling contract, not an OS reservation and not an additional resource pool. Renderer and audio queue adapters must consume these allowances before the split can be considered fully operational.
