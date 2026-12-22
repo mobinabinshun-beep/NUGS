@@ -113,3 +113,5 @@ Do not create a second competing project index. Extend this index and link new d
 - Sun/moon/planet are art-direction anchors, not live ephemerides or physical world coordinates. Nebula/galaxy art is stylized.
 - V7 is not loaded by `index.html`; keep the first-contact page blank unless the product owner separately approves visible scene activation.
 - Runtime camera adapter, latitude/time ephemerides, cloud occlusion, lighting adapter and browser/mobile visual tests remain pending.
+
+- Seam refinement: the V7 Milky Way path now uses matching endpoint height/tangents at x=0/1920 and the nebula is rendered from a periodic tile; this is authored continuity, not yet browser-verified.
