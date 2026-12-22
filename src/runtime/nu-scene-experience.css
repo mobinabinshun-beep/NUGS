@@ -42,3 +42,13 @@ body.nu-study-mode #nu-atmosphere-root{visibility:hidden!important;opacity:0!imp
 body.nu-study-mode #nu-scene-experience .nu-world{background:#07090d}
 @media(max-width:600px){.nu-scene-panel{left:10px;bottom:10px;width:calc(100vw - 52px);padding:11px}.nu-view-buttons button{padding:7px 9px}.nu-world-moon{right:12%;top:12%;width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){.nu-world,.nu-world-focus{transition:none!important}}
+
+/* 360-degree camera and runtime HUD */
+#nu-scene-experience{--nu-yaw:0deg;--nu-pitch:0deg;--nu-daylight:.5}
+.nu-world{cursor:crosshair;transform:translate3d(calc(var(--nu-pan-x)*18vw),calc(var(--nu-pan-y)*12vh),0) rotateY(var(--nu-yaw)) rotateX(var(--nu-pitch))}
+.nu-runtime-hud{position:absolute;right:18px;top:18px;display:grid;gap:5px;min-width:132px;padding:12px;border:1px solid #a9c5d433;border-radius:10px;background:#06111dcc;backdrop-filter:blur(12px);font:11px/1.35 ui-monospace,monospace;color:#c4d7e4;pointer-events:none}
+.nu-runtime-hud b{color:#8ed6b0;letter-spacing:.16em}
+.nu-world{background:linear-gradient(to bottom,#020611 0%,#102b46 40%,#45637a 68%,#101c25 100%);filter:brightness(calc(.55 + var(--nu-daylight)*.55))}
+#nu-scene-experience[data-mode=top] .nu-world{transform:perspective(900px) rotateX(79deg) rotateZ(var(--nu-yaw)) scale(1.7) translateY(8%)}
+#nu-scene-experience[data-mode=study] .nu-runtime-hud{opacity:.5}
+@media(max-width:600px){.nu-runtime-hud{right:10px;top:10px;min-width:104px}}
