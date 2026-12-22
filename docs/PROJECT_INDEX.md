@@ -278,3 +278,12 @@ Do not create a second competing project index. Extend this index and link new d
 - The Scene Experience forwards render-pressure signals to game-kernel physics, which eases movement scale only for motionControlled bodies and preserves fixed simulation time. Actual renderer-backlog measurement and player-body activation remain pending.
 - The terrain/building collision engine and full 3D visibility/LOD renderer are not yet implemented. The current Scene Experience exposes a policy scaffold only; no true object-level culling, chunk streaming or camera collision acceptance is claimed.
 - Canonical details: `docs/architecture/NU-ADR-003-engine-domain-and-budget-architecture.md` and `docs/architecture/NU-SPEC-007-camera-visibility-zones-and-temporary-render-policy.md`.
+
+
+## 10. Shared support-engine handoff
+
+- Camera, Lighting and Audio share four virtual budget entries each: Macro World, Macro Gameplay, Micro World and Micro Gameplay. They do not own independent fixed pools.
+- Audio v2 policy is in src/engines/nu-audio-engine.js; canonical behavior is specified in docs/architecture/NU-SPEC-008-spatial-audio-and-environmental-soundscape.md.
+- Audio audibility is 360-degree and listener-centred, with near/far/very-far/inaudible zones, distance attenuation, occlusion and budget-capped priority voice selection.
+- Environmental mix descriptors use biome, settlement, population/activity, weather, wind and day phase. Real audio assets and world/game source adapters remain pending.
+- AudioContext unlock is deferred to explicit user interaction; first-contact boot stays silent.
