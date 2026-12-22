@@ -1,4 +1,4 @@
-/* N.U Lighting Engine v1.0.0
+/* N.U Lighting Engine v1.1.0
  * Renderer-agnostic lighting scene, photometric data, light selection and shadow scheduling.
  * No DOM, WebGL, WebGPU, network, or third-party dependency. A host renderer is injected.
  */
@@ -33,7 +33,18 @@ class NULightingEngine{
  _distanceSq(a,b){const x=a.x-b.x,y=a.y-b.y,z=a.z-b.z;return x*x+y*y+z*z;}
  _score(l,camera){if(l.type==="directional"||l.type==="hemisphere")return 1e12+l.priority*1e6+l.intensity;const d=camera?this._distanceSq(l.position,camera):0;const range2=l.range*l.range;const attenuation=Math.pow(Math.max(0,1-Math.pow(Math.sqrt(d)/l.range,4)),2);return (l.priority*1e6)+(l.intensity*attenuation/(1+d/Math.max(1,range2)))*1e3;}
  select(camera,layerMask=0xffffffff){const active=[...this.lights.values()].filter(l=>l.enabled&&(l.layerMask&layerMask)!==0);active.sort((a,b)=>this._score(b,camera)-this._score(a,camera)||a.id.localeCompare(b.id));const capacity=this.budget<this.options.minBudgetForLights?0:Math.min(this.options.maxLights,Math.max(1,Math.floor(this.options.maxLights*clamp(this.budget/.12,0,1))));const selected=active.slice(0,capacity);let dirs=0;const bounded=selected.filter(l=>l.type!=="directional"||(dirs++<this.options.maxDirectionalLights));const shadowLimit=Math.min(this.options.maxShadowedLights,this.options.shadowBudget,Math.floor(this.budget*this.options.shadowBudgetScale));const shadows=bounded.filter(l=>l.castShadow).sort((a,b)=>this._score(b,camera)-this._score(a,camera)||a.id.localeCompare(b.id)).slice(0,shadowLimit);this.shadowAssignments=new Map(shadows.map((l,i)=>[l.id,{slot:i,resolution:Math.min(4096,Math.max(128,Math.pow(2,Math.round(Math.log2(l.shadow.resolution||512))))),bias:finite(l.shadow.bias,.001),normalBias:finite(l.shadow.normalBias,.02),softness:Math.max(0,finite(l.shadow.softness,1))}]));this.stats={active:active.length,selected:bounded.length,shadowed:shadows.length,dropped:Math.max(0,active.length-bounded.length)};const packet={ambient:clone(this.options.ambient),exposure:this.options.exposure,lights:bounded.map(l=>l.snapshot()),shadows:Array.from(this.shadowAssignments,([id,v])=>({id,...v}))};this.lastPacket=packet;return clone(packet);}
- evaluatePoint(light,point){const l=typeof light==="string"?this.lights.get(light):light;if(!l)return 0;const d2=this._distanceSq(l.position,point);if(d2>=l.range*l.range)return 0;const d=Math.sqrt(d2);const falloff=Math.pow(Math.max(0,1-Math.pow(d/l.range,4)),2)/(Math.pow(Math.max(d,.01),l.decay));return l.intensity*falloff;}
+ _normalize(v){const n=Math.hypot(v.x,v.y,v.z);return n>1e-8?{x:v.x/n,y:v.y/n,z:v.z/n}:{x:0,y:-1,z:0};}
+ evaluateLightAt(light,point,normal){const l=typeof light==="string"?this.lights.get(light):light;if(!l||l.enabled===false)return 0;
+  if(l.type==="hemisphere")return l.intensity;
+  if(l.type==="directional"){if(!normal)return l.intensity;const d=this._normalize(l.direction),n=this._normalize(normal);return l.intensity*Math.max(0,-(d.x*n.x+d.y*n.y+d.z*n.z));}
+  const dx=point.x-l.position.x,dy=point.y-l.position.y,dz=point.z-l.position.z,d=Math.hypot(dx,dy,dz);if(d>=l.range)return 0;
+  const edge=Math.pow(Math.max(0,1-Math.pow(d/l.range,4)),2);
+  let cone=1;
+  if(l.type==="spot"){const dir=this._normalize(l.direction),toPoint=d>1e-8?{x:dx/d,y:dy/d,z:dz/d}:dir;const cosine=-(dir.x*toPoint.x+dir.y*toPoint.y+dir.z*toPoint.z);const outer=Math.cos(l.outerCone),inner=Math.cos(l.innerCone);cone=clamp((cosine-outer)/Math.max(1e-6,inner-outer),0,1);cone=cone*cone*(3-2*cone);}
+  const distance=Math.max(d,.01),attenuation=edge/Math.pow(distance,l.decay);
+  return l.intensity*attenuation*cone;
+ }
+ evaluatePoint(light,point){return this.evaluateLightAt(light,point,null);}
  render(camera,context={}){if(!this.running)throw new Error("Lighting engine is not running");const packet=this.select(camera,context.layerMask);this.frame++;if(this.renderer){let begun=false;try{this.renderer.beginLighting({frame:this.frame,camera,ambient:packet.ambient,exposure:packet.exposure,stats:clone(this.stats)});begun=true;this.renderer.applyLighting(packet.lights,packet.shadows,context);}finally{if(begun)this.renderer.endLighting();}}this.emit("frame",{frame:this.frame,stats:clone(this.stats)});return packet;}
  getStatus(){return {id:"lighting",state:this.running?"running":"stopped",budget:this.budget,rendererAttached:!!this.renderer,lightCount:this.lights.size,frame:this.frame,stats:this.stats,shadowAssignments:this.shadowAssignments.size,rendererReady:!!this.renderer,hasFramePacket:!!this.lastPacket};}
  stop(){this.running=false;this.detachRenderer();}
