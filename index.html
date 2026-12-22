@@ -100,7 +100,7 @@
   picker.value=language.getStatus().language;$("recalibrate").parentElement.appendChild(picker);
   picker.addEventListener("change",()=>{language.setLanguage(picker.value);});
   hub.register("language",language,{weight:4,min:0,priority:70});
-  hub.register("atmosphere-engine",{start:ctx=>window.NUAtmosphere.start(ctx.manager,{profile:"A00",role:"default"}),stop:()=>window.NUAtmosphere.destroy()},{weight:8,min:0,priority:55});
+  hub.register("atmosphere-engine",{start:ctx=>window.NUAtmosphere.start(ctx.manager,{profile:"A00",role:"default"}),stop:()=>window.NUAtmosphere.destroy()},{weight:8,min:0,priority:55,resourceManaged:false});
   hub.register("vr",window.NUVREngine,{weight:10,min:0,priority:65});
   hub.register("stereo",window.NUStereoEngine,{weight:8,min:0,priority:45});
   hub.register("anaglyph",window.NUAnaglyphEngine,{weight:4,min:0,priority:25});
@@ -131,7 +131,7 @@
   });
   modePicker.addEventListener("change",()=>{
     const mode=modePicker.value;
-    window.NUStereoEngine.setMode(mode);
+    window.NUStereoEngine.setMode(mode==="anaglyph"?"stereo":mode);
     window.NUAnaglyphEngine.enabled=mode==="anaglyph";
     $("engine-status").textContent="Output mode set to "+mode+". Attach a 3D renderer to produce actual eye views/composite.";
     renderEngines();
