@@ -2,7 +2,7 @@
 
 **Project ID:** NU-NUGS-001  
 **Document ID:** NU-DOC-INDEX-001  
-**Status:** Active browser world prototype / native foundation started  
+**Status:** Active browser visual prototype / native foundation started  
 **Repository:** https://github.com/mobinabinshun-beep/NUGS  
 **First-contact experience (GitHub Pages):** https://mobinabinshun-beep.github.io/NUGS/  
 **Default branch:** main  
@@ -46,6 +46,7 @@ NUGS is the browser-accessible development launcher and first-contact host for N
 - `docs/STATUS.md`: implementation truth table and next steps.
 - `docs/architecture/NU-SPEC-001-first-contact-and-i18n.md`: first-contact and localization acceptance criteria.
 - `docs/architecture/NU-ADR-001-offline-native-first.md`: accepted offline-first native architecture decision.
+- docs/architecture/NU-ADR-003-engine-domain-and-budget-architecture.md: canonical engine hierarchy, 50/50 World/Gameplay budget split, shared Camera Engine policy, and English-first language governance.
 
 ## 4. User first-contact definition
 
@@ -258,6 +259,17 @@ Do not create a second competing project index. Extend this index and link new d
 - Celestial Engine V8.6 retains the same equirectangular camera contract and publishes camera diagnostics on its overlay root.
 - The previous cloud-only CSS camera offset is disabled to prevent double motion. Cloud drift animation remains separate.
 - Limitation: terrain and character remain CSS placeholders; no true 3D perspective renderer or unified world geometry is claimed. Browser/device acceptance and deployed Pages state remain pending.
+
+## 17. Canonical engine-domain architecture (NU-ADR-003)
+
+- The Calibration Engine is the sole authority for capability estimation, cached calibration, the cooperative N.U workload budget, allocation, runtime monitoring and corrective/fixing policy. Individual engines must not run independent hardware calibration loops.
+- The Language Engine is a shared project service. English (en) is the default for the project, website, launcher and engine-facing text. Persian (fa) must never be selected by automatic locale detection or inferred preference; enable it only after an explicit user request. Other supported locales are opt-in. All visible strings use localization keys and bundled dictionaries remain available offline.
+- The usable N.U workload budget is split at baseline into World Engine 50% and Gameplay Engine 50%. This is a cooperative scheduling target, not an OS-level reservation. Essential host/runtime overhead is accounted for before deriving the usable N.U budget. Temporary rebalancing is allowed only under Calibration Engine control, must preserve a documented reason and must return to the baseline when pressure ends.
+- World Engine owns environmental/world-state domains: time, calendar, seasons, observer location, world events and historical observances, cosmos/celestial bodies, lighting, atmosphere/weather/clouds, environmental detail and ambient sound. Duplicate ownership (for example repeated lighting entries) is prohibited; clouds belong to Atmosphere.
+- Gameplay Engine owns game simulation and experience domains: player/system interactions, economies, actions/reactions, gameplay rules, behavior and game events.
+- Camera Engine is a shared cross-domain service, not a third 50% pool. Its work is charged to World and/or Gameplay according to the data and processing it consumes; the Calibration Engine/Hub accounts for that work without double-counting. Camera modes are extensible and include first-person, third-person, 79-degree overhead, focus variants, cinematic and study.
+- Existing modules must be mapped into these domains through the single Engine Hub. Do not create duplicate managers or engines merely to match the new names. This is the target architecture; implementation migration and acceptance are tracked separately in STATUS.
+- Canonical detailed decision: docs/architecture/NU-ADR-003-engine-domain-and-budget-architecture.md.
 
 
 ## 13. World definition and first-contact mission — 2026-12-22
