@@ -76,7 +76,7 @@
     const domains={macroWorld:budgets["camera-macro-world"],macroGameplay:budgets["camera-macro-gameplay"],microWorld:budgets["camera-micro-world"],microGameplay:budgets["camera-micro-gameplay"]};
     window.NUSceneExperience.setDomainBudgets(domains);
     window.NUAudioEngine.setDomainBudgets({macroWorld:budgets["audio-macro-world"],macroGameplay:budgets["audio-macro-gameplay"],microWorld:budgets["audio-micro-world"],microGameplay:budgets["audio-micro-gameplay"]});
-    window.NULightingEngine.setBudget(["lighting-macro-world","lighting-macro-gameplay","lighting-micro-world","lighting-micro-gameplay"].reduce((sum,id)=>sum+(budgets[id]||0),0));
+    window.NULightingEngine.setDomainBudgets({macroWorld:budgets["lighting-macro-world"],macroGameplay:budgets["lighting-macro-gameplay"],microWorld:budgets["lighting-micro-world"],microGameplay:budgets["lighting-micro-gameplay"]});
   };
   manager.on("budget",syncSharedBudgets);
   manager.on("calibrated",()=>syncSharedBudgets(manager.getBudgets()));
