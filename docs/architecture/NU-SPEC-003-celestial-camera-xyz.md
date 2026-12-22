@@ -156,3 +156,16 @@ Never infer that a preview asset is runtime-integrated merely because it exists 
 - [ ] Compare overlay and atmosphere at desktop/mobile sizes.
 - [ ] Implement camera projection, latitude-derived Polaris elevation and live ephemerides.
 - [ ] Implement cloud occlusion and controlled lighting adapters.
+
+
+## V1.4 — Celestial Engine V8 canonical handoff (2026-12-22)
+
+- Canonical preview upgraded to V8 at `src/celestial/celestial-layer-preview.svg`.
+- Full V8 team specification: `docs/CELESTIAL-ENGINE-V8.md`.
+- V8 preserves right-handed XYZ metres: +X east, +Y up, +Z south, north=-Z; observer horizontal reference X=0.5609m, Z=2.0m; Y=0m is sea/ocean datum; negative Y is underwater.
+- First-person default remains true north, yaw/pitch/roll 0°; north meridian is preview x=960.
+- Polaris y=230 remains a preview-only anchor. Runtime elevation must derive from observer latitude; eye height is not the sea datum.
+- The V8 SVG is a transparent celestial-only overlay. Atmosphere retains ownership of sky, clouds, haze, scattering, atmospheric depth and horizon.
+- Sun/Moon/planet/Milky Way/nebula artwork is art-direction only, not a simultaneous real sky or ephemeris. Geographic coordinates and date-time are still required for scientific mode.
+- Runtime camera adapter, ephemeris, cloud occlusion, lighting adapter and browser/mobile seam validation remain pending.
+- First-contact product direction is a first-person north-facing experience. Public-page activation remains governed by the project index and is not implied by this standalone preview commit.
