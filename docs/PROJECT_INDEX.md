@@ -224,3 +224,10 @@ Do not create a second competing project index. Extend this index and link new d
 
 - Top-view styling now uses an overhead terrain/map composition rather than tilting the entire viewport. See src/runtime/nu-scene-experience.css and docs/architecture/NU-SPEC-006-interactive-camera-render-test-pass.md.
 - Still a CSS prototype; true 3D 79-degree projection awaits the production world renderer.
+
+
+## 20. Visual ownership and declutter — 2026-12-22
+
+- Scene Experience no longer creates its own stars, nebula, moon or full-screen vignette. Atmospheric Foundation owns sky/clouds/haze/scattering/horizon; Celestial owns celestial bodies/sky overlay.
+- First-/third-person scene background is transparent, preventing a second opaque sky gradient from covering canonical sky layers. Scene retains only terrain/ground and the conditional avatar marker; top mode retains its terrain-map background.
+- This removes redundant decorative DOM and expensive blur/gradient/filter layers. Performance gains require device measurement and are not quantified.
