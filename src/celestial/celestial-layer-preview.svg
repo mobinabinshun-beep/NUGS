@@ -96,6 +96,26 @@
     <circle cx="1490" cy="180" r="1.75" opacity=".64"/><circle cx="1770" cy="440" r="1.35" opacity=".5"/>
    </g>
   </pattern>
+  <pattern id="nu-ce-star-dust-tile" patternUnits="userSpaceOnUse" width="1920" height="540">
+   <g fill="#dcecff">
+    <circle cx="36" cy="48" r=".55" opacity=".34"/><circle cx="145" cy="302" r=".48" opacity=".28"/>
+    <circle cx="198" cy="82" r=".62" opacity=".38"/><circle cx="265" cy="438" r=".5" opacity=".24"/>
+    <circle cx="342" cy="204" r=".55" opacity=".3"/><circle cx="418" cy="36" r=".48" opacity=".26"/>
+    <circle cx="486" cy="382" r=".62" opacity=".32"/><circle cx="558" cy="145" r=".48" opacity=".25"/>
+    <circle cx="624" cy="488" r=".55" opacity=".28"/><circle cx="702" cy="268" r=".5" opacity=".3"/>
+    <circle cx="778" cy="58" r=".62" opacity=".34"/><circle cx="846" cy="334" r=".48" opacity=".25"/>
+    <circle cx="924" cy="168" r=".55" opacity=".3"/><circle cx="1002" cy="470" r=".48" opacity=".26"/>
+    <circle cx="1078" cy="72" r=".62" opacity=".34"/><circle cx="1148" cy="292" r=".5" opacity=".28"/>
+    <circle cx="1224" cy="420" r=".55" opacity=".3"/><circle cx="1302" cy="126" r=".48" opacity=".25"/>
+    <circle cx="1378" cy="356" r=".62" opacity=".34"/><circle cx="1450" cy="52" r=".5" opacity=".27"/>
+    <circle cx="1528" cy="248" r=".55" opacity=".3"/><circle cx="1602" cy="478" r=".48" opacity=".25"/>
+    <circle cx="1680" cy="104" r=".62" opacity=".34"/><circle cx="1752" cy="320" r=".5" opacity=".28"/>
+    <circle cx="1826" cy="182" r=".55" opacity=".3"/><circle cx="1888" cy="430" r=".48" opacity=".25"/>
+    <circle cx="74" cy="520" r=".48" opacity=".22"/><circle cx="390" cy="286" r=".5" opacity=".23"/>
+    <circle cx="890" cy="520" r=".48" opacity=".22"/><circle cx="1180" cy="210" r=".5" opacity=".23"/>
+    <circle cx="1580" cy="520" r=".48" opacity=".22"/>
+   </g>
+  </pattern>
   <pattern id="nu-ce-nebula-tile" patternUnits="userSpaceOnUse" width="1920" height="540">
    <ellipse cx="590" cy="255" rx="310" ry="150" fill="url(#nu-ce-nebula-violet)" filter="url(#nu-ce-nebula-texture)"/>
    <ellipse cx="720" cy="285" rx="270" ry="112" fill="url(#nu-ce-nebula-blue)" filter="url(#nu-ce-nebula-texture)"/>
@@ -116,6 +136,9 @@
     <circle cx="760" cy="115" r="2.2" opacity=".76"/><circle cx="1048" cy="410" r="1.9" opacity=".66"/>
     <circle cx="1360" cy="390" r="2.25" opacity=".74"/><circle cx="1815" cy="270" r="1.8" opacity=".66"/>
    </g>
+  </g>
+  <g id="nu-ce-star-dust" data-depth="far" opacity=".72">
+   <rect width="1920" height="540" fill="url(#nu-ce-star-dust-tile)"/>
   </g>
   <g id="nu-ce-milky-way" opacity=".38" data-visual-class="art-direction-only">
    <path d="M0 270 C240 270 480 180 600 180 C720 180 840 360 960 360 C1080 360 1200 270 1320 270 C1440 180 1680 270 1920 270"
