@@ -485,3 +485,5 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Observer translation is not introduced. The existing camera look path remains the only intended movement.
 - Added docs/architecture/NU-SPEC-009-black-void-first-person-stage.md and docs/NU-TEST-004-black-void-first-person.md.
 - Browser deployment, refresh, touch input, and runtime acceptance have not yet been verified.
+
+- Corrected an existing missing listener-cleanup registration in the shared Scene Experience controller after the first Actions run exposed a JavaScript syntax failure. This retains the existing camera and removes event listeners through its existing cleanup list. Follow-up CI is pending.
