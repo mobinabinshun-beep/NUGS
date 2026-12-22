@@ -12,6 +12,12 @@
 - Document starts with lang=en and dir=ltr. Boot explicitly selects English so a legacy Persian local preference cannot leak into this first-contact state.
 - When the owner later asks for visible content, every visible string must use a stable localization key.
 
+## Language selection policy
+- English (`en`) is the default language for the entire project and website, independent of browser locale, operating-system locale or inferred user preference.
+- Persian (`fa`) must not be auto-selected. It may be activated only after an explicit user request.
+- Other supported languages are opt-in through an explicit language choice; locale detection may suggest a choice but must not silently switch the interface.
+- The shared Language Engine owns localization for the website, launcher and all engines. Engines must not maintain independent default languages.
+
 ## Supported locale codes
 en, zh, hi, es, ru, pt, ko, fr, ja, fa, ar.
 
