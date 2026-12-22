@@ -297,3 +297,13 @@
 - Scene Experience V1.5 forwards the same yaw/pitch state to both existing engines. No duplicate camera, atmosphere or celestial engine was added.
 - This is still a panoramic 2D camera presentation, not perspective-correct 3D geometry. Celestial objects remain illustrative preview anchors; scientific ephemerides and a unified 3D terrain/world renderer remain unimplemented.
 - Acceptance: test yaw 0/90/180/270/359/360, confirm stars and celestial artwork move continuously, confirm cloud parallax and drift coexist, test pitch up/down, Home reset, pointer lock, touch, keyboard, top/study modes, resize and mobile. Browser/deployed Pages acceptance remains pending.
+
+
+## Shared world-camera correction — 2026-12-22 (V1.6)
+
+- Root cause: camera yaw was forwarded to the celestial panorama, but atmospheric camera movement only translated selected cloud layers. The base sky gradient, depth, haze, shadow and other atmosphere layers therefore remained screen-locked.
+- Atmospheric Foundation V6.2 tiles every owned SVG atmosphere layer across three adjacent 1920-unit panorama segments and drives the complete atmosphere through a shared 360×180 equirectangular SVG viewBox. Both yaw and pitch use the same camera state as Celestial V8.6.
+- Removed competing cloud-only camera translation to prevent a second, inconsistent camera offset. Existing cloud drift animation remains.
+- Scene Experience V1.6 broadcasts the normalized camera state as nu:camera-change in addition to forwarding it to the existing sky and celestial adapters.
+- This corrects shared panoramic motion for sky, clouds, haze, shadow, texture and celestial preview artwork. Terrain/character remain CSS placeholders, not unified 3D geometry.
+- Acceptance: rotate through 0/90/180/270/359/360; confirm all layers move without blank seams; pitch up/down; inspect mobile, reduced motion and resize. Browser execution and live Pages verification remain pending.
