@@ -25,3 +25,8 @@
 - Keyboard: pending.
 - Reduced motion: pending.
 - Visual approval: pending owner review.
+
+
+## Temporary preview instructions
+
+The current root page is in loader-only review mode. Open the root page and watch the animation loop continuously. There is intentionally no entry button and no automatic dismissal during this review. Record whether the opening lid, emerging cube scale, travel distance, hold, fade and reset match the intended motion. This is a temporary state; do not mark the final entry lifecycle accepted yet.
