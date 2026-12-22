@@ -356,3 +356,10 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - World model: Player at the logical observer origin; conceptual enclosing cosmic darkness; atmosphere and weather between observer and celestial sphere. The ground/Earth local surface remains undefined and must not be fabricated.
 - Restrictions retained: offline-first; no mandatory remote services/CDN/telemetry/auth/licensing; explicit location consent; no false scientific claims; one Engine Hub/Resource Manager/shared Camera and authoritative Atmosphere/Celestial/Lighting owners; English default and no automatic Persian; World/Gameplay 50/50 cooperative budget; no copied legacy source; no claims of 3D/performance/acceptance without tests.
 - Current implementation remains a CSS/SVG prototype. Browser and deployed GitHub Pages acceptance, scientific sky, geolocation/weather, real 3D renderer, ground and locomotion are not yet implemented or verified.
+
+### Ocean and water-cycle product clarification — 2026-12-22
+
+- Product direction now explicitly includes an ocean/water World-domain workstream: sea-level datum Y=0m, underwater below Y=0, open-water horizon, underwater optics, waves/coast interfaces and a staged water cycle.
+- The atmosphere is a translucent blue optical layer, not a mirror or opaque sphere; daylight/twilight/night behavior must preserve distant celestial visibility.
+- The lower land/terrain visual remains unapproved/undefined. Defining ocean semantics does not authorize an invented ground mesh.
+- No ocean renderer, underwater renderer, weather provider or water-cycle simulation is currently verified as implemented. This is a specification/workstream only.
