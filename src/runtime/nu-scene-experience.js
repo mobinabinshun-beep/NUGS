@@ -1,43 +1,26 @@
-/* N.U Scene Experience Controller v1.0.0
- * First/third-person, focus, cinematic and study presentation.
- * Presentation-only prototype; simulation state remains independent.
- */
+/* N.U Scene Experience Controller v1.1.0 — presentation prototype */
 (function(root){"use strict";
-const MODES=["first","third","focus-first","focus-third","cinematic","study"];
+const MODES=["first","third","top","focus-first","focus-third","cinematic","study"];
+const LABELS={first:"اول‌شخص",third:"سوم‌شخص",top:"نمای بالا · ۷۹°","focus-first":"فوکوس اول‌شخص","focus-third":"فوکوس سوم‌شخص",cinematic:"سینماتیک",study:"مطالعه"};
 class NUSceneExperience{
- constructor(){this.mode="first";this.focusBase="first";this.budget=0;this.distance=1;this.root=null;this.timer=0;this.pauseTimer=0;this.paused=false;this.motion=1;this.listeners=[];}
- start(ctx){this.manager=ctx&&ctx.manager;this.hub=ctx&&ctx.hub;this.mount();this.apply();return this.getStatus();}
- setBudget(v){this.budget=Math.max(0,Number(v)||0);this.distance=Math.max(.15,Math.min(1,this.budget/.12));this.applyQuality();}
- mount(){if(this.root)return;const d=root.document;this.root=d.createElement("main");this.root.id="nu-scene-experience";this.root.innerHTML=`
- <div class="nu-world" aria-label="N.U interactive world preview">
-  <div class="nu-world-stars"></div><div class="nu-world-moon"></div><div class="nu-world-ridge nu-ridge-far"></div><div class="nu-world-ridge nu-ridge-mid"></div><div class="nu-world-ground"></div>
-  <div class="nu-world-character" aria-hidden="true"><i></i><b></b></div>
-  <div class="nu-world-focus"></div><div class="nu-world-vignette"></div>
- </div>
- <section class="nu-scene-panel" aria-label="View controls">
-  <header><strong>N.U · WORLD VIEW</strong><span data-state>LIVE</span></header>
-  <nav class="nu-view-buttons">
-   <button data-mode="first">اول‌شخص</button><button data-mode="third">سوم‌شخص</button>
-   <button data-mode="focus-first">فوکوس اول‌شخص</button><button data-mode="focus-third">فوکوس سوم‌شخص</button>
-   <button data-mode="cinematic">سینماتیک</button><button data-mode="study">مطالعه</button>
-  </nav>
-  <div class="nu-scene-readout"><span data-mode-label>اول‌شخص</span><span data-distance>رندر دور: 100%</span><span data-quality>کیفیت: —</span></div>
-  <label class="nu-distance-control">فاصله دید <input data-distance-input type="range" min="15" max="100" value="100"></label>
-  <footer><span>حرکت: نرم‌سازی‌شده</span><span data-network>شبکه: —</span></footer>
- </section>`;
- d.body.appendChild(this.root);
- this.root.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>this.setMode(b.dataset.mode)));
- this.root.querySelector("[data-distance-input]").addEventListener("input",e=>{this.distance=Number(e.target.value)/100;this.applyQuality();});
- const visibility=()=>this.setPaused(!!d.hidden);d.addEventListener("visibilitychange",visibility);this.listeners.push(()=>d.removeEventListener("visibilitychange",visibility));
- if(this.manager){this.listeners.push(this.manager.on("network",e=>{this.root.querySelector("[data-network]").textContent="شبکه: "+e.tier;this.applyQuality();}));}
- }
- setMode(mode){if(!MODES.includes(mode))return false;if(mode==="focus-first")this.focusBase="first";if(mode==="focus-third")this.focusBase="third";this.transition(()=>{this.mode=mode;this.apply();});return true;}
- transition(done){if(this.timer)root.clearTimeout(this.timer);if(this.pauseTimer)root.clearTimeout(this.pauseTimer);this.root.classList.add("nu-transitioning");this.root.classList.remove("nu-motion-running");this.pauseTimer=root.setTimeout(()=>{this.paused=true;this.root.classList.add("nu-render-paused");done();this.root.classList.remove("nu-transitioning");this.root.classList.add("nu-motion-running");this.timer=root.setTimeout(()=>{this.paused=false;this.root.classList.remove("nu-render-paused","nu-motion-running");},650);},420);}
- setPaused(value){if(value){this.paused=true;this.root.classList.add("nu-render-paused");}else{this.root.classList.remove("nu-render-paused");this.root.classList.add("nu-motion-running");root.setTimeout(()=>this.root.classList.remove("nu-motion-running"),650);this.paused=false;}}
- apply(){if(!this.root)return;this.root.dataset.mode=this.mode;this.root.querySelector("[data-mode-label]").textContent=({first:"اول‌شخص",third:"سوم‌شخص", "focus-first":"فوکوس اول‌شخص","focus-third":"فوکوس سوم‌شخص",cinematic:"سینماتیک",study:"مطالعه"})[this.mode];this.root.querySelector("[data-state]").textContent=this.mode==="study"?"STUDY / PAUSED":"LIVE";this.root.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===this.mode)));this.applyQuality();}
- applyQuality(){if(!this.root)return;const p=this.manager&&this.manager.getProfile();const q=Math.max(.15,Math.min(1,this.distance,this.budget/.12||.25));this.root.style.setProperty("--nu-render-distance",String(q));this.root.querySelector("[data-distance]").textContent="رندر دور: "+Math.round(q*100)+"%";this.root.querySelector("[data-quality]").textContent="کیفیت: "+(p?Math.round(p.capacity*100)+"%":"—");this.root.querySelector("[data-distance-input]").value=String(Math.round(this.distance*100));}
- getStatus(){return {id:"scene-experience",mode:this.mode,distance:this.distance,paused:this.paused,budget:this.budget};}
- stop(){if(this.timer)root.clearTimeout(this.timer);if(this.pauseTimer)root.clearTimeout(this.pauseTimer);this.listeners.forEach(fn=>fn());this.listeners=[];if(this.root)this.root.remove();this.root=null;}
+constructor(){this.mode="first";this.budget=0;this.distance=1;this.root=null;this.timer=0;this.pauseTimer=0;this.paused=false;this.listeners=[];this.panX=0;this.panY=0;}
+start(ctx){this.manager=ctx&&ctx.manager;this.hub=ctx&&ctx.hub;this.mount();this.apply();return this.getStatus();}
+setBudget(v){this.budget=Math.max(0,Number(v)||0);this.applyQuality();}
+mount(){if(this.root)return;const d=root.document;this.root=d.createElement("main");this.root.id="nu-scene-experience";this.root.innerHTML=`<div class="nu-world" aria-label="N.U interactive world preview"><div class="nu-world-stars"></div><div class="nu-world-moon"></div><div class="nu-world-ridge nu-ridge-far"></div><div class="nu-world-ridge nu-ridge-mid"></div><div class="nu-world-ground"></div><div class="nu-world-character" aria-hidden="true"><i></i><b></b></div><div class="nu-world-focus"></div><div class="nu-world-vignette"></div></div><section class="nu-scene-panel" aria-label="View controls"><header><strong>N.U · WORLD VIEW</strong><span data-state>LIVE</span></header><nav class="nu-view-buttons"><button data-mode="first">اول‌شخص</button><button data-mode="third">سوم‌شخص</button><button data-mode="top">نمای بالا ۷۹°</button><button data-mode="focus-first">فوکوس اول‌شخص</button><button data-mode="focus-third">فوکوس سوم‌شخص</button><button data-mode="cinematic">سینماتیک</button><button data-mode="study">مطالعه</button></nav><div class="nu-scene-readout"><span data-mode-label>اول‌شخص</span><span data-distance>رندر دور: 100%</span><span data-quality>بودجه: —</span></div><label class="nu-distance-control">فاصله دید <input data-distance-input type="range" min="15" max="100" value="100"></label><footer><span>حرکت: لبه‌های تصویر</span><span data-network>شبکه: —</span></footer></section>`;d.body.appendChild(this.root);
+this.root.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>this.setMode(b.dataset.mode)));
+this.root.querySelector("[data-distance-input]").addEventListener("input",e=>{this.distance=Number(e.target.value)/100;this.applyQuality();});
+const pointer=e=>{if(this.mode==="study"||this.paused)return;const w=root.innerWidth,h=root.innerHeight,edge=Math.min(90,Math.max(42,w*.07));let x=0,y=0;if(e.clientX<edge)x=1;else if(e.clientX>w-edge)x=-1;if(e.clientY<edge)y=1;else if(e.clientY>h-edge)y=-1;this.panX=Math.max(-1,Math.min(1,this.panX+x*.18));this.panY=Math.max(-1,Math.min(1,this.panY+y*.14));this.root.style.setProperty("--nu-pan-x",this.panX.toFixed(2));this.root.style.setProperty("--nu-pan-y",this.panY.toFixed(2));};
+d.addEventListener("pointermove",pointer);this.listeners.push(()=>d.removeEventListener("pointermove",pointer));
+const visibility=()=>this.setPaused(!!d.hidden);d.addEventListener("visibilitychange",visibility);this.listeners.push(()=>d.removeEventListener("visibilitychange",visibility));
+if(this.manager)this.listeners.push(this.manager.on("network",e=>{if(this.root)this.root.querySelector("[data-network]").textContent="شبکه: "+e.tier;this.applyQuality();}));
+}
+setMode(mode){if(!MODES.includes(mode))return false;this.transition(()=>{this.mode=mode;this.panX=0;this.panY=0;this.root.style.setProperty("--nu-pan-x","0");this.root.style.setProperty("--nu-pan-y","0");this.apply();});return true;}
+transition(done){if(this.timer)root.clearTimeout(this.timer);if(this.pauseTimer)root.clearTimeout(this.pauseTimer);this.root.classList.add("nu-transitioning");this.root.classList.remove("nu-motion-running");this.pauseTimer=root.setTimeout(()=>{this.paused=true;this.root.classList.add("nu-render-paused");done();this.root.classList.remove("nu-transitioning");this.root.classList.add("nu-motion-running");this.timer=root.setTimeout(()=>{this.paused=false;this.root.classList.remove("nu-render-paused","nu-motion-running");},650);},420);}
+setPaused(v){if(!this.root)return;if(v){this.paused=true;this.root.classList.add("nu-render-paused");}else{this.root.classList.add("nu-motion-running");root.setTimeout(()=>this.root&&this.root.classList.remove("nu-motion-running"),650);this.paused=false;this.root.classList.remove("nu-render-paused");}}
+apply(){if(!this.root)return;this.root.dataset.mode=this.mode;this.root.querySelector("[data-mode-label]").textContent=LABELS[this.mode];this.root.querySelector("[data-state]").textContent=this.mode==="study"?"STUDY / RENDER IDLE":"LIVE";this.root.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===this.mode)));this.applyQuality();}
+applyQuality(){if(!this.root)return;const p=this.manager&&this.manager.getProfile(),q=Math.max(.15,Math.min(1,this.distance,this.budget/.12||.25));this.root.style.setProperty("--nu-render-distance",String(q));this.root.querySelector("[data-distance]").textContent="رندر دور: "+Math.round(q*100)+"%";this.root.querySelector("[data-quality]").textContent="بودجه: "+(this.budget?Math.round(this.budget*100)+"%":(p?Math.round(p.capacity*100)+"%":"—"));this.root.querySelector("[data-distance-input]").value=String(Math.round(this.distance*100));}
+getStatus(){return{id:"scene-experience",mode:this.mode,distance:this.distance,paused:this.paused,budget:this.budget};}
+stop(){if(this.timer)root.clearTimeout(this.timer);if(this.pauseTimer)root.clearTimeout(this.pauseTimer);this.listeners.forEach(fn=>fn());this.listeners=[];if(this.root)this.root.remove();this.root=null;}
 }
 root.NUSceneExperienceClass=NUSceneExperience;root.NUSceneExperience=root.NUSceneExperience||new NUSceneExperience();
 })(typeof window!=="undefined"?window:globalThis);
