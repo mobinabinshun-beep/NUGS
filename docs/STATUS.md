@@ -164,3 +164,12 @@
 - Existing modes retained: first person, third person, focus first/third, cinematic, study and render-distance control.
 - The prototype uses CSS terrain/avatar presentation. Production 3D camera, actual world/avatar integration, real LOD/chunk streaming, depth-of-field, full game simulation pause and native VR rendering remain unimplemented.
 - No browser or deployed Pages acceptance test has been run in this batch; user testing is required.
+
+
+## Camera and render preview expansion (2026-12-22)
+
+- Expanded the existing Scene Experience controller to v1.2.0: seven camera/presentation modes, edge-pointer easing, render-distance control capped by the Engine Hub budget, network-tier readout, reduced-motion handling and smooth pause/resume transitions.
+- Expanded the visual test scene and responsive controls. First/third/top/focus/cinematic/study modes are exposed in the browser preview.
+- Added canonical specification: `docs/architecture/NU-SPEC-005-camera-modes-and-render-governance.md`.
+- This is a visual prototype: CSS terrain/player, CSS 79-degree view and CSS focus. Real 3D camera, LOD/chunk streaming, depth-buffer DOF, simulation pause and measured frame-time governor are not claimed as complete.
+- Browser/Pages deployment tests have not yet been run in this work batch.
