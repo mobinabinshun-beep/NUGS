@@ -64,3 +64,12 @@ body.nu-study-mode #nu-scene-experience .nu-world{background:#07090d}
 #nu-scene-experience .nu-view-buttons button:focus-visible,
 #nu-scene-experience input:focus-visible{outline:2px solid #a9d8f4;outline-offset:2px}
 @media(hover:none){#nu-scene-experience .nu-world{cursor:grab}#nu-scene-experience.nu-pointer-locked .nu-world{cursor:grabbing}}
+
+
+/* Input hit-testing correction: the scene root is transparent to page input,
+   while the world surface explicitly receives mouse and touch interaction. */
+#nu-scene-experience .nu-world{pointer-events:auto;cursor:crosshair;touch-action:none}
+#nu-scene-experience .nu-world:focus{outline:none}
+#nu-scene-experience .nu-world:focus-visible{outline:2px solid #a9d8f4;outline-offset:-4px}
+#nu-scene-experience .nu-world>*{pointer-events:none}
+@media(hover:none){#nu-scene-experience .nu-world{cursor:grab}#nu-scene-experience.nu-pointer-locked .nu-world{cursor:grabbing}}
