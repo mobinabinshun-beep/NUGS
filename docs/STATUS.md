@@ -363,3 +363,14 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - The atmosphere is a translucent blue optical layer, not a mirror or opaque sphere; daylight/twilight/night behavior must preserve distant celestial visibility.
 - The lower land/terrain visual remains unapproved/undefined. Defining ocean semantics does not authorize an invented ground mesh.
 - No ocean renderer, underwater renderer, weather provider or water-cycle simulation is currently verified as implemented. This is a specification/workstream only.
+
+## World child-domain audit — 2026-12-22
+
+- Added proposed child-domain contract NU-SPEC-008. It defines Void as passive/non-interactive, Cosmos as continuously available through day/night, Atmosphere as sole owner of scattering/cloud/haze/horizon, and Near-atmosphere Phenomena as a separate owner for birds/dust/droplets/vapor rather than a second cloud system.
+- Proposed World child relative weights are documented in NU-SPEC-008 and remain provisional pending profiling. The World/Gameplay parent split remains 50/50 per NU-ADR-003.
+- Source audit on main commit 23288e9346a5e6e53536f20cbe720ba49274b8c4 confirms Resource Manager still uses flat subsystem allocation; hierarchical parent/child routing is not implemented.
+- Scene Experience contains hard-coded Persian labels/ARIA copy, contrary to English-default/localization-key policy. It is CSS/SVG panorama presentation, not a production 3D camera/renderer.
+- Celestial camera code currently manipulates an equirectangular SVG viewBox and uses a latitude-derived preview anchor; this is not a scientific ephemeris or a perspective 3D projection.
+- World Time is device-local civil time. Earth Environment uses a fixed local-clock phase proxy; neither currently establishes accurate season/solar geometry.
+- Sprint 0 PR #4 is still open, but its latest workflow run #103 completed successfully: JavaScript syntax/regression checks, celestial XML validation, Rust tests and release build. The branch is not yet merged into main.
+- The new World sub-engine spec and this status update are documentation changes only; no runtime behavior was changed in this PR.
