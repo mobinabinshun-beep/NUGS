@@ -173,3 +173,14 @@
 - Added canonical specification: `docs/architecture/NU-SPEC-005-camera-modes-and-render-governance.md`.
 - This is a visual prototype: CSS terrain/player, CSS 79-degree view and CSS focus. Real 3D camera, LOD/chunk streaming, depth-buffer DOF, simulation pause and measured frame-time governor are not claimed as complete.
 - Browser/Pages deployment tests have not yet been run in this work batch.
+
+
+## Celestial Engine V8.2 visual-preview update (2026-12-22)
+
+- Replaced the canonical standalone asset `src/celestial/celestial-layer-preview.svg` with V8.2: refined star/halo gradients, nebula texture, Milky Way band, Polaris north marker and Sun/Moon/planet art-direction anchors.
+- Aligned runtime engine and stylesheet version labels to V8.2; retained the existing public API and runtime loading path.
+- Added canonical handoff document `docs/CELESTIAL-ENGINE-V8.2.md`; project index updated with the authoritative asset/spec and unchanged first-contact policy.
+- Preserved transparent overlay ownership: atmosphere owns sky/clouds/haze/scattering/horizon; celestial layer owns only celestial artwork. Semantic light channels remain disabled.
+- Preserved XYZ: +X east, +Y up, +Z south, north=-Z; observer X=0.5609m, Z=2.0m; sea datum Y=0m; negative Y underwater. Eye height remains pending.
+- This is a quality-discovery preview, not a live astronomical sky. Latitude/longitude/date-time, ephemerides, full camera projection (including roll), cloud occlusion and lighting adapter remain pending.
+- Validation still required: XML parser, browser rendering, 0°/360° visual seam, mobile/desktop comparison, resize, performance and GitHub Pages acceptance. Do not mark visual acceptance complete. The public first-contact page remains unchanged/blank under the current product contract.
