@@ -287,3 +287,9 @@ Do not create a second competing project index. Extend this index and link new d
 - NU-SPEC-007 now records the ocean as a first-class World-domain system: Y=0m sea-level datum, Y<0 underwater, open-water horizon, waves, underwater optics and a staged water cycle.
 - The atmosphere remains a translucent optical layer (not a reflective/opaque blue sphere); the cosmos remains visible at night according to atmospheric conditions.
 - Land/terrain visuals remain a separate pending product definition. No ocean or terrain production backend is claimed complete.
+
+## 15. World child domains and budget routing — NU-SPEC-008
+
+- Detailed child-domain ownership, passive Void semantics, Cosmos/Atmosphere day-night compositing, weather/near-air separation, proposed World child weights and reference code: [NU-SPEC-008](architecture/NU-SPEC-008-world-subengines-and-budget-routing.md).
+- NU-SPEC-008 is proposed under accepted NU-ADR-003. The runtime still requires migration from flat subsystem allocation to hierarchical World/Gameplay parent-child accounting.
+- It does not create another Resource Manager, Engine Hub, Camera Engine or Lighting Engine.
