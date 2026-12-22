@@ -65,7 +65,25 @@ async function main() {
   assert.ok(close(Object.values(budgets).reduce((sum, value) => sum + value, 0), total),
     "all child allocations sum to the usable N.U budget");
 
-  const beforeNetworkChange = manager.getBudgets();
+  const dayWeights = Object.assign({}, worldChildren, { cosmos: 2, lighting: 20, atmosphere: 28 });
+  const worldBeforePhase = manager.getDomainBudgets().world;
+  const gameplayBeforePhase = manager.getDomainBudgets().gameplay;
+  const nightBase = manager.getBudgets();
+  manager.setDomainChildWeights("world", dayWeights);
+  const dayBudgets = manager.getBudgets();
+  assert.ok(close(manager.getDomainBudgets().world, worldBeforePhase), "day profile preserves the World parent budget");
+  assert.ok(close(manager.getDomainBudgets().gameplay, gameplayBeforePhase), "day profile does not alter Gameplay budget");
+  assert.ok(dayBudgets.cosmos < nightBase.cosmos, "day profile transfers render budget away from faint Cosmos presentation");
+  assert.ok(dayBudgets.atmosphere > nightBase.atmosphere && dayBudgets.lighting > nightBase.lighting,
+    "day profile reallocates child budget to Atmosphere and Lighting");
+  assert.ok(close(Object.keys(worldChildren).reduce((sum, id) => sum + dayBudgets[id], 0), worldBeforePhase),
+    "dynamic phase weights conserve the World parent budget");
+  assert.throws(() => manager.setDomainChildWeights("world", { cosmos: 1 }), /preserve the registered child keys/,
+    "dynamic profiles cannot add or remove child domains");
+  manager.resetDomainChildWeights("world");
+  assert.deepEqual(manager.getBudgets(), nightBase, "reset restores the registered baseline profile");
+
+    const beforeNetworkChange = manager.getBudgets();
   manager.networkTier = "limited";
   manager._allocate();
   assert.deepEqual(manager.getBudgets(), beforeNetworkChange,
