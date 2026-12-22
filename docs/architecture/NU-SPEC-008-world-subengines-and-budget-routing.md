@@ -331,7 +331,7 @@ No child engine may call another child engine's private methods. Exchange immuta
 ## 12. Related documents
 
 - docs/architecture/NU-ADR-003-engine-domain-and-budget-architecture.md
-- docs/architecture/NU-SPEC-007-world-definition-and-player-experience.md
+- docs/architecture/NU-SPEC-007-world-experience.md
 - docs/NU-PLAN-001-world-first-contact-mission.md
 - docs/STATUS.md
 - docs/PROJECT_INDEX.md
