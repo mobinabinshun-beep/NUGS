@@ -33,7 +33,7 @@ class NUSceneExperience{
  }
  mountPlayableWorld(){
   const controls=this.root.querySelectorAll("[data-move]");
-  controls.forEach(button=>{const key=button.dataset.move;const down=e=>{e.preventDefault();this.playerState.keys.add(key);this.startWorldLoop();};const up=e=>{e.preventDefault();this.playerState.keys.delete(key);};button.addEventListener("pointerdown",down);["pointerup","pointercancel","pointerleave"].forEach(type=>button.addEventListener(type,up));this.listeners.push(()=>button.removeEventListener("pointerdown",down));});
+  controls.forEach(button=>{const key=button.dataset.move;const down=e=>{e.preventDefault();if(button.setPointerCapture&&e.pointerId!==undefined)button.setPointerCapture(e.pointerId);this.playerState.keys.add(key);this.startWorldLoop();};const up=e=>{e.preventDefault();this.playerState.keys.delete(key);};button.addEventListener("pointerdown",down);["pointerup","pointercancel","pointerleave"].forEach(type=>button.addEventListener(type,up));this.listeners.push(()=>button.removeEventListener("pointerdown",down));});
   this.updatePlayableHUD();
  }
  startWorldLoop(){
@@ -97,7 +97,7 @@ class NUSceneExperience{
   if(this.renderPressure<=.6)return 1;
   return Number((1-Math.min(.35,(this.renderPressure-.6)*.875)).toFixed(3));
  }
- getStatus(){return{id:"scene-experience",mode:this.mode,distance:this.distance,paused:this.paused,budget:this.budget,network:this.network,renderPolicy:this.getRenderPolicy(),renderPressure:this.renderPressure,motionScale:this.getMotionScale(),cameraZone:this.cameraZone,viewport:this.getViewportProfile(),cameraBudget:this.getCameraBudget(),pan:{x:this.panX,y:this.panY}};}
+ getStatus(){return{id:"scene-experience",mode:this.mode,distance:this.distance,paused:this.paused,budget:this.budget,network:this.network,renderPolicy:this.getRenderPolicy(),renderPressure:this.renderPressure,motionScale:this.getMotionScale(),cameraZone:this.cameraZone,viewport:this.getViewportProfile(),cameraBudget:this.getCameraBudget(),world:{player:{x:this.playerState.x,y:this.playerState.y},objective:{collected:this.playerState.score,total:5,complete:this.playerState.score>=5}},pan:{x:this.panX,y:this.panY}};}
  stop(){this.clearTimers();if(this.statusTimer)root.clearInterval(this.statusTimer);if(this.timeOff)this.timeOff();this.timeOff=null;if(this.raf&&root.cancelAnimationFrame)root.cancelAnimationFrame(this.raf);this.raf=0;if(this.playerState.worldRaf&&root.cancelAnimationFrame)root.cancelAnimationFrame(this.playerState.worldRaf);this.playerState.worldRaf=0;this.listeners.forEach(fn=>fn());this.listeners=[];root.document.body.classList.remove("nu-study-mode");const world=this.root&&this.root.querySelector(".nu-world");if(world&&root.document.pointerLockElement===world&&root.document.exitPointerLock)root.document.exitPointerLock();if(this.root)this.root.remove();this.root=null;this.paused=false;}
 }
 root.NUSceneExperienceClass=NUSceneExperience;root.NUSceneExperience=root.NUSceneExperience||new NUSceneExperience();
