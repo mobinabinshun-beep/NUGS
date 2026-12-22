@@ -98,6 +98,35 @@ impl AssetManifest {
 pub struct Camera { pub position:Vec3,pub target:Vec3,pub vertical_fov_degrees:f32,pub near:f32,pub far:f32 }
 impl Default for Camera {fn default()->Self{Self{position:Vec3::default(),target:Vec3{x:0.0,y:0.0,z:-1.0},vertical_fov_degrees:70.0,near:0.1,far:1000.0}}}
 impl Camera {pub fn validate(&self)->bool{self.near>0.0&&self.far>self.near&&self.vertical_fov_degrees>1.0&&self.vertical_fov_degrees<179.0}}
+
+/// Host boundary: native OS backends implement these traits. The core never performs network I/O.
+pub trait LocalFileStore {
+    fn read(&self, relative_path: &str) -> Result<Vec<u8>, String>;
+    fn write_atomic(&self, relative_path: &str, bytes: &[u8]) -> Result<(), String>;
+}
+pub trait GraphicsDevice {
+    fn backend_name(&self) -> &'static str;
+    fn resize(&mut self, width:u32, height:u32) -> Result<(), String>;
+    fn render(&mut self, world:&World, camera:&Camera) -> Result<(), String>;
+}
+pub trait AudioDevice {
+    fn backend_name(&self) -> &'static str;
+    fn set_master_gain(&mut self, gain:f32);
+    fn update(&mut self, delta_seconds:f32);
+}
+pub trait InputDevice {
+    fn poll_events(&mut self) -> Vec<InputEvent>;
+}
+#[derive(Clone, Debug, PartialEq)]
+pub enum InputEvent { Key { code:String, pressed:bool }, Pointer { x:f32, y:f32, pressed:bool }, Axis { name:String, value:f32 }, Action { name:String, pressed:bool } }
+pub trait XrDevice {
+    fn runtime_name(&self) -> &'static str;
+    fn is_session_active(&self) -> bool;
+}
+/// Renderer-facing output choice. All modes consume the same authoritative World.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ViewMode { Mono, Stereo, Anaglyph, ImmersiveXr }
+
 #[cfg(test)]
 mod tests {
  use super::*;
