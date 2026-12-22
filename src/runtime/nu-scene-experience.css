@@ -239,3 +239,56 @@ html,body{background:#000!important;color:#000!important}
   91%,98%{filter:brightness(1.35)}
   100%{filter:brightness(.9)}
 }
+
+/* NU-SPEC-010: continuous right-to-left box relay, cardboard lid sweep, three-quarter side view.
+   No floor, baseline, shadow-line or world/camera movement is rendered. */
+.nu-loader-preview-only .nu-box-loader{width:280px;height:150px;perspective:700px;overflow:visible}
+.nu-loader-preview-only .nu-box-loader::after{content:none!important}
+.nu-loader-preview-only .nu-box{left:50%;top:104px;width:38px;height:38px;transform-style:preserve-3d;transform:translate(-50%,-100%) rotateY(-18deg)}
+.nu-loader-preview-only .nu-box i{width:38px;height:38px;transform:rotateY(-18deg)}
+.nu-loader-preview-only .nu-box span{left:7px;top:7px;width:24px;height:24px}
+.nu-loader-preview-only .nu-box b{left:0;top:-2px;width:38px;height:9px;transform-origin:50% 100%;transform-style:preserve-3d}
+.nu-loader-preview-only .nu-box b::before,.nu-loader-preview-only .nu-box b::after{content:"";position:absolute;top:0;width:10px;height:9px;background:linear-gradient(145deg,#8bcfe4,#315b70);border:1px solid rgba(164,229,245,.75);transform-origin:50% 100%;backface-visibility:hidden}
+.nu-loader-preview-only .nu-box b::before{left:-7px;transform:skewY(-24deg) rotateY(-10deg)}
+.nu-loader-preview-only .nu-box b::after{right:-7px;transform:skewY(24deg) rotateY(10deg)}
+.nu-loader-preview-only .nu-box-main{animation:nu-relay-old 7.2s cubic-bezier(.35,.05,.22,1) infinite!important}
+.nu-loader-preview-only .nu-box-main b{animation:nu-relay-flaps 7.2s cubic-bezier(.3,.05,.2,1) infinite!important}
+.nu-loader-preview-only .nu-box-emerge{animation:nu-relay-new 7.2s cubic-bezier(.2,.72,.24,1) infinite!important}
+.nu-loader-preview-only .nu-box-emerge b{animation:nu-relay-new-flaps 7.2s ease-in-out infinite!important}
+.nu-loader-preview-only .nu-box-emerge i{animation:nu-relay-new-shell 7.2s ease-in-out infinite!important}
+@keyframes nu-relay-flaps{
+  0%,12%{transform:translateY(0) rotateX(0) rotateZ(0)}
+  18%{transform:translate(-5px,-4px) rotateX(-35deg) rotateZ(-28deg)}
+  24%{transform:translate(-2px,-9px) rotateX(-82deg) rotateZ(-12deg)}
+  30%,43%{transform:translate(5px,-8px) rotateX(-115deg) rotateZ(24deg)}
+  50%,100%{transform:translateY(0) rotateX(0) rotateZ(0)}
+}
+@keyframes nu-relay-old{
+  0%,28%{opacity:1;transform:translate(-50%,-100%) translateX(0) scale(1) rotateY(-18deg)}
+  43%{opacity:.82;transform:translate(-50%,-100%) translateX(20px) scale(.96) rotateY(-18deg)}
+  62%{opacity:.42;transform:translate(-50%,-100%) translateX(66px) scale(.88) rotateY(-18deg)}
+  78%,91%{opacity:0;transform:translate(-50%,-100%) translateX(112px) scale(.78) rotateY(-18deg)}
+  100%{opacity:1;transform:translate(-50%,-100%) translateX(0) scale(1) rotateY(-18deg)}
+}
+@keyframes nu-relay-new{
+  0%,24%{opacity:0;transform:translate(-50%,-100%) translate(0,0) scale(.18) rotateY(-18deg)}
+  31%{opacity:1;transform:translate(-50%,-100%) translate(0,-35px) scale(.25) rotateY(-18deg)}
+  43%{opacity:1;transform:translate(-50%,-100%) translate(-20px,-57px) scale(.34) rotateY(-18deg)}
+  55%{opacity:1;transform:translate(-50%,-100%) translate(-44px,-48px) scale(.48) rotateY(-18deg)}
+  66%{opacity:1;transform:translate(-50%,-100%) translate(-58px,-22px) scale(.68) rotateY(-18deg)}
+  76%{opacity:1;transform:translate(-50%,-100%) translate(-34px,0) scale(.86) rotateY(-18deg)}
+  84%,92%{opacity:1;transform:translate(-50%,-100%) translate(0,0) scale(1) rotateY(-18deg)}
+  100%{opacity:0;transform:translate(-50%,-100%) translate(0,0) scale(.18) rotateY(-18deg)}
+}
+@keyframes nu-relay-new-flaps{
+  0%,82%{transform:translateY(0) rotateX(0) rotateZ(0)}
+  88%{transform:translate(-5px,-4px) rotateX(-35deg) rotateZ(-28deg)}
+  93%{transform:translate(-2px,-9px) rotateX(-82deg) rotateZ(-12deg)}
+  97%,99%{transform:translate(5px,-8px) rotateX(-115deg) rotateZ(24deg)}
+  100%{transform:translateY(0) rotateX(0) rotateZ(0)}
+}
+@keyframes nu-relay-new-shell{
+  0%,80%{filter:brightness(.88)}
+  88%,98%{filter:brightness(1.3)}
+  100%{filter:brightness(.88)}
+}
