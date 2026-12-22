@@ -159,3 +159,15 @@ Do not create a second competing project index. Extend this index and link new d
 - Source inspection shows `index.html` registers Atmosphere, Celestial and Scene Experience with the Engine Hub and calls `hub.startAll()`. This appears to start the celestial asset; the public first-contact page must not be described as blank/unmounted until verified in a browser.
 - Legacy decorative sky classes (`nu-world-stars`, `nu-world-nebula`, `nu-world-moon`) remain in `src/runtime/nu-scene-experience.css` and may visually duplicate the canonical Celestial overlay.
 - Actual deployed appearance, stacking and duplicate-layer behavior remain unverified. Keep the current first-contact definition as a product decision, but reconcile it with runtime wiring before the next release.
+
+
+## 12. Celestial V8.3 unified handoff (2026-12-22)
+
+- Canonical preview: `src/celestial/celestial-layer-preview.svg` (V8.3); canonical handoff: `docs/CELESTIAL-ENGINE-V8.3.md` (NUGS-DOC-CE-0083).
+- Canonical XYZ/camera spec: `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md` V1.5.
+- First-contact URL: https://mobinabinshun-beep.github.io/NUGS/; repository: https://github.com/mobinabinshun-beep/NUGS.
+- Provisional observer reference: X=0.5609m, Y=0m (sea-level datum placeholder, not eye height), Z=2.0m. Y<0 underwater; Y>0 above sea level.
+- Default first-person orientation: true north / -Z, yaw/pitch/roll 0°. Polaris altitude must be latitude-derived; preview y=230 is not universal.
+- Atmosphere owns sky/clouds/haze/scattering/horizon; Celestial is transparent overlay only. Current full camera projection, cloud occlusion, live ephemerides and visual acceptance remain pending.
+- Source audit found `index.html` starts Atmosphere, Celestial and Scene Experience; legacy Scene Experience CSS still includes separate stars/nebula/moon. Verify deployed first-contact appearance and reconcile duplicate visual ownership before marking the first-contact experience accepted.
+- Team reading order: PROJECT_INDEX → STATUS → ATMOSPHERE-360-FOUNDATION → NU-SPEC-003 → CELESTIAL-ENGINE-V8.3.
