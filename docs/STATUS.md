@@ -201,3 +201,12 @@
 - Study mode hides atmosphere and pauses the scene presentation.
 - Limitations and browser acceptance checklist: `docs/architecture/NU-SPEC-006-interactive-camera-render-test-pass.md`.
 - This is a CSS/SVG visual prototype, not yet a playable 3D scene. Browser and deployed-page verification remain pending.
+
+
+## Celestial V8.3 work record (2026-12-22)
+
+- Updated canonical preview metadata to V8.3 in `src/celestial/celestial-layer-preview.svg`; preserved transparent overlay, 360°×180° declaration, upper-hemisphere clip, north-facing first-person defaults, Polaris latitude dependency and disabled light channels.
+- Added `docs/CELESTIAL-ENGINE-V8.3.md` as the unified team handoff; advanced `NU-SPEC-003` to V1.5; linked the handoff from the atmosphere foundation and project index.
+- Observer reference remains provisional (X=0.5609m, Y=0m datum placeholder, Z=2.0m). Eye height is separate and pending. Y<0 is underwater; Y>0 is above sea level.
+- Source audit: `index.html` wires Atmosphere, Celestial and Scene Experience to Engine Hub. Legacy Scene Experience CSS still has independent star/nebula/moon visuals; duplicate ownership must be resolved. Deployed first-contact appearance requires browser verification.
+- No XML parser/CI, browser screenshot, 360° seam, mobile, performance, ephemeris, camera-projection or cloud-occlusion test was run in this work batch. Do not mark visual acceptance complete.
