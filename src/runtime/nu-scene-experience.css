@@ -84,10 +84,10 @@ body.nu-study-mode #nu-scene-experience .nu-world{background:#07090d}
 #nu-scene-experience{--nu-zone-progress:0;--nu-viewport-width:100vw;--nu-viewport-height:100vh}
 #nu-scene-experience .nu-camera-zones{position:absolute;z-index:5;left:50%;top:50%;width:min(124vmin,124vmax);height:min(124vmin,124vmax);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:.5;transition:opacity .25s ease}
 #nu-scene-experience .nu-camera-zones i{position:absolute;left:50%;top:50%;display:block;transform:translate(-50%,-50%);border:1px solid #b8e4ff55;border-radius:50%;box-sizing:border-box}
-#nu-scene-experience .nu-zone-dead{width:24%;height:24%;background:#a7dfff0b;border-color:#d6f1ff88!important}
-#nu-scene-experience .nu-zone-soft{width:68%;height:68%;border-style:dashed!important;border-color:#a9d8f477!important}
-#nu-scene-experience .nu-zone-frame{width:96%;height:96%;border:1px solid #b4e5ff99!important;box-shadow:0 0 0 1px #8dcaff12}
-#nu-scene-experience .nu-zone-prewarm{width:124%;height:124%;border:1px dashed #8ed6b066!important;background:radial-gradient(circle,transparent 48%,#8ed6b008 49%,#8ed6b008 61%,transparent 62%)}
+#nu-scene-experience .nu-zone-dead{width:9.7%;height:9.7%;background:#a7dfff0b;border-color:#d6f1ff88!important}
+#nu-scene-experience .nu-zone-soft{width:27.4%;height:27.4%;border-style:dashed!important;border-color:#a9d8f477!important}
+#nu-scene-experience .nu-zone-frame{width:38.7%;height:38.7%;border:1px solid #b4e5ff99!important;box-shadow:0 0 0 1px #8dcaff12}
+#nu-scene-experience .nu-zone-prewarm{width:50%;height:50%;border:1px dashed #8ed6b066!important;background:radial-gradient(circle,transparent 48%,#8ed6b008 49%,#8ed6b008 61%,transparent 62%)}
 #nu-scene-experience .nu-camera-zones b{position:absolute;left:50%;top:50%;width:4px;height:4px;transform:translate(-50%,-50%);border-radius:50%;background:#e8f7ff;box-shadow:0 0 9px #8bd5ff}
 #nu-scene-experience[data-camera-zone=prewarm] .nu-camera-zones{opacity:.82}
 #nu-scene-experience[data-mode=study] .nu-camera-zones{opacity:0}
