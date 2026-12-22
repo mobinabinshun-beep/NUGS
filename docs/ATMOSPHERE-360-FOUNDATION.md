@@ -251,3 +251,14 @@ The authoritative current celestial coordinate/camera contract is now **NU-SPEC-
 ## Celestial Engine V7.1 — canonical handoff
 
 The current coordinate, camera, Polaris, projection, compositing and team handoff contract is maintained in [CELESTIAL-ENGINE-V7.1.md](./CELESTIAL-ENGINE-V7.1.md). The matching XML/SVG quality-discovery preview is [celestial-layer-preview.svg](../src/celestial/celestial-layer-preview.svg). Keep this atmosphere document as the authority for sky/cloud/haze ownership; the celestial document is the authority for observer coordinates, camera and celestial rendering. The preview is not a live ephemeris or a production camera adapter.
+
+
+## Celestial V8 handoff — 2026-12-22
+
+- Current companion preview: `src/celestial/celestial-layer-preview.svg` (V8).
+- Canonical camera/XYZ specification: `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md` V1.4; complete integration document: `docs/CELESTIAL-ENGINE-V8.md`.
+- Atmosphere remains sole owner of sky color, clouds, haze, scattering, atmospheric depth and horizon. Celestial V8 is transparent artwork only.
+- World axes remain +X east, +Y up, +Z south, north=-Z. Sea/ocean level is Y=0m; negative Y is underwater. Observer horizontal reference remains X=0.5609m, Z=2.0m; eye height is separate.
+- First-person north-facing preview: yaw/pitch/roll 0°, north at x=960. Polaris vertical position is preview-only until latitude-based camera projection exists.
+- V8 star and nebula artwork is periodically tiled; Milky Way endpoints are authored for wrap continuity. Browser seam validation remains pending.
+- V8 remains a visual preview and is not mounted in index.html. First-contact scene activation requires the camera adapter, integration tests and product acceptance.
