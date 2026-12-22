@@ -5,9 +5,12 @@
 **Repository:** https://github.com/mobinabinshun-beep/NUGS  
 **Public entry:** https://mobinabinshun-beep.github.io/NUGS/
 
+
+> **Current-truth notice (2026-12-22):** The dated work-log entries below preserve historical state. Any earlier statement that the public first-contact page must remain blank/empty is superseded by NU-SPEC-007 and the product owner's explicit approval of the observer-centered world entry. The current code path mounts a CSS/SVG prototype; it is not a production 3D world and deployed browser acceptance remains unverified. Ocean semantics are now specified; land/terrain art direction and the ocean renderer remain future implementation work. See PR #8 (docs) and stacked PR #9 (runtime candidate).
+
 | Area | Current state | Truthful boundary |
 |---|---|---|
-| First-contact page | Interactive visual world test scene with camera controls and runtime HUD | GitHub Pages deployment and browser acceptance remain unverified |
+| First-contact page | Browser CSS/SVG world prototype with atmosphere/celestial presentation, camera controls and runtime HUD | Not production 3D; main still requires scene/localization hardening; GitHub Pages and device acceptance remain unverified |
 | Language engine | 11 locale codes; common launcher strings extended with local translations | Not every arbitrary game-content string is translated; no remote provider is required |
 | Resource calibration | Browser capability estimate and internal 50% budget | Not OS-level CPU/GPU reservation |
 | Engine hub | Module registration, lifecycle, cooperative budget routing | Production lifecycle hardening remains |
