@@ -195,3 +195,11 @@ Do not create a second competing project index. Extend this index and link new d
 - Sun, Moon, planet, Milky Way and nebula remain visual art-direction anchors, not a simultaneous physical sky or ephemeris.
 - Full camera-space projection, eye-height handling, cloud occlusion, scientific ephemerides, lighting adapter and browser/mobile seam/performance acceptance remain pending.
 - Team reading order: PROJECT_INDEX → STATUS → ATMOSPHERE-360-FOUNDATION → NU-SPEC-003 → CELESTIAL-ENGINE-V8.3.
+
+
+## 17. Runtime reliability refinement (2026-12-22)
+
+- World Time Engine v1.1: aligned timer scheduling, hidden-tab suspension/resume, calendar/timezone metadata and listener-error diagnostics.
+- Earth Environment Engine v1.1: idempotent lifecycle, shared time subscription, smooth daylight/twilight signals and explicit local-clock proxy metadata.
+- Canonical implementation and test boundaries: `src/world/nu-time-engine.js`, `src/world/nu-earth-engine.js`, and `docs/architecture/NU-SPEC-006-interactive-camera-render-test-pass.md`.
+- These are reliability improvements to the existing engines, not proof of browser acceptance or scientific solar accuracy.
