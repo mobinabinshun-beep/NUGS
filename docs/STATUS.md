@@ -506,3 +506,11 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Runtime continues booting behind the overlay; no extra engine was added.
 - This is a temporary review state, not the final entry experience. Restore readiness-gated entry only after owner approves the animation.
 - Deployment and actual browser visual acceptance remain pending.
+
+
+## Loader motion correction (2026-12-23)
+
+- Updated the temporary visual-review loop: source box opens; a smaller cube emerges on its right; it travels horizontally right-to-left into center, grows to full size, and opens as the next box while the source shrinks/fades.
+- Removed the prior toward-viewer / vertical-pop choreography from the active preview override.
+- Motion is CSS-only on the screen plane; camera and observer remain stationary.
+- Browser visual acceptance and Pages deployment remain pending owner review.
