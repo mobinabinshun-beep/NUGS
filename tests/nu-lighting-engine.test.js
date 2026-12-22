@@ -31,6 +31,7 @@ assert.throws(()=>engine.configure({maxLights:-1}),/non-negative integer/,"rejec
 assert.throws(()=>engine.addLights([{id:"bad"},{id:"bad2"},{id:"bad3"},{id:"bad4"},{id:"bad5"}]),/Maximum light count exceeded/,"batch registration is capacity checked");
 assert.equal(engine.removeLight("lamp"),true);
 assert.equal(engine.getStatus().lightCount,3);
+engine.addLight("lamp",{type:"point",position:{x:0,y:0,z:2},range:8,intensity:4});
 assert.equal(engine.updateLight("lamp",{intensity:7}).range,8,"partial update preserves unspecified light fields");
 engine.setLightChannels("lamp",["interior"]);
 assert.equal(engine.select({x:0,y:0,z:0},0xffffffff,["exterior"]).lights.some(x=>x.id==="lamp"),false,"filters lights by render channel");
