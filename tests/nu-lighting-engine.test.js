@@ -31,4 +31,12 @@ assert.throws(()=>engine.configure({maxLights:-1}),/non-negative integer/,"rejec
 assert.throws(()=>engine.addLights([{id:"bad"},{id:"bad2"},{id:"bad3"},{id:"bad4"},{id:"bad5"}]),/Maximum light count exceeded/,"batch registration is capacity checked");
 assert.equal(engine.removeLight("lamp"),true);
 assert.equal(engine.getStatus().lightCount,3);
-process.stdout.write("N.U lighting tests passed (14 assertions).\n");
+assert.equal(engine.updateLight("lamp",{intensity:7}).range,8,"partial update preserves unspecified light fields");
+engine.setLightChannels("lamp",["interior"]);
+assert.equal(engine.select({x:0,y:0,z:0},0xffffffff,["exterior"]).lights.some(x=>x.id==="lamp"),false,"filters lights by render channel");
+assert.equal(engine.setLightTemperature("lamp",2700),true,"sets correlated color temperature");
+assert.ok(engine.getLight("lamp").color.r>engine.getLight("lamp").color.b,"warm temperature produces warm color");
+assert.equal(engine.setLightEnabled("lamp",false),true,"supports runtime light toggles");
+assert.equal(engine.getLight("lamp").enabled,false,"light toggle changes state");
+assert.equal(engine.clearLights(),4,"clears light registry and scheduler state");
+process.stdout.write("N.U lighting tests passed (21 assertions).\\n");
