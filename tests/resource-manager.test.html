@@ -5,6 +5,7 @@
 <h1>N.U Resource Manager — Browser Tests</h1><p>Automated checks for hierarchical rendering budgets and calibration cache behavior.</p><pre id="out">Running…</pre>
 <script src="../src/runtime/nu-resource-manager.js"></script>
 <script src="../src/runtime/nu-scene-experience.js"></script>
+<script src="../src/core/nu-game-kernel.js"></script>
 <script>
 (async()=>{
  const out=document.getElementById("out"), lines=[];
@@ -35,6 +36,13 @@
   assert("Render pressure produces a bounded movement scale",camera.setRenderPressure(1)<1&&camera.getMotionScale()>=.65);
   const cameraPools=camera.setDomainBudgets({macroWorld:.01,macroGameplay:.02,microWorld:.03,microGameplay:.04});
   assert("Camera receives separately attributed World and Gameplay pools",Math.abs(cameraPools.world-.04)<.00001&&Math.abs(cameraPools.gameplay-.06)<.00001);
+  const game=new NUGameKernelClass(),entity=game.world.create();
+  game.world.add(entity,"transform",{x:0,y:0,z:0});
+  game.world.add(entity,"body",{mass:1,vx:10,vy:0,vz:0,gravityScale:0,motionControlled:true});
+  game.setRenderMotionScale(.65);
+  game.physics.step(game.world,1/60);
+  assert("Movement governor eases speed down without changing fixed simulation step",game.physics.motionScale<1&&game.physics.motionScale>.65&&game.simulation.dt===1/60);
+  assert("Only motion-controlled bodies receive the movement scale",game.world.get(entity,"transform").x<10/60);
   const b=new NUResourceManagerClass({cache:true,budgetRatio:.5});
   const cached=await b.calibrate();
   assert("Valid profile cache remains readable for non-entry reuse",cached.createdAt===p.createdAt);
