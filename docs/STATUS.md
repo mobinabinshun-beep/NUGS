@@ -22,7 +22,7 @@
 | Desktop packaging | Not implemented | Windows/Linux/macOS installers remain future work |
 | Offline acceptance | Requirement and ADR documented | Must be tested with network disabled |
 
-## Latest work record (2026-12-22)\n\n- Added the first playable browser-world slice: an explorable island prototype with WASD movement, touch directional controls, five proximity-based signal pickups, objective progress HUD, and a beacon interaction (`E`). This is a 2D/CSS gameplay prototype, not a 3D renderer. Browser acceptance and Pages deployment for this change are pending.\n- The first-contact page now mounts an interactive gameplay test scene; the earlier blank-surface description is superseded for the current prototype. The native-core workflow also exposed an existing lighting-test fixture error (the test attempted to add more lights than its configured storage cap); the fixture now adds both candidates before lowering the selection cap. The corrected workflow is pending.
+## Latest work record (2026-12-22)\n\n- The temporary island/minigame experiment was removed from the main entry. The main entry is an engine-experience surface only; no gameplay, objectives, collectibles, character movement or undefined game content belongs on the landing page.\n- The first-contact page mounts the camera/engine experience only. Layout remains provisional and under the product owner’s control. The native-core workflow also exposed an existing lighting-test fixture error (the test attempted to add more lights than its configured storage cap); the fixture now adds both candidates before lowering the selection cap. The corrected workflow is pending.
 
 - Extended the existing renderer-independent lighting core in place (no duplicate engine): partial light updates now preserve unspecified fields; per-light enable/disable, clear, channel filtering, and 1000–20000 K color-temperature controls were added. Light metadata records supported photometric unit labels; the renderer remains responsible for physically correct unit interpretation.
 - Expanded `tests/nu-lighting-engine.test.js` to 24 assertions covering partial updates, channel filtering, warm color temperature, runtime toggles and clearing. The first CI attempt exposed a test-order mistake (the fixture removed `lamp` before testing partial updates); the fixture was corrected in commit `00c5374`. The follow-up CI run #26 was queued at last check; final result pending.
@@ -456,3 +456,14 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Added `docs/NU-TEST-002-cosmos-preview.md` with scope, limitations, automated checks and manual browser/device acceptance steps.
 - Updated the native-core workflow to syntax-check and run the Cosmos core test on relevant PRs.
 - Current status: implementation committed to feature branch; GitHub Actions and real-browser/Pages acceptance pending. The point cloud is procedural, not a scientific star catalogue or a production astronomy/renderer system.
+
+
+## Product boundary correction — main entry is not the game (2026-12-22)
+
+- The NUGS root page is the first-contact engine/world experience, not a playable game and not the Open World game launcher.
+- Removed the temporary island, player marker, collectible fragments, beacon objective, WASD movement loop, touch movement pad and quest HUD from the root scene.
+- The active experience is now a spherical interior/hamster-sphere visual environment for testing the already-defined camera modes, calibrated concentric pointer zones, atmosphere/lighting layers and render/resource behavior.
+- Do not add gameplay, missions, economy, character controls, quests, tutorial text, menus or an assumed game layout until the owner completes and explicitly approves the root-page layout and game specification.
+- Open World is the eventual game direction; its game content and launcher entry are separate future work and must not be inferred from this engine test surface.
+- Existing camera, calibration, atmosphere, celestial, lighting, audio and runtime modules remain in place. No source was copied from other repositories.
+- This change intentionally removes only the undefined game experiment; it does not delete defined engine systems or the standalone Cosmos Lab preview route.
