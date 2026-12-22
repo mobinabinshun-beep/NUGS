@@ -33,24 +33,33 @@
   const svgMarkup=`
   <svg xmlns="${NS}" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="presentation" aria-hidden="true">
     <defs>
-      <linearGradient id="nu-sky" x2="0" y2="1"><stop id="nu-stop-top" offset="0"/><stop id="nu-stop-mid" offset=".56"/><stop id="nu-stop-bottom" offset="1"/></linearGradient>
-      <linearGradient id="nu-depth" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#071321" stop-opacity=".42"/></linearGradient>
+      <linearGradient id="nu-sky" x1="0" y1="0" x2="0" y2="1"><stop id="nu-stop-top" offset="0"/><stop id="nu-stop-mid" offset=".56"/><stop id="nu-stop-bottom" offset="1"/></linearGradient>
+      <linearGradient id="nu-depth" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".55" stop-color="#071321" stop-opacity=".02"/><stop offset="1" stop-color="#071321" stop-opacity=".42"/></linearGradient>
       <linearGradient id="nu-haze" x2="0" y2="1"><stop offset="0" stop-color="#d5e0e5" stop-opacity="0"/><stop offset="1" stop-color="#d5e0e5" stop-opacity=".72"/></linearGradient>
-      <filter id="nu-soft"><feGaussianBlur stdDeviation="18"/></filter>
+      <filter id="nu-soft" x="-15%" y="-30%" width="130%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
       <filter id="nu-cloud-blur"><feGaussianBlur stdDeviation="1.2"/></filter>
-      <filter id="nu-grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .13"/></feComponentTransfer></filter>
+      <filter id="nu-grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .10"/></feComponentTransfer></filter>
+      <!-- Seamless 360-degree equirectangular cloud tile: left/right edges share identical contours. -->
+      <pattern id="nu-cloud-tile" patternUnits="userSpaceOnUse" width="1920" height="1080">
+        <rect width="1920" height="1080" fill="transparent"/>
+        <path d="M0 390 C240 330 420 410 640 360 S1040 410 1280 355 S1680 405 1920 390 L1920 570 C1680 550 1500 590 1280 560 S880 590 640 560 S240 590 0 570Z" fill="#c1d0d6" opacity=".30" filter="url(#nu-soft)"/>
+        <path d="M0 550 C220 480 420 570 640 510 S1040 570 1280 510 S1700 570 1920 530 L1920 740 C1680 700 1500 760 1280 720 S880 760 640 720 S220 760 0 730Z" fill="#d0d8dc" opacity=".30" filter="url(#nu-soft)"/>
+        <path d="M0 740 C240 680 420 760 640 710 S1040 770 1280 710 S1680 760 1920 740 L1920 940 C1680 900 1500 950 1280 920 S880 950 640 920 S240 950 0 930Z" fill="#dce3e5" opacity=".18" filter="url(#nu-soft)"/>
+        <path d="M0 470 C240 430 420 490 640 450 S1040 490 1280 450 S1680 490 1920 470" fill="none" stroke="#e1e8ed" stroke-width="42" stroke-opacity=".055" filter="url(#nu-soft)"/>
+      </pattern>
     </defs>
     <g id="L01" class="nu-layer"><rect width="1920" height="1080" fill="url(#nu-sky)"/></g>
     <g id="L02" class="nu-layer"><rect width="1920" height="1080" fill="url(#nu-depth)"/></g>
-    <g id="L03" class="nu-layer"><path d="M0 520 Q480 420 960 540 T1920 500 V1080 H0Z" fill="#b9c9d1" opacity=".10" filter="url(#nu-soft)"/></g>
-    <g id="L04" class="nu-layer nu-cloud-far"><g class="nu-motion"><path d="M-100 390 Q80 300 260 360 T590 350 Q760 260 930 340 T1260 320 Q1460 250 1660 330 T2050 310 L2050 570 Q1780 520 1530 560 T1010 550 T500 570 T-100 540Z" fill="#c1d0d6" opacity=".32" filter="url(#nu-cloud-blur)"/></g></g>
-    <g id="L05" class="nu-layer nu-cloud-mid"><g class="nu-motion nu-motion-reverse"><path d="M-80 530 Q100 420 300 500 Q470 390 660 490 Q850 400 1050 500 Q1260 390 1450 480 Q1640 390 1830 490 L2000 650 Q1700 610 1440 680 T900 660 T350 690 T-80 650Z" fill="#d0d8dc" opacity=".34" filter="url(#nu-soft)"/></g></g>
-    <g id="L06" class="nu-layer nu-cloud-near"><path d="M-100 730 Q100 610 300 710 Q500 590 720 710 Q930 600 1120 700 Q1340 590 1530 710 Q1740 610 2020 720 L2020 900 Q1700 850 1400 900 T820 890 T240 920 T-100 880Z" fill="#dce3e5" opacity=".22" filter="url(#nu-soft)"/></g>
+    <g id="L03" class="nu-layer"><rect width="1920" height="1080" fill="#8299ae" opacity=".08" filter="url(#nu-soft)"/></g>
+    <g id="L04" class="nu-layer nu-cloud-far"><g class="nu-panorama"><rect x="0" y="0" width="3840" height="1080" fill="url(#nu-cloud-tile)"/></g></g>
+    <g id="L05" class="nu-layer nu-cloud-mid"><g class="nu-panorama nu-panorama-reverse"><rect x="0" y="0" width="3840" height="1080" fill="url(#nu-cloud-tile)" transform="translate(0 90)" opacity=".72"/></g></g>
+    <g id="L06" class="nu-layer nu-cloud-near"><path d="M-80 820 Q140 680 340 790 Q540 660 760 790 Q960 670 1160 790 Q1370 660 1580 790 Q1780 680 2000 800 L2000 1120 H-80Z" fill="#dce3e5" opacity=".16" filter="url(#nu-soft)"/></g>
     <g id="L07" class="nu-layer"><rect width="1920" height="1080" fill="#020914" opacity=".32" id="nu-shadow"/></g>
-    <g id="L08" class="nu-layer"><rect width="1920" height="1080" fill="url(#nu-haze)" id="nu-haze-layer" opacity=".2"/><g class="nu-weather" id="nu-weather-layer"><path d="M0 0H1920V1080H0Z" fill="#9eabb4" opacity=".10"/></g></g>
-    <g id="L09" class="nu-layer nu-texture" opacity=".28"><rect width="100%" height="100%" filter="url(#nu-grain)" opacity=".32"/></g>
-    <g id="L10" class="nu-layer"><rect width="1920" height="1080" fill="none" stroke="#020812" stroke-width="100" opacity=".12"/></g>
-  </svg>`;
+    <g id="L08" class="nu-layer"><rect width="1920" height="1080" fill="url(#nu-haze)" id="nu-haze-layer" opacity=".2"/></g>
+    <g id="L09" class="nu-layer nu-texture" opacity=".20"><rect width="1920" height="1080" filter="url(#nu-grain)" opacity=".32"/></g>
+    <g id="L10" class="nu-layer"><rect width="1920" height="1080" fill="none" stroke="#020812" stroke-width="100" opacity=".10"/></g>
+    <!-- Celestial layer intentionally absent: no sun, moon, stars, planets or visible light source. -->
+  </svg>`
   class NUAtmosphereEngine{
     constructor(options){
       this.options=Object.assign({profile:"A00",quality:null,motion:"auto",role:"default"},options||{});
