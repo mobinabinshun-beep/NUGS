@@ -41,6 +41,10 @@ async function main() {
   const budgets = manager.getBudgets();
   const domainBudgets = manager.getDomainBudgets();
 
+  assert.ok(close(manager.getMaxStableBudget(), 0.5), "maximum stable N.U budget follows the Resource Manager cap");
+  assert.ok(close(manager.getDomainShare("world"), 0.5), "World domain share is explicit");
+  assert.ok(close(manager.getDomainChildShare("world", "cosmos"), 18 / 115), "child share is normalized within its parent");
+  assert.ok(close(manager.getMaxChildBudget("world", "cosmos"), 0.5 * 0.5 * 18 / 115), "child maximum budget is derived from the same central profile");
   assert.ok(close(domainBudgets.world, total * 0.5), "World owns half the usable N.U budget");
   assert.ok(close(domainBudgets.gameplay, total * 0.5), "Gameplay owns half the usable N.U budget");
   assert.ok(close(Object.keys(worldChildren).reduce((sum, id) => sum + budgets[id], 0), domainBudgets.world),
