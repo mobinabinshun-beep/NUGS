@@ -218,3 +218,9 @@ Do not create a second competing project index. Extend this index and link new d
 - Scene Experience controller advanced in place to v1.3.0: Home resets yaw/pitch/pan; viewport resize preserves panorama alignment; window blur clears stale edge-steering/touch-drag state; pointer-lock failure displays a fallback hint.
 - Earth Environment advanced in place to v1.2.0 with smooth local-clock dawn/day/dusk curves. This remains a fixed local-time visual proxy, not a geographic or scientific solar model.
 - No duplicate manager/controller was added. Browser/device acceptance and deployed Pages verification remain pending.
+
+
+## Top camera refinement — 2026-12-22
+
+- Top-view styling now uses an overhead terrain/map composition rather than tilting the entire viewport. See src/runtime/nu-scene-experience.css and docs/architecture/NU-SPEC-006-interactive-camera-render-test-pass.md.
+- Still a CSS prototype; true 3D 79-degree projection awaits the production world renderer.
