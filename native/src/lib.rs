@@ -99,7 +99,50 @@ pub struct Camera { pub position:Vec3,pub target:Vec3,pub vertical_fov_degrees:f
 impl Default for Camera {fn default()->Self{Self{position:Vec3::default(),target:Vec3{x:0.0,y:0.0,z:-1.0},vertical_fov_degrees:70.0,near:0.1,far:1000.0}}}
 impl Camera {pub fn validate(&self)->bool{self.near>0.0&&self.far>self.near&&self.vertical_fov_degrees>1.0&&self.vertical_fov_degrees<179.0}}
 
-/// Host boundary: native OS backends implement these traits. The core never performs network I/O.
+
+#[derive(Clone, Debug)]
+pub struct BudgetRequest { pub id:String, pub weight:f32, pub minimum:f32, pub priority:i32 }
+#[derive(Default)]
+pub struct BudgetPlan { pub total:f32, pub allocations:BTreeMap<String,f32> }
+/// Cooperative N.U workload budget. This is a policy value, not an OS hardware reservation.
+pub fn allocate_budget(capacity:f32, ratio:f32, requests:&[BudgetRequest])->BudgetPlan {
+    let total=(capacity.max(0.0)*ratio.clamp(0.0,0.5)).clamp(0.0,0.5);
+    let min_sum:f32=requests.iter().map(|r|r.minimum.max(0.0)).sum();
+    let min_scale=if min_sum>total && min_sum>0.0 {total/min_sum}else{1.0};
+    let remaining=(total-min_sum*min_scale).max(0.0);
+    let weights:f32=requests.iter().map(|r|r.weight.max(0.0)).sum();
+    let mut allocations=BTreeMap::new();
+    for r in requests {
+        let base=r.minimum.max(0.0)*min_scale;
+        let extra=if weights>0.0 {remaining*r.weight.max(0.0)/weights}else{0.0};
+        allocations.insert(r.id.clone(),base+extra);
+    }
+    BudgetPlan{total,allocations}
+}
+/// Owns authoritative simulation state; presentation backends only read this world.
+pub struct NativeRuntime {
+    pub world:World,
+    pub clock:FixedClock,
+    pub physics:PhysicsWorld,
+    pub missions:MissionBook,
+    pub camera:Camera,
+}
+impl Default for NativeRuntime {
+    fn default()->Self { Self{world:World::default(),clock:FixedClock::new(ClockConfig::default()),physics:PhysicsWorld{config:PhysicsConfig::default()},missions:MissionBook::default(),camera:Camera::default()} }
+}
+impl NativeRuntime {
+    pub fn advance(&mut self,elapsed_seconds:f64)->u32 {
+        let steps=self.clock.advance(elapsed_seconds);
+        for _ in 0..steps { self.physics.step(&mut self.world,self.clock.dt()); }
+        steps
+    }
+}
+/// Save-slot contract. Implementations must write atomically and reject path traversal.
+pub trait SaveStore {
+    fn write_slot(&self, slot:&str, schema_version:u32, payload:&[u8])->Result<(),String>;
+    fn read_slot(&self, slot:&str)->Result<Option<(u32,Vec<u8>)>,String>;
+}
+\n/// Host boundary: native OS backends implement these traits. The core never performs network I/O.
 pub trait LocalFileStore {
     fn read(&self, relative_path: &str) -> Result<Vec<u8>, String>;
     fn write_atomic(&self, relative_path: &str, bytes: &[u8]) -> Result<(), String>;
@@ -134,5 +177,5 @@ mod tests {
  #[test] fn world_entities_and_physics(){let mut w=World::default();let id=w.spawn("player");let e=w.get_mut(id).unwrap();e.transform=Some(Transform::default());e.body=Some(Body::default());PhysicsWorld{config:PhysicsConfig::default()}.step(&mut w,1.0/60.0);assert!(w.get(id).unwrap().transform.as_ref().unwrap().velocity.y<0.0);}
  #[test] fn aabb_overlap(){let a=Aabb{min:Vec3::default(),max:Vec3{x:1.0,y:1.0,z:1.0}};assert!(a.intersects(&a));}
  #[test] fn mission_progress(){let mut m=Mission{id:"intro".into(),objectives:vec![Objective{id:"walk".into(),target:2,progress:0}]};m.advance("walk",2);assert!(m.is_complete());}
- #[test] fn asset_paths_cannot_escape_package(){let mut m=AssetManifest::default();assert!(m.register(AssetRecord{id:"x".into(),relative_path:"../../secret".into(),sha256:"".into(),bytes:0}).is_err());}
+ #[test] fn budget_never_exceeds_stable_half_capacity(){let req=vec![BudgetRequest{id:"render".into(),weight:3.0,minimum:0.1,priority:5},BudgetRequest{id:"core".into(),weight:1.0,minimum:0.1,priority:10}];let p=allocate_budget(1.0,0.5,&req);assert!((p.total-0.5).abs()<0.0001);assert!((p.allocations.values().sum::<f32>()-0.5).abs()<0.0001);}\n #[test] fn runtime_advances_fixed_physics(){let mut r=NativeRuntime::default();let id=r.world.spawn("test");let e=r.world.get_mut(id).unwrap();e.transform=Some(Transform::default());e.body=Some(Body::default());r.advance(1.0/60.0);assert_eq!(r.clock.tick,1);assert!(r.world.get(id).unwrap().transform.as_ref().unwrap().velocity.y<0.0);}\n #[test] fn asset_paths_cannot_escape_package(){let mut m=AssetManifest::default();assert!(m.register(AssetRecord{id:"x".into(),relative_path:"../../secret".into(),sha256:"".into(),bytes:0}).is_err());}
 }
