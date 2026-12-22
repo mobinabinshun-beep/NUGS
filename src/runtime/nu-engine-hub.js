@@ -11,10 +11,10 @@
     register(id,engine,options){
       if(!id||!engine)throw new TypeError("Engine id and implementation are required.");
       if(this.engines.has(id))throw new Error("Engine already registered: "+id);
-      const opts=Object.assign({weight:10,min:0,priority:10,enabled:true},options||{});
+      const opts=Object.assign({weight:10,min:0,priority:10,enabled:true,resourceManaged:true},options||{});
       const record={id,engine,options:opts,state:"registered",budget:0,error:null};
       this.engines.set(id,record);
-      if(this.manager)this.manager.registerSubsystem(id,{weight:opts.weight,min:opts.min,priority:opts.priority,onBudget:value=>{record.budget=value;if(typeof engine.setBudget==="function")engine.setBudget(value);this.emit("budget",{id,budget:value});}});
+      if(this.manager&&opts.resourceManaged)this.manager.registerSubsystem(id,{weight:opts.weight,min:opts.min,priority:opts.priority,onBudget:value=>{record.budget=value;if(typeof engine.setBudget==="function")engine.setBudget(value);this.emit("budget",{id,budget:value});}});
       this.emit("registered",{id});
       if(this.started&&opts.enabled)this.start(id);
       return this.describe(id);
@@ -27,7 +27,7 @@
     }
     async startAll(){this.started=true;for(const [id,r] of this.engines){if(r.options.enabled)await this.start(id);}return this.getStatus();}
     async stop(id){const r=this.engines.get(id);if(!r)return false;try{if(typeof r.engine.stop==="function")await r.engine.stop();}finally{r.state="stopped";this.emit("stopped",{id});}return true;}
-    async unregister(id){const r=this.engines.get(id);if(!r)return false;await this.stop(id);this.engines.delete(id);if(this.manager)this.manager.unregisterSubsystem(id);this.emit("unregistered",{id});return true;}
+    async unregister(id){const r=this.engines.get(id);if(!r)return false;await this.stop(id);this.engines.delete(id);if(this.manager&&r.options.resourceManaged)this.manager.unregisterSubsystem(id);this.emit("unregistered",{id});return true;}
     get(id){const r=this.engines.get(id);return r?r.engine:null;}
     describe(id){const r=this.engines.get(id);return r?{id,state:r.state,budget:r.budget,priority:r.options.priority,error:r.error}:null;}
     getStatus(){return Array.from(this.engines.keys()).map(id=>this.describe(id));}
