@@ -20,6 +20,7 @@
   assert("Calibration locks the profile",p.locked===true);
   assert("Stable rendering budget is 50% of evaluated capacity",Math.abs(p.stableBudget-p.capacity*.5)<.00001);
   const groups=a.getGroupBudgets(),domains=a.getDomainBudgets(),budgets=a.getBudgets();
+  assert("Runtime status exposes the complete allocation tree",a.getStatus().allocationTree.totalRenderBudget===p.stableBudget);
   assert("Macro and micro rendering each receive 50% of the rendering budget",Math.abs(groups["macro-rendering"]-p.stableBudget*.5)<.00001&&Math.abs(groups["micro-rendering"]-p.stableBudget*.5)<.00001);
   assert("World and gameplay each receive 50% inside every rendering tier",parents.every(id=>Math.abs(domains[id]-p.stableBudget*.25)<.00001));
   assert("Four leaf allocations sum to the stable rendering budget",Math.abs(Object.values(domains).reduce((x,y)=>x+y,0)-p.stableBudget)<.00001);
