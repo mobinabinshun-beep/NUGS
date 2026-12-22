@@ -373,3 +373,10 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Physics now exposes a smoothed motion-scale target for bodies explicitly marked motionControlled; gravity and the fixed simulation timestep are unchanged.
 - The governor is bounded between 0.65 and 1.0. It only activates when a renderer supplies pressure through the Scene Experience API; no actual renderer backlog/FPS source or player movement body is connected yet.
 - Added browser-test assertions for gradual movement scaling and fixed-step preservation. Real browser/device acceptance remains pending.
+
+
+### Budget callback lifecycle correction (2026-12-22)
+
+- Resource Manager now notifies every registered child callback whenever hierarchical allocations are recalculated, including calibration and network-tier changes.
+- Engine Hub records the new allocation without redundantly calling setBudget a second time; resource-managed engines receive one authoritative budget callback from the manager.
+- Browser assertions now verify callback delivery across registration and allocation.
