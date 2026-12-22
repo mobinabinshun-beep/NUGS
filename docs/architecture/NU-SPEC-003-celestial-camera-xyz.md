@@ -169,3 +169,13 @@ Never infer that a preview asset is runtime-integrated merely because it exists 
 - Sun/Moon/planet/Milky Way/nebula artwork is art-direction only, not a simultaneous real sky or ephemeris. Geographic coordinates and date-time are still required for scientific mode.
 - Runtime camera adapter, ephemeris, cloud occlusion, lighting adapter and browser/mobile seam validation remain pending.
 - First-contact product direction is a first-person north-facing experience. Public-page activation remains governed by the project index and is not implied by this standalone preview commit.
+
+
+## V1.5 — V8.2 visual preview supersession (2026-12-22)
+
+- Current visual asset is V8.2 at `src/celestial/celestial-layer-preview.svg`; see `docs/CELESTIAL-ENGINE-V8.2.md` for the canonical detailed handoff.
+- The engine and stylesheet version labels are aligned to V8.2. The existing public runtime API and loader path are retained.
+- No coordinate convention changed: right-handed metres; +X east, +Y up, +Z south, north=-Z; observer X=0.5609m, Z=2.0m; Y=0m sea datum; Y<0 underwater.
+- First-person default remains north-facing with yaw/pitch/roll 0°. Polaris anchor remains illustrative; runtime altitude is latitude-derived.
+- The overlay remains transparent and does not own atmosphere or lighting. First-contact remains blank unless separately approved.
+- V8.2 is a visual preview, not live ephemeris or a completed 3D camera. Full camera projection, roll handling, cloud occlusion, lighting and browser/mobile validation remain pending.
