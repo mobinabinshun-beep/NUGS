@@ -27,3 +27,10 @@
 
 /* Atmosphere is visible under the approved interactive scene preview. */
 #nu-atmosphere-root{visibility:visible}
+
+
+/* Camera coupling: atmospheric depth layers follow the shared world yaw.
+   translate is separate from transform so the existing slow cloud drift remains active. */
+#nu-atmosphere-root .nu-cloud-far .nu-panorama{translate:var(--nu-camera-shift-far,0px) 0}
+#nu-atmosphere-root .nu-cloud-mid .nu-panorama{translate:var(--nu-camera-shift-mid,0px) 0}
+#nu-atmosphere-root .nu-cloud-near{translate:var(--nu-camera-shift-near,0px) 0}
