@@ -11,7 +11,7 @@
 
 ## 1. Purpose
 
-This specification decomposes the approved World Engine into independently owned child domains without creating additional global managers or resource pools. It captures the product owner's requested black cosmic enclosure, celestial bodies, translucent atmosphere, sky/time phases, weather and near-atmosphere phenomena, and the future ocean/nature systems.
+This specification defines proposed child domains under the logical World budget domain without creating additional global managers or resource pools. A dedicated World Engine coordinator class is not yet verified in the current source; the existing Engine Hub remains the lifecycle coordinator, while the Resource Manager owns the World parent budget and its child allocations. It captures the product owner's requested black cosmic enclosure, celestial bodies, translucent atmosphere, sky/time phases, weather and near-atmosphere phenomena, and the future ocean/nature systems.
 
 This is an implementation contract and proposed allocation profile. It does not claim that these child engines or a production renderer currently exist.
 
@@ -34,7 +34,7 @@ The browser's measured capability is an estimate. A budget is a cooperative sche
 
 ## 3. World Engine child-domain map
 
-The following domains are proposed as children of the existing World Engine. They are logical ownership boundaries; they do not each require a new top-level Engine Hub or Resource Manager.
+The following domains are proposed as children of the logical World budget domain. They are ownership boundaries, not claims that a dedicated World Engine coordinator class already exists; they do not each require a new top-level Engine Hub or Resource Manager.
 
 | Child domain | Owns | Explicitly does not own |
 |---|---|---|
@@ -326,6 +326,7 @@ No child engine may call another child engine's private methods. Exchange immuta
 ## 11. Team implementation order
 
 1. Migrate the current flat Resource Manager allocation to hierarchical World/Gameplay domains, including the two accounting slices for the single shared Camera. Keep Engine Hub lifecycle unchanged.
+2. Once child contracts stabilize, add a thin World Coordinator over existing Hub-managed modules if orchestration requires it; it must not create another Engine Hub or Resource Manager.
 2. Add budget-routing unit tests and verify no network-tier change recalibrates or globally mutates simulation policy.
 3. Extract ObserverContext and explicit location/time provenance.
 4. Separate the current panorama preview's presentation state from authoritative sky/astronomy data.
