@@ -60,6 +60,6 @@ The active review stack is:
 - [PR #4 — Sprint 0 gravity and required boot stabilization](https://github.com/mobinabinshun-beep/NUGS/pull/4).
 - [PR #9 — hierarchical budgets and scene hardening, stacked on PR #4](https://github.com/mobinabinshun-beep/NUGS/pull/9).
 
-All remain unmerged. PR #9's latest recorded CI run #148 passed JavaScript checks, localization/budget regressions, celestial XML validation, Rust tests and release build. Browser visual, mobile and offline deployment acceptance remain pending.
+All remain unmerged. PR #9's latest recorded CI run #151 passed JavaScript checks, localization/budget regressions, celestial XML validation, Rust tests and release build. Browser visual, mobile and offline deployment acceptance remain pending.
 
 See [docs/STATUS.md](docs/STATUS.md). Do not claim a capability is complete unless its backend, tests and acceptance evidence are present.
