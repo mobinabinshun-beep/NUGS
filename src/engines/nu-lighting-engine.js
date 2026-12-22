@@ -30,7 +30,8 @@ class NULightingEngine{
  updateLight(id,spec){const l=this.lights.get(String(id));if(!l)throw new Error("Unknown light: "+id);l.update(spec);this.emit("light-updated",l.snapshot());return l;}
  removeLight(id){const ok=this.lights.delete(String(id));this.shadowAssignments.delete(String(id));if(ok)this.emit("light-removed",{id:String(id)});return ok;}
  getLight(id){const l=this.lights.get(String(id));return l?l.snapshot():null;}
- setEnvironment(value={}){this.environment={daylight:clamp(finite(value.daylight,this.environment.daylight),0,1),twilight:clamp(finite(value.twilight,this.environment.twilight),0,1),phase:value.phase||this.environment.phase};this.emit("environment",Object.assign({},this.environment));return Object.assign({},this.environment);}\n setAmbient(color){this.options.ambient={r:clamp(finite(color.r),0,1),g:clamp(finite(color.g),0,1),b:clamp(finite(color.b),0,1)};}
+ setEnvironment(value={}){this.environment={daylight:clamp(finite(value.daylight,this.environment.daylight),0,1),twilight:clamp(finite(value.twilight,this.environment.twilight),0,1),phase:value.phase||this.environment.phase};this.emit("environment",Object.assign({},this.environment));return Object.assign({},this.environment);}
+ setAmbient(color){this.options.ambient={r:clamp(finite(color.r),0,1),g:clamp(finite(color.g),0,1),b:clamp(finite(color.b),0,1)};}
  setExposure(value){this.options.exposure=clamp(finite(value,1),0,16);}
  setLightEnabled(id,enabled){const l=this.lights.get(String(id));if(!l)return false;l.enabled=!!enabled;l.version++;this.emit("light-updated",l.snapshot());return true;}
  clearLights(){const count=this.lights.size;this.lights.clear();this.shadowAssignments.clear();this.stats={active:0,selected:0,shadowed:0,dropped:0};this.emit("lights-cleared",{count});return count;}
