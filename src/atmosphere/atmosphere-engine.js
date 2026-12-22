@@ -1,4 +1,4 @@
-/* N.U Atmospheric Foundation Engine V6.2.0
+/* N.U Atmospheric Foundation Engine V6.3.0
  * Ten-layer SVG atmosphere renderer; controlled by NUResourceManager.
  * No celestial objects or visible light sources are rendered.
  */
@@ -40,12 +40,17 @@
       <filter id="nu-cloud-blur"><feGaussianBlur stdDeviation="1.2"/></filter>
       <filter id="nu-grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .10"/></feComponentTransfer></filter>
       <!-- Seamless 360-degree equirectangular cloud tile: left/right edges share identical contours. -->
-      <pattern id="nu-cloud-tile" patternUnits="userSpaceOnUse" width="1920" height="1080">
+      <pattern id="nu-cloud-tile" patternUnits="userSpaceOnUse" width="3840" height="1080">
         <rect width="1920" height="1080" fill="transparent"/>
         <path d="M0 390 C240 330 420 410 640 360 S1040 410 1280 355 S1680 405 1920 390 L1920 570 C1680 550 1500 590 1280 560 S880 590 640 560 S240 590 0 570Z" fill="#c1d0d6" opacity=".30" filter="url(#nu-soft)"/>
         <path d="M0 550 C220 480 420 570 640 510 S1040 570 1280 510 S1700 570 1920 530 L1920 740 C1680 700 1500 760 1280 720 S880 760 640 720 S220 760 0 730Z" fill="#d0d8dc" opacity=".30" filter="url(#nu-soft)"/>
         <path d="M0 740 C240 680 420 760 640 710 S1040 770 1280 710 S1680 760 1920 740 L1920 940 C1680 900 1500 950 1280 920 S880 950 640 920 S240 950 0 930Z" fill="#dce3e5" opacity=".18" filter="url(#nu-soft)"/>
         <path d="M0 470 C240 430 420 490 640 450 S1040 490 1280 450 S1680 490 1920 470" fill="none" stroke="#e1e8ed" stroke-width="42" stroke-opacity=".055" filter="url(#nu-soft)"/>
+        <!-- Second distinct 180-degree sector: avoid a 1920-unit repeating cloud tile that made yaw look stationary. -->
+        <path d="M1920 390 C2160 330 2340 410 2560 360 S2960 410 3200 355 S3600 405 3840 390 L3840 570 C3600 550 3420 590 3200 560 S2800 590 2560 560 S2160 590 1920 570Z" fill="#c1d0d6" opacity=".24" filter="url(#nu-soft)"/>
+        <path d="M1920 550 C2140 480 2340 570 2560 510 S2960 570 3200 510 S3620 570 3840 530 L3840 740 C3600 700 3420 760 3200 720 S2800 760 2560 720 S2140 760 1920 730Z" fill="#d0d8dc" opacity=".25" filter="url(#nu-soft)"/>
+        <path d="M1920 740 C2160 680 2340 760 2560 710 S2960 770 3200 710 S3600 760 3840 740 L3840 940 C3600 900 3420 950 3200 920 S2800 950 2560 920 S2160 950 1920 930Z" fill="#dce3e5" opacity=".16" filter="url(#nu-soft)"/>
+        <path d="M1920 470 C2160 430 2340 490 2560 450 S2960 490 3200 450 S3600 490 3840 470" fill="none" stroke="#e1e8ed" stroke-width="42" stroke-opacity=".045" filter="url(#nu-soft)"/>
       </pattern>
     </defs>
     <g id="L01" class="nu-layer"><rect width="1920" height="1080" fill="url(#nu-sky)"/></g>
@@ -171,7 +176,7 @@
       if(this.root)this.root.remove();
       this.root=null;this.svg=null;this.panorama=null;this.started=false;this.destroyed=true;this.budget=0;
     }
-    getStatus(){return {version:"6.2.0",cameraYawDeg:this.cameraYawDeg,cameraPitchDeg:this.cameraPitchDeg,projection:"equirectangular-360x180",profile:this.profileName,quality:this.quality,layers:10,celestialObjects:false,budget:this.budget};}
+    getStatus(){return {version:"6.3.0",cameraYawDeg:this.cameraYawDeg,cameraPitchDeg:this.cameraPitchDeg,projection:"equirectangular-360x180",profile:this.profileName,quality:this.quality,layers:10,celestialObjects:false,budget:this.budget};}
   }
   root.NUAtmosphereEngine=NUAtmosphereEngine;
   root.NUAtmosphere=root.NUAtmosphere||new NUAtmosphereEngine();
