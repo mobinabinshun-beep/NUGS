@@ -33,6 +33,8 @@
   assert("Objects outside the guard band are math-only",camera.classifyRenderTarget({yawDeg:50,pitchDeg:0}).state==="math-only");
   assert("Occluded objects are not visually rendered",camera.classifyRenderTarget({yawDeg:0,pitchDeg:0,occluded:true}).state==="math-only");
   assert("Render pressure produces a bounded movement scale",camera.setRenderPressure(1)<1&&camera.getMotionScale()>=.65);
+  const cameraPools=camera.setDomainBudgets({macroWorld:.01,macroGameplay:.02,microWorld:.03,microGameplay:.04});
+  assert("Camera receives separately attributed World and Gameplay pools",Math.abs(cameraPools.world-.04)<.00001&&Math.abs(cameraPools.gameplay-.06)<.00001);
   const b=new NUResourceManagerClass({cache:true,budgetRatio:.5});
   const cached=await b.calibrate();
   assert("Valid profile cache remains readable for non-entry reuse",cached.createdAt===p.createdAt);
