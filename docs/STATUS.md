@@ -9,7 +9,7 @@
 |---|---|---|
 | First-contact page | Interactive visual world test scene with camera controls and runtime HUD | GitHub Pages deployment and browser acceptance remain unverified |
 | Language engine | 11 locale codes; common launcher strings extended with local translations | Not every arbitrary game-content string is translated; no remote provider is required |
-| Resource calibration | Fresh-on-entry browser estimate; 50% stable budget; macro/micro and World/Gameplay hierarchical allocation | Cooperative policy only; not OS-level CPU/GPU reservation; per-entry policy is temporary |
+| Resource calibration | Cache-first device profile reuse on normal entry; fresh estimate on cache miss/expiry/environment mismatch or explicit recalibration; 50% stable budget and hierarchical allocation | Cooperative policy only; not OS-level CPU/GPU reservation; deployed browser acceptance pending |
 | Engine hub | Module registration, lifecycle, explicit four-leaf parent routing and budget callbacks | Production lifecycle hardening remains |
 | JS game kernel | World, fixed simulation, basic physics, gameplay, AI hooks, animation state, camera, asset catalog, save adapter, UI model | Prototype/reference implementation |
 | VR / stereo / anaglyph | WebXR session adapter and output/compositor contracts | No complete native OpenXR or production renderer |
@@ -21,6 +21,13 @@
 | Native audio/input/XR | Host traits | WASAPI/CoreAudio/PipeWire, SDL/native input and OpenXR implementations remain |
 | Desktop packaging | Not implemented | Windows/Linux/macOS installers remain future work |
 | Offline acceptance | Requirement and ADR documented | Must be tested with network disabled |
+
+## Latest work record (2026-12-23)
+
+- Applied NU-ADR-004: normal launcher entry no longer forces a fresh hardware estimate; it reuses a valid cached profile through the existing Resource Manager.
+- Updated NU-ADR-002 to mark the old force-on-entry policy as superseded; added NU-ADR-004 and NU-TEST-003; indexed both through the existing Project Index.
+- The existing explicit `recalibrate()` path remains the only forced recalibration route. No parallel calibration engine/cache was created.
+- Source-level review confirms the launcher call no longer passes `force:true`. Real GitHub Pages reload/cache/network acceptance has not yet been run.
 
 ## Latest work record (2026-12-22)\n\n- Removed the temporary island/minigame from the root entry and replaced it with a spherical environment visual for testing existing camera and engine behavior. No gameplay, objectives, collectibles, player movement or unapproved game layout belongs on the landing page.\n- The first-contact layout remains provisional and under the product owner’s control. A native lighting-test fixture was corrected; workflow validation is pending.
 
