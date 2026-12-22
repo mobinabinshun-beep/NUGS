@@ -223,7 +223,7 @@
     getSubsystem(id) {
       const sub = this.subsystems.get(id);
       if (!sub) return null;
-      return { id, budget: this.budgets[id] || 0, usage: sub.usage, priority: sub.priority };
+      return { id, parentId: sub.parentId, budget: this.budgets[id] || 0, usage: sub.usage, priority: sub.priority };
     }
 
     getBudgets() { return Object.assign({}, this.budgets); }
