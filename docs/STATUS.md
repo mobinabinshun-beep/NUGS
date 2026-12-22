@@ -231,3 +231,11 @@
 - Updated the existing canonical documents: NU-SPEC-003 V1.6, the Celestial V8.4 integration record, PROJECT_INDEX and ATMOSPHERE-360-FOUNDATION.
 - Updated only the existing engine/style version labels to V8.4; runtime camera behavior remains the existing partial panorama pan.
 - Validation in this work batch: source structure reviewed; no live browser render, XML CI run, screenshot, 0°/360° seam test, mobile test, camera-space projection, cloud occlusion, ephemeris or lighting test has been executed. Do not mark visual acceptance as passed.
+
+
+## Reliability refinement — 2026-12-22
+
+- World Time Engine advanced to v1.1: drift-corrected second-boundary scheduling, hidden-tab timer suspension, immediate visibility-resume refresh, richer local calendar/timezone metadata, isolated listener failures and runtime diagnostics.
+- Earth Environment Engine advanced to v1.1: idempotent lifecycle, shared-clock subscription, smooth daylight/twilight signals and a documented local-time visual-proxy boundary. It is not a geolocated or scientific solar model.
+- Both engines retain the existing Engine Hub registration; no parallel scheduler or resource manager was introduced.
+- Browser execution, DST/timezone edge cases, background-tab recovery, mobile behavior and GitHub Pages deployment are not yet verified. These remain acceptance gates, not completed claims.
