@@ -142,7 +142,8 @@ pub trait SaveStore {
     fn write_slot(&self, slot:&str, schema_version:u32, payload:&[u8])->Result<(),String>;
     fn read_slot(&self, slot:&str)->Result<Option<(u32,Vec<u8>)>,String>;
 }
-\n/// Host boundary: native OS backends implement these traits. The core never performs network I/O.
+
+/// Host boundary: native OS backends implement these traits. The core never performs network I/O.
 pub trait LocalFileStore {
     fn read(&self, relative_path: &str) -> Result<Vec<u8>, String>;
     fn write_atomic(&self, relative_path: &str, bytes: &[u8]) -> Result<(), String>;
@@ -177,5 +178,7 @@ mod tests {
  #[test] fn world_entities_and_physics(){let mut w=World::default();let id=w.spawn("player");let e=w.get_mut(id).unwrap();e.transform=Some(Transform::default());e.body=Some(Body::default());PhysicsWorld{config:PhysicsConfig::default()}.step(&mut w,1.0/60.0);assert!(w.get(id).unwrap().transform.as_ref().unwrap().velocity.y<0.0);}
  #[test] fn aabb_overlap(){let a=Aabb{min:Vec3::default(),max:Vec3{x:1.0,y:1.0,z:1.0}};assert!(a.intersects(&a));}
  #[test] fn mission_progress(){let mut m=Mission{id:"intro".into(),objectives:vec![Objective{id:"walk".into(),target:2,progress:0}]};m.advance("walk",2);assert!(m.is_complete());}
- #[test] fn budget_never_exceeds_stable_half_capacity(){let req=vec![BudgetRequest{id:"render".into(),weight:3.0,minimum:0.1,priority:5},BudgetRequest{id:"core".into(),weight:1.0,minimum:0.1,priority:10}];let p=allocate_budget(1.0,0.5,&req);assert!((p.total-0.5).abs()<0.0001);assert!((p.allocations.values().sum::<f32>()-0.5).abs()<0.0001);}\n #[test] fn runtime_advances_fixed_physics(){let mut r=NativeRuntime::default();let id=r.world.spawn("test");let e=r.world.get_mut(id).unwrap();e.transform=Some(Transform::default());e.body=Some(Body::default());r.advance(1.0/60.0);assert_eq!(r.clock.tick,1);assert!(r.world.get(id).unwrap().transform.as_ref().unwrap().velocity.y<0.0);}\n #[test] fn asset_paths_cannot_escape_package(){let mut m=AssetManifest::default();assert!(m.register(AssetRecord{id:"x".into(),relative_path:"../../secret".into(),sha256:"".into(),bytes:0}).is_err());}
+ #[test] fn budget_never_exceeds_stable_half_capacity(){let req=vec![BudgetRequest{id:"render".into(),weight:3.0,minimum:0.1,priority:5},BudgetRequest{id:"core".into(),weight:1.0,minimum:0.1,priority:10}];let p=allocate_budget(1.0,0.5,&req);assert!((p.total-0.5).abs()<0.0001);assert!((p.allocations.values().sum::<f32>()-0.5).abs()<0.0001);}
+ #[test] fn runtime_advances_fixed_physics(){let mut r=NativeRuntime::default();let id=r.world.spawn("test");let e=r.world.get_mut(id).unwrap();e.transform=Some(Transform::default());e.body=Some(Body::default());r.advance(1.0/60.0);assert_eq!(r.clock.tick,1);assert!(r.world.get(id).unwrap().transform.as_ref().unwrap().velocity.y<0.0);}
+ #[test] fn asset_paths_cannot_escape_package(){let mut m=AssetManifest::default();assert!(m.register(AssetRecord{id:"x".into(),relative_path:"../../secret".into(),sha256:"".into(),bytes:0}).is_err());}
 }
