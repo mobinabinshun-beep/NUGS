@@ -77,6 +77,7 @@
     macroWorld:budgets["camera-macro-world"],macroGameplay:budgets["camera-macro-gameplay"],
     microWorld:budgets["camera-micro-world"],microGameplay:budgets["camera-micro-gameplay"]
   }));
+  window.addEventListener("nu:render-pressure",event=>window.NUGameKernel.setRenderMotionScale(event.detail.motionScale));
   await manager.calibrate({force:true});
   await hub.startAll();
   window.NU_RUNTIME_READY=true;
