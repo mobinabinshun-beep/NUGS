@@ -20,7 +20,7 @@ class EntityWorld{
 class FixedSimulation{
  constructor(opts={}){this.stepHz=opts.stepHz||60;this.dt=1/this.stepHz;this.maxCatchUp=opts.maxCatchUp||5;this.acc=0;this.tick=0;this.systems=[];this.running=false;this.alpha=0;this.events=new EventBus();}
  addSystem(name,fn,priority=0){this.systems.push({name,fn,priority});this.systems.sort((a,b)=>a.priority-b.priority);return()=>{this.systems=this.systems.filter(s=>s.fn!==fn);};}
- advance(realSeconds){if(!Number.isFinite(realSeconds)||realSeconds<0)return 0;this.acc+=Math.min(realSeconds,this.dt*this.maxCatchUp);let n=0;while(this.acc>=this.dt&&n<this.maxCatchUp){for(const s of this.systems)s.fn(this.dt,this.tick);this.acc-=this.dt;this.tick++;n++;}this.alpha=this.acc/this.dt;return n;}
+ advance(realSeconds){if(!this.running||!Number.isFinite(realSeconds)||realSeconds<0)return 0;this.acc+=Math.min(realSeconds,this.dt*this.maxCatchUp);let n=0;while(this.acc>=this.dt&&n<this.maxCatchUp){for(const s of this.systems)s.fn(this.dt,this.tick);this.acc-=this.dt;this.tick++;n++;}this.alpha=this.acc/this.dt;return n;}
  start(){this.running=true;}pause(){this.running=false;}getStatus(){return {stepHz:this.stepHz,tick:this.tick,alpha:this.alpha,running:this.running,systems:this.systems.map(s=>s.name)};}
 }
 class PhysicsSystem{
