@@ -24,6 +24,20 @@ The current website is the host and first-contact surface. The existing CSS/SVG 
 - Preserve offline-first launch. Location and weather integrations are optional, consented and have explicit offline fallbacks.
 - Do not claim a milestone complete from source inspection alone; browser/device acceptance is required.
 
+
+
+## World Engine decomposition — NU-SPEC-008
+
+The child-domain ownership and budget-routing contract is defined in [NU-SPEC-008](architecture/NU-SPEC-008-world-subengines-and-budget-routing.md). It is a proposed implementation profile under NU-ADR-003, not a claim that the child engines are already implemented.
+
+- Preserve World/Gameplay at 50/50 of the usable N.U budget.
+- Normalize World child weights inside World; never add child budgets to the global total again.
+- Void is a passive, non-interactive far-field backdrop and shares presentation cost with Cosmos; it has no physics, hit testing or independent tick.
+- Cosmos remains in the scene during daytime. Atmospheric scattering/exposure suppresses faint stars; the Cosmos engine is not switched off.
+- Atmosphere owns sky/scattering/clouds/haze/horizon. Near-air phenomena may render birds, insects, dust, droplets and vapor but cannot own a second cloud system.
+- Mouse look and player locomotion are distinct input channels; radial dead-zone and camera-follow thresholds remain tunable until acceptance.
+- NU-SPEC-008 includes proposed JS allocation, observer/weather contracts, sky visibility policy and radial movement code with required tests.
+
 ## Phases and exit gates
 
 ### Phase 0 — Product and architecture contract (current)
