@@ -5,17 +5,19 @@
 (function (root) {
   "use strict";
 
-  const VERSION = "1.0.0";
+  const VERSION = "1.1.0";
   const CACHE_KEY = "nu.resource-profile.v1";
   const CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
-  const DEFAULTS = [
-    { id: "core", weight: 30, min: 20, priority: 100 },
-    { id: "ui", weight: 20, min: 12, priority: 90 },
-    { id: "sky", weight: 15, min: 0, priority: 60 },
-    { id: "effects", weight: 10, min: 0, priority: 35 },
-    { id: "assets", weight: 15, min: 4, priority: 50 },
-    { id: "other", weight: 10, min: 0, priority: 20 }
-  ];
+  const RENDER_GROUPS = Object.freeze({
+    "macro-rendering": { share: 0.5, children: ["macro-world", "macro-gameplay"] },
+    "micro-rendering": { share: 0.5, children: ["micro-world", "micro-gameplay"] }
+  });
+  const DOMAIN_PARENT = Object.freeze({
+    "macro-world": "macro-rendering",
+    "macro-gameplay": "macro-rendering",
+    "micro-world": "micro-rendering",
+    "micro-gameplay": "micro-rendering"
+  });
 
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
   const safeNumber = (n, fallback) => Number.isFinite(Number(n)) ? Number(n) : fallback;
@@ -23,7 +25,9 @@
   class NUResourceManager {
     constructor(options) {
       this.options = Object.assign({ budgetRatio: 0.5, cacheTtl: CACHE_TTL, cache: true }, options || {});
-      this.subsystems = new Map(DEFAULTS.map(s => [s.id, Object.assign({}, s, { onBudget: null, usage: 0 })]));
+      this.subsystems = new Map();
+      this.groupBudgets = {};
+      this.domainBudgets = {};
       this.profile = null;
       this.budgets = {};
       this.listeners = new Map();
@@ -151,28 +155,36 @@
 
     _allocate() {
       if (!this.profile) return;
-      const total = this.profile.stableBudget;
-      const specs = Array.from(this.subsystems.values()).map(s => ({
-        id: s.id, weight: s.weight, min: s.min, priority: s.priority
-      }));
-      const all = specs.length ? specs : DEFAULTS;
-      const minTotal = all.reduce((sum, s) => sum + s.min, 0);
-      const scale = minTotal > total ? total / minTotal : 1;
-      const remaining = Math.max(0, total - Math.min(total, minTotal));
-      const weightTotal = all.reduce((sum, s) => sum + s.weight, 0) || 1;
-      const next = {};
-      all.forEach(s => { next[s.id] = s.min * scale + remaining * s.weight / weightTotal; });
       const tierFactor = this.networkTier === "limited" ? 0.65 : this.networkTier === "degraded" ? 0.82 : 1;
-      Object.keys(next).forEach(id => { next[id] = Number((next[id] * tierFactor).toFixed(4)); });
+      const total = this.profile.stableBudget;
+      const groups = {};
+      const domains = {};
+      const next = {};
+      Object.entries(RENDER_GROUPS).forEach(([groupId, group]) => {
+        const groupBudget = total * group.share * tierFactor;
+        groups[groupId] = groupBudget;
+        group.children.forEach(domainId => {
+          const domainBudget = groupBudget / group.children.length;
+          domains[domainId] = domainBudget;
+          const children = Array.from(this.subsystems.values()).filter(s => s.parentId === domainId);
+          const weightTotal = children.reduce((sum, s) => sum + s.weight, 0);
+          children.forEach(s => { next[s.id] = weightTotal > 0 ? domainBudget * s.weight / weightTotal : 0; });
+        });
+      });
+      Object.keys(next).forEach(id => { next[id] = Number(next[id].toFixed(6)); });
+      this.groupBudgets = groups;
+      this.domainBudgets = domains;
       this.budgets = next;
       this.emit("budget", this.getBudgets());
+      this.emit("allocation", this.getAllocationTree());
     }
 
     registerSubsystem(id, options) {
       if (!id || typeof id !== "string") throw new TypeError("Subsystem id must be a non-empty string.");
-      const config = Object.assign({ weight: 10, min: 0, priority: 10, onBudget: null }, options || {});
+      const config = Object.assign({ parentId: "micro-world", weight: 10, min: 0, priority: 10, onBudget: null }, options || {});
+      if (!DOMAIN_PARENT[config.parentId]) throw new TypeError("Unknown render budget parent: " + config.parentId);
       this.subsystems.set(id, {
-        id, weight: Math.max(0, safeNumber(config.weight, 10)),
+        id, parentId: config.parentId, weight: Math.max(0, safeNumber(config.weight, 10)),
         min: Math.max(0, safeNumber(config.min, 0)),
         priority: safeNumber(config.priority, 10),
         onBudget: typeof config.onBudget === "function" ? config.onBudget : null,
@@ -215,6 +227,19 @@
     }
 
     getBudgets() { return Object.assign({}, this.budgets); }
+    getGroupBudgets() { return Object.assign({}, this.groupBudgets); }
+    getDomainBudgets() { return Object.assign({}, this.domainBudgets); }
+    getAllocationTree() {
+      return { totalRenderBudget: this.profile ? this.profile.stableBudget : 0,
+        groups: Object.fromEntries(Object.entries(RENDER_GROUPS).map(([id, group]) => [id, {
+          budget: this.groupBudgets[id] || 0,
+          children: Object.fromEntries(group.children.map(domainId => [domainId, {
+            budget: this.domainBudgets[domainId] || 0,
+            engines: Array.from(this.subsystems.values()).filter(s => s.parentId === domainId).map(s => ({ id: s.id, budget: this.budgets[s.id] || 0 }))
+          }]))
+        }]))
+      };
+    }
     getProfile() { return this.profile ? JSON.parse(JSON.stringify(this.profile)) : null; }
 
     async recalibrate() {
