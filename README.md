@@ -40,3 +40,8 @@ The native crate currently provides world/entity storage, fixed-step clock, basi
 ## Current development status
 
 See [docs/STATUS.md](docs/STATUS.md). Do not claim a capability is complete unless its backend and tests are present and verified.
+
+
+## Documentation and source recovery
+
+Use the canonical [documentation and recovery registry](docs/ARCHIVE-INDEX.md) (`NU-DOC-REGISTRY-001`) to locate authoritative specifications, implementation notes, and source archives. The current baseline source snapshot is [NU-ARCHIVE-001](docs/archive/NU-ARCHIVE-001-source-baseline.md). Future source changes must follow the before/after archival procedure in the registry.
