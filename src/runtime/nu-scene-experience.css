@@ -107,3 +107,13 @@ body.nu-study-mode #nu-scene-experience .nu-world{background:#07090d}
 #nu-scene-experience .nu-camera-zones{z-index:8}
 #nu-scene-experience .nu-scene-panel,#nu-scene-experience .nu-runtime-hud{z-index:10}
 #nu-scene-experience[data-mode="study"] .nu-sphere-stars,#nu-scene-experience[data-mode="study"] .nu-sphere-grid{opacity:0}
+
+
+/* NU-SPEC-009 — approved black-void first-person stage. */
+html,body{background:#000!important;color:#000!important}
+#nu-atmosphere-root,#nu-celestial-root{display:none!important;visibility:hidden!important;opacity:0!important}
+#nu-scene-experience{position:fixed!important;inset:0!important;z-index:2!important;background:#000!important;pointer-events:none!important}
+#nu-scene-experience .nu-world{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;filter:none!important;background:#000!important;cursor:crosshair;pointer-events:auto!important}
+#nu-scene-experience .nu-world>*,
+#nu-scene-experience .nu-scene-panel,
+#nu-scene-experience .nu-runtime-hud{display:none!important;visibility:hidden!important;opacity:0!important}
