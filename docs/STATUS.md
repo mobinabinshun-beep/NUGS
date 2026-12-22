@@ -191,3 +191,13 @@
 - Source inspection of `index.html` shows Engine Hub registration and `hub.startAll()` for Atmosphere, Celestial and Scene Experience. The Celestial loader therefore appears wired to start at runtime; do not state that the public page is blank or that the celestial asset is unmounted without a deployed-browser check.
 - `src/runtime/nu-scene-experience.css` also contains legacy decorative star/nebula/moon presentation classes. These may duplicate the canonical Celestial overlay. Their runtime visibility and stacking must be checked before visual acceptance.
 - The source-level activation path is confirmed by inspection; the actual GitHub Pages appearance has not been browser-verified in this work batch. Resolve the product decision and remove duplicate decorative sky ownership in a separately tested change.
+
+
+## Interactive camera/render test pass (2026-12-22)
+
+- Added a seven-mode visual camera preview under the existing central Engine Hub.
+- Increased edge-pointer camera sweep and added yaw-like panoramic steering.
+- Changed scene RAF loop to stop scheduling while paused and resume after the transition delay.
+- Study mode hides atmosphere and pauses the scene presentation.
+- Limitations and browser acceptance checklist: `docs/architecture/NU-SPEC-006-interactive-camera-render-test-pass.md`.
+- This is a CSS/SVG visual prototype, not yet a playable 3D scene. Browser and deployed-page verification remain pending.
