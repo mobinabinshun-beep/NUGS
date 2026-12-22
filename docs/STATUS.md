@@ -365,3 +365,8 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - JavaScript physics currently applies positive Y gravity (+9.81) while the project coordinate contract defines +Y as up; the native Rust implementation uses downward gravity. Fix the JS sign/contract and add tests before expanding physics or terrain.
 - Engine Hub startup failures are captured as per-engine error states, but `startAll()` still resolves; the launcher then sets `NU_RUNTIME_READY=true` without validating required engines. Introduce required/optional engine policy and gate readiness on required engines only.
 - These are source-inspection findings. They have not been patched or runtime-tested in this documentation batch.
+
+
+### Repository governance update
+
+- Owner-approved repository rules 10–13 are now canonical in `docs/PROJECT_INDEX.md`: no duplicate work branches, no parallel equivalent components, no clones/copied variants, and no unnecessary repository bloat. The world mission references this policy. This change is documentation-only; runtime code and assets were not added.
