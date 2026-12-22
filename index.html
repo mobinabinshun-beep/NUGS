@@ -120,7 +120,7 @@
     $("engine-list").innerHTML=statuses.map(s=>'<div class="item"><strong>'+ (engineLabels[s.id]||s.id) +'</strong><span>'+s.state+'</span><div class="muted">Budget: '+Math.round(s.budget*100)+' · Priority: '+s.priority+'</div></div>').join("");
     const vr=window.NUVREngine.getStatus();
     vrButton.disabled=!vr.supported;
-    vrButton.textContent=vr.active?"Exit VR":(vr.supported?language.t("enterVR"):language.t("vrUnavailable"));
+    vrButton.textContent=vr.active?language.t("exitVR"):(vr.supported?language.t("enterVR"):language.t("vrUnavailable"));
     $("engine-status").textContent="VR: "+vr.reason+" · Graphics: "+JSON.stringify(window.NUGraphicsEngine.getStatus().capabilities)+" · Audio: "+window.NUAudioEngine.getStatus().state;
   }
   vrButton.addEventListener("click",async()=>{
