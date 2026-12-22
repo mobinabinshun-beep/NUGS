@@ -33,6 +33,8 @@
       this.listeners = new Map();
       this.started = false;
       this.networkTier = "normal";
+      this.calibrationSource = "none";
+      this.calibrationReason = "not-calibrated";
       this._networkHandler = () => this._adaptNetwork();
       this._visibilityHandler = () => this.emit("visibility", { hidden: !!(root.document && root.document.hidden) });
     }
@@ -127,8 +129,10 @@
         const cached = this._readCache();
         if (cached) {
           this.profile = cached;
+          this.calibrationSource = "cache";
+          this.calibrationReason = "valid-profile-reuse";
           this._allocate();
-          this.emit("calibrated", { profile: this.getProfile(), source: "cache" });
+          this.emit("calibrated", { profile: this.getProfile(), source: "cache", reason: this.calibrationReason });
           this._attachObservers();
           return this.getProfile();
         }
@@ -136,6 +140,8 @@
       const measured = this._measure();
       const rawCapacity = measured.deviceScore;
       const budget = clamp(rawCapacity * this.options.budgetRatio, 0.05, 0.5);
+      this.calibrationSource = "fresh";
+      this.calibrationReason = options && options.reason ? String(options.reason) : (force ? "forced" : "cache-miss");
       this.profile = {
         version: VERSION,
         mode: "web",
@@ -148,7 +154,7 @@
       };
       this._allocate();
       this._writeCache(this.profile);
-      this.emit("calibrated", { profile: this.getProfile(), source: "fresh" });
+      this.emit("calibrated", { profile: this.getProfile(), source: "fresh", reason: this.calibrationReason });
       this._attachObservers();
       return this.getProfile();
     }
@@ -279,6 +285,8 @@
     getStatus() {
       return {
         version: VERSION, calibrated: !!this.profile,
+        calibrationSource: this.calibrationSource, calibrationReason: this.calibrationReason,
+        allocationPolicy: { totalStableBudgetRatio: this.options.budgetRatio, macroRenderingShare: 0.5, microRenderingShare: 0.5, worldSharePerTier: 0.5, gameplaySharePerTier: 0.5 },
         locked: !!(this.profile && this.profile.locked),
         profile: this.getProfile(), budgets: this.getBudgets(), groupBudgets: this.getGroupBudgets(),
         domainBudgets: this.getDomainBudgets(), allocationTree: this.getAllocationTree(),
