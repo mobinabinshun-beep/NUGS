@@ -345,3 +345,5 @@ Camera, Lighting and Audio each receive virtual allocations from all four render
 - Atmosphere and Celestial remain registered but disabled at startup; no engine or asset was deleted.
 - Canonical contract: docs/architecture/NU-SPEC-009-black-void-first-person-stage.md.
 - Manual acceptance procedure: docs/NU-TEST-004-black-void-first-person.md. Deployment and browser/touch checks are pending.
+
+- Scene Experience camera listener cleanup syntax was corrected in place after CI identified a pre-existing parse error; no parallel controller was introduced. Follow-up CI is pending.
