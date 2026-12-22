@@ -346,3 +346,14 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 4. Ensure the Language Engine boots in English regardless of browser locale or stored Persian preference; Persian requires an explicit user action/request.
 5. Add tests for 50/50 accounting, temporary rebalance/restoration, no duplicate allocations, language boot behavior and offline locale availability.
 6. Verify cache reuse, recalibration, network degradation, browser/device behavior and native-host parity before marking acceptance.
+
+
+## Hierarchical calibration and camera policy work record (2026-12-22)
+
+- Updated the canonical budget model to two nested 50/50 splits: Macro/Micro Rendering, then World/Gameplay inside each tier. Each of the four leaf domains receives 25% of the stable N.U rendering budget; child engines divide only their own parent leaf.
+- Reworked the existing Resource Manager to expose group/domain allocation trees and require child engines to register under an explicit rendering parent. The Engine Hub now forwards parent-domain metadata.
+- Changed normal launcher boot to force a fresh browser capability calibration on every page entry/reload. Cache read/write remains available to other controlled calls, but normal entry bypasses the cached profile. This is a temporary development burden until the background/world renderer is complete and user-controlled render/calibration controls can replace it.
+- Mapped existing modules into macro-world, macro-gameplay, micro-world and micro-gameplay leaves. Language is a shared service outside the rendering budget; runtime UI labels were switched to English.
+- Added a camera visibility-policy scaffold: mode-specific frusta, 45-degree first-person horizontal FOV, a 15-degree guard band, and visible/prewarm/math-only classification. A bounded motion-scale API is exposed for future measured render-backlog integration.
+- Important boundary: current browser calibration estimates exposed capabilities; it is not a GPU stress benchmark or physical CPU/GPU reservation. The current scene remains a panoramic/CSS prototype. World-object culling, a real render queue, movement slowdown wiring, terrain/building collision and the full 3D renderer are not complete.
+- Added hierarchical allocation browser assertions. GitHub Actions and real browser/device acceptance must be checked before claiming tests passed.
