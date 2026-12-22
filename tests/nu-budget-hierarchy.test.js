@@ -6,9 +6,9 @@ require("../src/runtime/nu-resource-manager.js");
 const ResourceManager = globalThis.NUResourceManagerClass;
 const worldChildren = {
   observerTime: 8, cosmos: 18, lighting: 12, atmosphere: 20,
-  weather: 18, nearAir: 7, ocean: 9, terrain: 5, ambientAudio: 3, cameraWorld: 5
+  weather: 18, nearAir: 7, ocean: 9, terrain: 5, ambientAudio: 3, cameraWorld: 15
 };
-const gameplayChildren = { simulation: 70, interaction: 25, cameraGameplay: 5 };
+const gameplayChildren = { simulation: 70, interaction: 15, cameraGameplay: 15 };
 const close = (a, b) => Math.abs(a - b) < 1e-10;
 
 async function main() {
@@ -45,7 +45,9 @@ async function main() {
     "World child budgets are nested and sum to World");
   assert.ok(close(Object.keys(gameplayChildren).reduce((sum, id) => sum + budgets[id], 0), domainBudgets.gameplay),
     "Gameplay child budgets are nested and sum to Gameplay");
-  assert.ok(close(budgets.cameraWorld + budgets.cameraGameplay, budgets.cameraWorld + budgets.cameraGameplay), "shared Camera receives attributed slices from both parent domains");
+  assert.ok(close(budgets.cameraWorld, domainBudgets.world * 15 / 115), "World-facing camera work is charged inside World");
+  assert.ok(close(budgets.cameraGameplay, domainBudgets.gameplay * 15 / 100), "Gameplay-facing camera work is charged inside Gameplay");
+  assert.ok(budgets.cameraWorld > 0 && budgets.cameraGameplay > 0, "shared Camera receives both attributed slices");
   assert.equal(Object.prototype.hasOwnProperty.call(budgets, "camera"), false, "Camera has no third independent budget pool");
   assert.ok(close(observerBudget, budgets.observerTime), "subsystems sharing one child key receive the same child budget");
   assert.ok(close(manager.getSubsystem("earth-phase").budget, observerBudget), "child budget lookup uses the shared budget key");
