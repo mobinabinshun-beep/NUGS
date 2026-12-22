@@ -4,6 +4,7 @@
 <style>body{font:15px system-ui;background:#101827;color:#e8eef8;padding:24px;line-height:1.7}pre{white-space:pre-wrap;background:#172337;padding:16px;border-radius:10px}</style>
 <h1>N.U Resource Manager — Browser Tests</h1><p>Automated checks for hierarchical rendering budgets and calibration cache behavior.</p><pre id="out">Running…</pre>
 <script src="../src/runtime/nu-resource-manager.js"></script>
+<script src="../src/runtime/nu-speed-engine.js"></script>
 <script src="../src/runtime/nu-scene-experience.js"></script>
 <script src="../src/core/nu-game-kernel.js"></script>
 <script>
@@ -18,6 +19,8 @@
   a.registerSubsystem("test-plugin",{parentId:"micro-world",weight:3,onBudget:()=>{notified++;}});
   const p=await a.calibrate({force:true});
   assert("Calibration locks the profile",p.locked===true);
+  assert("Forced entry calibration is recorded as fresh",a.getStatus().calibrationSource==="fresh");
+  assert("Calibration status exposes the four-level allocation policy",a.getStatus().allocationPolicy.macroRenderingShare===.5&&a.getStatus().allocationPolicy.worldSharePerTier===.5);
   assert("Stable rendering budget is 50% of evaluated capacity",Math.abs(p.stableBudget-p.capacity*.5)<.00001);
   const groups=a.getGroupBudgets(),domains=a.getDomainBudgets(),budgets=a.getBudgets();
   assert("Runtime status exposes the complete allocation tree",a.getStatus().allocationTree.totalRenderBudget===p.stableBudget);
@@ -28,6 +31,14 @@
   assert("New child engine registers under a named parent",a.getSubsystem("test-plugin").parentId==="micro-world");
   assert("Budget callback is delivered on registration and allocation",notified>=2);
   assert("Usage reports are accepted",a.reportUsage("test-plugin",.1).usage===.1);
+  const speed=new NUSpeedEngineClass();
+  speed.start();speed.setBudget(1);
+  const speedAllocation=speed.getAllocation();
+  assert("Speed Engine receives a normalized 100% pacing envelope",speedAllocation.capacity===1);
+  assert("Speed Engine splits pacing 50/50 between visual and audio",speedAllocation.visual.share===.5&&speedAllocation.audio.share===.5&&Math.abs(speedAllocation.visual.budget-speedAllocation.audio.budget)<.000001);
+  speed.setPressure(1);
+  assert("Speed Engine reduces its usable pacing envelope under pressure",speed.getAllocation().usable<1);
+  speed.stop();
   const camera=new NUSceneExperienceClass();
   assert("First-person horizontal field of view is 45 degrees",camera.getRenderPolicy().horizontalFovDeg===45);
   camera.mode="third";
