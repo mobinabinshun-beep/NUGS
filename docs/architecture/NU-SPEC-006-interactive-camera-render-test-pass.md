@@ -70,3 +70,11 @@ Open the GitHub Pages URL, switch all seven camera modes, move pointer to each e
 - Earth Environment v1.2 uses smoothstep dawn/day/dusk signals rather than a sinusoid with nonzero illumination at the nominal sunrise/sunset boundaries. The fixed local-clock windows are an artistic proxy only; latitude, longitude, date, season, elevation, weather and solar ephemerides are not modeled.
 - Acceptance checklist additions: test Home reset after mouse/touch/keyboard input; resize while yaw is nonzero; switch tabs while touch drag/edge steering is active; deny pointer-lock permission and confirm touch/keyboard fallback; inspect dawn/dusk transitions around the documented local hours.
 - No browser execution, automated test, screenshot or performance measurement is claimed by this source/documentation update.
+
+
+## Top camera visual correction — 2026-12-22
+
+- Replaced the previous full-viewport CSS 79-degree tilt, which compressed the entire layered scene and made the overhead view read like a tilted flat card.
+- Top mode now uses a dedicated overhead terrain composition: concentric terrain boundaries, centered ground clearing and a compact visible avatar marker oriented by yaw. Sky-only decoration is suppressed in this mode.
+- This remains a 2D/CSS top-view presentation. The requested 79° remains a product camera target, but a physically accurate 79° camera cannot be validated until a real 3D scene/camera projection exists.
+- Acceptance: compare top mode at desktop and mobile widths; rotate with keyboard/mouse/touch; confirm avatar remains centered and controls remain clickable; inspect transitions into/out of top mode. Browser visual acceptance remains pending.
