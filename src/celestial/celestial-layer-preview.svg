@@ -4,7 +4,7 @@
      width="1920" height="1080" viewBox="0 0 1920 1080"
      preserveAspectRatio="xMidYMid slice" version="1.1"
      role="img" aria-labelledby="nu-celestial-title nu-celestial-desc">
-  <title id="nu-celestial-title">N.U Celestial Layer — 360° Preview V2</title>
+  <title id="nu-celestial-title">N.U Celestial Layer V2 — North-facing First-person Preview</title>
   <desc id="nu-celestial-desc">Transparent celestial overlay preview aligned to the N.U atmospheric foundation. The layer contains distant stars, a restrained nebula, galaxy, sun, moon and a planet.</desc>
 
   <metadata>
@@ -13,11 +13,18 @@
       <user-reference x="0.5609" y="0" z="2.0" unit="meter" reference="world-origin-offset"/>
       <sea-level axis="Y" value="0" unit="meter"/>
       <below-sea-level axis="Y" direction="negative"/>
-      <camera type="first-person" position-source="world-user-reference" orientation-source="camera-yaw-pitch-roll"/>
+      <camera type="first-person" position-source="world-user-reference" orientation-source="camera-yaw-pitch-roll"
+              default-forward="north" default-yaw-deg="0" default-pitch-deg="0" default-roll-deg="0"
+              north-screen-x="960"/> 
+      <north-reference bearing="true" azimuth-deg="0" anchor="Polaris"/>
+      <polaris position-mode="latitude-derived" azimuth-deg="0"
+               preview-screen-x="960" preview-screen-y="230"
+               status="visual-anchor-until-camera-adapter"/>
       <projection type="equirectangular-preview" horizontal-span-degrees="360" vertical-span-degrees="180"/>
       <atmosphere target="N.U Atmospheric Foundation Engine V6.0.1" compositing="transparent-overlay" owns-sky-color="false" owns-clouds="false"/>
       <render-space width="1920" height="1080" horizon-y="850" sky-only="true"/>
-      <runtime-status mode="visual-preview" world-to-screen-projection="pending-camera-adapter"/>
+      <runtime-status mode="visual-preview" world-to-screen-projection="pending-camera-adapter"
+                      ephemeris="illustrative-not-live"/>
     </nu-engine>
   </metadata>
 
@@ -107,12 +114,28 @@
   <!-- Transparent overlay only: the atmosphere engine remains responsible for sky, haze and clouds. -->
   <g id="nu-celestial-layer" data-engine="N.U" data-layer="celestial"
      data-coordinate-system="XYZ" data-sea-level-y="0"
-     data-camera-mode="first-person" data-projection="equirectangular-preview"
+     data-camera-mode="first-person" data-camera-forward="north"
+     data-camera-yaw-deg="0" data-camera-pitch-deg="0"
+     data-north-screen-x="960" data-projection="equirectangular-preview"
      clip-path="url(#celestial-sky-clip)" pointer-events="none">
 
     <!-- Sparse distant star field; seamless tile repeats horizontally. -->
     <g id="nu-celestial-stars" opacity=".56" data-world-depth="very-far">
       <rect width="1920" height="850" fill="url(#celestial-star-tile)"/>
+    </g>
+
+
+    <!-- Polaris: north-bearing preview anchor. Its vertical screen position is latitude-dependent at runtime. -->
+    <g id="nu-celestial-polaris" data-object-type="reference-star"
+       data-bearing="north" data-azimuth-deg="0"
+       data-elevation-source="observer-latitude"
+       transform="translate(960 230)">
+      <circle r="24" fill="#d9edff" opacity=".10" filter="url(#celestial-blur-18)"/>
+      <circle r="5.2" fill="#f5fbff" opacity=".94"/>
+      <circle r="1.5" fill="#fff"/>
+      <path d="M-16 0 H-8 M8 0 H16 M0 -16 V-8 M0 8 V16"
+            stroke="#d8eaff" stroke-width=".8" opacity=".34"/>
+      <title>Polaris — north-sky orientation anchor; preview location only</title>
     </g>
 
     <!-- Nebula is a distant color-density feature, not a foreground light source. -->
@@ -130,7 +153,7 @@
       <circle r="4" fill="#fff1d7" opacity=".48"/>
     </g>
 
-    <!-- Example celestial body anchors. World positions are illustrative art-direction values, not astronomical ephemerides. -->
+    <!-- Example body positions are artistic preview anchors, not live astronomical ephemerides. Runtime camera projection must replace these screen anchors. -->
     <g id="nu-celestial-sun" transform="translate(1510 220)" opacity=".78"
        data-world-x="1800" data-world-y="900" data-world-z="-12000"
        data-world-unit="meter" data-light-channel="sun-key">
