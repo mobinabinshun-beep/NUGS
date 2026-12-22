@@ -47,7 +47,7 @@ The Scene Experience exposes mode-specific frusta, first-person 45-degree horizo
 - prewarm
 - math-only
 
-A bounded render-pressure/motion-scale contract is present, but no real renderer backlog source or player movement adapter is connected yet. Object-level culling, chunk streaming, GPU occlusion, terrain/building collision and true 3D rendering remain future implementation.
+The Scene Experience emits render-pressure signals to the game kernel. Physics eases the motion scale for bodies explicitly marked motionControlled, without changing fixed simulation dt. No real renderer backlog source or player movement body is connected yet. Object-level culling, chunk streaming, GPU occlusion, terrain/building collision and true 3D rendering remain future implementation.
 
 ## Tests
 
