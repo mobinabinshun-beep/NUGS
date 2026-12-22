@@ -6,7 +6,7 @@
 **Default language:** English  
 **Product direction:** Offline-first local game runtime for personal computers.
 
-NUGS is the public development launcher and integration surface for N.U. The GitHub Pages build is a browser preview; it is **not** yet the finished native desktop game/runtime.
+NUGS is the public development launcher and integration surface for N.U. The GitHub Pages build currently opens to an intentionally blank black surface while the runtime initializes invisibly; it is **not** yet the finished native desktop game/runtime.
 
 ## Start here (team handoff)
 
@@ -32,7 +32,8 @@ The native crate currently provides world/entity storage, fixed-step clock, basi
 - N.U-owned code; no source-tree copying from legacy repositories.
 - One platform-neutral simulation; browser/native hosts are adapters.
 - Local assets and save data; no mandatory cloud/CDN/network dependency.
-- English-first UI with bundled locale dictionaries.
+- English-first runtime document (the current first-contact viewport is intentionally blank) with bundled locale dictionaries.
+- Renderer-independent N.U lighting core with bounded light selection and shadow scheduling; actual lighting requires a renderer backend.
 - Mono/stereo/anaglyph/XR are output modes over one authoritative world.
 - Resource budgets are cooperative scheduler values, not hardware reservations.
 
