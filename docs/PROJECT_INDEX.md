@@ -41,6 +41,8 @@ NUGS is the browser-accessible development launcher and integration surface for 
 - `docs/PROJECT_INDEX.md`: this handoff index.
 - `docs/architecture/nu-offline-native-architecture-fa.md`: offline/native architecture decision record.
 - `docs/STATUS.md`: implementation truth table and next steps.
+- `docs/architecture/NU-SPEC-001-first-contact-and-i18n.md`: first-contact and localization acceptance criteria.
+- `docs/architecture/NU-ADR-001-offline-native-first.md`: accepted offline-first native architecture decision.
 
 ## 4. User first-contact definition
 
