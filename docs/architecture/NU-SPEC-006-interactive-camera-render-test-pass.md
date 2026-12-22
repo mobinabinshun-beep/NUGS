@@ -78,3 +78,11 @@ Open the GitHub Pages URL, switch all seven camera modes, move pointer to each e
 - Top mode now uses a dedicated overhead terrain composition: concentric terrain boundaries, centered ground clearing and a compact visible avatar marker oriented by yaw. Sky-only decoration is suppressed in this mode.
 - This remains a 2D/CSS top-view presentation. The requested 79° remains a product camera target, but a physically accurate 79° camera cannot be validated until a real 3D scene/camera projection exists.
 - Acceptance: compare top mode at desktop and mobile widths; rotate with keyboard/mouse/touch; confirm avatar remains centered and controls remain clickable; inspect transitions into/out of top mode. Browser visual acceptance remains pending.
+
+
+## Visual declutter and render ownership — 2026-12-22 (v1.4)
+
+- Removed duplicate scene-owned stars, nebula and moon elements; these overlap with the canonical Atmospheric Foundation and Celestial overlay responsibilities.
+- Removed the extra vignette and opaque default scene sky gradient. First-/third-person view now leaves the sky transparent to reveal the canonical layers beneath; terrain/ground and third-person avatar marker remain.
+- Top view keeps its purpose-built terrain-map background. This is a layer-count and visual-ownership cleanup, not a production renderer optimization claim.
+- Acceptance: verify there is one sky/atmosphere owner and one celestial owner; confirm no duplicate moon/star/nebula artwork; inspect first/third/top views at desktop and mobile sizes; measure frame pacing before claiming performance improvement.
