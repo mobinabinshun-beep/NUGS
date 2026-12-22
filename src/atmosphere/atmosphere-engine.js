@@ -61,7 +61,7 @@
       const c=Object.assign({},this.options,context||{});
       const profile=PROFILES[c.profile]?c.profile:(c.role==="content"?"A01":c.role==="cinematic"?"A02":c.role==="landing"?"A00":"A00");
       const env=this.manager&&this.manager.getProfile()?this.manager.getProfile().environment:{};
-      const budget=this.budget||0.075;
+      const budget=Number.isFinite(this.budget)?this.budget:0;
       const budgetQuality=clamp(Math.round(1+(budget/.075)*6),1,10);
       const quality=clamp(Math.round(c.quality==null?budgetQuality:Number(c.quality)||budgetQuality),1,10);
       const reduced=!!(env&&env.reducedMotion)||c.motion==="off"||(c.motion==="auto"&&root.matchMedia&&root.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -119,9 +119,9 @@
     setQuality(level){this.options.quality=clamp(Math.round(Number(level)||7),1,10);this.refresh();}
     destroy(){
       this.listeners.forEach(fn=>{try{fn();}catch(_){}});this.listeners=[];
-      if(this.manager)this.manager.registerSubsystem("sky",{weight:15,min:0,priority:60,onBudget:null});
+      if(this.manager)this.manager.unregisterSubsystem("sky");
       if(this.root)this.root.remove();
-      this.root=null;this.started=false;this.destroyed=true;
+      this.root=null;this.started=false;this.destroyed=true;this.budget=0;
     }
     getStatus(){return {version:"6.0.1",profile:this.profileName,quality:this.quality,layers:10,celestialObjects:false,budget:this.budget};}
   }
