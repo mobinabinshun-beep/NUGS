@@ -7,28 +7,26 @@
 
 | Area | Current state | Truthful boundary |
 |---|---|---|
-| First-contact web page | Existing page; English-first strings need full audit | Not yet certified free of non-English first-load text |
-| Language engine | 11 locale codes and partial built-in dictionaries | Arbitrary content is not automatically translated without local dictionaries/provider |
+| First-contact page | Updated to N.U welcome and English-first copy | Browser preview only; verify on deployed Pages URL |
+| Language engine | 11 locale codes; common launcher strings extended with local translations | Not every arbitrary game-content string is translated; no remote provider is required |
 | Resource calibration | Browser capability estimate and internal 50% budget | Not OS-level CPU/GPU reservation |
-| Engine hub | Module registration and lifecycle | Review lifecycle/error handling before production |
-| Atmosphere | Existing browser subsystem | Browser presentation only |
-| JS game kernel | World, fixed simulation, basic physics, missions, AI hooks, animation state, camera, asset catalog, save adapter, UI model | Prototype; collision solver and complete renderer are absent |
-| VR | WebXR session capability adapter | Needs compatible headset/browser and real XR render loop |
-| Stereo / Anaglyph | Render/compositor contracts | No complete 3D renderer/compositor attached |
-| Audio | Web Audio unlock/context adapter | No complete spatial mixer or sound asset pipeline |
-| Graphics | WebGL detection/quality policy | No production renderer |
-| Interaction | Keyboard/pointer/gamepad event adapter | No complete input mapping/action system |
-| Platform adapter | Abstract host contract | Native OS adapters not implemented |
-| Native Rust core | Initial dependency-free foundations added in this work | Must run cargo tests/build in CI before claiming verified |
+| Engine hub | Module registration, lifecycle, cooperative budget routing | Production lifecycle hardening remains |
+| JS game kernel | World, fixed simulation, basic physics, gameplay, AI hooks, animation state, camera, asset catalog, save adapter, UI model | Prototype/reference implementation |
+| VR / stereo / anaglyph | WebXR session adapter and output/compositor contracts | No complete native OpenXR or production renderer |
+| Audio / graphics / interaction | Browser host adapters | Native device backends not yet implemented |
+| Native Rust core | Dependency-free world, fixed clock, gravity integration, AABB overlap, mission progress, asset manifest validation, camera, backend traits | Initial foundation only; CI has been added but results are not yet verified |
+| Native persistence | Host file-store interface only | Versioned serialization, atomic save slots, migration and recovery remain |
+| Native rendering | Graphics device trait | Vulkan/Direct3D/Metal backend and renderer remain |
+| Native audio/input/XR | Host traits | WASAPI/CoreAudio/PipeWire, SDL/native input and OpenXR implementations remain |
 | Desktop packaging | Not implemented | Windows/Linux/macOS installers remain future work |
-| Offline acceptance | Architecture requirement documented | End-to-end offline acceptance not yet proven |
+| Offline acceptance | Requirement and ADR documented | Must be tested with network disabled |
 
 ## Next implementation order
 
-1. Complete English first-load audit; key every visible label, status, error, and engine name.
-2. Add full local dictionaries for supported UI locales; online translation remains optional.
-3. Add CI for browser tests and `cargo test`.
-4. Harden native core: collision response, deterministic event schedule, serialization format/versioning.
-5. Implement native platform adapters: filesystem, save store, input, audio, graphics, XR.
-6. Add renderer and asset pipeline; then connect mono/stereo/anaglyph/XR output.
-7. Package a no-network desktop build and verify with network physically disabled.
+1. Verify English-only first-load page in deployed GitHub Pages.
+2. Run native CI; fix compiler/test failures before extending the core.
+3. Add versioned local save format, migration, atomic writes and recovery.
+4. Implement deterministic collision response and event scheduling.
+5. Implement native filesystem, input, audio, graphics, XR and window adapters.
+6. Build renderer and asset pipeline; connect mono/stereo/anaglyph/XR.
+7. Package a no-network desktop build and test installation, saves, and launch with network disabled.
