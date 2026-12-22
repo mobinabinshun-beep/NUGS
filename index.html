@@ -15,34 +15,16 @@
   </style>
 </head>
 <body>
-<div id="nu-entry-gate" class="nu-entry-gate" role="dialog" aria-modal="true" aria-label="Enter World">
+<div id="nu-entry-gate" class="nu-entry-gate nu-loader-preview-only" role="dialog" aria-modal="true" aria-label="Enter World">
   <div class="nu-entry-window">
     <div class="nu-box-loader" aria-hidden="true">
       <div class="nu-box nu-box-main"><i></i><b></b><span></span></div>
       <div class="nu-box nu-box-emerge"><i></i><b></b><span></span></div>
     </div>
-    <button id="nu-enter-world" class="nu-enter-world" type="button" hidden>Enter World</button>
   </div>
 </div>
-<script>
-(function(){
-  "use strict";
-  const gate=document.getElementById("nu-entry-gate");
-  const loader=gate.querySelector(".nu-box-loader");
-  const enter=document.getElementById("nu-enter-world");
-  let pageLoaded=document.readyState==="complete";
-  let runtimeReady=window.NU_RUNTIME_READY===true;
-  function revealEntry(){
-    if(!pageLoaded||!runtimeReady)return;
-    loader.classList.add("nu-loader-complete");
-    window.setTimeout(()=>{loader.hidden=true;enter.hidden=false;enter.focus({preventScroll:true});},420);
-  }
-  window.addEventListener("load",()=>{pageLoaded=true;revealEntry();},{once:true});
-  window.addEventListener("nu:runtime-ready",()=>{runtimeReady=true;revealEntry();},{once:true});
-  enter.addEventListener("click",()=>{gate.classList.add("nu-entry-leaving");window.setTimeout(()=>gate.remove(),360);});
-  if(pageLoaded&&runtimeReady)revealEntry();
-})();
-</script>
+<!-- Temporary visual test: keep the box loader looping; no entry action or auto-dismiss. -->
+
 <script src="./src/runtime/nu-resource-manager.js"></script>
 <script src="./src/runtime/nu-speed-engine.js"></script>
 <script src="./src/runtime/nu-engine-hub.js"></script>
