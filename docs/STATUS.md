@@ -524,3 +524,15 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - The incoming cube reaches the baseline as the previous box disappears, then scales up at center to become the next box.
 - No toward-viewer depth motion is used. The apparent follow is a restrained screen-space tracking effect within the loader; world camera remains unchanged.
 - Owner visual approval and deployed Pages verification are pending.
+
+
+## Latest loader refinement — repeating carton relay (2026-12-23)
+
+- Removed the illustrative floor/baseline entirely; it was descriptive only and must not appear.
+- Added a slight semi-profile perspective.
+- Added a cardboard lid/flap sweep intended to travel left, upward, then right in a semicircular opening gesture.
+- Incoming box springs upward from inside, follows a curved arc, and advances left; predecessor subtly drifts right and fades.
+- Incoming box lands at the central focal point, scales to full size, and takes over the predecessor's role so its own lid opens and ejects the next box.
+- Loop intent is continuous right-to-left progression with central focus; no forward/depth jump and no world camera movement.
+- CSS update commit: a366a3901354efda207cee0bad407ef453627da3.
+- Owner visual approval and live Pages verification remain pending.
