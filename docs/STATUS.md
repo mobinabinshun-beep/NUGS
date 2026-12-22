@@ -13,8 +13,8 @@
 | Engine hub | Module registration, lifecycle, explicit four-leaf parent routing and budget callbacks | Production lifecycle hardening remains |
 | JS game kernel | World, fixed simulation, basic physics, gameplay, AI hooks, animation state, camera, asset catalog, save adapter, UI model | Prototype/reference implementation |
 | VR / stereo / anaglyph | WebXR session adapter and output/compositor contracts | No complete native OpenXR or production renderer |
-| Audio / graphics / interaction | Browser host adapters | Native device backends not yet implemented |
-| Lighting | Browser JS and dependency-free native Rust cores; five light kinds, validated data, deterministic selection, layer masks, central budget and bounded shadow scheduling; JS core registered in Engine Hub | GPU shaders, PBR, shadow maps/cascades and native graphics-device backend remain unimplemented; CI for JS tests passed on commit 80a8cfd; native Rust lighting tests added and awaiting CI |
+| Audio / graphics / interaction | Audio v2 spatial audibility and environment-mix policy; browser host adapters | Real world/game source feeds, local sound assets, listener transform and native device backends pending |
+| Lighting | Browser JS and dependency-free native Rust cores; five light kinds, validated data, deterministic selection, layer masks, central budget and bounded shadow scheduling; shared four-domain budget attribution | GPU shaders, PBR, shadow maps/cascades and native graphics-device backend remain unimplemented |
 | Native Rust core | Dependency-free world, fixed clock, gravity integration, AABB overlap, mission progress, asset manifest validation, camera, backend traits | Initial foundation only; native tests, release build, and JavaScript syntax checks passed in GitHub Actions for commit 49a6434 |
 | Native persistence | Host file-store interface only | Versioned serialization, atomic save slots, migration and recovery remain |
 | Native rendering | Graphics device trait | Vulkan/Direct3D/Metal backend and renderer remain |
@@ -400,3 +400,12 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - GitHub Actions JavaScript syntax checks, resource-manager test-page script syntax, and the updated Celestial V9 XML metadata validation passed in native-core run 51131740609.
 - That workflow failed during the Rust native-core test step and skipped the release build; the Rust source tree was not modified in this work batch. Native test/build acceptance is therefore not passed.
 - GitHub Pages deployment for the latest source/docs state was still in progress at the last status check. Do not claim the public site has received or visually accepted this update until deployment completes and the browser is checked.
+
+
+## Shared audio, lighting and camera workload update (2026-12-22)
+
+- Camera, Audio and Lighting are shared support engines, not extra fixed budget pools. Each receives four virtual allocations from Macro World, Macro Gameplay, Micro World and Micro Gameplay.
+- Existing Audio Engine was upgraded in place to v2.0: listener-centred 360-degree near/far/very-far/inaudible classification, distance attenuation, left/right pan, partial/full occlusion, priority-based voice selection, local AudioBuffer injection, loop synchronization and explicit user-gesture unlock.
+- Environmental mix descriptors now respond to biome, settlement, population/activity, weather, wind and day phase. This is a soundscape policy/mix description; actual city/weather/wildlife sound assets and world-state feeds are not yet connected.
+- Audio budget is combined from its four virtual entries. It does not create a fifth pool or take a fixed share outside the hierarchical economy.
+- Browser audio playback remains opt-in after a user gesture. No sound is emitted automatically at first contact.
