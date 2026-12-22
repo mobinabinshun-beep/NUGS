@@ -3532,3 +3532,12 @@ process.stdout.write("N.U lighting tests passed (24 assertions).\\n");
 </script>
 ```
 
+
+
+## Registry and reciprocal references
+
+- Archive registry: [NU-DOC-REGISTRY-001](../ARCHIVE-INDEX.md)
+- Project architecture/governance: [PROJECT_INDEX](../PROJECT_INDEX.md)
+- Current implementation status: [STATUS](../STATUS.md)
+- Product requirements: [NU-MISSION-001](../missions/NU-MISSION-001-world-experience.md)
+- This archive is a baseline source snapshot, not an independent external backup. See the registry recovery boundary before relying on it for disaster recovery.
