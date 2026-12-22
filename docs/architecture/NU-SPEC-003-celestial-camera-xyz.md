@@ -2,8 +2,8 @@
 
 **Document ID:** NU-SPEC-003  
 **Subsystem:** Celestial presentation / camera projection  
-**Version:** 1.2 (V6 transparent visual-preview contract)  
-**Status:** V6 preview asset committed; runtime camera adapter not implemented  
+**Version:** 1.3 (V7 transparent upper-hemisphere preview)  
+**Status:** V7 preview asset committed; runtime camera adapter not implemented  
 **Last updated:** 2026-12-22  
 **Repository:** https://github.com/mobinabinshun-beep/NUGS  
 **First-contact page:** https://mobinabinshun-beep.github.io/NUGS/  
@@ -21,7 +21,7 @@ The GitHub Pages URL is the user's first encounter with N.U. The currently appro
 - The celestial SVG has a transparent background. It must not paint a sky rectangle, clouds, haze, scattering or horizon.
 - Future scene order: atmosphere first, celestial overlay second. A cloud-occlusion/depth pass is required before claiming physically correct cloud overlap.
 - Current light-channel metadata is descriptive only. No celestial light is injected into the atmosphere.
-- V6 is a visual composition preview, not a live astronomical sky or production camera renderer.
+- V7 is a visual composition preview, not a live astronomical sky or production camera renderer.
 
 ## 3. World coordinate contract
 
@@ -40,7 +40,7 @@ Right-handed XYZ coordinates, metres:
 - Current `Y=0m` is a sea-level placeholder, **not a confirmed eye height**. The camera must use a separately configured eye-height offset once specified.
 - Observer coordinates must never be reused as celestial-object coordinates.
 - SVG pixels and preview anchors are screen-space only; they are not metres and do not encode sea-level altitude.
-- V6 contains no fabricated physical XYZ positions for illustrative celestial artwork. Object positions are art-direction anchors only.
+- V7 contains no fabricated physical XYZ positions for illustrative celestial artwork. Object positions are art-direction anchors only.
 
 ## 4. First-person camera and north alignment
 
@@ -49,7 +49,7 @@ Right-handed XYZ coordinates, metres:
 - Initial forward direction: north / `-Z`.
 - Horizontal center of the 1920px preview (`x=960`) is the north bearing at default orientation.
 - Polaris is the semantic north-celestial reference. Its azimuth is approximately north; its apparent elevation is latitude-dependent.
-- V6's Polaris anchor at `(960,230)` is **preview-only**. Runtime must calculate apparent elevation from observer latitude and project it through the camera.
+- V7's Polaris anchor at `(960,230)` is **preview-only**. Runtime must calculate apparent elevation from observer latitude and project it through the camera.
 - Polaris is not a universal fixed screen-space reticle. Scientific placement also needs observer location and date/time conventions.
 - The initial preview does not assert that the Polaris anchor is the exact astronomical altitude for any particular observer.
 
@@ -57,12 +57,12 @@ Right-handed XYZ coordinates, metres:
 
 - Preview projection: equirectangular, 360° horizontal and 180° vertical.
 - At default yaw, north is centered at x=960. A production adapter must map celestial directions to camera-space and then to equirectangular screen coordinates.
-- The V6 star field uses a horizontally repeating SVG pattern with paired boundary stars at x=0 and x=1920; the Milky Way band is repeated at +/-1920px so the horizontal wrap has matching artwork.
+- The V7 star field uses a horizontally repeating SVG pattern with paired boundary stars at x=0 and x=1920; the Milky Way band is repeated at +/-1920px so the horizontal wrap has matching artwork.
 - The SVG itself does not implement camera rotation, world-to-screen transforms, spherical geometry or live ephemerides.
 - Seamlessness is a design intention, not a verified test result until rendered at the 0°/360° wrap in target browsers.
 - This is not a WebGL sky sphere or infinite physical space.
 
-## 6. V6 visual-preview contents
+## 6. V7 visual-preview contents
 
 - Transparent full-viewport SVG overlay; no opaque background.
 - Layered sparse star field with brighter star accents.
@@ -85,7 +85,7 @@ Right-handed XYZ coordinates, metres:
 
 ## 8. Implementation truth
 
-**Implemented in V6 preview:** transparent SVG, XML metadata, XYZ and sea-level contract, north-facing first-person defaults, Polaris preview anchor with latitude-dependent runtime declaration, horizontally tileable star pattern, subtle Milky Way/nebula artwork, sun/moon/planet art-direction anchors, disabled lighting channels and namespaced SVG IDs.
+**Implemented in V7 preview:** transparent SVG, XML metadata, XYZ and sea-level contract, north-facing first-person defaults, Polaris preview anchor with latitude-dependent runtime declaration, horizontally tileable star pattern, subtle Milky Way/nebula artwork, sun/moon/planet art-direction anchors, disabled lighting channels and namespaced SVG IDs.
 
 **Not implemented:** runtime scene mounting, camera adapter, true world-to-screen projection, live ephemerides, observer geolocation/time input, cloud occlusion, lighting response, verified browser/mobile visual regression, seam validation and FPS profile.
 
@@ -112,3 +112,47 @@ Before continuing, read:
 4. This specification.
 
 Never infer that a preview asset is runtime-integrated merely because it exists in the repository. Record every runtime wiring change and its tests separately.
+
+
+## V7 visual-preview contract — 2026-12-22
+
+**Document ID:** NU-SPEC-003  
+**Version:** 1.3 (V7 upper-hemisphere transparent preview)  
+**Asset:** `src/celestial/celestial-layer-preview.svg`  
+**Status:** Preview asset updated; runtime camera/ephemeris adapters remain unimplemented.
+
+### V7 rendering decisions
+- The overlay remains fully transparent and owns only celestial artwork.
+- Projection metadata is equirectangular 360° × 180°. The camera horizon is the equator at SVG y=540; the upper hemisphere occupies y=0..540. The celestial artwork is clipped to this upper hemisphere so it does not paint the below-horizon view.
+- North is centered at x=960 when yaw=0°, with forward=-Z. Polaris is centered horizontally as a north-bearing reference.
+- Polaris y=230 is only an art-preview anchor. It is not a universal latitude or a runtime reticle; runtime elevation must be calculated from observer latitude and projected by the camera adapter.
+- Star texture repeats on a 1920-unit horizontal tile. The Milky Way and nebula art-direction bands are repeated at -1920/0/+1920 so they extend continuously across the horizontal wrap. Actual seam acceptance still requires visual browser testing.
+- Sun, moon and planet coordinates are screen-space art-direction anchors only. They are not world XYZ values, nor astronomical ephemerides. Do not treat all three as simultaneously physically visible.
+- Nebula/galaxy artwork is stylized visual design, not a claim that diffuse nebulae are naked-eye-visible in an ordinary Earth sky.
+- Semantic light channels remain disabled; no light is injected into the atmosphere.
+ 
+### Coordinate and observer invariants
+- Right-handed XYZ metres: +X east, +Y up, +Z south; north=-Z.
+- Observer horizontal reference remains X=0.5609m, Z=2.0m.
+- Sea/ocean surface is Y=0m. Negative Y is underwater; positive Y is above sea level.
+- Y=0m is not a confirmed eye height. A separate eye-height offset remains required.
+- Observer position is not reused as a celestial body's position. SVG pixel anchors are not world metres.
+ 
+### Atmosphere integration contract
+1. Atmospheric Foundation remains sole owner of sky color, clouds, haze, scattering, atmospheric depth and horizon.
+2. Celestial overlay remains transparent and is composited above the atmosphere only in a separately activated scene.
+3. No cloud occlusion is claimed until an atmosphere depth/occlusion output exists.
+4. No solar/lunar atmospheric lighting is claimed until a separately tested lighting adapter exists.
+5. The public GitHub Pages first-contact page remains intentionally blank; V7 is a standalone preview asset and is not mounted in `index.html`.
+ 
+### V7 acceptance status
+- [x] Asset and metadata updated in the existing stable path.
+- [x] North-facing first-person defaults and XYZ/sea-level contract retained.
+- [x] Transparent ownership boundary retained.
+- [x] Celestial art clipped to the upper hemisphere of the 360° × 180° preview.
+- [x] Star tile and repeated galactic artwork authored for horizontal wrap.
+- [ ] XML parser validation in CI.
+- [ ] Visual 0°/360° seam check in target browsers.
+- [ ] Compare overlay and atmosphere at desktop/mobile sizes.
+- [ ] Implement camera projection, latitude-derived Polaris elevation and live ephemerides.
+- [ ] Implement cloud occlusion and controlled lighting adapters.
