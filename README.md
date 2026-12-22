@@ -6,14 +6,14 @@
 **Default language:** English  
 **Product direction:** Offline-first local game runtime for personal computers.
 
-NUGS is the public development launcher and integration surface for N.U. The GitHub Pages build currently opens to an intentionally blank black surface while the runtime initializes invisibly; it is **not** yet the finished native desktop game/runtime.
+NUGS is the public development launcher and integration surface for N.U. The main GitHub Pages launcher hosts the current interactive gameplay prototype. A separate GPU-backed deep-space preview is available at [Cosmos Lab](https://mobinabinshun-beep.github.io/NUGS/cosmos.html). Neither page is the finished native desktop game/runtime.
 
 ## Start here (team handoff)
 
 1. Read [Project Index](docs/PROJECT_INDEX.md).
 2. Read [Implementation Status](docs/STATUS.md).
 3. Read [Offline-first Architecture Decision](docs/architecture/NU-ADR-001-offline-native-first.md).
-4. Read [Native Core README](native/README.md).
+4. Read [Native Core README](native/README.md).\n5. Try [N.U Cosmos Lab](https://mobinabinshun-beep.github.io/NUGS/cosmos.html) and read [NU-TEST-002](docs/NU-TEST-002-cosmos-preview.md).
 
 ## Native foundation
 

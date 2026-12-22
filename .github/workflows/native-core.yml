@@ -6,12 +6,17 @@ on:
       - "src/**/*.js"
       - "src/celestial/**/*.svg"
       - "index.html"
+      - "cosmos.html"
+      - "src/cosmos/**"
       - "tests/**"
       - ".github/workflows/native-core.yml"
   pull_request:
     paths:
       - "native/**"
       - "src/celestial/**/*.svg"
+      - "src/cosmos/**"
+      - "cosmos.html"
+      - "tests/**"
       - ".github/workflows/native-core.yml"
 jobs:
   test:
@@ -35,6 +40,8 @@ jobs:
           node --check src/engines/nu-stereo-engine.js
           node --check src/engines/nu-anaglyph-engine.js
           node --check src/engines/nu-audio-engine.js
+          node --check src/cosmos/nu-cosmos-preview.js
+          node tests/nu-cosmos-preview.test.js
           node tests/nu-audio-engine.test.js
           node --check src/engines/nu-graphics-engine.js
           node --check src/engines/nu-interaction-engine.js

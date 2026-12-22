@@ -308,3 +308,13 @@ Camera, Lighting and Audio each receive virtual allocations from all four render
 
 - Runtime input and calibrated viewport metrics: `src/runtime/nu-scene-experience.js` and `src/runtime/nu-resource-manager.js`.
 - Canonical zone geometry, interaction rules and progressive-render boundary: `docs/architecture/NU-SPEC-007-camera-visibility-zones-and-temporary-render-policy.md`.
+
+
+## 23. Cosmos Lab WebGL user-test slice (2026-12-22)
+
+- Standalone test entry: `cosmos.html`; GitHub Pages route: `https://mobinabinshun-beep.github.io/NUGS/cosmos.html`.
+- Runtime implementation: `src/cosmos/nu-cosmos-preview.js`; dependency-free WebGL 1 point-cloud renderer with perspective projection, deterministic procedural star positions, drag/touch camera look, wheel/keyboard zoom, density cycling and fullscreen.
+- This route is intentionally separate from the main launcher so the user can test the new 3D GPU slice without replacing the existing first-contact experience.
+- The star field is procedural and is not an astronomical catalogue. This preview does not claim ephemerides, physically based lighting, Milky Way structure, atmosphere, clouds, or production renderer readiness.
+- Automated core checks: `tests/nu-cosmos-preview.test.js`; workflow: `.github/workflows/native-core.yml`.
+- Manual browser/device acceptance is tracked in `docs/NU-TEST-002-cosmos-preview.md`; do not infer it from CI alone.
