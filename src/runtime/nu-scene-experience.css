@@ -34,3 +34,6 @@ html,body{background:#030912;color:#e8f1f7;font-family:system-ui,sans-serif}
 #nu-scene-experience.nu-transitioning .nu-world{filter:blur(7px) brightness(.65)}
 @media(max-width:600px){.nu-scene-panel{left:10px;bottom:10px;width:calc(100vw - 52px);padding:11px}.nu-view-buttons button{padding:7px 9px}.nu-world-moon{right:12%;top:12%;width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){.nu-world,.nu-world-focus{transition:none!important}}
+
+body.nu-study-mode #nu-atmosphere-root{visibility:hidden!important;opacity:0!important;transition:opacity .42s ease}
+body.nu-study-mode #nu-scene-experience .nu-world{background:#07090d}
