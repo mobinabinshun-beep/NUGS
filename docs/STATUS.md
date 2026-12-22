@@ -418,3 +418,10 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Isolated JavaScript smoke checks passed for audio zones, occlusion, pan, ambient mix, zero-budget silence, and lighting per-domain selection. JavaScript syntax checks passed for audio, lighting and launcher boot; the committed audio test script syntax is valid.
 - GitHub Actions run 51135976193 was still executing the JavaScript check at last inspection; run 51136040471 was queued for the latest audio-test correction. Do not mark CI or Pages deployment complete until those runs finish.
 - Actual browser audio playback, listener transform, city sound assets, world-state event feed, geometry occlusion and native audio remain pending.
+
+
+### Shared environment synchronization (2026-12-22)
+
+- Audio and Lighting subscribe to the existing Earth Environment event and initialize from the current Earth phase at startup. Audio updates its ambient day-phase descriptor; Lighting exposes daylight/twilight/phase to its renderer packet.
+- This establishes a common day/night signal. Full weather, settlement/city activity, world geometry, sound assets and graphics/atmosphere orchestration remain dependent on future world-state providers.
+- Isolated runtime smoke checks passed for audio/lighting domain caps and syntax. GitHub Actions run 51136533134 was in progress at the last check; final CI and Pages publication are not yet confirmed.
