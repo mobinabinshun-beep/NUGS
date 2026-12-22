@@ -45,7 +45,7 @@ World owns one authoritative lighting policy and one atmosphere owner. Clouds ar
 
 ## 5. Camera Engine — shared assistance
 
-Camera is a cross-domain helper, not a fifth budget pool. Camera work is charged to the World and/or Gameplay domain whose data and processing it consumes; the same operation must never be charged twice.
+Camera is a cross-domain helper, not a fifth budget pool. Four virtual camera workload entries charge camera work to macro/micro World and Gameplay leaves; camera receives separate World and Gameplay pool totals, and the same operation must never be charged twice.
 
 Camera modes include first-person, third-person, 79-degree overhead, focus variants, cinematic and study. Each mode publishes a horizontal/vertical view frustum and a small pre-render guard band:
 - **Visible:** inside the current camera frustum; eligible for visual rendering.
@@ -76,7 +76,7 @@ Language is a shared service, not a rendering budget domain:
 4. Child engines split only their parent's allocation; no flat global competition and no double counting.
 5. Camera has no independent pool.
 6. Language and platform services are shared support services, not extra rendering domains.
-7. Network changes may lower network-dependent presentation quality but do not trigger hardware recalibration.
+7. Network changes may lower network-dependent presentation quality but do not trigger hardware recalibration or change the baseline 50/50 rendering allocation.
 8. Quality/detail/range/update rates are reduced before blocking or hanging.
 9. Fixed simulation time remains independent of visual frame rate.
 10. Browser-level measurements are estimates and cannot claim physical resource reservation.
