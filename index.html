@@ -25,14 +25,14 @@
 <body>
 <main>
   <section class="panel">
-    <div class="row"><span class="pill">N.U / نسخه آزمایشی</span><span class="pill" id="state">در حال راه‌اندازی</span><span class="pill" id="sky-state">موتور اتمسفر در حال راه‌اندازی</span></div>
+    <div class="row"><span class="pill">N.U / نسخه آزمایشی</span><span class="pill" id="state">Starting</span><span class="pill" id="sky-state">Atmosphere engine starting</span></div>
     <h1 data-i18n="title">Unified Resource Manager</h1>
     <p class="muted" data-i18n="subtitle">Central calibration, stable budgets and cooperative engine management.</p>
     <div class="row"><button id="recalibrate" data-i18n="recalibrate">Recalibrate</button><span class="muted" id="source">در حال بررسی پروفایل ذخیره‌شده…</span></div>
   </section>
   <section class="panel">
     <h2 data-i18n="profile">Device profile</h2>
-    <div class="grid" id="profile"><div class="item">در انتظار کالیبراسیون…</div></div>
+    <div class="grid" id="profile"><div class="item">Waiting for calibration…</div></div>
   </section>
   <section class="panel">
     <h2 data-i18n="budget">Stable resource budget (50% of evaluated capacity)</h2>
@@ -56,7 +56,7 @@
   const hub = window.NUEngineHub;
   const $ = id => document.getElementById(id);
   function render(profile, source){
-    $("state").textContent = profile.locked ? "پروفایل پایدار قفل شد" : "در انتظار";
+    $("state").textContent = profile.locked ? language.t("ready") : language.t("starting");
     $("source").textContent = source === "cache" ? language.t("cache") : language.t("fresh");
     const e = profile.environment;
     $("profile").innerHTML = [
@@ -76,8 +76,8 @@
   }
   function updateNetwork(){
     const s=manager.getStatus();
-    const names={normal:"عادی",degraded:"محدود",limited:"ضعیف"};
-    $("network").textContent="وضعیت: "+(names[s.networkTier]||s.networkTier)+" — با تغییر کیفیت اتصال، بودجه اجرای بصری به‌صورت کنترل‌شده تنظیم می‌شود.";
+    const names={normal:language.t("normal"),degraded:language.t("degraded"),limited:language.t("weak")};
+    $("network").textContent=language.t("network")+": "+(names[s.networkTier]||s.networkTier);
   }
   manager.on("calibrated", e=>render(e.profile,e.source));
   manager.on("network",updateNetwork);
