@@ -247,3 +247,11 @@
 - Added touch-safe and keyboard-focus styling. These are source-level changes; no browser/device test or measured FPS claim is made in this work batch.
 - The world remains a CSS-based visual prototype. True 3D projection, production renderer, depth-buffer focus, geometry LOD/culling, scientifically located sun/sky and weather simulation remain unimplemented.
 - Canonical test boundary: docs/architecture/NU-SPEC-006-interactive-camera-render-test-pass.md.
+
+
+## Operational input correction — 2026-12-22
+
+- Corrected a scene hit-testing defect: the visual world surface now explicitly accepts pointer/touch events; decorative children remain input-transparent and the overlay root remains click-through.
+- Added an accessible role, keyboard focus target and a clear mouse interaction hint to the world surface.
+- This improves the existing Scene Experience prototype without adding another camera controller or resource manager.
+- Source and documentation were updated together. No live browser, mobile device, pointer-lock, accessibility audit, Pages deployment or FPS test has been executed in this work batch; runtime acceptance remains pending.
