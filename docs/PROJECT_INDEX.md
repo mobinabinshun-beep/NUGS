@@ -231,3 +231,11 @@ Do not create a second competing project index. Extend this index and link new d
 - Scene Experience no longer creates its own stars, nebula, moon or full-screen vignette. Atmospheric Foundation owns sky/clouds/haze/scattering/horizon; Celestial owns celestial bodies/sky overlay.
 - First-/third-person scene background is transparent, preventing a second opaque sky gradient from covering canonical sky layers. Scene retains only terrain/ground and the conditional avatar marker; top mode retains its terrain-map background.
 - This removes redundant decorative DOM and expensive blur/gradient/filter layers. Performance gains require device measurement and are not quantified.
+
+
+## Camera-to-celestial integration correction — 2026-12-22
+
+- Root cause of stationary celestial artwork: NUCelestialEngine already exposed setCamera({yawDeg,pitchDeg}), but the Scene Experience controller never forwarded its live camera state to it. The scene controller moved its own CSS terrain preview while the separately mounted celestial overlay retained its default north-facing camera.
+- Connected the existing Scene Experience camera to the existing Celestial Engine. Initial camera state, pointer-lock mouse-look, touch drag, keyboard steering, Home reset and the smoothed edge-steering frame loop now forward yaw/pitch to NUCeIestial.setCamera(); no duplicate camera or celestial engine was added.
+- The Celestial Engine's current equirectangular panorama translation now responds to yaw, so celestial artwork should move across the viewport as the view turns. Pitch is still a vertical panorama offset, not a perspective-correct 3D projection. The SVG objects remain art-direction preview anchors, not live astronomical ephemerides. Terrain is still CSS presentation and is not yet a unified 3D world.
+- Acceptance required: verify 0°/90°/180°/270°/360° and seam continuity; confirm stars/galaxy/illustrative bodies move with camera; test pointer-lock, touch, keyboard and Home reset; inspect top/study mode, resize and mobile; confirm no duplicate sky ownership. No browser execution or deployed-page verification is claimed by this source update.
