@@ -3,6 +3,9 @@ on:
   push:
     paths:
       - "native/**"
+      - "src/**/*.js"
+      - "index.html"
+      - "tests/**"
       - ".github/workflows/native-core.yml"
   pull_request:
     paths:
@@ -27,6 +30,8 @@ jobs:
           node --check src/engines/nu-audio-engine.js
           node --check src/engines/nu-graphics-engine.js
           node --check src/engines/nu-interaction-engine.js
+          node -e "const fs=require('fs');const s=fs.readFileSync('index.html','utf8');const m=s.match(/<script>([\\s\\S]*?)<\\/script>/);if(!m)process.exit(1);fs.writeFileSync('/tmp/nugs-inline.js',m[1]);"
+          node --check /tmp/nugs-inline.js
       - name: Run native core tests
         working-directory: native
         run: cargo test --locked
