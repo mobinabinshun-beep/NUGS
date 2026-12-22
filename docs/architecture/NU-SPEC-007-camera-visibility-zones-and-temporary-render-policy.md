@@ -32,7 +32,8 @@ The first-person 45-degree target is a product default, not a measured physical 
 ## Camera movement and view composition
 
 - First person follows the current look direction and narrow frustum. Camera motion and target movement must be smoothed within input-latency limits.
-- Third person is user-orientable. The character and nearby ground receive a larger share of the frame; the horizon sits higher and less sky is visible.
+- Third person is user-orientable. The camera policy publishes avatar-and-near-ground priority, horizonY=0.34 and reduced sky share; the renderer is expected to honor that composition.
+- Overhead mode publishes ground/world-map as its highest composition priority and suppresses sky presentation.
 - Overhead view prioritizes ground/world map information. Objects outside the visible ground region remain math-only unless they enter its pre-render zone.
 - Camera collision must prevent entering solid terrain/buildings. The terrain/building collision system is not yet specified; this remains a blocking dependency for real world geometry.
 - The same authoritative scene state serves every camera mode; camera changes presentation and visibility, not world simulation truth.
@@ -50,7 +51,7 @@ Until the background renderer and world are complete, the launcher performs a fr
 ## Implementation boundary and acceptance
 
 Current scaffold:
-- Camera policy reports mode-specific FOV and guard-band configuration.
+- Camera policy reports mode-specific FOV, guard-band and composition metadata.
 - `classifyRenderTarget({yawDeg,pitchDeg,occluded})` returns `visible`, `prewarm` or `math-only`.
 - `setRenderPressure(value)` and `getMotionScale()` expose a bounded movement-governor contract.
 
