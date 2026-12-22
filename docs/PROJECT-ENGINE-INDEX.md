@@ -76,3 +76,10 @@ When changing shared axes, sea datum, camera angle convention, horizon mapping, 
 - Existing first/third person, focus, cinematic, study, distance slider and Engine Hub registration remain the single implementation. No parallel camera/render manager was created.
 - The current view is still a CSS scene preview: no true 3D avatar/camera, spatial chunk LOD, depth-buffer focus, full simulation pause or native VR compositor yet.
 - Browser and GitHub Pages visual tests have not been executed in this work batch.
+
+
+## Interactive scene experience
+- Controller: `src/runtime/nu-scene-experience.js`
+- Styles: `src/runtime/nu-scene-experience.css`
+- Specification: `docs/architecture/NU-SPEC-006-interactive-camera-render-test-pass.md`
+- Owner: existing `NUEngineHub` and `NUResourceManager`; no parallel managers.
