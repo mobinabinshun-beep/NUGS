@@ -3,7 +3,7 @@
  * Visual prototype: no duplicate calibration or engine manager.
  */
 (function(root){"use strict";
-const MODES=["first","third","top","focus-first","focus-third","cinematic","study"];
+const MODES=["first","focus-first","cinematic","study"];
 const LABEL_KEYS={first:"sceneFirstPerson",third:"sceneThirdPerson",top:"sceneOverhead","focus-first":"sceneFocusFirstPerson","focus-third":"sceneFocusThirdPerson",cinematic:"sceneCinematic",study:"sceneStudy"};
 const t=key=>root.NULanguageEngine&&typeof root.NULanguageEngine.t==="function"?root.NULanguageEngine.t(key):key;
 const format=(key,values)=>Object.keys(values).reduce((out,name)=>out.split("{"+name+"}").join(String(values[name])),t(key));
@@ -14,14 +14,12 @@ class NUSceneExperience{
  setBudget(v){this.budget=clamp(Number(v)||0,0,1);this.applyQuality();}
  mount(){if(this.root)return;const d=root.document;this.root=d.createElement("main");this.root.id="nu-scene-experience";this.root.innerHTML=`<div class="nu-world" role="application" tabindex="0" data-i18n-aria-label="sceneApplicationLabel">
  
- <div class="nu-world-ridge nu-ridge-far"></div><div class="nu-world-ridge nu-ridge-mid"></div><div class="nu-world-ground"></div>
- <div class="nu-world-character" aria-hidden="true"><i></i><b></b><span></span></div>
  <div class="nu-world-focus"></div>
  </div><section class="nu-scene-panel" data-i18n-aria-label="sceneCameraControls">
  <header><strong data-i18n="sceneWorldView">N.U · WORLD VIEW</strong><span data-state data-i18n="sceneLive">LIVE</span></header>
  <nav class="nu-view-buttons">
- <button data-mode="first" data-i18n="sceneFirstPerson">First person</button><button data-mode="third" data-i18n="sceneThirdPerson">Third person</button><button data-mode="top" data-i18n="sceneOverhead">Overhead 79°</button>
- <button data-mode="focus-first" data-i18n="sceneFocusFirstPerson">Focus first person</button><button data-mode="focus-third" data-i18n="sceneFocusThirdPerson">Focus third person</button><button data-mode="cinematic" data-i18n="sceneCinematic">Cinematic</button><button data-mode="study" data-i18n="sceneStudy">Study</button>
+ <button data-mode="first" data-i18n="sceneFirstPerson">First person</button><button data-mode="third" disabled aria-disabled="true" data-i18n="sceneThirdPerson">Third person</button><button data-mode="top" disabled aria-disabled="true" data-i18n="sceneOverhead">Overhead 79°</button>
+ <button data-mode="focus-first" data-i18n="sceneFocusFirstPerson">Focus first person</button><button data-mode="focus-third" disabled aria-disabled="true" data-i18n="sceneFocusThirdPerson">Focus third person</button><button data-mode="cinematic" data-i18n="sceneCinematic">Cinematic</button><button data-mode="study" data-i18n="sceneStudy">Study</button>
  </nav><div class="nu-scene-readout"><span data-mode-label>First person</span><span data-distance data-i18n="sceneDistanceInitial">View distance: 100%</span><span data-quality data-i18n="sceneQuotaInitial">Budget: —</span></div>
  <label class="nu-distance-control"><span data-i18n="sceneRenderDistance">Render distance</span> <input data-distance-input type="range" min="15" max="100" value="100"></label>
  <footer><span data-camera-help data-i18n="sceneInputHelp">Mouse: click and move · Touch: drag · Keyboard: arrows / WASD</span><span data-network data-i18n="sceneNetworkPending">Network: —</span></footer></section><aside class="nu-runtime-hud"><b data-i18n="sceneRuntime">RUNTIME</b><span data-clock>--:--:--</span><span data-date>----</span><span data-phase data-i18n="sceneEarthPhase">EARTH · --</span><span data-yaw data-i18n="sceneYawInitial">YAW 000°</span><span data-engines data-i18n="sceneEnginesInitial">ENGINES --</span></aside>`;
