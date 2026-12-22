@@ -35,6 +35,7 @@
 <script>
 (async function bootNU(){
   "use strict";
+  window.NU_RUNTIME_READY=false;
   const manager=window.NUResourceManager;
   const hub=window.NUEngineHub;
   const language=window.NULanguageEngine;
@@ -47,7 +48,7 @@
     start:()=>{window.NUGameKernel.simulation.start();return window.NUGameKernel;},
     stop:()=>window.NUGameKernel.simulation.pause(),
     setBudget:()=>{}
-  },{weight:20,min:0,priority:100,resourceManaged:false});
+  },{weight:20,min:0,priority:100,resourceManaged:false,required:true});
   hub.register("vr",window.NUVREngine,{weight:8,min:0,priority:65});
   hub.register("stereo",window.NUStereoEngine,{weight:5,min:0,priority:45});
   hub.register("anaglyph",window.NUAnaglyphEngine,{weight:3,min:0,priority:25});
@@ -71,6 +72,7 @@
   window.NU_RUNTIME_READY=true;
   window.dispatchEvent(new CustomEvent("nu:runtime-ready",{detail:{version:"0.2.0",mode:"blank-first-contact",offlineCapableCore:true}}));
 })().catch(error=>{
+  window.NU_RUNTIME_READY=false;
   window.NU_RUNTIME_ERROR=String(error);
   window.dispatchEvent(new CustomEvent("nu:runtime-error",{detail:{message:String(error)}}));
 });
