@@ -41,7 +41,6 @@ pub struct LightPacket { pub ambient:Rgb, pub exposure:f32, pub lights:Vec<Light
 pub struct LightingConfig { pub max_lights:usize, pub max_directional:usize, pub max_shadowed:usize, pub shadow_budget:usize, pub min_budget:f32, pub shadow_budget_scale:f32 }
 impl Default for LightingConfig { fn default()->Self {Self{max_lights:256,max_directional:4,max_shadowed:8,shadow_budget:8,min_budget:0.002,shadow_budget_scale:64.0}} }
 
-#[derive(Default)]
 pub struct LightingEngine { lights:BTreeMap<String,Light>, pub config:LightingConfig, pub budget:f32, pub ambient:Rgb, pub exposure:f32 }
 impl LightingEngine {
     pub fn new(config:LightingConfig)->Self {Self{lights:BTreeMap::new(),config,budget:0.0,ambient:Rgb{r:0.025,g:0.025,b:0.025},exposure:1.0}}
@@ -72,6 +71,6 @@ mod tests {
  fn point(id:&str,x:f32)->Light {Light{id:id.into(),kind:LightKind::Point,enabled:true,position:Vec3{x,y:0.0,z:0.0},direction:Vec3::default(),color:Rgb{r:1.0,g:1.0,b:1.0},intensity:2.0,range:20.0,decay:2.0,priority:0,layer_mask:u32::MAX,casts_shadow:true,shadow_resolution:512,shadow_bias:0.001}}
  #[test] fn budget_zero_disables_light_work(){let mut e=LightingEngine::default();e.add_light(point("p",0.0)).unwrap();let p=e.select(Vec3::default(),u32::MAX);assert!(p.lights.is_empty());}
  #[test] fn deterministic_selection_prefers_near_and_stable_id(){let mut e=LightingEngine::default();e.config.max_lights=1;e.set_budget(0.12).unwrap();e.add_light(point("z",2.0)).unwrap();e.add_light(point("a",2.0)).unwrap();let p=e.select(Vec3::default(),u32::MAX);assert_eq!(p.lights[0].id,"a");}
- #[test] fn shadow_work_obeys_budget(){let mut e=LightingEngine::default();e.set_budget(0.015).unwrap();e.add_light(point("a",0.0)).unwrap();let p=e.select(Vec3::default(),u32::MAX);assert!(p.shadows.len()<=((0.015*64.0).floor() as usize));}
+ #[test] fn shadow_work_obeys_budget(){let mut e=LightingEngine::default();e.set_budget(0.015).unwrap();e.add_light(point("a",0.0)).unwrap();let p=e.select(Vec3::default(),u32::MAX);assert!(p.shadows.len()<=((0.015_f32*64.0).floor() as usize));}
  #[test] fn rejects_invalid_light_values(){let mut l=point("bad",0.0);l.intensity=f32::NAN;assert!(l.validate().is_err());}
 }
