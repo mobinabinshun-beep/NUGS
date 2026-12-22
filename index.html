@@ -25,10 +25,10 @@
 <body>
 <main>
   <section class="panel">
-    <div class="row"><span class="pill">N.U / نسخه آزمایشی</span><span class="pill" id="state">Starting</span><span class="pill" id="sky-state">Atmosphere engine starting</span></div>
+    <div class="row"><span class="pill">N.U / Development Build</span><span class="pill" id="state">Starting</span><span class="pill" id="sky-state">Atmosphere engine starting</span></div>
     <h1 data-i18n="title">Unified Resource Manager</h1>
     <p class="muted" data-i18n="subtitle">Central calibration, stable budgets and cooperative engine management.</p>
-    <div class="row"><button id="recalibrate" data-i18n="recalibrate">Recalibrate</button><span class="muted" id="source">در حال بررسی پروفایل ذخیره‌شده…</span></div>
+    <div class="row"><button id="recalibrate" data-i18n="recalibrate">Recalibrate</button><span class="muted" id="source">Checking saved profile…</span></div>
   </section>
   <section class="panel">
     <h2 data-i18n="profile">Device profile</h2>
@@ -50,6 +50,8 @@
 <script src="./src/runtime/nu-resource-manager.js"></script>
 <script src="./src/runtime/nu-engine-hub.js"></script>
 <script src="./src/runtime/nu-language-engine.js"></script>
+<script src="./src/core/nu-game-kernel.js"></script>
+<script src="./src/platform/nu-platform-adapter.js"></script>
 <script src="./src/engines/nu-vr-engine.js"></script>
 <script src="./src/engines/nu-stereo-engine.js"></script>
 <script src="./src/engines/nu-anaglyph-engine.js"></script>
@@ -69,17 +71,17 @@
     $("source").textContent = source === "cache" ? language.t("cache") : language.t("fresh");
     const e = profile.environment;
     $("profile").innerHTML = [
-      ["توان ارزیابی‌شده",Math.round(profile.capacity*100)+"٪"],
-      ["بودجه N.U",Math.round(profile.stableBudget*100)+"٪"],
-      ["پردازنده منطقی",e.cores+" هسته"],
-      ["حافظه گزارش‌شده",e.memoryGb+" GB"],
-      ["امتیاز گرافیک",Math.round(e.gpuScore*100)+"٪"],
-      ["حالت کاهش حرکت",e.reducedMotion?"فعال":"غیرفعال"]
+      ["Evaluated capacity",Math.round(profile.capacity*100)+"٪"],
+      ["N.U budget",Math.round(profile.stableBudget*100)+"٪"],
+      ["Logical processors",e.cores+" cores"],
+      ["Reported memory",e.memoryGb+" GB"],
+      ["Graphics score",Math.round(e.gpuScore*100)+"٪"],
+      ["Reduced motion",e.reducedMotion?"Enabled":"Disabled"]
     ].map(([k,v])=>'<div class="item"><strong>'+k+'</strong>'+v+'</div>').join("");
     const budgets = manager.getBudgets();
     $("budgets").innerHTML = Object.keys(budgets).map(id=>{
       const value=budgets[id], pct=Math.round(value*100);
-      return '<div class="item"><strong>'+labels[id]+'</strong><div>'+pct+' واحد از ۱۰۰</div><div class="track"><div class="bar" style="width:'+pct+'%"></div></div></div>';
+      return '<div class="item"><strong>'+labels[id]+'</strong><div>'+pct+' units of 100</div><div class="track"><div class="bar" style="width:'+pct+'%"></div></div></div>';
     }).join("");
     updateNetwork();
   }
@@ -100,6 +102,7 @@
   picker.value=language.getStatus().language;$("recalibrate").parentElement.appendChild(picker);
   picker.addEventListener("change",()=>{language.setLanguage(picker.value);});
   hub.register("language",language,{weight:4,min:0,priority:70});
+  hub.register("game-kernel",{start:()=>window.NUGameKernel,stop:()=>window.NUGameKernel.simulation.pause(),setBudget:()=>{}},{weight:20,min:0,priority:100,resourceManaged:false});
   hub.register("atmosphere-engine",{start:ctx=>window.NUAtmosphere.start(ctx.manager,{profile:"A00",role:"default"}),stop:()=>window.NUAtmosphere.destroy()},{weight:8,min:0,priority:55,resourceManaged:false});
   hub.register("vr",window.NUVREngine,{weight:10,min:0,priority:65});
   hub.register("stereo",window.NUStereoEngine,{weight:8,min:0,priority:45});
@@ -110,7 +113,7 @@
   await manager.calibrate();
   await hub.startAll();
   const vrButton=$("enter-vr"), audioButton=$("unlock-audio"), modePicker=$("display-mode");
-  const engineLabels={vr:"VR",stereo:"Stereoscopic output",anaglyph:"Red–cyan glasses",audio:"Audio",graphics:"Graphics",interaction:"Interaction","atmosphere-engine":"Atmosphere",language:"Language"};
+  const engineLabels={"game-kernel":"Native game kernel",vr:"VR",stereo:"Stereoscopic output",anaglyph:"Red–cyan glasses",audio:"Audio",graphics:"Graphics",interaction:"Interaction","atmosphere-engine":"Atmosphere",language:"Language"};
   function renderEngines(){
     const statuses=hub.getStatus();
     $("engine-list").innerHTML=statuses.map(s=>'<div class="item"><strong>'+ (engineLabels[s.id]||s.id) +'</strong><span>'+s.state+'</span><div class="muted">Budget: '+Math.round(s.budget*100)+' · Priority: '+s.priority+'</div></div>').join("");
