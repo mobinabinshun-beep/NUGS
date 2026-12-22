@@ -25,7 +25,7 @@ The stable N.U rendering budget is 50% of the browser-estimated device capabilit
 - Micro Rendering: 50% of the stable rendering budget.
 - Inside each tier, World: 50%; Gameplay: 50%.
 - The four leaf domains therefore receive 25% each before their child engines divide their parent allocation.
-- Camera, Lighting and Audio have no independent pools. Each receives four virtual entries across macro/micro World and Gameplay and combines only the allocations assigned to its own workload.
+- Camera, Lighting and Audio have no independent pools. Each receives four virtual entries across macro/micro World and Gameplay, enforces each leaf's cap, and combines them only for the overall operating ceiling.
 - Language is a shared service outside the rendering budget.
 
 ## 3. Temporary calibration policy
