@@ -90,3 +90,8 @@ A physically placed sky requires observer latitude, longitude, date-time (with e
 
 ## 10. Change control
 Changes to axes, handedness, observer reference, sea datum, camera orientation, projection or atmosphere ownership must be reflected in the SVG metadata, this document and NU-SPEC-003. Do not mark visual or scientific acceptance complete without the corresponding tests.
+
+
+## 11. Runtime activation audit note
+
+Source inspection shows that `index.html` registers the Atmosphere, Celestial and Scene Experience subsystems and calls the Engine Hub's `startAll()`. Therefore the celestial loader appears wired for runtime startup, even though older project notes describe the public page as blank and the preview as unmounted. This discrepancy must be resolved by a deployed-browser check rather than by assumption. The Scene Experience stylesheet also retains legacy decorative star/nebula/moon classes that may duplicate the canonical celestial artwork. Do not mark first-contact, stacking or visual acceptance complete until these are checked.
