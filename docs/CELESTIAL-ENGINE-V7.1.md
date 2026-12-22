@@ -105,3 +105,8 @@ The preview file is intentionally separate from `NUAtmosphereEngine`. It is not 
 - Preserve the atmosphere/celestial ownership boundary.
 - Any change to XYZ axes, sea datum, camera angle convention, horizon mapping or preview projection requires updating this document and the SVG metadata in the same change.
 - Do not claim production integration until the camera adapter, ephemeris, occlusion, runtime registration and browser tests are complete.
+
+
+## V8 supersession note — 2026-12-22
+
+This V7.1 document is retained as a historical version record. The current preview is V8 at `src/celestial/celestial-layer-preview.svg`; use `docs/CELESTIAL-ENGINE-V8.md` and NU-SPEC-003 V1.4 as the authoritative handoff. The XYZ, first-person north-facing camera, sea datum, transparent atmosphere ownership and pending runtime adapters are retained. Do not use the V7.1 preview as the current asset.
