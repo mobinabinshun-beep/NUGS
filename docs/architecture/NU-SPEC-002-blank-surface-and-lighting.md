@@ -3,7 +3,7 @@
 **Document ID:** NU-SPEC-002  
 **Project ID:** NU-NUGS-001  
 **Owner:** Runtime / Rendering  
-**Status:** Renderer-independent lighting core implemented; production renderer backend pending  
+**Status:** Renderer-independent JS and Rust lighting policy cores implemented; production GPU renderer backend pending  
 **Date:** 2026-12-22
 
 ## Product first-contact contract
@@ -19,7 +19,9 @@ The public GitHub Pages URL is the user's first encounter with N.U. Until the pr
 N.U Lighting Engine is authored from scratch in this repository. It is renderer-independent and must not depend on third-party lighting packages. The core owns:
 - Light registry and lifecycle.
 - Directional, point, spot, hemisphere and area-light data models.
-- Color/intensity/range/decay/cone/area parameters.
+- Color/intensity/range/decay/cone/area parameters, color-temperature controls (1000–20000 K), and explicit relative/lumen/candela/lux metadata.
+- Per-light enable/disable, partial property updates that preserve untouched fields, and explicit removal/clear lifecycle.
+- Render-channel filtering in addition to layer masks.
 - Layer masks and channels.
 - Camera-distance and priority-based light selection.
 - Bounded shadow scheduling and per-light shadow configuration.
@@ -35,6 +37,8 @@ A renderer adapter must implement beginLighting(frame data), applyLighting(light
 - Zero/near-zero assigned budget yields zero selected lights rather than silently exceeding the manager allocation.
 - Shadow scheduling scales with the cooperative N.U budget and remains capped by configured global limits.
 - Batch registration validates capacity before mutation.
+- Partial updates merge into the existing light state; they must not reset unspecified transform, intensity, shadow or channel properties.
+- Channel filters let a renderer request only lights tagged for a view/pass (for example world, UI, reflection, or editor). Color-temperature conversion is a convenient RGB approximation; final physically based exposure and spectral response belong to the renderer.
 - Renderer begin/apply/end lifecycle is protected so endLighting is called if applying a packet throws after begin succeeds.
 - The core exposes status, events, light snapshots, and frame packets for an external manager; it never owns game simulation state.
 
@@ -58,7 +62,7 @@ The dependency-free Rust implementation is `native/src/lighting.rs`, exported as
 - Empty page renders black and contains no visible text or controls.
 - First load has lang=en and dir=ltr.
 - Boot initializes Resource Manager, Engine Hub, game kernel, platform contract and lighting without visible demo content.
-- Lighting tests cover registration, selection, attenuation, shadow limits and adapter calls.
+- Lighting tests cover registration, selection, attenuation, shadow limits, adapter calls, partial updates, channels, temperature and runtime controls.
 - No third-party lighting package or copied legacy source.
 - CI runs syntax checks and lighting tests; browser/GPU integration tests remain separate.
 
@@ -68,4 +72,4 @@ The dependency-free Rust implementation is `native/src/lighting.rs`, exported as
 - Keep the page itself empty; never place documentation text in the first-contact viewport.
 
 ## Current honest boundary
-The lighting core is implemented as a standalone data and scheduling system. JavaScript v1.1 adds directional and spot influence evaluation; this is a CPU-side helper and not a substitute for the renderer's physically based BRDF. No pixels are lit until a real renderer backend and scene geometry are attached. Production PBR, shadow maps/cascades, clustered lighting and native GPU integration remain future work.
+The lighting core is implemented as a standalone data and scheduling system. JavaScript v1.1 adds directional and spot influence evaluation; this is a CPU-side helper and not a substitute for the renderer's physically based BRDF. No pixels are lit until a real renderer backend and scene geometry are attached. Production PBR/BRDF, shadow maps/cascades, clustered or tiled GPU assignment, volumetric/fog integration, IES profiles, area-light LTC approximation, temporal denoising and native GPU integration remain future work.
