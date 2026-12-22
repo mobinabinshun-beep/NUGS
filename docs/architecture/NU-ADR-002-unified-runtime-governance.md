@@ -35,7 +35,7 @@ The 50% value is an N.U scheduling budget, not a physical reservation of half th
 - The existing Atmospheric Foundation is registered in the existing Engine Hub as `atmosphere`.
 - Its internal `sky` allocation is still supplied by the single Resource Manager; the hub registration is marked `resourceManaged:false` to avoid a duplicate budget account.
 - Atmosphere CSS and JS are loaded by the launcher.
-- Its visual root is deliberately hidden until explicit scene activation approval. This preserves the approved empty first-contact viewport while allowing the engine to initialize and receive budgets.
+- Its visual root was initially hidden pending explicit scene activation approval. The product owner explicitly approved a visible observer-centered first-contact world on 2026-12-22 (NU-SPEC-007); the scene activation integration is now a required implementation task. Keep the same single atmosphere engine and budget path.
 - Atmosphere remains the sole owner of sky, clouds, haze, scattering and horizon.
 
 ## Existing engine inventory
