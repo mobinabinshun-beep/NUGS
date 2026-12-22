@@ -134,3 +134,5 @@
 4. Implement `NUCelestialCameraAdapter` and latitude/time-based ephemerides.
 5. Add cloud occlusion and controlled atmospheric lighting through separate adapters.
 6. Obtain explicit approval before mounting V7 in the first-contact page.
+
+- Follow-up seam refinement: made the Milky Way path periodic at both horizontal boundaries and moved nebula artwork into a 1920px repeating pattern with edge-fading shapes. Visual seam validation remains pending.
