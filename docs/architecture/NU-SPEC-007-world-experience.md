@@ -306,4 +306,4 @@ Do not resolve these by guessing. Record the decision and its owner when supplie
 - `docs/NU-PLAN-001-world-first-contact-mission.md` — phased implementation roadmap.
 - GitHub Issue #7 — current implementation mission.
 - `docs/architecture/NU-SPEC-004-interactive-view-render-experience.md` through `NU-SPEC-006-interactive-camera-render-test-pass.md` — current browser prototype and camera limitations.
-- GitHub Issue #5 — full implementation mission.
+- GitHub Issue #7 — current implementation mission.
