@@ -179,3 +179,13 @@ Never infer that a preview asset is runtime-integrated merely because it exists 
 - First-person default remains north-facing with yaw/pitch/roll 0°. Polaris anchor remains illustrative; runtime altitude is latitude-derived.
 - The overlay remains transparent and does not own atmosphere or lighting. First-contact remains blank unless separately approved.
 - V8.2 is a visual preview, not live ephemeris or a completed 3D camera. Full camera projection, roll handling, cloud occlusion, lighting and browser/mobile validation remain pending.
+
+
+## V1.5 — Unified XYZ and first-contact handoff (2026-12-22)
+
+- Canonical companion contract: `docs/CELESTIAL-ENGINE-V8.3.md` (NUGS-DOC-CE-0083).
+- The canonical SVG metadata is V8.3. Observer reference remains X=0.5609m, Y=0m sea-level datum placeholder, Z=2.0m; camera eye height is a separate pending offset.
+- First-person default remains true north / -Z with yaw/pitch/roll 0°. Polaris preview anchor y=230 is not universal; runtime elevation depends on observer latitude.
+- Atmosphere remains sole owner of sky, clouds, haze, scattering, atmospheric depth, horizon and lighting. Celestial remains a transparent upper-hemisphere overlay.
+- Current `index.html` wires Atmosphere, Celestial and Scene Experience through Engine Hub. Legacy scene CSS still contains separate star/nebula/moon artwork; resolve this duplication and verify the deployed first-contact appearance before acceptance.
+- Full camera-space projection, cloud occlusion, scientific ephemerides, XML CI validation, visual seam/browser/mobile tests and first-contact approval remain pending.
