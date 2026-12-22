@@ -18,7 +18,8 @@ cargo build --release
 - Mission/objective progress
 - Local-only asset manifest path validation
 - Camera data contract
+- Native renderer-independent lighting policy core (`src/lighting.rs`): five light kinds, validated light data, deterministic selection, layer masks, cooperative light/shadow budgets
 
 ## Not yet implemented
 
-A production collision solver, renderer backends (Vulkan/Direct3D/Metal), OpenXR, native audio, OS input adapters, secure save serialization/migrations, scripting sandbox, and platform packaging. The web runtime remains a prototype host. Do not describe this crate as a complete game engine.
+Actual GPU lighting/shader and shadow-map backends, a production collision solver, renderer backends (Vulkan/Direct3D/Metal), OpenXR, native audio, OS input adapters, secure save serialization/migrations, scripting sandbox, and platform packaging. The web runtime remains a prototype host. Do not describe this crate as a complete game engine.
