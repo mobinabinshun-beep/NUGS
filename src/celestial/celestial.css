@@ -3,7 +3,7 @@
 #nu-celestial-root svg{display:block;width:100%;height:100%;overflow:hidden}
 #nu-celestial-root [data-visual-class="art-direction-only"]{opacity:.42}
 #nu-celestial-root [data-position-mode="art-direction-preview"]{opacity:.68}
-#nu-celestial-root[data-quality="1"] #nu-ce-nebula,
-#nu-celestial-root[data-quality="2"] #nu-ce-nebula{display:none}
+#nu-celestial-root[data-quality="1"] [data-visual-class="art-direction-only"],
+#nu-celestial-root[data-quality="2"] [data-visual-class="art-direction-only"]{display:none}
 #nu-celestial-root[data-paused="true"]{visibility:hidden}
 @media(prefers-reduced-motion:reduce){#nu-celestial-root *{animation:none!important;transition:none!important}}
