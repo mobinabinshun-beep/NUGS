@@ -44,6 +44,8 @@ NUGS is the browser-accessible development launcher and integration surface for 
 - `docs/architecture/nu-offline-native-architecture-fa.md`: offline/native architecture decision record.
 - `docs/architecture/NU-SPEC-002-blank-surface-and-lighting.md`: canonical blank first-contact contract and lighting-engine specification (JS + native Rust).
 - `docs/STATUS.md`: implementation truth table and next steps.
+- `animation-lab.html`: standalone live HTML/CSS editor and isolated animation preview.
+- `docs/NU-TEST-004-animation-lab.md`: animation lab scope and acceptance record.
 - `docs/architecture/NU-SPEC-001-first-contact-and-i18n.md`: first-contact and localization acceptance criteria.
 - `docs/architecture/NU-ADR-001-offline-native-first.md`: accepted offline-first native architecture decision.
 - docs/architecture/NU-ADR-003-engine-domain-and-budget-architecture.md: canonical engine hierarchy, 50/50 World/Gameplay budget split, shared Camera Engine policy, and English-first language governance.
