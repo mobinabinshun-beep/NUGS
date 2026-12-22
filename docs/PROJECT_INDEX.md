@@ -287,3 +287,8 @@ Do not create a second competing project index. Extend this index and link new d
 - Audio audibility is 360-degree and listener-centred, with near/far/very-far/inaudible zones, distance attenuation, occlusion and budget-capped priority voice selection.
 - Environmental mix descriptors use biome, settlement, population/activity, weather, wind and day phase. Real audio assets and world/game source adapters remain pending.
 - AudioContext unlock is deferred to explicit user interaction; first-contact boot stays silent.
+
+
+### Cross-domain support-engine accounting
+
+Camera, Lighting and Audio each receive virtual allocations from all four rendering leaves. Each engine must enforce its own per-leaf workload cap, not merely sum the four values into one unrestricted pool. Audio v2 uses listener-centred audibility and environment descriptors; its canonical specification is NU-SPEC-008.
