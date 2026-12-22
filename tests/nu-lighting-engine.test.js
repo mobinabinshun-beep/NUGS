@@ -39,4 +39,4 @@ assert.ok(engine.getLight("lamp").color.r>engine.getLight("lamp").color.b,"warm 
 assert.equal(engine.setLightEnabled("lamp",false),true,"supports runtime light toggles");
 assert.equal(engine.getLight("lamp").enabled,false,"light toggle changes state");
 assert.equal(engine.clearLights(),4,"clears light registry and scheduler state");
-process.stdout.write("N.U lighting tests passed (21 assertions).\\n");
+process.stdout.write("N.U lighting tests passed (24 assertions).\\n");
