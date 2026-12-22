@@ -64,3 +64,20 @@ Not yet implemented:
 - Production 3D projection.
 
 Acceptance requires tests for all camera modes, FOV boundaries, guard-band transitions, occlusion, fast movement, queue pressure and gradual recovery, plus desktop/mobile FPS and input-latency checks.
+
+
+## 6. Operational visibility contract
+
+The Camera Engine is the visibility authority shared by World and Gameplay. Each renderable target supplies its camera-relative yaw/pitch (or a future world-space bound converted to those angles) and occlusion state. Classification is:
+
+- `visible`: inside the active mode's view frame; eligible for visual rendering.
+- `prewarm`: outside the frame but inside the bounded guard band; eligible only for limited, lower-priority preparation.
+- `math-only`: outside both zones, occluded, or in Study mode; no visual draw submission. Keep only the minimal simulation, event, collision and scheduling calculations needed for correctness.
+
+First-person default: 45° horizontal and 45° vertical FOV, with a bounded 15° pre-render guard band. The guard band is deliberately outside the visible frame; it must not be confused with visible FOV. Third-person gives more composition priority to the avatar and nearby ground and remains user-orientable. Overhead suppresses sky presentation when the ground is the viewed surface. The same world state remains authoritative in all modes.
+
+The pre-render band must be finite and configurable. If the user turns or moves quickly, the renderer may prioritize the predicted leading edge, reduce detail/LOD, and gradually limit motion only when measured backlog requires it. Any motion governor must be reversible and must not alter fixed simulation time. A hard camera-inside-solid-geometry rule requires the future Terrain/Building collision service; it is not claimed as implemented by the current CSS preview.
+
+### Current implementation boundary
+
+The current Scene Experience exposes FOV, guard-band classification, per-mode composition and a render-pressure movement-scale contract. This is an operational policy API, not yet object-level renderer culling: there is no complete 3D render-target registry, chunk streamer, occlusion system, terrain/building collision, or measured GPU queue. Consequently the math-only/no-draw rule becomes enforceable only when the future renderer submits objects through this API.
