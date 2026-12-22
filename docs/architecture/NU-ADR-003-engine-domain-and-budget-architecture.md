@@ -7,7 +7,7 @@
 
 ## 1. Decision
 
-N.U uses one Calibration Engine, one shared Language Engine, two rendering tiers, two workload domains within each tier, and one shared Camera Engine.
+N.U uses one Calibration Engine, one shared Language Engine, two rendering tiers, two workload domains within each tier, and one shared Camera Engine plus shared support engines for audio, lighting and other cross-domain services.
 
 The Calibration Engine is the sole authority for calibration, resource allocation, monitoring and fixing. The default stable N.U rendering budget is 50% of the browser-estimated device capacity. This is a cooperative software budget, not a physical reservation of CPU/GPU cores, RAM, power or operating-system resources.
 
@@ -58,7 +58,31 @@ Camera must not enter solid terrain/buildings. The terrain/building collision an
 
 When render preparation cannot keep pace with movement, Gameplay may request a gradual, bounded motion-scale reduction. The Scene Experience currently forwards a render-pressure signal to the game kernel, whose physics eases the target scale only for bodies marked motionControlled; gravity and fixed simulation time remain unchanged. The actual renderer backlog/frame-pacing source and player-body wiring are still pending. The experience must feel like smooth focus/reading rather than a hitch and recover gradually; it must not corrupt simulation time or silently freeze the user.
 
-## 6. Language Engine
+## 6. Shared support engines: Camera, Lighting and Audio
+
+Camera, Lighting and Audio are not additional fixed budget pools. Each registers virtual workload entries in all four leaf domains (Macro World, Macro Gameplay, Micro World, Micro Gameplay). The Resource Manager allocates each entry from its owning parent domain; the support engine combines those four allocations into its operating envelope.
+
+- Camera: view/frustum, prewarm and render-pressure assistance. Its workload is attributed to the domain that owns the viewed content.
+- Lighting: world illumination belongs to World; game-created lights/effects belong to Gameplay. Light selection and shadow work are bounded by the combined assigned budget.
+- Audio: World ambience (city, nature, weather, wind and distant environmental events) is charged to World; actions, dialogue and effects caused by gameplay are charged to Gameplay. Macro entries cover broad/distant ambience; Micro entries cover nearby/detail audio.
+
+### Audio audibility and soundscape contract
+
+Audio is listener-centred and 360-degree; it does not inherit the camera's visual field of view. Each sound source declares its category, World/Gameplay ownership, Macro/Micro tier, position, priority, near/far/very-far radii, maximum range, gain, occlusion and optional locally decoded audio buffer.
+
+- Near: full-priority local sound with distance attenuation.
+- Far: lower gain and priority, with spatial panning retained.
+- Very far: low-level ambience or important distant events only.
+- Inaudible: outside maximum range, disabled, or fully occluded; it receives no playback voice.
+- Partial occlusion attenuates the sound. Fully blocked sources are excluded.
+- When the voice budget is exceeded, the scheduler selects sources by audibility, priority and stable ID. Non-selected sources are not played.
+- Ambient sound is composed from world state: biome, settlement density/activity, weather, wind and day phase. City traffic and human activity vary with settlement/population/activity; rain, wind, wildlife and interior tone are separate mix layers.
+- World/environment, listener and gameplay events enter through explicit event contracts. Background state may update soundscape descriptors without starting audio playback.
+- Web Audio context creation is deferred until a user gesture. Audio assets are local/injected buffers; no remote audio is required for boot.
+
+Audio policy and voice selection are implemented in src/engines/nu-audio-engine.js. A real game/world adapter must still provide listener transforms, source transforms, environment updates and decoded sound assets. This core does not claim that a complete city sound library or automatic world simulation is present.
+
+## 7. Language Engine
 
 Language is a shared service, not a rendering budget domain:
 - English (en) is the unconditional project/site/runtime default.
@@ -68,24 +92,24 @@ Language is a shared service, not a rendering budget domain:
 - Core strings and dictionaries ship locally; no remote translation provider is required for boot.
 - RTL is enabled only after explicit selection of an RTL locale.
 
-## 7. Runtime mapping and accounting invariants
+## 8. Runtime mapping and accounting invariants
 
 1. One Calibration Engine and one global profile.
 2. One stable rendering budget; macro/micro each receive half.
 3. Within each tier, World/Gameplay each receive half.
 4. Child engines split only their parent's allocation; no flat global competition and no double counting.
-5. Camera has no independent pool.
+5. Camera, Lighting and Audio have no independent pools; their work is charged through virtual entries to the four leaf domains.
 6. Language and platform services are shared support services, not extra rendering domains.
 7. Network changes may lower network-dependent presentation quality but do not trigger hardware recalibration or change the baseline 50/50 rendering allocation.
 8. Quality/detail/range/update rates are reduced before blocking or hanging.
 9. Fixed simulation time remains independent of visual frame rate.
 10. Browser-level measurements are estimates and cannot claim physical resource reservation.
 
-## 8. Migration and acceptance
+## 9. Migration and acceptance
 
 Map every existing Engine Hub module to one of the four leaf domains, or mark it as a shared non-rendering service. Register child engines with an explicit parent domain. Calibrate freshly on every normal page entry while this temporary policy is active. Test exact tier/domain splits, child caps, cache read path, network degradation and recovery. Validate camera frustum/guard-band classification and motion-governor behavior once real world objects and movement are connected. Confirm English boot under different browser locales; verify Persian is never automatic. Browser, mobile, performance and native-host tests must be reported separately.
 
-## 9. Related documents
+## 10. Related documents
 
 - `docs/architecture/NU-SPEC-007-camera-visibility-zones-and-temporary-render-policy.md`
 - `docs/architecture/NU-ADR-002-unified-runtime-governance.md`
