@@ -346,3 +346,15 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 4. Ensure the Language Engine boots in English regardless of browser locale or stored Persian preference; Persian requires an explicit user action/request.
 5. Add tests for 50/50 accounting, temporary rebalance/restoration, no duplicate allocations, language boot behavior and offline locale availability.
 6. Verify cache reuse, recalibration, network degradation, browser/device behavior and native-host parity before marking acceptance.
+
+
+## Product mission approval — NU-MISSION-001 (2026-12-22)
+
+- Product owner approved a new direct first-person world-entry experience, replacing the former blank first-contact presentation for this scene.
+- Mission specification: `docs/missions/NU-MISSION-001-world-experience.md`.
+- Initial camera target: Polaris centered using observer latitude and validated celestial direction; if location is unknown/denied, use a clearly labeled fallback and do not fabricate astronomical accuracy.
+- World layers: conceptual cosmic boundary, celestial field, translucent atmosphere, weather, horizon, land, ocean at Y=0 and underwater space at Y<0. The black boundary is not a visible wall.
+- Controls: separate camera look from player locomotion; radial dead zone, progressive movement speed and camera follow threshold; mouse, touch and keyboard input.
+- Location is permission-based; online weather is optional; offline-first, local fallback, centralized resource governance and English-default localization remain mandatory.
+- Current implementation baseline remains prototype-level: CSS/SVG presentation, no production 3D renderer, no complete terrain/ocean/underwater engine, and no validated live ephemeris. The mission document does not mark these systems implemented.
+- This documentation batch changes no runtime code and makes no browser/device acceptance claim.
