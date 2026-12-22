@@ -1,0 +1,35 @@
+/* N.U Atmospheric Foundation Engine V6 */
+#nu-atmosphere-root{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#071321;isolation:isolate}
+#nu-atmosphere-root svg{display:block;width:100%;height:100%;min-width:100%;min-height:100%}
+#nu-atmosphere-root .nu-layer{transition:opacity 900ms ease}
+#nu-atmosphere-root .nu-cloud-far{opacity:var(--nu-far,.30)}
+#nu-atmosphere-root .nu-cloud-mid{opacity:var(--nu-mid,.52)}
+#nu-atmosphere-root .nu-cloud-near{opacity:var(--nu-near,.34)}
+#nu-atmosphere-root .nu-weather{opacity:var(--nu-weather,0)}
+#nu-atmosphere-root .nu-motion{transform-box:fill-box;transform-origin:center;animation:nu-cloud-drift var(--nu-drift,180s) ease-in-out infinite alternate}
+#nu-atmosphere-root .nu-motion-reverse{animation-direction:alternate-reverse}
+#nu-atmosphere-root[data-motion="off"] .nu-motion,
+#nu-atmosphere-root[data-motion="off"] .nu-motion-reverse{animation:none!important}
+#nu-atmosphere-root[data-quality="1"] .nu-texture{display:none}
+#nu-atmosphere-root[data-quality="2"] .nu-texture{opacity:.08}
+#nu-atmosphere-root[data-quality="3"] .nu-texture{opacity:.12}
+#nu-atmosphere-root[data-quality="4"] .nu-texture{opacity:.16}
+#nu-atmosphere-root[data-quality="5"] .nu-texture{opacity:.20}
+#nu-atmosphere-root[data-quality="6"] .nu-texture{opacity:.24}
+#nu-atmosphere-root[data-quality="7"] .nu-texture{opacity:.28}
+#nu-atmosphere-root[data-quality="8"] .nu-texture{opacity:.32}
+#nu-atmosphere-root[data-quality="9"] .nu-texture{opacity:.36}
+#nu-atmosphere-root[data-quality="10"] .nu-texture{opacity:.40}
+#nu-atmosphere-root[data-quality="1"] .nu-cloud-near{display:none}
+#nu-atmosphere-root[data-quality="2"] .nu-cloud-near{opacity:.08}
+#nu-atmosphere-root[data-quality="3"] .nu-cloud-near{opacity:.12}
+#nu-atmosphere-root[data-quality="4"] .nu-cloud-near{opacity:.16}
+#nu-atmosphere-root[data-quality="5"] .nu-cloud-near{opacity:.20}
+#nu-atmosphere-root[data-quality="6"] .nu-cloud-near{opacity:.24}
+#nu-atmosphere-root[data-quality="7"] .nu-cloud-near{opacity:.28}
+#nu-atmosphere-root[data-quality="8"] .nu-cloud-near{opacity:.32}
+#nu-atmosphere-root[data-quality="9"] .nu-cloud-near{opacity:.36}
+#nu-atmosphere-root[data-quality="10"] .nu-cloud-near{opacity:.40}
+@keyframes nu-cloud-drift{from{transform:translate3d(-1.2%,0,0)}to{transform:translate3d(1.2%,0,0)}}
+@media(prefers-reduced-motion:reduce){#nu-atmosphere-root .nu-motion,#nu-atmosphere-root .nu-motion-reverse{animation:none!important}}
+@media(max-width:640px){#nu-atmosphere-root .nu-motion{animation-duration:260s}}
