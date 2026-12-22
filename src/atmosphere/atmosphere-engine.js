@@ -1,4 +1,4 @@
-/* N.U Atmospheric Foundation Engine V6.0.1
+/* N.U Atmospheric Foundation Engine V6.2.0
  * Ten-layer SVG atmosphere renderer; controlled by NUResourceManager.
  * No celestial objects or visible light sources are rendered.
  */
@@ -63,8 +63,8 @@
   class NUAtmosphereEngine{
     constructor(options){
       this.options=Object.assign({profile:"A00",quality:null,motion:"auto",role:"default"},options||{});
-      this.root=null;this.manager=null;this.budget=0;this.listeners=[];this.started=false;
-      this.profileName="A00";this.quality=7;this.destroyed=false;this.cameraYawDeg=0;
+      this.root=null;this.svg=null;this.panorama=null;this.manager=null;this.budget=0;this.listeners=[];this.started=false;
+      this.profileName="A00";this.quality=7;this.destroyed=false;this.cameraYawDeg=0;this.cameraPitchDeg=0;
     }
     resolve(context){
       const c=Object.assign({},this.options,context||{});
@@ -105,6 +105,8 @@
       this.root.id="nu-atmosphere-root";
       this.root.setAttribute("aria-hidden","true");
       this.root.innerHTML=svgMarkup;
+      this.svg=this.root.querySelector("svg");
+      this.preparePanorama();
       root.document.body.prepend(this.root);
       this.applyCamera();
       if(this.manager){
@@ -124,19 +126,41 @@
       this.started=true;
       return this;
     }
+    preparePanorama(){
+      if(!this.svg||this.panorama)return;
+      const layers=Array.from(this.svg.children).filter(node=>node.classList&&node.classList.contains("nu-layer"));
+      if(!layers.length)return;
+      const wrap=this.svg.ownerDocument.createElementNS(NS,"g");
+      wrap.setAttribute("id","nu-atmosphere-panorama");
+      this.svg.insertBefore(wrap,layers[0]);
+      const stripIds=node=>{
+        node.removeAttribute("id");
+        node.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));
+      };
+      layers.forEach(layer=>{
+        const left=layer.cloneNode(true),right=layer.cloneNode(true);
+        stripIds(left);stripIds(right);
+        left.setAttribute("transform","translate(-1920 0)");
+        layer.setAttribute("transform","translate(0 0)");
+        right.setAttribute("transform","translate(1920 0)");
+        wrap.append(left,layer,right);
+      });
+      this.panorama=wrap;
+    }
     setCamera(camera){
-      const yaw=Number(camera&&camera.yawDeg);
+      const yaw=Number(camera&&camera.yawDeg),pitch=Number(camera&&camera.pitchDeg);
       if(Number.isFinite(yaw))this.cameraYawDeg=((yaw%360)+360)%360;
+      if(Number.isFinite(pitch))this.cameraPitchDeg=clamp(pitch,-89,89);
       this.applyCamera();
       return this.getStatus();
     }
     applyCamera(){
-      if(!this.root)return;
+      if(!this.root||!this.svg)return;
       const offset=this.cameraYawDeg/360*1920;
-      this.root.style.setProperty("--nu-camera-shift-far",(-offset*.62)+"px");
-      this.root.style.setProperty("--nu-camera-shift-mid",(-offset*.84)+"px");
-      this.root.style.setProperty("--nu-camera-shift-near",(-offset)+"px");
+      const vertical=-(this.cameraPitchDeg/180*1080);
+      this.svg.setAttribute("viewBox",offset+" "+vertical+" 1920 1080");
       this.root.dataset.cameraYaw=String(this.cameraYawDeg);
+      this.root.dataset.cameraPitch=String(this.cameraPitchDeg);
     }
     refresh(context){this.apply(this.resolve(context));}
     setProfile(profile){if(PROFILES[profile]){this.options.profile=profile;this.refresh();}}
@@ -145,9 +169,9 @@
       this.listeners.forEach(fn=>{try{fn();}catch(_){}});this.listeners=[];
       if(this.manager)this.manager.unregisterSubsystem("sky");
       if(this.root)this.root.remove();
-      this.root=null;this.started=false;this.destroyed=true;this.budget=0;
+      this.root=null;this.svg=null;this.panorama=null;this.started=false;this.destroyed=true;this.budget=0;
     }
-    getStatus(){return {version:"6.1.0",cameraYawDeg:this.cameraYawDeg,profile:this.profileName,quality:this.quality,layers:10,celestialObjects:false,budget:this.budget};}
+    getStatus(){return {version:"6.1.0",cameraYawDeg:this.cameraYawDeg,cameraPitchDeg:this.cameraPitchDeg,projection:"equirectangular-360x180",profile:this.profileName,quality:this.quality,layers:10,celestialObjects:false,budget:this.budget};}
   }
   root.NUAtmosphereEngine=NUAtmosphereEngine;
   root.NUAtmosphere=root.NUAtmosphere||new NUAtmosphereEngine();
