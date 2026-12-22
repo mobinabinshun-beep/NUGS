@@ -152,3 +152,10 @@ Do not create a second competing project index. Extend this index and link new d
 - First-person default is north / -Z with yaw/pitch/roll 0°. Observer reference remains X=0.5609m, Z=2.0m; Y=0m is sea/ocean datum, negative Y is underwater; eye height remains separately unresolved.
 - Polaris screen anchor is preview-only; runtime altitude requires observer latitude. Sun/Moon/planet/Milky Way/nebula artwork remains illustrative, not live ephemeris.
 - V8.2 preview is not permission to change the intentionally blank first-contact page. Runtime scientific ephemerides, full XYZ camera projection, cloud occlusion, lighting adapter and browser/mobile acceptance remain pending.
+
+
+## 13. Runtime activation audit note (2026-12-22)
+
+- Source inspection shows `index.html` registers Atmosphere, Celestial and Scene Experience with the Engine Hub and calls `hub.startAll()`. This appears to start the celestial asset; the public first-contact page must not be described as blank/unmounted until verified in a browser.
+- Legacy decorative sky classes (`nu-world-stars`, `nu-world-nebula`, `nu-world-moon`) remain in `src/runtime/nu-scene-experience.css` and may visually duplicate the canonical Celestial overlay.
+- Actual deployed appearance, stacking and duplicate-layer behavior remain unverified. Keep the current first-contact definition as a product decision, but reconcile it with runtime wiring before the next release.
