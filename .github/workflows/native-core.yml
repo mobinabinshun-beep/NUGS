@@ -4,12 +4,14 @@ on:
     paths:
       - "native/**"
       - "src/**/*.js"
+      - "src/celestial/**/*.svg"
       - "index.html"
       - "tests/**"
       - ".github/workflows/native-core.yml"
   pull_request:
     paths:
       - "native/**"
+      - "src/celestial/**/*.svg"
       - ".github/workflows/native-core.yml"
 jobs:
   test:
@@ -34,6 +36,24 @@ jobs:
           node tests/nu-lighting-engine.test.js
           node -e "const fs=require('fs');const s=fs.readFileSync('index.html','utf8');const m=s.match(/<script>([\\s\\S]*?)<\\/script>/);if(!m)process.exit(1);fs.writeFileSync('/tmp/nugs-inline.js',m[1]);"
           node --check /tmp/nugs-inline.js
+      - name: Validate celestial preview XML
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          path = "src/celestial/celestial-layer-preview.svg"
+          root = ET.parse(path).getroot()
+          assert root.tag.endswith("svg"), "Root element must be SVG"
+          ns = {"nu": "urn:nu:engine:celestial:7"}
+          engine = root.find(".//nu:nu-engine", ns)
+          assert engine is not None, "Missing NU-CE-001 metadata"
+          assert engine.get("id") == "NU-CE-001"
+          assert engine.get("horizontal-span-deg") == "360"
+          assert engine.get("vertical-span-deg") == "180"
+          camera = root.find(".//nu:camera", ns)
+          assert camera is not None and camera.get("forward-axis") == "-Z"
+          assert root.find(".//*[@id='nu-ce-sky-hemisphere']") is not None
+          print("Celestial SVG XML and core metadata: PASS")
+          PY
       - name: Run native core tests
         working-directory: native
         run: cargo test --locked
