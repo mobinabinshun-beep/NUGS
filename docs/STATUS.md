@@ -425,3 +425,14 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Audio and Lighting subscribe to the existing Earth Environment event and initialize from the current Earth phase at startup. Audio updates its ambient day-phase descriptor; Lighting exposes daylight/twilight/phase to its renderer packet.
 - This establishes a common day/night signal. Full weather, settlement/city activity, world geometry, sound assets and graphics/atmosphere orchestration remain dependent on future world-state providers.
 - Isolated runtime smoke checks passed for audio/lighting domain caps and syntax. GitHub Actions run 51136533134 completed: JavaScript syntax, the Audio Engine 13-assertion test, the Lighting Engine 27-assertion test and Celestial SVG validation passed. The run then failed in the pre-existing Rust lighting test deterministic_selection_prefers_near_and_stable_id (maximum light count reached); native Rust files were not changed in this work batch. The release build was skipped. GitHub Pages deployment for the latest documentation commit remains pending.
+
+
+## Hierarchical calibration and render pacing update (2026-12-22)
+
+- Confirmed and made explicit the temporary entry rule in the launcher: `calibrate({force:true, reason:"page-entry-temporary-policy"})` runs on every page entry/reload and bypasses a valid cached profile. Resource Manager status now reports calibration source/reason and the four-level allocation policy.
+- Formalized the budget economy: the stable N.U render envelope is 50% of the device capability score; Macro and Micro each receive 50% of that envelope; World and Gameplay each receive 50% within each tier. Each of the four leaves therefore starts at 25% of the stable N.U envelope before weighted child-engine allocation.
+- Added the shared Speed Engine (`src/runtime/nu-speed-engine.js`) and registered it in Engine Hub. It receives a normalized 100% pacing envelope and publishes 50% visual / 50% audio allowances. This is scheduling metadata, not a second hardware reservation.
+- Existing Camera, Lighting and Audio allocations remain attributed to their World/Gameplay and Macro/Micro parent leaves. Camera is not a separate resource pool; Audio audibility remains 360-degree and independent of visual frustum.
+- Camera policy already classifies targets as visible, prewarm or math-only for the active view mode. The full object-level no-draw enforcement is still pending a real 3D render-target registry, streaming/LOD and renderer queue adapter.
+- The background/world render policy remains temporary until the world is complete and user controls are available. At that point entry calibration should switch to cached-profile reuse unless explicitly requested or invalidated.
+- No claim is made that GPU/CPU time is physically reserved or that the Speed Engine has completed real task time-slicing; those require renderer/audio queue integration and measured device tests.
