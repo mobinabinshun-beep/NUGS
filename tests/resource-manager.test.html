@@ -22,10 +22,10 @@
   assert("World and gameplay each receive 50% inside every rendering tier",parents.every(id=>Math.abs(domains[id]-p.stableBudget*.25)<.00001));
   assert("Four leaf allocations sum to the stable rendering budget",Math.abs(Object.values(domains).reduce((x,y)=>x+y,0)-p.stableBudget)<.00001);
   assert("Registered engine allocations never exceed their parent leaf",parents.every((id,i)=>budgets["probe-"+i]<=domains[id]+.00001));
-  let notified=false;
-  a.registerSubsystem("test-plugin",{parentId:"micro-world",weight:3,onBudget:()=>{notified=true;}});
+  let notified=0;
+  a.registerSubsystem("test-plugin",{parentId:"micro-world",weight:3,onBudget:()=>{notified++;}});
   assert("New child engine registers under a named parent",a.getSubsystem("test-plugin").parentId==="micro-world");
-  assert("Budget callback is delivered",notified);
+  assert("Budget callback is delivered on registration and allocation",notified>=2);
   assert("Usage reports are accepted",a.reportUsage("test-plugin",.1).usage===.1);
   const camera=new NUSceneExperienceClass();
   assert("First-person horizontal field of view is 45 degrees",camera.getRenderPolicy().horizontalFovDeg===45);
