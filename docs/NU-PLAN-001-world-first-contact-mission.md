@@ -72,6 +72,15 @@ The current website is the host and first-contact surface. The existing CSS/SVG 
 
 **Exit gate:** downward look reveals an approved, coherent Earth/local environment; player motion and camera follow are stable and testable.
 
+### Cross-cutting workstream — Ocean, underwater world and water cycle
+- Treat the ocean as a first-class World-domain system, not a decorative gradient.
+- Preserve Y=0m as sea-level datum and Y<0 as underwater; keep camera eye height separate.
+- Render an open-water horizon continuously with sky, and connect coastlines/islands only after the land/terrain design is approved.
+- Implement waves, weather response, underwater attenuation/scattering/depth tint and visibility as separate quality-bounded systems.
+- Design the water cycle as evaporation → atmospheric moisture/clouds → precipitation → runoff/rivers/lakes → ocean replenishment.
+- Keep water/weather inputs optional and offline-safe; do not fabricate live conditions.
+- Acceptance: above-water, sea-level, underwater and coast-boundary test fixtures; no visible horizon seams; water-cycle state transitions have deterministic tests.
+
 ### Phase 5 — Atmosphere and weather
 - Keep Atmosphere as the single owner of sky, scattering, haze, clouds and horizon.
 - Integrate weather from an approved provider as optional input; record provider, timestamp, units and stale-data state.
