@@ -78,6 +78,40 @@ The product owner's "Sky Engine" behavior is represented by a Sky Phase Controll
 
 This logical controller does not draw sky pixels, own clouds, create a second lighting engine or receive an independent top-level budget. Device-local clock labels may be shown as local civil time, but must not be used as a substitute for solar geometry. Until observer coordinates and ephemeris are valid, the phase must be marked approximate rather than presented as scientific truth.
 
+
+### 3.5 Shared Camera is one service with two budget attribution keys
+
+The Camera is a single shared service, not a third top-level pool and not two Camera instances. Its world-facing cost is attributed to the World child key `cameraWorld`; its Player-follow/interaction-facing cost is attributed to the Gameplay child key `cameraGameplay`. Scene Experience consumes the sum, and Engine Hub diagnostics report the same sum through `budgetKeys`. Neither slice may be charged again to another subsystem. The initial weights are provisional and must be profiled.
+
+### 3.6 Day/night presentation budget profiles
+
+The World parent remains fixed at 50% of the usable N.U budget. Child weights may shift with SkyPhase without changing the parent share, the Gameplay share, fixed simulation time or authoritative state. This is how daytime atmosphere emphasis is represented without shutting down the Cosmos simulation.
+
+The initial relative-weight profiles (all total 115) are:
+
+```js
+const WORLD_PHASE_WEIGHTS = {
+  day: {
+    observerTime: 8, cosmos: 2, lighting: 20, atmosphere: 28, weather: 18,
+    nearAir: 7, ocean: 9, terrain: 5, ambientAudio: 3, cameraWorld: 15
+  },
+  twilight: {
+    observerTime: 8, cosmos: 18, lighting: 16, atmosphere: 16, weather: 18,
+    nearAir: 7, ocean: 9, terrain: 5, ambientAudio: 3, cameraWorld: 15
+  },
+  night: {
+    observerTime: 8, cosmos: 26, lighting: 12, atmosphere: 12, weather: 18,
+    nearAir: 7, ocean: 9, terrain: 5, ambientAudio: 3, cameraWorld: 15
+  }
+};
+
+// Called by the future Sky Phase Controller. The Resource Manager conserves
+// the World parent budget and validates that child keys never change.
+manager.setDomainChildWeights("world", WORLD_PHASE_WEIGHTS.day);
+```
+
+Daytime reduces Cosmos presentation share for faint stars/galaxies and increases Atmosphere/Lighting work. It does **not** freeze celestial time or hide Sun/Moon/planet state; visibility is an optical/presentation decision. Twilight blends between profiles; night restores Cosmos presentation. These are initial weights requiring target-device profiling. The dynamic reweighting API is implemented and regression-tested in PR #9; wiring it to a real Sky Phase Controller remains future work.
+
 ## 4. Proposed initial World child budget profile
 
 The parent split is fixed by NU-ADR-003 at baseline:
