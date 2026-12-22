@@ -294,6 +294,20 @@
 
     getBudgets() { return Object.assign({}, this.budgets); }
     getDomainBudgets() { return Object.assign({}, this.domainBudgets); }
+    getMaxStableBudget() { return clamp(safeNumber(this.options.budgetRatio, 0.5), 0.05, 0.5); }
+    getDomainShare(domainId) {
+      const domain = this.domains.get(domainId);
+      return domain ? domain.share : 0;
+    }
+    getDomainChildShare(domainId, childId) {
+      const domain = this.domains.get(domainId);
+      if (!domain || !Object.prototype.hasOwnProperty.call(domain.children, childId)) return 0;
+      const totalWeight = Object.values(domain.children).reduce((sum, weight) => sum + weight, 0);
+      return totalWeight > 0 ? domain.children[childId] / totalWeight : 0;
+    }
+    getMaxChildBudget(domainId, childId) {
+      return this.getMaxStableBudget() * this.getDomainShare(domainId) * this.getDomainChildShare(domainId, childId);
+    }
     getProfile() { return this.profile ? JSON.parse(JSON.stringify(this.profile)) : null; }
 
     async recalibrate() {
