@@ -47,15 +47,15 @@ jobs:
           path = "src/celestial/celestial-layer-preview.svg"
           root = ET.parse(path).getroot()
           assert root.tag.endswith("svg"), "Root element must be SVG"
-          ns = {"nu": "urn:nu:engine:celestial:7"}
+          ns = {"nu": "urn:nu:engine:celestial:9"}
           engine = root.find(".//nu:nu-engine", ns)
-          assert engine is not None, "Missing NU-CE-001 metadata"
-          assert engine.get("id") == "NU-CE-001"
+          assert engine is not None, "Missing NU-CE-009 metadata"
+          assert engine.get("id") == "NU-CE-009"
           assert engine.get("horizontal-span-deg") == "360"
           assert engine.get("vertical-span-deg") == "180"
           camera = root.find(".//nu:camera", ns)
           assert camera is not None and camera.get("forward-axis") == "-Z"
-          assert root.find(".//*[@id='nu-ce-sky-hemisphere']") is not None
+          assert root.find(".//*[@id='nu-ce-upper-hemisphere']") is not None
           print("Celestial SVG XML and core metadata: PASS")
           PY
       - name: Run native core tests
