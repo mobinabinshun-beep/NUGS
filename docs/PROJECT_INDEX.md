@@ -274,7 +274,7 @@ Do not create a second competing project index. Extend this index and link new d
 
 ## 13. World definition and first-contact mission — 2026-12-22
 
-- Canonical product specification: `docs/architecture/NU-SPEC-007-world-definition-and-player-experience.md`.
+- Canonical product specification: `docs/architecture/NU-SPEC-007-world-experience.md`.
 - Active implementation mission: `docs/NU-PLAN-001-world-first-contact-mission.md`.
 - The owner has explicitly approved replacing the earlier blank-first-contact visual contract with an observer-centered world experience on the website.
 - Initial heading is true north / -Z; Polaris is the first orientation target when astronomically visible. The north meridian remains the truthful fallback.
