@@ -1,4 +1,4 @@
-/* N.U Celestial Engine V8.1
+/* N.U Celestial Engine V8.2
  * Transparent first-person celestial overlay for NUAtmosphereEngine.
  * Preview artwork is not ephemeris data. No sky/cloud/haze ownership.
  */
@@ -110,7 +110,7 @@
       this.root.style.setProperty("--nu-ce-opacity",String(.55+q*.045));
     }
     getStatus(){
-      return {version:"8.1",started:this.started,projection:"equirectangular-360x180",camera:"first-person",forward:"north",yawDeg:norm(Number(this.options.yawDeg)||0),pitchDeg:Number(this.options.pitchDeg)||0,observer:{x:this.options.x,y:this.options.y,z:this.options.z,seaLevelY:0},latitude:this.options.latitude,ephemeris:"not-implemented",previewOnly:true,budget:this.budget};
+      return {version:"8.2",started:this.started,projection:"equirectangular-360x180",camera:"first-person",forward:"north",yawDeg:norm(Number(this.options.yawDeg)||0),pitchDeg:Number(this.options.pitchDeg)||0,observer:{x:this.options.x,y:this.options.y,z:this.options.z,seaLevelY:0},latitude:this.options.latitude,ephemeris:"not-implemented",previewOnly:true,budget:this.budget};
     }
     destroy(){
       this.listeners.forEach(fn=>{try{fn();}catch(_){}});this.listeners=[];
