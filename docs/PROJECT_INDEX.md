@@ -336,3 +336,12 @@ Camera, Lighting and Audio each receive virtual allocations from all four render
 - Normal launcher entry reuses a valid cached device profile. Fresh calibration occurs only on cache miss/expiry/environment mismatch or explicit recalibration.
 - Explicit recalibration uses the existing Resource Manager `recalibrate()` operation; no second calibration engine or cache was added.
 - Browser acceptance checklist: `docs/NU-TEST-003-calibration-cache.md`. Deployed Pages verification remains pending.
+
+
+## 24. Black void / first-person camera stage (NU-SPEC-009)
+
+- Current root-page presentation: pure black void only; no stars, atmosphere, celestial artwork, clouds, geometry, controls, text, or HUD.
+- The existing Scene Experience remains the single camera input owner. First-person is the default; observer translation is not enabled for this stage.
+- Atmosphere and Celestial remain registered but disabled at startup; no engine or asset was deleted.
+- Canonical contract: docs/architecture/NU-SPEC-009-black-void-first-person-stage.md.
+- Manual acceptance procedure: docs/NU-TEST-004-black-void-first-person.md. Deployment and browser/touch checks are pending.
