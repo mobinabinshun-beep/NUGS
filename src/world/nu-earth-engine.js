@@ -1,4 +1,4 @@
-/* N.U Earth Environment Engine v1.1.0
+/* N.U Earth Environment Engine v1.2.0
  * Local-clock day/night presentation proxy. No geolocation or solar ephemeris is implied.
  */
 (function(root){
@@ -23,11 +23,13 @@
     update(t){
       if(!t||!Number.isFinite(t.hour))return this.getStatus();
       const h=t.hour+t.minute/60+(t.second||0)/3600;
-      // Smooth local-clock illumination curve: 06:00 sunrise, 18:00 sunset approximation.
-      const angle=(h-6)*Math.PI/12;
-      this.daylight=clamp(Math.sin(angle)*.5+.5,0,1);
-      this.twilight=clamp(1-Math.abs(this.daylight-.5)*2,0,1);
-      this.phase=h<4.5||h>=19.5?"night":h<6.5||h>=17.5?"dusk":"day";
+      // Smooth local-clock proxy: dawn 05:00–07:00, day 07:00–17:00,
+      // dusk 17:00–19:00. Deliberately not latitude/season-aware solar physics.
+      const smooth=(a,b,x)=>{const u=clamp((x-a)/(b-a),0,1);return u*u*(3-2*u);};
+      const dawn=smooth(5,7,h),dusk=1-smooth(17,19,h);
+      this.daylight=clamp(Math.min(dawn,dusk),0,1);
+      this.twilight=clamp(Math.max(smooth(4.5,6.5,h)*(1-smooth(6.5,7.5,h)),smooth(16.5,17.5,h)*(1-smooth(17.5,19.5,h))),0,1);
+      this.phase=h<4.5||h>=19.5?"night":h<7?"dawn":h<17?"day":"dusk";
       const d=root.document;
       if(!this.rootEl&&d)this.rootEl=d.querySelector("#nu-scene-experience");
       if(this.rootEl){
