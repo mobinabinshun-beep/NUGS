@@ -200,7 +200,7 @@ The world delivery sequence is:
 1. Stabilize the browser boot and hierarchical World/Gameplay budget routing.
 2. Implement ObserverContext, consented location, UTC/timezone and scientifically valid Polaris/solar/lunar directions.
 3. Implement a real browser camera/projection and renderer; the current equirectangular CSS/SVG preview is not sufficient.
-4. Integrate Cosmos and Atmosphere with day/twilight/night scattering. Cosmos remains in the scene during daytime; atmospheric luminance suppresses faint stars rather than shutting the engine off.
+4. Integrate Cosmos and Atmosphere with day/twilight/night scattering. The Sky Phase Controller lives inside the single Lighting child and publishes dawn/morning/noon/afternoon/dusk/night state; Atmosphere renders scattering while Cosmos remains available during daytime.
 5. Add optional weather, cloud/fog and near-atmosphere phenomena with offline fallback and provenance.
 6. Implement ocean surface, open-water horizon, underwater optics and staged water-cycle state.
 7. Implement approved terrain/biomes/coastlines and world streaming; no unapproved ground mesh.
