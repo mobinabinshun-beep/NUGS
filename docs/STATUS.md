@@ -307,3 +307,12 @@
 - Scene Experience V1.6 broadcasts the normalized camera state as nu:camera-change in addition to forwarding it to the existing sky and celestial adapters.
 - This corrects shared panoramic motion for sky, clouds, haze, shadow, texture and celestial preview artwork. Terrain/character remain CSS placeholders, not unified 3D geometry.
 - Acceptance: rotate through 0/90/180/270/359/360; confirm all layers move without blank seams; pitch up/down; inspect mobile, reduced motion and resize. Browser execution and live Pages verification remain pending.
+
+
+## Full-scene camera motion correction — 2026-12-22
+
+- Root cause refined: the atmospheric cloud pattern repeated identically every 1920 SVG units, so changing the equirectangular viewBox often showed the same cloud arrangement. In addition, the CSS terrain preview did not consume the yaw-shift variable produced by the camera controller.
+- Atmospheric Foundation advanced to V6.3: cloud pattern now spans a distinct 3840-unit panorama with a second 180-degree cloud sector, making yaw changes visually distinguishable while retaining the existing 360-degree viewBox camera and three-tile seam strategy.
+- Scene Experience CSS now pans the wide far/mid terrain silhouettes and ground opposite camera yaw. Top-down map mode is excluded and retains its own yaw-oriented composition.
+- This remains a 2D panoramic/CSS presentation. No true 3D world-space rotation or physical camera projection is claimed.
+- Acceptance: rotate in 15° increments through a full 360°; verify clouds, galactic artwork, ridge silhouettes and ground respond; check no blank edge at 0°/360°; compare all camera modes and mobile widths. Browser and deployed Pages acceptance remain pending.
