@@ -316,3 +316,13 @@
 - Scene Experience CSS now pans the wide far/mid terrain silhouettes and ground opposite camera yaw. Top-down map mode is excluded and retains its own yaw-oriented composition.
 - This remains a 2D panoramic/CSS presentation. No true 3D world-space rotation or physical camera projection is claimed.
 - Acceptance: rotate in 15° increments through a full 360°; verify clouds, galactic artwork, ridge silhouettes and ground respond; check no blank edge at 0°/360°; compare all camera modes and mobile widths. Browser and deployed Pages acceptance remain pending.
+
+
+## World first-contact mission — 2026-12-22
+
+- Product owner explicitly approved a visible, observer-centered world experience as the website first-contact target, superseding the earlier blank black viewport rule. This is a product-contract update, not proof that the deployed site has changed.
+- Added `docs/architecture/NU-SPEC-007-world-definition-and-player-experience.md` and `docs/NU-PLAN-001-world-first-contact-mission.md`.
+- First orientation: true north / world -Z; Polaris is centered as the first celestial target only when astronomically visible. The north meridian is the truthful fallback.
+- World model: Player at the logical observer origin; conceptual enclosing cosmic darkness; atmosphere and weather between observer and celestial sphere. The ground/Earth local surface remains undefined and must not be fabricated.
+- Restrictions retained: offline-first; no mandatory remote services/CDN/telemetry/auth/licensing; explicit location consent; no false scientific claims; one Engine Hub/Resource Manager/shared Camera and authoritative Atmosphere/Celestial/Lighting owners; English default and no automatic Persian; World/Gameplay 50/50 cooperative budget; no copied legacy source; no claims of 3D/performance/acceptance without tests.
+- Current implementation remains a CSS/SVG prototype. Browser and deployed GitHub Pages acceptance, scientific sky, geolocation/weather, real 3D renderer, ground and locomotion are not yet implemented or verified.
