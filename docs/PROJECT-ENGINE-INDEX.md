@@ -83,3 +83,19 @@ When changing shared axes, sea datum, camera angle convention, horizon mapping, 
 - Styles: `src/runtime/nu-scene-experience.css`
 - Specification: `docs/architecture/NU-SPEC-006-interactive-camera-render-test-pass.md`
 - Owner: existing `NUEngineHub` and `NUResourceManager`; no parallel managers.
+
+
+## Hierarchical engine economy — current canonical handoff
+
+The main project handoff is PROJECT_INDEX.md. Engine ownership and the new resource policy are governed by NU-ADR-003 and NU-SPEC-007.
+
+- Calibration runs fresh on each normal page entry/reload while the world/background renderer is incomplete. This is temporary.
+- Stable rendering budget: 50% of estimated device capability.
+- Macro Rendering and Micro Rendering: 50% each of that stable budget.
+- World and Gameplay: 50% each inside each rendering tier.
+- Camera is shared and charged to both domains through virtual budget entries; it has no independent pool.
+- Language is shared, with English forced as the default. Persian requires an explicit request.
+- Camera policy: first-person 45-degree FOV, 15-degree pre-render guard band, and visible/prewarm/math-only classifications.
+- The motion-scale hook is connected to game-kernel physics, but actual render-backlog measurement and player-body activation remain pending.
+
+See ENGINE-REGISTRY.md for the engine ownership table. The current view remains a panoramic/CSS prototype, not a production 3D renderer.
