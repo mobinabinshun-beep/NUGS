@@ -40,13 +40,22 @@
     <div class="grid" id="budgets"></div>
   </section>
   <section class="panel">
-    <h2 data-i18n="network">Network status</h2><p class="muted" id="network">در حال بررسی…</p>
+    <h2 data-i18n="network">Network status</h2><p class="muted" id="network">Checking…</p>
+  </section>
+  <section class="panel">
+    <h2>Game engines</h2><div class="row"><button id="enter-vr" disabled>Enter VR</button><button id="unlock-audio">Enable audio</button><select id="display-mode" aria-label="Display mode"><option value="mono">Mono</option><option value="stereo">Stereoscopic</option><option value="anaglyph">Red–cyan glasses</option></select></div><p class="muted" id="engine-status">Detecting engine capabilities…</p><div class="grid" id="engine-list"></div>
   </section>
   <footer data-i18n="footer">Browser-managed cooperative budgets; no operating-system CPU core reservation.</footer>
 </main>
 <script src="./src/runtime/nu-resource-manager.js"></script>
 <script src="./src/runtime/nu-engine-hub.js"></script>
 <script src="./src/runtime/nu-language-engine.js"></script>
+<script src="./src/engines/nu-vr-engine.js"></script>
+<script src="./src/engines/nu-stereo-engine.js"></script>
+<script src="./src/engines/nu-anaglyph-engine.js"></script>
+<script src="./src/engines/nu-audio-engine.js"></script>
+<script src="./src/engines/nu-graphics-engine.js"></script>
+<script src="./src/engines/nu-interaction-engine.js"></script>
 <script src="./src/atmosphere/atmosphere-engine.js"></script>
 <script>
 (async function(){
@@ -92,8 +101,43 @@
   picker.addEventListener("change",()=>{language.setLanguage(picker.value);});
   hub.register("language",language,{weight:4,min:0,priority:70});
   hub.register("atmosphere-engine",{start:ctx=>window.NUAtmosphere.start(ctx.manager,{profile:"A00",role:"default"}),stop:()=>window.NUAtmosphere.destroy()},{weight:8,min:0,priority:55});
+  hub.register("vr",window.NUVREngine,{weight:10,min:0,priority:65});
+  hub.register("stereo",window.NUStereoEngine,{weight:8,min:0,priority:45});
+  hub.register("anaglyph",window.NUAnaglyphEngine,{weight:4,min:0,priority:25});
+  hub.register("audio",window.NUAudioEngine,{weight:8,min:0,priority:55});
+  hub.register("graphics",window.NUGraphicsEngine,{weight:12,min:0,priority:80});
+  hub.register("interaction",window.NUInteractionEngine,{weight:8,min:0,priority:85});
   await manager.calibrate();
   await hub.startAll();
+  const vrButton=$("enter-vr"), audioButton=$("unlock-audio"), modePicker=$("display-mode");
+  const engineLabels={vr:"VR",stereo:"Stereoscopic output",anaglyph:"Red–cyan glasses",audio:"Audio",graphics:"Graphics",interaction:"Interaction","atmosphere-engine":"Atmosphere",language:"Language"};
+  function renderEngines(){
+    const statuses=hub.getStatus();
+    $("engine-list").innerHTML=statuses.map(s=>'<div class="item"><strong>'+ (engineLabels[s.id]||s.id) +'</strong><span>'+s.state+'</span><div class="muted">Budget: '+Math.round(s.budget*100)+' · Priority: '+s.priority+'</div></div>').join("");
+    const vr=window.NUVREngine.getStatus();
+    vrButton.disabled=!vr.supported;
+    vrButton.textContent=vr.active?"Exit VR":(vr.supported?"Enter VR":"VR unavailable");
+    $("engine-status").textContent="VR: "+vr.reason+" · Graphics: "+JSON.stringify(window.NUGraphicsEngine.getStatus().capabilities)+" · Audio: "+window.NUAudioEngine.getStatus().state;
+  }
+  vrButton.addEventListener("click",async()=>{
+    try{if(window.NUVREngine.getStatus().active)await window.NUVREngine.exit();else await window.NUVREngine.enter();}
+    catch(error){$("engine-status").textContent="VR: "+error.message;}
+    renderEngines();
+  });
+  audioButton.addEventListener("click",async()=>{
+    try{await window.NUAudioEngine.unlock();audioButton.textContent="Audio enabled";}
+    catch(error){$("engine-status").textContent="Audio: "+error.message;}
+    renderEngines();
+  });
+  modePicker.addEventListener("change",()=>{
+    const mode=modePicker.value;
+    window.NUStereoEngine.setMode(mode);
+    window.NUAnaglyphEngine.enabled=mode==="anaglyph";
+    $("engine-status").textContent="Output mode set to "+mode+". Attach a 3D renderer to produce actual eye views/composite.";
+    renderEngines();
+  });
+  hub.on("budget",renderEngines);hub.on("started",renderEngines);hub.on("stopped",renderEngines);
+  renderEngines();
   $("sky-state").textContent=language.t("engine")+" · "+language.t("active")+" · "+window.NUAtmosphere.getStatus().profile+" · quality "+window.NUAtmosphere.getStatus().quality;
   manager.on("budget",()=>{const s=window.NUAtmosphere.getStatus();$("sky-state").textContent=language.t("engine")+" · "+language.t("active")+" · "+s.profile+" · quality "+s.quality;});
   updateNetwork();
