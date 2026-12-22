@@ -40,4 +40,12 @@ assert.ok(engine.getLight("lamp").color.r>engine.getLight("lamp").color.b,"warm 
 assert.equal(engine.setLightEnabled("lamp",false),true,"supports runtime light toggles");
 assert.equal(engine.getLight("lamp").enabled,false,"light toggle changes state");
 assert.equal(engine.clearLights(),4,"clears light registry and scheduler state");
-process.stdout.write("N.U lighting tests passed (24 assertions).\\n");
+engine.setDomainBudgets({macroWorld:0,macroGameplay:0,microWorld:.12,microGameplay:0});
+engine.addLight("world-only",{scope:"world",tier:"micro"});
+engine.addLight("gameplay-only",{scope:"gameplay",tier:"micro"});
+const domainPacket=engine.select({x:0,y:0,z:0});
+assert.ok(domainPacket.lights.some(light=>light.id==="world-only"),"selects lights from an allocated World leaf");
+assert.equal(domainPacket.lights.some(light=>light.id==="gameplay-only"),false,"does not spend Gameplay lights from a zero Gameplay leaf");
+engine.setDomainBudgets({macroWorld:0,macroGameplay:0,microWorld:0,microGameplay:0});
+assert.equal(engine.select({x:0,y:0,z:0}).lights.length,0,"zero domain allocations disable light workload");
+process.stdout.write("N.U lighting tests passed (27 assertions).\\n");
