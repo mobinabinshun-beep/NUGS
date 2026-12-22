@@ -262,3 +262,7 @@ The current coordinate, camera, Polaris, projection, compositing and team handof
 - First-person north-facing preview: yaw/pitch/roll 0°, north at x=960. Polaris vertical position is preview-only until latitude-based camera projection exists.
 - V8 star and nebula artwork is periodically tiled; Milky Way endpoints are authored for wrap continuity. Browser seam validation remains pending.
 - V8 remains a visual preview and is not mounted in index.html. First-contact scene activation requires the camera adapter, integration tests and product acceptance.
+
+
+## اتصال به موتور اجرام کیهانی
+موتور اجرام در سند [CELESTIAL-ENGINE-FOUNDATION.md](./CELESTIAL-ENGINE-FOUNDATION.md) تعریف شده است. این موتور یک overlay شفاف بالای اتمسفر است و مالکیت آسمان، ابرها، مه، افق و scattering را تغییر نمی‌دهد. ترتیب بارگذاری در `index.html`: CSS اتمسفر، CSS اجرام؛ سپس موتور اتمسفر و موتور اجرام؛ در مرحله boot ابتدا سرویس‌های اصلی و سپس Celestial Engine از طریق Engine Hub فعال می‌شوند.
