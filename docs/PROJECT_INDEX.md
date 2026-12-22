@@ -353,7 +353,7 @@ Camera, Lighting and Audio each receive virtual allocations from all four render
 
 - The root entry now shows one centered dark window over the black background while browser loading and the existing N.U runtime boot/calibration are in progress.
 - A lightweight CSS-only box animation runs until both browser load and the existing runtime-ready event have completed.
-- The only visible text is the single action «ورود به دنیا». Activating it removes the gate and reveals the existing black-void first-person stage.
+- The only visible text is the single action “Enter World”. Activating it removes the gate and reveals the existing black-void first-person stage.
 - Historical launcher styling was inspected as a visual reference; old repository code was not copied. The new markup, styles and lifecycle hook were authored independently.
 - Canonical contract: docs/architecture/NU-SPEC-010-entry-window-and-box-calibration-loader.md.
 - Manual acceptance: docs/NU-TEST-005-entry-window-and-box-loader.md. Browser and deployment verification remain pending.
