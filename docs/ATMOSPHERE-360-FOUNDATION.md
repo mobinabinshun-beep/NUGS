@@ -231,3 +231,16 @@ The authoritative current celestial coordinate/camera contract is now **NU-SPEC-
 - [ ] Implement camera projection and latitude-derived Polaris elevation.
 - [ ] Implement cloud occlusion and controlled lighting adapters.
 - [ ] Explicit product approval before any first-contact page activation.
+
+
+## Celestial V7 integration boundary — 2026-12-22
+
+- Companion asset: `src/celestial/celestial-layer-preview.svg` (V7).
+- Companion specification: `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md` (V1.3).
+- The atmosphere engine remains authoritative for all atmospheric pixels: sky gradient, clouds, haze, scattering, atmospheric depth and horizon.
+- V7 is a transparent celestial-only overlay; it must not add a background, cloud shapes, haze, scattering or horizon.
+- Preview projection is equirectangular 360° × 180°; preview y=540 is the camera horizon/equator. Celestial artwork is clipped to y=0..540, the upper hemisphere. This is a screen-space convention, not a conversion of world Y=0m into pixels.
+- Future composite order: atmosphere first, celestial overlay second. Correct object/cloud overlap still requires a dedicated atmospheric depth/occlusion pass.
+- Celestial light channels remain disabled. The celestial layer does not change atmosphere profile colors or illumination.
+- V7 remains standalone and is not mounted in the first-contact page. The blank first-contact contract is unchanged.
+- Star and galactic bands are authored for horizontal periodicity; visual seam verification is pending in actual browsers.
