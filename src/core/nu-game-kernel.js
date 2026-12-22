@@ -24,8 +24,19 @@ class FixedSimulation{
  start(){this.running=true;}pause(){this.running=false;}getStatus(){return {stepHz:this.stepHz,tick:this.tick,alpha:this.alpha,running:this.running,systems:this.systems.map(s=>s.name)};}
 }
 class PhysicsSystem{
- constructor(opts={}){this.gravity=opts.gravity??9.81;this.iterations=opts.iterations||1;}
- step(world,dt){for(const id of world.query("body","transform")){const b=world.get(id,"body"),t=world.get(id,"transform");if(b.kinematic||b.mass<=0)continue;b.vy=(b.vy||0)+this.gravity*(b.gravityScale??1)*dt;t.x+=(b.vx||0)*dt;t.y+=(b.vy||0)*dt;if(b.bounds){const q=b.bounds;if(t.x<q.minX||t.x>q.maxX){t.x=clamp(t.x,q.minX,q.maxX);b.vx=-(b.vx||0)*(b.restitution||0);}if(t.y<q.minY||t.y>q.maxY){t.y=clamp(t.y,q.minY,q.maxY);b.vy=-(b.vy||0)*(b.restitution||0);}}}}
+ constructor(opts={}){this.gravity=opts.gravity??-9.81;this.iterations=opts.iterations||1;}
+ step(world,dt){
+  if(!Number.isFinite(dt)||dt<=0)return;
+  for(const id of world.query("body","transform")){
+   const b=world.get(id,"body"),t=world.get(id,"transform");
+   if(b.kinematic||!Number.isFinite(b.mass)||b.mass<=0)continue;
+   const gravityScale=Number.isFinite(b.gravityScale)?b.gravityScale:1;
+   b.vy=(Number.isFinite(b.vy)?b.vy:0)+this.gravity*gravityScale*dt;
+   t.x=(Number.isFinite(t.x)?t.x:0)+(Number.isFinite(b.vx)?b.vx:0)*dt;
+   t.y=(Number.isFinite(t.y)?t.y:0)+b.vy*dt;
+   if(b.bounds){const q=b.bounds;if(t.x<q.minX||t.x>q.maxX){t.x=clamp(t.x,q.minX,q.maxX);b.vx=-(b.vx||0)*(b.restitution||0);}if(t.y<q.minY||t.y>q.maxY){t.y=clamp(t.y,q.minY,q.maxY);b.vy=-(b.vy||0)*(b.restitution||0);}}
+  }
+ }
 }
 class GameplayRules{
  constructor(){this.rules=new Map();this.missions=new Map();this.events=new EventBus();this.score=0;this.inventory=new Map();this.flags=new Map();}
@@ -35,11 +46,7 @@ class GameplayRules{
  progress(missionId,objectiveId,amount=1){const m=this.missions.get(missionId);if(!m)return false;const o=m.objectives.find(x=>x.id===objectiveId);if(!o||o.complete)return false;o.current=Math.min(o.target??1,o.current+amount);o.complete=o.current>=(o.target??1);m.complete=m.objectives.every(x=>x.complete);this.events.emit("mission:progress",clone(m));return true;}
  addItem(id,count=1){this.inventory.set(id,(this.inventory.get(id)||0)+count);}
 }
-class BehaviorAI{
- constructor(){this.behaviors=new Map();}
- register(name,fn){this.behaviors.set(name,fn);}
- update(world,dt,context){for(const id of world.query("ai")){const ai=world.get(id,"ai"),fn=this.behaviors.get(ai.behavior);if(fn)fn({id,ai,world,dt,context});}}
-}
+class BehaviorAI{constructor(){this.behaviors=new Map();}register(name,fn){this.behaviors.set(name,fn);}update(world,dt,context){for(const id of world.query("ai")){const ai=world.get(id,"ai"),fn=this.behaviors.get(ai.behavior);if(fn)fn({id,ai,world,dt,context});}}}
 class AnimationStateMachine{
  constructor(){this.clips=new Map();this.states=new Map();}
  addClip(id,clip){this.clips.set(id,{duration:clip.duration||0,loop:!!clip.loop,events:clip.events||[]});}
