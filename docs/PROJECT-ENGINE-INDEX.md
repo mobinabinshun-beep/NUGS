@@ -67,3 +67,12 @@ When changing shared axes, sea datum, camera angle convention, horizon mapping, 
 - Existing atmosphere remains the sole sky/cloud/haze owner and is now visible beneath the scene preview.
 - Scene Experience is registered with the existing Engine Hub; no parallel controller/hub is introduced.
 - Terrain/player are illustrative presentation placeholders; true 3D camera, chunk/LOD and depth-of-field integration remain future work.
+
+
+## Interactive camera/render prototype update (2026-12-22)
+- Expanded the existing `src/runtime/nu-scene-experience.js` in place with a 79-degree top-view mode and pointer-edge preview panning.
+- Refined `src/runtime/nu-scene-experience.css` for top-view projection and smooth camera-preview movement.
+- Updated `docs/architecture/NU-SPEC-004-interactive-view-render-experience.md` as the canonical behavior/limitation/test guide.
+- Existing first/third person, focus, cinematic, study, distance slider and Engine Hub registration remain the single implementation. No parallel camera/render manager was created.
+- The current view is still a CSS scene preview: no true 3D avatar/camera, spatial chunk LOD, depth-buffer focus, full simulation pause or native VR compositor yet.
+- Browser and GitHub Pages visual tests have not been executed in this work batch.
