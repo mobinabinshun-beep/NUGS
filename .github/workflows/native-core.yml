@@ -11,7 +11,10 @@ on:
   pull_request:
     paths:
       - "native/**"
+      - "src/**/*.js"
       - "src/celestial/**/*.svg"
+      - "index.html"
+      - "tests/**"
       - ".github/workflows/native-core.yml"
 jobs:
   test:
@@ -19,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - name: Check JavaScript runtime syntax
+      - name: Check JavaScript runtime syntax and regression tests
         run: |
           node --check src/core/nu-game-kernel.js
           node --check src/runtime/nu-resource-manager.js
@@ -34,6 +37,7 @@ jobs:
           node --check src/engines/nu-interaction-engine.js
           node --check src/engines/nu-lighting-engine.js
           node tests/nu-lighting-engine.test.js
+          node tests/nu-foundation.test.js
           node -e "const fs=require('fs');const s=fs.readFileSync('index.html','utf8');const m=s.match(/<script>([\\s\\S]*?)<\\/script>/);if(!m)process.exit(1);fs.writeFileSync('/tmp/nugs-inline.js',m[1]);"
           node --check /tmp/nugs-inline.js
       - name: Validate celestial preview XML
