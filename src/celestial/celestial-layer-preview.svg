@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg"
-     xmlns:xlink="http://www.w3.org/1999/xlink"
      width="1920" height="1080" viewBox="0 0 1920 1080"
      preserveAspectRatio="xMidYMid slice"
      role="img" aria-labelledby="nu-ce-title nu-ce-desc">
-  <title id="nu-ce-title">N.U Celestial Engine V6 — North-facing 360° preview</title>
-  <desc id="nu-ce-desc">Transparent celestial overlay for first-person viewing. The N.U atmosphere engine retains ownership of sky, clouds, haze, scattering and horizon. North is centered at the default camera heading.</desc>
+  <title id="nu-ce-title">N.U Celestial Engine V7 — North-facing 360° preview</title>
+  <desc id="nu-ce-desc">Transparent upper-sky celestial overlay. First-person camera faces true north. The atmosphere engine owns sky, clouds, haze, scattering and horizon.</desc>
 
   <metadata>
-    <nu-engine xmlns="urn:nu:engine:celestial:6"
-      id="NU-CE-001" version="6.0" status="visual-preview-only"
-      projection="equirectangular" horizontal-span-deg="360" vertical-span-deg="180">
+    <nu-engine xmlns="urn:nu:engine:celestial:7"
+      id="NU-CE-001" version="7.0"
+      status="standalone-visual-preview"
+      projection="equirectangular"
+      horizontal-span-deg="360" vertical-span-deg="180"
+      visible-hemisphere="above-horizon">
       <coordinate-system axes="XYZ" handedness="right-handed" unit="meter"
         x-axis="east" y-axis="up" z-axis="south" north-direction="-Z"/>
       <observer-reference x="0.5609" y="0" z="2.0"
@@ -21,28 +23,31 @@
       <camera type="first-person" default-forward="north" forward-axis="-Z"
         yaw-deg="0" pitch-deg="0" roll-deg="0" north-screen-x="960"/>
       <north-reference bearing="true-north" azimuth-deg="0" anchor="Polaris"/>
-      <polaris azimuth-deg="approximately-0" elevation-source="observer-latitude"
+      <polaris azimuth-deg="approximately-0"
+        elevation-source="observer-latitude"
         preview-x="960" preview-y="230" preview-only="true"/>
-      <projection type="equirectangular-preview" camera-adapter="pending"
-        world-to-screen="pending"/>
+      <projection-adapter name="NUCelestialCameraAdapter"
+        status="not-implemented" world-to-screen="pending"/>
+      <ephemeris status="art-direction-only"
+        requires="observer-latitude,observer-longitude,date-time"/>
       <compositing base="NUAtmosphereEngine" mode="transparent-overlay"
         owns-sky="false" owns-clouds="false" owns-haze="false"
         owns-scattering="false" owns-horizon="false" owns-lighting="false"/>
-      <runtime camera-adapter="pending" ephemeris="illustrative"
-        cloud-occlusion="pending" lighting-adapter="pending"/>
+      <runtime cloud-occlusion="pending" lighting-adapter="pending"
+        camera-adapter="pending"/>
     </nu-engine>
   </metadata>
 
   <defs>
     <radialGradient id="nu-ce-star-halo">
-      <stop offset="0" stop-color="#f8fbff" stop-opacity=".88"/>
-      <stop offset=".12" stop-color="#d9eaff" stop-opacity=".30"/>
-      <stop offset=".42" stop-color="#b9d8f4" stop-opacity=".08"/>
+      <stop offset="0" stop-color="#f8fbff" stop-opacity=".82"/>
+      <stop offset=".16" stop-color="#d9eaff" stop-opacity=".25"/>
+      <stop offset=".48" stop-color="#b9d8f4" stop-opacity=".06"/>
       <stop offset="1" stop-color="#b9d8f4" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="nu-ce-star-bright">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset=".38" stop-color="#e8f4ff"/>
+    <radialGradient id="nu-ce-star-core">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".5" stop-color="#e8f4ff"/>
       <stop offset="1" stop-color="#a9c7e4"/>
     </radialGradient>
     <radialGradient id="nu-ce-sun-core" cx=".36" cy=".32" r=".72">
@@ -51,12 +56,12 @@
       <stop offset="1" stop-color="#d9a77a"/>
     </radialGradient>
     <radialGradient id="nu-ce-sun-aura">
-      <stop offset="0" stop-color="#ffe3b5" stop-opacity=".22"/>
-      <stop offset=".32" stop-color="#f5c995" stop-opacity=".10"/>
+      <stop offset="0" stop-color="#ffe3b5" stop-opacity=".20"/>
+      <stop offset=".36" stop-color="#f5c995" stop-opacity=".08"/>
       <stop offset="1" stop-color="#f5c995" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="nu-ce-moon-core" cx=".34" cy=".28" r=".8">
-      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0" stop-color="#fff"/>
       <stop offset=".58" stop-color="#e3eff8"/>
       <stop offset="1" stop-color="#8299ad"/>
     </radialGradient>
@@ -67,19 +72,14 @@
       <stop offset="1" stop-color="#142a43"/>
     </radialGradient>
     <radialGradient id="nu-ce-nebula-blue">
-      <stop offset="0" stop-color="#7ac4e2" stop-opacity=".17"/>
-      <stop offset=".48" stop-color="#568eae" stop-opacity=".07"/>
+      <stop offset="0" stop-color="#7ac4e2" stop-opacity=".14"/>
+      <stop offset=".5" stop-color="#568eae" stop-opacity=".055"/>
       <stop offset="1" stop-color="#568eae" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="nu-ce-nebula-violet">
-      <stop offset="0" stop-color="#b5a0e8" stop-opacity=".15"/>
-      <stop offset=".5" stop-color="#8975c5" stop-opacity=".055"/>
+      <stop offset="0" stop-color="#b5a0e8" stop-opacity=".12"/>
+      <stop offset=".5" stop-color="#8975c5" stop-opacity=".045"/>
       <stop offset="1" stop-color="#8975c5" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="nu-ce-galaxy-core">
-      <stop offset="0" stop-color="#fff1d7" stop-opacity=".32"/>
-      <stop offset=".3" stop-color="#d7c8f0" stop-opacity=".13"/>
-      <stop offset="1" stop-color="#9d8bc8" stop-opacity="0"/>
     </radialGradient>
     <filter id="nu-ce-blur-8" x="-60%" y="-60%" width="220%" height="220%">
       <feGaussianBlur stdDeviation="8"/>
@@ -93,168 +93,169 @@
     <filter id="nu-ce-nebula-texture" x="-35%" y="-55%" width="170%" height="210%">
       <feTurbulence type="fractalNoise" baseFrequency=".009 .021"
         numOctaves="3" seed="23" stitchTiles="stitch" result="nu-ce-noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="nu-ce-noise" scale="25"
+      <feDisplacementMap in="SourceGraphic" in2="nu-ce-noise" scale="22"
         xChannelSelector="R" yChannelSelector="G" result="nu-ce-displaced"/>
-      <feGaussianBlur in="nu-ce-displaced" stdDeviation="11"/>
+      <feGaussianBlur in="nu-ce-displaced" stdDeviation="10"/>
     </filter>
-    <!-- Periodic 1920-unit star tile. Paired boundary stars preserve the 0°/360° wrap. -->
-    <pattern id="nu-ce-star-tile" patternUnits="userSpaceOnUse" width="1920" height="1080">
+
+    <!-- Periodic 360-degree star texture. The pattern repeats at x=1920. -->
+    <pattern id="nu-ce-star-tile" patternUnits="userSpaceOnUse"
+      width="1920" height="540">
       <g fill="#eaf3ff">
-        <circle cx="0" cy="104" r="1.15" opacity=".42"/>
-        <circle cx="1920" cy="104" r="1.15" opacity=".42"/>
-        <circle cx="0" cy="438" r=".9" opacity=".32"/>
-        <circle cx="1920" cy="438" r=".9" opacity=".32"/>
-        <circle cx="0" cy="812" r="1" opacity=".30"/>
-        <circle cx="1920" cy="812" r="1" opacity=".30"/>
-        <circle cx="92" cy="112" r="1.25" opacity=".55"/>
-        <circle cx="224" cy="245" r=".9" opacity=".36"/>
-        <circle cx="390" cy="92" r="1.5" opacity=".62"/>
-        <circle cx="512" cy="318" r=".9" opacity=".34"/>
-        <circle cx="685" cy="174" r="1.2" opacity=".50"/>
-        <circle cx="810" cy="72" r=".9" opacity=".36"/>
-        <circle cx="964" cy="260" r="1.35" opacity=".48"/>
-        <circle cx="1105" cy="128" r=".9" opacity=".35"/>
-        <circle cx="1270" cy="310" r="1.1" opacity=".42"/>
-        <circle cx="1412" cy="84" r="1.45" opacity=".58"/>
-        <circle cx="1555" cy="236" r="1" opacity=".4"/>
-        <circle cx="1704" cy="145" r="1.2" opacity=".48"/>
-        <circle cx="1830" cy="340" r=".9" opacity=".34"/>
-        <circle cx="310" cy="490" r=".85" opacity=".28"/>
-        <circle cx="735" cy="540" r="1" opacity=".34"/>
-        <circle cx="1190" cy="470" r=".85" opacity=".28"/>
-        <circle cx="1640" cy="560" r="1" opacity=".34"/>
-        <circle cx="520" cy="760" r=".9" opacity=".25"/>
-        <circle cx="1010" cy="890" r=".85" opacity=".24"/>
-        <circle cx="1510" cy="740" r=".9" opacity=".27"/>
+        <circle cx="0" cy="58" r="1.05" opacity=".40"/>
+        <circle cx="1920" cy="58" r="1.05" opacity=".40"/>
+        <circle cx="0" cy="286" r=".85" opacity=".28"/>
+        <circle cx="1920" cy="286" r=".85" opacity=".28"/>
+        <circle cx="0" cy="492" r=".9" opacity=".25"/>
+        <circle cx="1920" cy="492" r=".9" opacity=".25"/>
+        <circle cx="92" cy="112" r="1.2" opacity=".52"/>
+        <circle cx="224" cy="245" r=".85" opacity=".34"/>
+        <circle cx="390" cy="72" r="1.45" opacity=".58"/>
+        <circle cx="512" cy="318" r=".85" opacity=".30"/>
+        <circle cx="685" cy="174" r="1.15" opacity=".46"/>
+        <circle cx="810" cy="42" r=".85" opacity=".32"/>
+        <circle cx="964" cy="260" r="1.25" opacity=".44"/>
+        <circle cx="1105" cy="128" r=".85" opacity=".32"/>
+        <circle cx="1270" cy="310" r="1.0" opacity=".38"/>
+        <circle cx="1412" cy="84" r="1.35" opacity=".54"/>
+        <circle cx="1555" cy="236" r=".9" opacity=".36"/>
+        <circle cx="1704" cy="145" r="1.1" opacity=".44"/>
+        <circle cx="1830" cy="340" r=".85" opacity=".30"/>
+        <circle cx="310" cy="490" r=".8" opacity=".25"/>
+        <circle cx="735" cy="420" r=".9" opacity=".30"/>
+        <circle cx="1190" cy="470" r=".8" opacity=".24"/>
+        <circle cx="1640" cy="390" r=".9" opacity=".29"/>
       </g>
       <g fill="#fff">
-        <circle cx="280" cy="165" r="1.8" opacity=".66"/>
-        <circle cx="890" cy="390" r="1.55" opacity=".62"/>
-        <circle cx="1490" cy="180" r="1.9" opacity=".68"/>
-        <circle cx="1770" cy="640" r="1.45" opacity=".55"/>
+        <circle cx="280" cy="165" r="1.65" opacity=".62"/>
+        <circle cx="890" cy="390" r="1.45" opacity=".58"/>
+        <circle cx="1490" cy="180" r="1.75" opacity=".64"/>
+        <circle cx="1770" cy="440" r="1.35" opacity=".50"/>
       </g>
     </pattern>
-    <clipPath id="nu-ce-viewport">
-      <rect x="0" y="0" width="1920" height="1080"/>
+
+    <!-- Only the celestial hemisphere above the camera horizon is rendered. -->
+    <clipPath id="nu-ce-sky-hemisphere">
+      <rect x="0" y="0" width="1920" height="540"/>
     </clipPath>
   </defs>
 
-  <!-- Transparent by design: no sky fill, cloud, haze, scattering or horizon is authored here. -->
+  <!-- Transparent overlay: atmosphere remains responsible for every atmospheric pixel. -->
   <g id="nu-celestial-layer" data-engine="N.U" data-layer="celestial"
-     data-version="6.0" data-projection="equirectangular-preview"
+     data-version="7.0" data-projection="equirectangular-360x180"
      data-camera-mode="first-person" data-camera-forward="north"
      data-camera-forward-axis="-Z" data-camera-yaw-deg="0"
      data-camera-pitch-deg="0" data-camera-roll-deg="0"
-     data-north-screen-x="960" data-sea-level-y="0"
-     clip-path="url(#nu-ce-viewport)" pointer-events="none">
+     data-north-screen-x="960" data-horizon-screen-y="540"
+     data-sea-level-y="0" pointer-events="none"
+     clip-path="url(#nu-ce-sky-hemisphere)">
 
     <g id="nu-ce-stars" data-depth="far" opacity=".82">
-      <rect width="1920" height="1080" fill="url(#nu-ce-star-tile)"/>
-      <g fill="url(#nu-ce-star-bright)">
-        <circle cx="164" cy="365" r="2.2" opacity=".78"/>
-        <circle cx="455" cy="215" r="2.0" opacity=".72"/>
-        <circle cx="760" cy="115" r="2.4" opacity=".82"/>
-        <circle cx="1048" cy="510" r="2.1" opacity=".70"/>
-        <circle cx="1360" cy="390" r="2.5" opacity=".80"/>
-        <circle cx="1815" cy="270" r="2.0" opacity=".72"/>
-      </g>
-      <g fill="none" stroke="#dcecff" stroke-width=".8" opacity=".22">
-        <path d="M760 115 L810 72 M1360 390 L1412 84"/>
+      <rect x="0" y="0" width="1920" height="540"
+        fill="url(#nu-ce-star-tile)"/>
+      <g fill="url(#nu-ce-star-core)">
+        <circle cx="164" cy="365" r="2.0" opacity=".72"/>
+        <circle cx="455" cy="215" r="1.8" opacity=".68"/>
+        <circle cx="760" cy="115" r="2.2" opacity=".76"/>
+        <circle cx="1048" cy="410" r="1.9" opacity=".66"/>
+        <circle cx="1360" cy="390" r="2.25" opacity=".74"/>
+        <circle cx="1815" cy="270" r="1.8" opacity=".66"/>
       </g>
     </g>
 
-    <g id="nu-ce-milky-way" opacity=".46" data-art-direction-only="true">
-      <!-- Repeat the band at +/- one panorama width so both horizontal edges describe the same sky. -->
+    <!-- Art-direction-only galactic band, repeated beyond both edges for wrap continuity. -->
+    <g id="nu-ce-milky-way" opacity=".42" data-visual-class="art-direction-only">
       <g transform="translate(-1920 0)">
-        <path d="M-90 650 C190 500 390 340 650 405 S1040 650 1280 520 S1650 250 2010 275"
-          fill="none" stroke="#9bb6d7" stroke-width="190" stroke-opacity=".052"
+        <path d="M-90 455 C190 360 390 155 650 205 S1040 440 1280 330 S1650 90 2010 110"
+          fill="none" stroke="#9bb6d7" stroke-width="170" stroke-opacity=".050"
           filter="url(#nu-ce-blur-30)"/>
-        <path d="M-90 650 C190 500 390 340 650 405 S1040 650 1280 520 S1650 250 2010 275"
-          fill="none" stroke="#d7d9f0" stroke-width="62" stroke-opacity=".045"
+        <path d="M-90 455 C190 360 390 155 650 205 S1040 440 1280 330 S1650 90 2010 110"
+          fill="none" stroke="#d7d9f0" stroke-width="54" stroke-opacity=".040"
           filter="url(#nu-ce-blur-18)"/>
-        <path d="M-90 650 C190 500 390 340 650 405 S1040 650 1280 520 S1650 250 2010 275"
-          fill="none" stroke="#edf2ff" stroke-width="8" stroke-opacity=".035"
-          filter="url(#nu-ce-blur-8)"/>
       </g>
       <g>
-        <path d="M-90 650 C190 500 390 340 650 405 S1040 650 1280 520 S1650 250 2010 275"
-          fill="none" stroke="#9bb6d7" stroke-width="190" stroke-opacity=".052"
+        <path d="M-90 455 C190 360 390 155 650 205 S1040 440 1280 330 S1650 90 2010 110"
+          fill="none" stroke="#9bb6d7" stroke-width="170" stroke-opacity=".050"
           filter="url(#nu-ce-blur-30)"/>
-        <path d="M-90 650 C190 500 390 340 650 405 S1040 650 1280 520 S1650 250 2010 275"
-          fill="none" stroke="#d7d9f0" stroke-width="62" stroke-opacity=".045"
+        <path d="M-90 455 C190 360 390 155 650 205 S1040 440 1280 330 S1650 90 2010 110"
+          fill="none" stroke="#d7d9f0" stroke-width="54" stroke-opacity=".040"
           filter="url(#nu-ce-blur-18)"/>
-        <path d="M-90 650 C190 500 390 340 650 405 S1040 650 1280 520 S1650 250 2010 275"
-          fill="none" stroke="#edf2ff" stroke-width="8" stroke-opacity=".035"
-          filter="url(#nu-ce-blur-8)"/>
       </g>
       <g transform="translate(1920 0)">
-        <path d="M-90 650 C190 500 390 340 650 405 S1040 650 1280 520 S1650 250 2010 275"
-          fill="none" stroke="#9bb6d7" stroke-width="190" stroke-opacity=".052"
+        <path d="M-90 455 C190 360 390 155 650 205 S1040 440 1280 330 S1650 90 2010 110"
+          fill="none" stroke="#9bb6d7" stroke-width="170" stroke-opacity=".050"
           filter="url(#nu-ce-blur-30)"/>
-        <path d="M-90 650 C190 500 390 340 650 405 S1040 650 1280 520 S1650 250 2010 275"
-          fill="none" stroke="#d7d9f0" stroke-width="62" stroke-opacity=".045"
+        <path d="M-90 455 C190 360 390 155 650 205 S1040 440 1280 330 S1650 90 2010 110"
+          fill="none" stroke="#d7d9f0" stroke-width="54" stroke-opacity=".040"
           filter="url(#nu-ce-blur-18)"/>
-        <path d="M-90 650 C190 500 390 340 650 405 S1040 650 1280 520 S1650 250 2010 275"
-          fill="none" stroke="#edf2ff" stroke-width="8" stroke-opacity=".035"
-          filter="url(#nu-ce-blur-8)"/>
       </g>
     </g>
 
-    <g id="nu-ce-nebula" opacity=".78" data-art-direction-only="true">
-      <ellipse cx="590" cy="350" rx="310" ry="180"
-        fill="url(#nu-ce-nebula-violet)" filter="url(#nu-ce-nebula-texture)"/>
-      <ellipse cx="720" cy="390" rx="270" ry="132"
-        fill="url(#nu-ce-nebula-blue)" filter="url(#nu-ce-nebula-texture)"/>
-      <ellipse cx="500" cy="300" rx="155" ry="84"
-        fill="url(#nu-ce-nebula-violet)" filter="url(#nu-ce-blur-18)"/>
-      <ellipse cx="690" cy="370" rx="390" ry="210"
-        fill="url(#nu-ce-galaxy-core)" filter="url(#nu-ce-blur-30)"/>
+    <!-- Nebula/galaxy haze is deliberately stylized, not a naked-eye astronomy claim. -->
+    <g id="nu-ce-nebula" opacity=".72" data-visual-class="art-direction-only">
+      <g transform="translate(-1920 0)">
+        <ellipse cx="590" cy="255" rx="310" ry="150"
+          fill="url(#nu-ce-nebula-violet)" filter="url(#nu-ce-nebula-texture)"/>
+        <ellipse cx="720" cy="285" rx="270" ry="112"
+          fill="url(#nu-ce-nebula-blue)" filter="url(#nu-ce-nebula-texture)"/>
+      </g>
+      <g>
+        <ellipse cx="590" cy="255" rx="310" ry="150"
+          fill="url(#nu-ce-nebula-violet)" filter="url(#nu-ce-nebula-texture)"/>
+        <ellipse cx="720" cy="285" rx="270" ry="112"
+          fill="url(#nu-ce-nebula-blue)" filter="url(#nu-ce-nebula-texture)"/>
+      </g>
+      <g transform="translate(1920 0)">
+        <ellipse cx="590" cy="255" rx="310" ry="150"
+          fill="url(#nu-ce-nebula-violet)" filter="url(#nu-ce-nebula-texture)"/>
+        <ellipse cx="720" cy="285" rx="270" ry="112"
+          fill="url(#nu-ce-nebula-blue)" filter="url(#nu-ce-nebula-texture)"/>
+      </g>
     </g>
 
-    <!-- Polaris is centered on the north bearing; its vertical position is a preview anchor only. -->
+    <!-- Polaris: north-bearing preview marker; runtime vertical position is latitude-derived. -->
     <g id="nu-ce-polaris" data-object-type="reference-star"
        data-bearing="true-north" data-azimuth-deg="approximately-0"
        data-elevation-source="observer-latitude"
-       data-preview-anchor-x="960" data-preview-anchor-y="230"
-       transform="translate(960 230)">
-      <circle r="48" fill="url(#nu-ce-star-halo)"/>
-      <circle r="6.0" fill="#f5fbff"/>
-      <circle r="2.0" fill="#fff"/>
-      <path d="M-22 0H-11 M11 0H22 M0 -22V-11 M0 11V22"
-        fill="none" stroke="#d8eaff" stroke-width="1" opacity=".42"/>
-      <title>Polaris — north-celestial reference. Runtime elevation must be derived from observer latitude.</title>
+       data-preview-only="true" data-preview-anchor-x="960"
+       data-preview-anchor-y="230" transform="translate(960 230)">
+      <circle r="34" fill="url(#nu-ce-star-halo)"/>
+      <circle r="2.8" fill="#f5fbff"/>
+      <circle r=".9" fill="#fff"/>
+      <title>Polaris — north-celestial reference. Preview anchor only; runtime altitude depends on observer latitude.</title>
     </g>
 
-    <g id="nu-ce-sun" transform="translate(1510 220)" opacity=".78"
+    <!-- These bodies are visual quality anchors, never live ephemeris positions. -->
+    <g id="nu-ce-sun" transform="translate(1510 175)" opacity=".78"
        data-object-type="star" data-position-mode="art-direction-preview"
        data-light-channel="sun-key">
-      <circle r="205" fill="url(#nu-ce-sun-aura)" filter="url(#nu-ce-blur-30)"/>
-      <circle r="108" fill="url(#nu-ce-sun-aura)" filter="url(#nu-ce-blur-18)"/>
-      <circle r="34" fill="url(#nu-ce-sun-core)"/>
+      <circle r="150" fill="url(#nu-ce-sun-aura)" filter="url(#nu-ce-blur-30)"/>
+      <circle r="82" fill="url(#nu-ce-sun-aura)" filter="url(#nu-ce-blur-18)"/>
+      <circle r="27" fill="url(#nu-ce-sun-core)"/>
     </g>
 
-    <g id="nu-ce-moon" transform="translate(310 245)" opacity=".78"
+    <g id="nu-ce-moon" transform="translate(310 275)" opacity=".76"
        data-object-type="natural-satellite" data-position-mode="art-direction-preview"
        data-light-channel="moon-fill">
-      <circle r="104" fill="#cfe4f5" opacity=".075" filter="url(#nu-ce-blur-30)"/>
-      <circle r="46" fill="url(#nu-ce-moon-core)"/>
-      <path d="M9 -43 C-24 -28 -28 22 9 43 C-20 41 -46 17 -46 -11 C-46 -37 -20 -53 9 -43Z"
-        fill="#26394d" opacity=".70"/>
+      <circle r="78" fill="#cfe4f5" opacity=".065" filter="url(#nu-ce-blur-30)"/>
+      <circle r="36" fill="url(#nu-ce-moon-core)"/>
+      <path d="M8 -34 C-19 -22 -22 18 8 34 C-16 32 -36 14 -36 -9 C-36 -29 -16 -42 8 -34Z"
+        fill="#26394d" opacity=".68"/>
     </g>
 
-    <g id="nu-ce-planet" transform="translate(1220 625)" opacity=".78"
+    <g id="nu-ce-planet" transform="translate(1220 410)" opacity=".74"
        data-object-type="illustrative-planet" data-position-mode="art-direction-preview"
        data-light-channel="reflected-only">
-      <circle r="136" fill="#78a8c5" opacity=".065" filter="url(#nu-ce-blur-18)"/>
-      <circle r="88" fill="url(#nu-ce-planet-core)"/>
-      <circle r="91" fill="none" stroke="#d7eff8" stroke-width="3.5" opacity=".40"/>
-      <ellipse rx="132" ry="28" fill="none" stroke="#b9d8e8"
-        stroke-width="6" opacity=".22" transform="rotate(-17)"/>
-      <ellipse rx="132" ry="28" fill="none" stroke="#e0edf4"
-        stroke-width="1.8" opacity=".30" transform="rotate(-17)"/>
+      <circle r="112" fill="#78a8c5" opacity=".055" filter="url(#nu-ce-blur-18)"/>
+      <circle r="72" fill="url(#nu-ce-planet-core)"/>
+      <circle r="74.5" fill="none" stroke="#d7eff8" stroke-width="2.8" opacity=".36"/>
+      <ellipse rx="108" ry="22" fill="none" stroke="#b9d8e8"
+        stroke-width="5" opacity=".20" transform="rotate(-17)"/>
+      <ellipse rx="108" ry="22" fill="none" stroke="#e0edf4"
+        stroke-width="1.5" opacity=".28" transform="rotate(-17)"/>
     </g>
 
-    <!-- Semantic light channels only; they remain disabled until a separate lighting adapter exists. -->
+    <!-- Descriptive channels only. No lighting is sent to NUAtmosphereEngine in V7. -->
     <g id="nu-ce-light-signals" opacity="0" aria-hidden="true">
       <metadata>
         <light-channel name="sun-key" consumer="NUAtmosphereLightingAdapter" enabled="false"/>
