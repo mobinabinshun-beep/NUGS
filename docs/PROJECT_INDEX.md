@@ -2,7 +2,7 @@
 
 **Project ID:** NU-NUGS-001  
 **Document ID:** NU-DOC-INDEX-001  
-**Status:** Active browser visual prototype / native foundation started  
+**Status:** Observer-centered world product contract approved; browser visual prototype active / native foundation started  
 **Repository:** https://github.com/mobinabinshun-beep/NUGS  
 **First-contact experience (GitHub Pages):** https://mobinabinshun-beep.github.io/NUGS/  
 **Default branch:** main  
@@ -11,7 +11,7 @@
 
 ## 1. Product definition
 
-NUGS is the browser-accessible development launcher and first-contact host for N.U. The approved direction is an observer-centered, time- and location-aware world experience. The initial view faces true north and guides attention to Polaris when it is astronomically visible. Atmosphere, weather and celestial layers surround the Player; the lower Earth/ground representation remains undefined until product approval. The current browser implementation is a CSS/SVG prototype, not production 3D gameplay. See NU-SPEC-007 and NU-PLAN-001.
+NUGS is the browser-first user entry into the N.U observer-centered world. The Player enters at a local observer origin inside a conceptual enclosing world volume; the first view targets Polaris when astronomically visible. Atmosphere, weather and celestial layers surround the Player; ocean/water semantics are defined in NU-SPEC-007, while land/terrain art direction and production rendering remain pending. The current browser implementation is a CSS/SVG prototype, not production 3D gameplay. See NU-SPEC-007/008 and NU-PLAN-001.
 
 ## 2. Non-negotiable architecture decisions
 
@@ -36,13 +36,13 @@ NUGS is the browser-accessible development launcher and first-contact host for N
 - `src/engines/`: browser host adapters for VR, stereo, anaglyph, audio, graphics, interaction, and renderer-independent lighting core.
 - `src/platform/nu-platform-adapter.js`: host adapter contract.
 - `src/atmosphere/`: atmosphere presentation subsystem.
-- `src/celestial/celestial-layer-preview.svg`: V6 transparent 360° celestial visual-preview asset (not loaded by the blank first-contact page).
+- `src/celestial/celestial-layer-preview.svg`: transparent 360° celestial visual-preview asset loaded by the browser prototype; not a scientific ephemeris or production 3D projection.
 - `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md`: canonical V1.2 XYZ, sea-level, north-facing first-person camera and celestial handoff contract.
 - `native/`: dependency-free Rust native foundation.
 - `tests/`: browser and native tests.
 - `docs/PROJECT_INDEX.md`: this handoff index.
 - `docs/architecture/nu-offline-native-architecture-fa.md`: offline/native architecture decision record.
-- `docs/architecture/NU-SPEC-002-blank-surface-and-lighting.md`: canonical blank first-contact contract and lighting-engine specification (JS + native Rust).
+- `docs/architecture/NU-SPEC-002-blank-surface-and-lighting.md`: renderer-independent lighting-engine specification (JS + native Rust); its earlier blank-entry presentation rule is superseded by NU-SPEC-007.
 - `docs/STATUS.md`: implementation truth table and next steps.
 - `docs/architecture/NU-SPEC-001-first-contact-and-i18n.md`: first-contact and localization acceptance criteria.
 - `docs/architecture/NU-ADR-001-offline-native-first.md`: accepted offline-first native architecture decision.
@@ -54,7 +54,7 @@ Approved target first-contact state (implementation/acceptance pending):
 - Show the observer-centered world experience on the website, not the superseded blank-first-contact page.
 - Begin facing true north; use Polaris as the first orientation target when physically visible.
 - Keep the Player at the logical observer origin; atmosphere and celestial layers share one camera state.
-- Do not invent a ground/Earth surface or claim the CSS/SVG preview is a finished 3D world.
+- Ocean semantics are specified, but do not invent land/terrain or claim the CSS/SVG preview is a finished 3D world.
 - Runtime engines initialize through the central Engine Hub and Resource Manager.
 - Document locale is en/ltr; English is the unconditional default. Persian requires explicit selection.
 - All visible strings use localization keys.
@@ -90,7 +90,7 @@ Do not create a second competing project index. Extend this index and link new d
 - Observer horizontal reference: X=0.5609m, Z=2.0m. Y=0m is sea level only; camera eye height is still a separate pending value.
 - Default first-person heading: north, yaw=0°, pitch=0°, roll=0°. Polaris is centered horizontally as a preview north reference; its runtime elevation must be derived from observer latitude.
 - The V6 SVG is a transparent preview overlay. Atmospheric Foundation remains the sole owner of sky, clouds, haze, scattering and horizon.
-- The V6 asset is not mounted by `index.html`. Preserve the intentionally blank first-contact page until explicit product approval.
+- Historical note: the earlier blank first-contact presentation rule is superseded by NU-SPEC-007. The V6 asset is a preview only; its runtime display is not scientific ephemeris or a production renderer.
 - Runtime camera projection, latitude/time-based astronomy, cloud occlusion, lighting adapter and browser/mobile seam/performance tests remain pending.
 
 
@@ -101,7 +101,7 @@ Do not create a second competing project index. Extend this index and link new d
 - The JS lighting core is N.U-authored and renderer-independent. It manages five light types, light lifecycle, validated properties, deterministic selection, layer masks, render channels, color temperature, partial updates, and bounded shadow scheduling under the central resource budget.
 - Renderer backends are not yet present. PBR/BRDF shaders, GPU clustered/tiled assignment, shadow maps/cascades, area-light LTC, volumetrics and GPU resource/device-loss handling remain future work.
 - Tests: `tests/nu-lighting-engine.test.js` (24 assertions currently committed; run #25 exposed a test-fixture order error and commit `00c5374` corrected it; run #26 (50974442038) was queued at last check, so do not mark the test update passed until it completes).
-- The public first-contact page remains a pure black empty surface. No sample lights, geometry, controls, copy, logos, status or demo scene may be mounted until the product owner gives explicit placement instructions.
+- Historical blank-entry requirement superseded by NU-SPEC-007. Current product target is the observer-centered world prototype; do not add unapproved sample geometry or claim the lighting policy core is a renderer.
 
 
 ## 9. Celestial V7 visual-preview handoff (2026-12-22)
@@ -114,7 +114,7 @@ Do not create a second competing project index. Extend this index and link new d
 - Atmospheric Foundation continues to own sky, clouds, haze, scattering, depth and horizon. Celestial V7 draws none of those.
 - Star tile and Milky Way/nebula artwork are authored for a horizontal wrap; visual seam verification remains pending.
 - Sun/moon/planet are art-direction anchors, not live ephemerides or physical world coordinates. Nebula/galaxy art is stylized.
-- V7 is not loaded by `index.html`; keep the first-contact page blank unless the product owner separately approves visible scene activation.
+- Historical blank-entry requirement superseded by NU-SPEC-007. V7 remains visual preview artwork, not a production celestial renderer or ephemeris.
 - Runtime camera adapter, latitude/time ephemerides, cloud occlusion, lighting adapter and browser/mobile visual tests remain pending.
 
 - Seam refinement: the V7 Milky Way path now uses matching endpoint height/tangents at x=0/1920 and the nebula is rendered from a periodic tile; this is authored continuity, not yet browser-verified.
@@ -125,7 +125,7 @@ Do not create a second competing project index. Extend this index and link new d
 - Canonical decision: `docs/architecture/NU-ADR-002-unified-runtime-governance.md`.
 - `src/runtime/nu-resource-manager.js` owns one cached hardware estimate and the normalized 50% cooperative budget; network identity no longer invalidates the hardware cache.
 - `src/runtime/nu-engine-hub.js` remains the only modular engine lifecycle/budget router.
-- `index.html` now loads and registers the existing atmosphere engine through the hub. The atmosphere visual root remains hidden pending explicit scene activation, preserving the blank first-contact screen.
+- `index.html` loads the existing Atmosphere, Celestial and Scene Experience through the Engine Hub. The visible scene is a CSS/SVG prototype under the approved first-contact direction; production 3D and deployed-browser acceptance remain pending.
 - No legacy source files, branches, commits or history were copied into NUGS.
 
 
@@ -134,7 +134,7 @@ Do not create a second competing project index. Extend this index and link new d
 - Canonical visual preview: `src/celestial/celestial-layer-preview.svg` (V8); specification: `docs/CELESTIAL-ENGINE-V8.md`.
 - The intended user experience is a first-person camera facing true north on first scene entry; north is world -Z and the north meridian is centered at preview x=960.
 - Observer horizontal world reference: X=0.5609m, Z=2.0m. Sea/ocean datum: Y=0m; above water is positive Y and underwater is negative Y. Eye height is a separate unresolved parameter.
-- The first-contact URL remains the public first encounter. V8 defines the target visual/camera contract, but the currently deployed page remains blank until the camera adapter, scene activation and product acceptance are complete. Do not claim that V8 is live on GitHub Pages.
+- The first-contact URL remains the public first encounter. V8 defines a visual/camera prototype contract; do not claim production 3D, scientific astronomy or GitHub Pages acceptance without deployed-browser evidence.
 - The atmosphere owns sky/clouds/haze/scattering/horizon; celestial preview is transparent and must be composited above atmosphere only in an approved scene.
 - Scientific positions require geographic latitude/longitude and date-time; preview object positions are art-direction anchors only.
 
@@ -154,12 +154,12 @@ Do not create a second competing project index. Extend this index and link new d
 - The V8.2 SVG is a transparent celestial-only preview. Atmospheric Foundation remains sole owner of sky, clouds, haze, scattering and horizon.
 - First-person default is north / -Z with yaw/pitch/roll 0°. Observer reference remains X=0.5609m, Z=2.0m; Y=0m is sea/ocean datum, negative Y is underwater; eye height remains separately unresolved.
 - Polaris screen anchor is preview-only; runtime altitude requires observer latitude. Sun/Moon/planet/Milky Way/nebula artwork remains illustrative, not live ephemeris.
-- V8.2 preview is not permission to change the intentionally blank first-contact page. Runtime scientific ephemerides, full XYZ camera projection, cloud occlusion, lighting adapter and browser/mobile acceptance remain pending.
+- V8.2 is preview artwork, not permission to add unapproved world content. NU-SPEC-007 explicitly approves the observer-centered world direction; scientific ephemerides, full XYZ camera projection, cloud occlusion, production renderer and browser/mobile acceptance remain pending.
 
 
 ## 13. Runtime activation audit note (2026-12-22)
 
-- Source inspection shows `index.html` registers Atmosphere, Celestial and Scene Experience with the Engine Hub and calls `hub.startAll()`. This appears to start the celestial asset; the public first-contact page must not be described as blank/unmounted until verified in a browser.
+- Source inspection shows `index.html` registers Atmosphere, Celestial and Scene Experience with the Engine Hub and calls `hub.startAll()`. The scene is mounted by the code path; deployed GitHub Pages visual acceptance remains unverified, so neither "blank" nor "production 3D" should be claimed.
 - Legacy decorative sky classes (`nu-world-stars`, `nu-world-nebula`, `nu-world-moon`) remain in `src/runtime/nu-scene-experience.css` and may visually duplicate the canonical Celestial overlay.
 - Actual deployed appearance, stacking and duplicate-layer behavior remain unverified. Keep the current first-contact definition as a product decision, but reconcile it with runtime wiring before the next release.
 
