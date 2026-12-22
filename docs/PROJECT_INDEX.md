@@ -142,3 +142,13 @@ Do not create a second competing project index. Extend this index and link new d
 - Controller: `src/runtime/nu-scene-experience.js` (v1.2.0).
 - Styles: `src/runtime/nu-scene-experience.css`.
 - Existing Engine Hub registration in `index.html` remains the only coordinator path.
+
+
+## 12. Celestial Engine V8.2 handoff (2026-12-22)
+
+- Canonical preview: `src/celestial/celestial-layer-preview.svg` (V8.2); canonical visual/integration record: `docs/CELESTIAL-ENGINE-V8.2.md`.
+- Runtime loader remains `src/celestial/celestial-engine.js`; stylesheet remains `src/celestial/celestial.css`. The loader version is aligned to V8.2.
+- The V8.2 SVG is a transparent celestial-only preview. Atmospheric Foundation remains sole owner of sky, clouds, haze, scattering and horizon.
+- First-person default is north / -Z with yaw/pitch/roll 0°. Observer reference remains X=0.5609m, Z=2.0m; Y=0m is sea/ocean datum, negative Y is underwater; eye height remains separately unresolved.
+- Polaris screen anchor is preview-only; runtime altitude requires observer latitude. Sun/Moon/planet/Milky Way/nebula artwork remains illustrative, not live ephemeris.
+- V8.2 preview is not permission to change the intentionally blank first-contact page. Runtime scientific ephemerides, full XYZ camera projection, cloud occlusion, lighting adapter and browser/mobile acceptance remain pending.
