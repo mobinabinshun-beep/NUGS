@@ -30,6 +30,8 @@ jobs:
           node --check src/engines/nu-audio-engine.js
           node --check src/engines/nu-graphics-engine.js
           node --check src/engines/nu-interaction-engine.js
+          node --check src/engines/nu-lighting-engine.js
+          node tests/nu-lighting-engine.test.js
           node -e "const fs=require('fs');const s=fs.readFileSync('index.html','utf8');const m=s.match(/<script>([\\s\\S]*?)<\\/script>/);if(!m)process.exit(1);fs.writeFileSync('/tmp/nugs-inline.js',m[1]);"
           node --check /tmp/nugs-inline.js
       - name: Run native core tests
