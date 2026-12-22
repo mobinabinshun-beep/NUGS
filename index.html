@@ -4,17 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
-  <title>N.U | موتور مدیریت منابع</title>
+  <title>N.U | موتور مدیریت منابع و اتمسفر</title>
+  <link rel="stylesheet" href="./src/atmosphere/atmosphere.css">
   <style>
     :root{color-scheme:dark;font-family:Tahoma,Arial,sans-serif;background:#101827;color:#e8eef8}
-    *{box-sizing:border-box}body{margin:0;padding:28px 16px;background:radial-gradient(circle at 80% 0,#243b59 0,#101827 48%);min-height:100vh}
-    main{max-width:900px;margin:auto}.panel{background:#172337;border:1px solid #2c405b;border-radius:16px;padding:20px;margin:14px 0}
+    *{box-sizing:border-box}
+    body{margin:0;padding:28px 16px;min-height:100vh;background:transparent;position:relative}
+    main{max-width:900px;margin:auto;position:relative;z-index:1}
+    .panel{background:rgba(23,35,55,.82);backdrop-filter:blur(12px);border:1px solid rgba(95,125,158,.42);border-radius:16px;padding:20px;margin:14px 0}
     h1{font-size:clamp(24px,5vw,36px);margin:0 0 8px}h2{font-size:18px;margin:0 0 14px}.muted{color:#a9bad0;line-height:1.9}
     button{border:0;border-radius:10px;padding:12px 18px;background:#7cc4ff;color:#092038;font-weight:bold;cursor:pointer}
     button:disabled{opacity:.55;cursor:wait}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
     .pill{padding:5px 10px;border-radius:99px;background:#243b59;color:#cfe7ff;font-size:13px}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-    .item{padding:13px;background:#101b2b;border-radius:10px}.item strong{display:block;margin-bottom:8px}
+    .item{padding:13px;background:rgba(16,27,43,.78);border-radius:10px}.item strong{display:block;margin-bottom:8px}
     .track{height:8px;border-radius:9px;background:#2c405b;overflow:hidden}.bar{height:100%;background:#7cc4ff;width:0}
     code{color:#b9e2ff;direction:ltr;display:inline-block}footer{font-size:12px;color:#90a4bd;line-height:1.8}
   </style>
@@ -22,9 +25,9 @@
 <body>
 <main>
   <section class="panel">
-    <div class="row"><span class="pill">N.U / نسخه آزمایشی</span><span class="pill" id="state">در حال راه‌اندازی</span></div>
+    <div class="row"><span class="pill">N.U / نسخه آزمایشی</span><span class="pill" id="state">در حال راه‌اندازی</span><span class="pill" id="sky-state">موتور اتمسفر در حال راه‌اندازی</span></div>
     <h1>موتور مدیریت یکپارچه منابع</h1>
-    <p class="muted">کالیبراسیون مرکزی، قفل بودجه پایدار و تقسیم سهمیه میان موتورهای N.U. این صفحه نمونه قابل آزمایش موتور مدیریتی است.</p>
+    <p class="muted">کالیبراسیون مرکزی، قفل بودجه پایدار و تقسیم سهمیه میان موتورهای N.U. موتور اتمسفر به‌عنوان زیرموتور مستقل، آسمان و ابرهای لایه‌ای را در پس‌زمینه نمایش می‌دهد.</p>
     <div class="row"><button id="recalibrate">درخواست کالیبراسیون مجدد</button><span class="muted" id="source">در حال بررسی پروفایل ذخیره‌شده…</span></div>
   </section>
   <section class="panel">
@@ -39,9 +42,10 @@
   <section class="panel">
     <h2>وضعیت شبکه</h2><p class="muted" id="network">در حال بررسی…</p>
   </section>
-  <footer>نسخه 1.0.0 · کالیبراسیون در شرایط یکسان از کش مرورگر استفاده می‌کند. کنترل سهمیه درون برنامه‌ای و مشارکتی است؛ مرورگر امکان قفل‌کردن واقعی هسته‌های CPU را نمی‌دهد.</footer>
+  <footer>نسخه 1.0.0 + Atmosphere Engine 6.0.1 · کالیبراسیون در شرایط یکسان از کش مرورگر استفاده می‌کند. کنترل سهمیه درون برنامه‌ای و مشارکتی است؛ مرورگر امکان قفل‌کردن واقعی هسته‌های CPU را نمی‌دهد.</footer>
 </main>
 <script src="./src/runtime/nu-resource-manager.js"></script>
+<script src="./src/atmosphere/atmosphere-engine.js"></script>
 <script>
 (async function(){
   const manager = window.NUResourceManager;
@@ -71,8 +75,7 @@
     const names={normal:"عادی",degraded:"محدود",limited:"ضعیف"};
     $("network").textContent="وضعیت: "+(names[s.networkTier]||s.networkTier)+" — با تغییر کیفیت اتصال، بودجه اجرای بصری به‌صورت کنترل‌شده تنظیم می‌شود.";
   }
-  let sourceUsed="fresh";
-  manager.on("calibrated", e=>{sourceUsed=e.source;render(e.profile,e.source);});
+  manager.on("calibrated", e=>render(e.profile,e.source));
   manager.on("network",updateNetwork);
   $("recalibrate").addEventListener("click",async()=>{
     $("recalibrate").disabled=true;
@@ -80,6 +83,9 @@
     try{await manager.recalibrate();}finally{$("recalibrate").disabled=false;}
   });
   await manager.calibrate();
+  window.NUAtmosphere.start(manager,{profile:"A00",role:"default"});
+  $("sky-state").textContent="موتور اتمسفر فعال · "+window.NUAtmosphere.getStatus().profile+" · کیفیت "+window.NUAtmosphere.getStatus().quality;
+  manager.on("budget",()=>{const s=window.NUAtmosphere.getStatus();$("sky-state").textContent="موتور اتمسفر فعال · "+s.profile+" · کیفیت "+s.quality;});
   updateNetwork();
 })();
 </script>

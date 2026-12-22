@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آزمون موتور اتمسفر N.U</title>
+<style>body{font:15px Tahoma;background:#101827;color:#e8eef8;padding:24px;line-height:2}pre{white-space:pre-wrap;background:#172337;padding:16px;border-radius:10px}</style>
+<h1>آزمون موتور اتمسفر N.U</h1><p>آزمون ساختار ده‌لایه، پروفایل و کیفیت.</p><pre id="out">در حال اجرا…</pre>
+<script src="../src/atmosphere/atmosphere-engine.js"></script>
+<script>
+(()=>{const out=document.getElementById("out"),lines=[];const a=(n,v)=>{lines.push((v?"PASS ":"FAIL ")+n);};
+try{
+ const engine=new NUAtmosphereEngine();
+ const resolved=engine.resolve({profile:"A00",quality:7});
+ a("پروفایل پیش‌فرض A00",resolved.profile==="A00");
+ a("کیفیت پیش‌فرض ۷",resolved.quality===7);
+ a("اجرای بدون اجرام آسمانی",resolved.celestialObjects===false);
+ engine.start(null);
+ a("ساخت ریشه پس‌زمینه",!!document.getElementById("nu-atmosphere-root"));
+ a("وجود ده لایه",Array.from({length:10},(_,i)=>document.querySelector("#nu-atmosphere-root #L"+String(i+1).padStart(2,"0"))).every(Boolean));
+ for(let q=1;q<=10;q++){engine.setQuality(q);a("سطح کیفیت "+q,engine.getStatus().quality===q);}
+ for(let p=0;p<=9;p++){engine.setProfile("A"+String(p).padStart(2,"0"));a("پروفایل A"+String(p).padStart(2,"0"),engine.getStatus().profile==="A"+String(p).padStart(2,"0"));}
+ const markup=document.getElementById("nu-atmosphere-root").textContent;
+ a("عدم درج اجرام آسمانی",!/(<circle|sun|moon|star|planet)/i.test(markup));
+ engine.destroy();
+}catch(e){lines.push("ERROR "+e.message);}
+out.textContent=lines.join("\n");
+})();
+</script>
