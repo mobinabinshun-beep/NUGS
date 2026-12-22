@@ -16,6 +16,7 @@
 </head>
 <body>
 <script src="./src/runtime/nu-resource-manager.js"></script>
+<script src="./src/runtime/nu-speed-engine.js"></script>
 <script src="./src/runtime/nu-engine-hub.js"></script>
 <script src="./src/runtime/nu-language-engine.js"></script>
 <script src="./src/world/nu-time-engine.js"></script>
@@ -38,9 +39,13 @@
   const manager=window.NUResourceManager;
   const hub=window.NUEngineHub;
   const language=window.NULanguageEngine;
+  const speed=window.NUSpeedEngine;
   language.start();
   language.setLanguage("en");
+  speed.start();
+  speed.setBudget(1);
   hub.register("language",language,{enabled:true,resourceManaged:false});
+  hub.register("speed-governor",speed,{enabled:true,resourceManaged:false});
   hub.register("world-time",window.NUTimeEngine,{parentId:"macro-world",weight:15,min:0,priority:95});
   hub.register("earth-environment",window.NUEarthEngine,{parentId:"macro-world",weight:20,min:0,priority:62});
   hub.register("game-kernel",{
@@ -80,8 +85,11 @@
   };
   manager.on("budget",syncSharedBudgets);
   manager.on("calibrated",()=>syncSharedBudgets(manager.getBudgets()));
-  window.addEventListener("nu:render-pressure",event=>window.NUGameKernel.setRenderMotionScale(event.detail.motionScale));
-  await manager.calibrate({force:true});
+  window.addEventListener("nu:render-pressure",event=>{
+    window.NUGameKernel.setRenderMotionScale(event.detail.motionScale);
+    speed.setPressure(event.detail.pressure);
+  });
+  await manager.calibrate({force:true,reason:"page-entry-temporary-policy"});
   await hub.startAll();
   window.NU_RUNTIME_READY=true;
   window.dispatchEvent(new CustomEvent("nu:runtime-ready",{detail:{version:"0.2.0",mode:"blank-first-contact",offlineCapableCore:true}}));
