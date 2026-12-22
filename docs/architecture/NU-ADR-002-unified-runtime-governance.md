@@ -11,11 +11,11 @@ NUGS uses one central Calibration/Resource Manager and one Engine Hub. The Resou
 
 This is a cooperative software budget, not a physical reservation of CPU/GPU cores, RAM, power or operating-system resources. Browser APIs cannot reserve operating-system resources.
 
-## Temporary calibration-on-entry policy
+## Calibration cache policy (supersedes temporary entry policy)
 
-Until the background renderer and world are complete and user-facing calibration/render controls are available, the normal launcher boot forces a fresh capability estimate on every page entry/reload. The normal entry path intentionally bypasses the valid local profile cache and overwrites it with the latest profile.
+Normal launcher entry calls calibration without force. A valid local profile is reused when its environment identity matches and its TTL has not expired. A fresh capability estimate is taken only on cache miss, expired/invalid profile, or explicit user-requested recalibration. The normal page-entry path must not delete or bypass a valid cache.
 
-This repeated calibration burden is temporary. After the world/background renderer is complete, the intended user-facing policy is cached-profile reuse on unchanged environments, with recalibration on explicit request or meaningful profile invalidation. The cache implementation remains available for controlled reuse and diagnostics.
+The existing `recalibrate()` operation is the explicit forced path: it clears the cached profile and performs a new estimate. Future settings UI must call this operation only after a clear user action; no automatic recalibration is permitted on ordinary reload.
 
 The browser probe uses logical CPU concurrency, approximate device memory, WebGL limits and reduced-motion preference. It is not a GPU stress benchmark and must fail soft. It cannot measure or reserve exact hardware throughput.
 
