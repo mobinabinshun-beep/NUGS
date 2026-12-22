@@ -2,9 +2,6 @@ html,body{background:#020711;color:#e8f1f7;font-family:system-ui,sans-serif}
 #nu-atmosphere-root{visibility:visible;z-index:0;transition:opacity .7s ease}
 #nu-scene-experience{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none;color:#f1f6fa;--nu-render-distance:1;--nu-pan-x:0;--nu-pan-y:0;--nu-detail-blur:0px}
 .nu-world{position:absolute;inset:-2%;overflow:hidden;pointer-events:none;transition:filter .7s ease,transform .9s cubic-bezier(.2,.7,.2,1);transform:translate3d(calc(var(--nu-pan-x)*18vw),calc(var(--nu-pan-y)*12vh),0) rotateY(calc(var(--nu-pan-x)*18deg))}
-.nu-world-stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 28% 32%,#dceaff 60%,transparent),radial-gradient(2px 2px at 72% 14%,#fff 60%,transparent),radial-gradient(1px 1px at 88% 40%,#dceaff 60%,transparent),radial-gradient(1px 1px at 61% 57%,#dceaff 60%,transparent);background-size:230px 190px;opacity:calc(.2 + var(--nu-render-distance)*.55);filter:blur(var(--nu-detail-blur))}
-.nu-world-nebula{position:absolute;inset:5% 12% 25%;background:radial-gradient(ellipse at 30% 45%,#294c6840,transparent 55%),radial-gradient(ellipse at 75% 35%,#4c3a6540,transparent 45%);filter:blur(35px);opacity:calc(.25 + var(--nu-render-distance)*.45)}
-.nu-world-moon{position:absolute;width:72px;height:72px;right:17%;top:16%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#a9c2d4 58%,#52687c);box-shadow:0 0 42px #b8d5ed55;opacity:.7}
 .nu-world-ridge{position:absolute;left:-5%;width:110%;bottom:18%;clip-path:polygon(0 70%,12% 38%,24% 62%,38% 18%,53% 58%,67% 26%,81% 64%,92% 35%,100% 65%,100% 100%,0 100%);transition:filter .7s ease,transform .8s ease}
 .nu-ridge-far{height:44%;background:linear-gradient(145deg,#344d61,#14283a);opacity:calc(.25 + var(--nu-render-distance)*.65);transform:scale(calc(.92 + var(--nu-render-distance)*.08));filter:blur(var(--nu-detail-blur))}
 .nu-ridge-mid{height:34%;bottom:12%;background:linear-gradient(150deg,#1d3445,#091724);filter:blur(calc(1px + var(--nu-detail-blur)))}
@@ -14,7 +11,6 @@ html,body{background:#020711;color:#e8f1f7;font-family:system-ui,sans-serif}
 .nu-world-character b{position:absolute;left:10px;top:29px;width:46px;height:90px;border-radius:18px 18px 7px 7px;background:linear-gradient(90deg,#172b3b,#536b7d,#142433)}
 .nu-world-character span{position:absolute;left:12px;top:112px;width:42px;height:34px;border-left:12px solid #182a38;border-right:12px solid #182a38}
 .nu-world-focus{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .6s;background:radial-gradient(ellipse at center,transparent 22%,#02070d55 52%,#02070ddd 100%);backdrop-filter:blur(0)}
-.nu-world-vignette{position:absolute;inset:0;box-shadow:inset 0 0 110px #0009;pointer-events:none}
 .nu-scene-panel{position:absolute;left:18px;bottom:18px;width:min(560px,calc(100vw - 36px));padding:14px 16px;border:1px solid #a9c5d433;border-radius:14px;background:#06111dcc;backdrop-filter:blur(16px);box-shadow:0 12px 50px #0008;pointer-events:auto}
 .nu-scene-panel header,.nu-scene-panel footer,.nu-scene-readout{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px;color:#b8cbd8}
 .nu-scene-panel header strong{letter-spacing:.13em;color:#eff8ff}.nu-scene-panel header span{color:#8ed6b0}
@@ -32,8 +28,6 @@ html,body{background:#020711;color:#e8f1f7;font-family:system-ui,sans-serif}
 #nu-scene-experience[data-mode=study] .nu-world-focus{opacity:0}
 #nu-scene-experience[data-mode=cinematic] .nu-world{transform:scale(1.08);filter:saturate(1.18) contrast(1.08)}
 #nu-scene-experience[data-mode=study] .nu-world{filter:grayscale(.85) brightness(.32);transform:scale(.99)}
-#nu-scene-experience[data-mode=study] .nu-world-stars,#nu-scene-experience[data-mode=study] .nu-world-moon,#nu-scene-experience[data-mode=study] .nu-world-nebula{opacity:0}
-#nu-scene-experience.nu-render-paused .nu-world-stars,#nu-scene-experience.nu-render-paused .nu-world-nebula{animation-play-state:paused!important}
 #nu-scene-experience.nu-slowing .nu-world{transition:filter .42s ease,transform .42s ease}
 #nu-scene-experience.nu-resuming .nu-world{transition:filter .52s ease,transform .52s ease}
 #nu-scene-experience.nu-motion-running .nu-world{transition:filter .65s ease,transform .65s ease}
@@ -55,7 +49,6 @@ body.nu-study-mode #nu-scene-experience .nu-world{background:#07090d}
 
 /* Pan the panorama layers instead of rotating the entire viewport edge-on. */
 #nu-scene-experience .nu-world{transform:translate3d(calc(var(--nu-pan-x)*18vw),calc(var(--nu-pan-y)*12vh),0)}
-#nu-scene-experience .nu-world-stars,#nu-scene-experience .nu-world-nebula,#nu-scene-experience .nu-world-moon,#nu-scene-experience .nu-world-ridge{transform:translateX(var(--nu-yaw-shift,0px))}
 #nu-scene-experience[data-mode=top] .nu-world{transform:perspective(900px) rotateX(79deg) scale(1.7) translateY(8%)}
 
 /* Input reliability: direct touch-drag and keyboard camera navigation. */
@@ -81,7 +74,6 @@ body.nu-study-mode #nu-scene-experience .nu-world{background:#07090d}
   background:radial-gradient(ellipse at 50% 48%,#294b45 0%,#1b3938 34%,#10252d 68%,#07131d 100%);
   filter:brightness(calc(.72 + var(--nu-daylight)*.32)) saturate(1.12);
 }
-#nu-scene-experience[data-mode=top] .nu-world-stars,
 #nu-scene-experience[data-mode=top] .nu-world-nebula,
 #nu-scene-experience[data-mode=top] .nu-world-moon{opacity:0}
 #nu-scene-experience[data-mode=top] .nu-world-ridge{
@@ -118,10 +110,14 @@ body.nu-study-mode #nu-scene-experience .nu-world{background:#07090d}
 #nu-scene-experience[data-mode=top] .nu-world-character span{
   left:16px;top:47px;width:20px;height:14px;border-left:6px solid #172b35;border-right:6px solid #172b35;
 }
-#nu-scene-experience[data-mode=top] .nu-world-vignette{box-shadow:inset 0 0 130px #0007}
 #nu-scene-experience[data-mode=top] .nu-world-focus{opacity:0}
 @media(max-width:600px){
  #nu-scene-experience[data-mode=top] .nu-world-ridge{width:112vw;height:112vw}
  #nu-scene-experience[data-mode=top] .nu-ridge-mid{width:78vw;height:78vw}
  #nu-scene-experience[data-mode=top] .nu-world-ground{width:52vw;height:52vw}
 }
+
+
+/* v1.4 visual declutter: atmosphere/celestial own the sky; scene owns terrain only. */
+#nu-scene-experience .nu-world{background:transparent}
+#nu-scene-experience[data-mode=top] .nu-world{background:radial-gradient(ellipse at 50% 48%,#294b45 0%,#1b3938 34%,#10252d 68%,#07131d 100%)}
