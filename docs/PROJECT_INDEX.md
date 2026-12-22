@@ -347,3 +347,13 @@ Camera, Lighting and Audio each receive virtual allocations from all four render
 - Manual acceptance procedure: docs/NU-TEST-004-black-void-first-person.md. Deployment and browser/touch checks are pending.
 
 - Scene Experience camera listener cleanup syntax was corrected in place after CI identified a pre-existing parse error; no parallel controller was introduced. Follow-up CI is pending.
+
+
+## 25. First-contact entry window and box calibration loader (NU-SPEC-010)
+
+- The root entry now shows one centered dark window over the black background while browser loading and the existing N.U runtime boot/calibration are in progress.
+- A lightweight CSS-only box animation runs until both browser load and the existing runtime-ready event have completed.
+- The only visible text is the single action «ورود به دنیا». Activating it removes the gate and reveals the existing black-void first-person stage.
+- Historical launcher styling was inspected as a visual reference; old repository code was not copied. The new markup, styles and lifecycle hook were authored independently.
+- Canonical contract: docs/architecture/NU-SPEC-010-entry-window-and-box-calibration-loader.md.
+- Manual acceptance: docs/NU-TEST-005-entry-window-and-box-loader.md. Browser and deployment verification remain pending.
