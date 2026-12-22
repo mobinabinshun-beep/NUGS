@@ -1,81 +1,25 @@
-# مدل کالیبراسیون یکپارچه و بودجه منابع N.U
+# Unified Calibration and Rendering Budget Model
 
-وضعیت: نیازمندی ثبت‌شده؛ آماده بررسی و تأیید پیش از پیاده‌سازی.
+**Status:** Superseded by NU-ADR-003 and NU-SPEC-007. This file is retained as a historical requirement record; the English canonical documents are authoritative.
 
-## 1. هدف
-ساخت یک موتور مرکزی کالیبراسیون و مدیریت منابع برای لانچر N.U در مخزن NUGS. این موتور باید توان دستگاه را یک‌بار ارزیابی کند، یک نقطه اجرای پایدار تعیین کند و بودجه مشترکی به همه موتورهای رندر و زیرسیستم‌ها بدهد.
+## Current accepted policy
 
-هدف محصول، اجرای لانچر N.U در صفحه وب NUGS با تجربه‌ای تا حد امکان نزدیک به نسخه نصب‌شده روی سیستم‌عامل‌های دسکتاپ و محیط محلی است.
+- One Calibration Engine owns capability estimation, calibration, allocation, monitoring and fixing.
+- Until the background renderer and world are complete, each normal page entry/reload performs a fresh capability estimate and bypasses the cached profile. This is temporary. The intended final behavior is cached-profile reuse with explicit or invalidation-triggered recalibration after user-facing controls are ready.
+- The stable N.U rendering budget is 50% of browser-estimated device capability. This is a cooperative internal budget, not a physical CPU/GPU reservation.
+- Macro Rendering receives 50% and Micro Rendering receives 50%.
+- Within each tier, World receives 50% and Gameplay receives 50%. Each of the four leaf domains therefore receives 25% of the stable rendering budget before child engines divide their parent allocation.
+- The Camera Engine is a shared helper. Its work is attributed to World and Gameplay across macro/micro tiers; it has no independent budget.
+- Language is a shared service. English is the default. Persian is enabled only after an explicit user request; other languages are opt-in.
+- Network changes may lower network-dependent quality but do not trigger hardware recalibration or change the base budget ratios.
+- Anything outside the camera view and pre-render guard band remains math-only; visible content is rendered, and a bounded guard band may be prepared ahead of camera movement.
+- If measured render backlog exceeds the safe threshold, gameplay movement may be slowed gradually and restored gradually. Fixed simulation time must not change.
 
-## 2. اصل مرکزی: یک کالیبراسیون، یک پروفایل پایدار
-- موتور مرکزی توان قابل استفاده دستگاه را ارزیابی می‌کند.
-- طبق تعریف فعلی محصول، ۵۰٪ توان ارزیابی‌شده به‌عنوان سقف بودجه عملیاتی N.U در نظر گرفته می‌شود.
-- این بودجه میان موتور اصلی، موتور آسمان، رابط کاربری، افکت‌ها و سایر زیرسیستم‌ها تقسیم می‌شود.
-- موتور مرکزی یک پروفایل و سقف پایدار صادر می‌کند.
-- زیرموتورها حق ندارند مستقلاً کالیبراسیون کامل و تکراری اجرا کنند یا سقف مرکزی را دور بزنند؛ آن‌ها فقط بودجه تخصیص‌یافته را مصرف می‌کنند.
-- تغییر سهمیه‌ها باید از مسیر موتور مرکزی و بر اساس سیاست مشخص انجام شود.
+## Implementation boundary
 
-## 3. چرخه کالیبراسیون و کش
-1. هنگام ورود لانچر، موتور شناسه پروفایل اجرایی و شرایط محیط را بررسی می‌کند.
-2. اگر پروفایل معتبر و شرایط اجرا با مورد ذخیره‌شده یکسان باشد، نتیجه قبلی از کش خوانده می‌شود.
-3. اگر کش موجود نباشد، نامعتبر شده باشد یا شرایط مؤثر تغییر کرده باشد، کالیبراسیون انجام می‌شود.
-4. درخواست صریح کاربر در تنظیمات برای «کالیبراسیون مجدد» همیشه می‌تواند ارزیابی تازه را آغاز کند.
-5. هر بار refresh یا بازگشت به صفحه اصلی به معنی بررسی پروفایل و کش است، نه الزاماً اجرای دوباره آزمون کامل. در شرایط یکسان، پروفایل قبلی استفاده می‌شود.
+The Resource Manager and hierarchical allocation API are implemented in the browser prototype. Camera visibility classification and a bounded motion-scale contract are scaffolding only. A true 3D renderer, world-space culling, pre-render queues, measured GPU backlog, movement integration, terrain/building collision, and browser/device acceptance are not complete.
 
-مواردی که می‌توانند اعتبار کش را تغییر دهند، باید در طراحی فنی نهایی شوند؛ از جمله تغییر قابلیت‌های مرورگر، دستگاه یا مسیر اجرای برنامه، تغییر نسخه موتور، تغییر حالت کاهش حرکت یا تغییرات مهم محیط اجرا.
-
-## 4. دو حالت اجرا
-
-### حالت A: محلی یا پایدار
-- اولویت با پروفایل پایدار ذخیره‌شده و بودجه ۵۰٪ است.
-- همه زیرموتورها باید در سقف تخصیص‌یافته باقی بمانند.
-- افت توان یک زیرموتور نباید باعث اجرای کالیبراسیون کامل جداگانه برای همه اجزا شود.
-- تنظیم مجدد بودجه فقط از سوی هماهنگ‌کننده مرکزی انجام می‌شود.
-
-### حالت B: آنلاین
-- علاوه بر توان دستگاه، کیفیت ارتباط شبکه نیز در انتخاب سطح دارایی‌ها و کیفیت تجربه نقش دارد.
-- اگر شبکه دچار ضعف یا ناپایداری شود، موتور می‌تواند نسخه سبک‌تر دارایی‌ها یا مسیر رندر مناسب‌تری را انتخاب کند.
-- کاهش محدود نرخ فریم یا جزئیات بصری، در صورت نیاز، به هنگ، بارگذاری بی‌پایان یا تجربه معیوب ترجیح داده می‌شود.
-- وضعیت شبکه نباید باعث تغییر منطق بازی، سرعت شبیه‌سازی یا قوانین گیم‌پلی شود.
-- سیاست بازگشت به کیفیت بالاتر پس از بهبود شبکه باید کنترل‌شده و بدون نوسان مداوم باشد.
-
-## 5. تقسیم بودجه بین زیرموتورها
-موتور مرکزی باید برای هر زیرسیستم سهمیه و محدودیت تعریف کند؛ برای نمونه:
-- موتور اصلی و منطق تعاملی
-- موتور آسمان و پس‌زمینه
-- رابط کاربری و انیمیشن‌ها
-- افکت‌ها، ذرات و نورپردازی
-- بارگذاری و آماده‌سازی دارایی‌ها
-- سایر زیرسیستم‌هایی که در آینده اضافه می‌شوند
-
-مقادیر دقیق سهم هر بخش هنوز تعیین نشده‌اند. سهمیه‌ها باید قابل مشاهده، قابل اندازه‌گیری و قابل تنظیم توسط سیاست مرکزی باشند. زیرموتورها باید بتوانند وضعیت مصرف و محدودیت خود را به موتور مرکزی گزارش دهند.
-
-## 6. پایداری و جلوگیری از رندر اضافی
-- رندر فقط در صورت نیاز انجام شود؛ از بازسازی بی‌دلیل فریم‌ها جلوگیری شود.
-- لایه‌های خارج از دید یا غیرفعال تا حد امکان متوقف یا کم‌کار شوند.
-- ساخت و بارگذاری اجزای غیرضروری به تعویق بیفتد.
-- تغییر سطح کیفیت نباید باعث راه‌اندازی دوباره کالیبراسیون کامل شود.
-- تغییرات بودجه باید کنترل‌شده باشد تا کیفیت اجرا دائماً بین چند سطح نوسان نکند.
-
-## 7. مرز توانایی مرورگر
-در نسخه وب، برنامه می‌تواند نرخ فریم، تعداد افکت‌ها، اندازه بافت‌ها، زمان‌بندی کارها و میزان فعالیت زیرموتورها را مدیریت کند؛ اما مرورگر اجازه قفل‌کردن واقعی CPU یا تقسیم اجباری هسته‌های پردازنده سیستم‌عامل را نمی‌دهد. بنابراین «قفل توان» در نسخه وب به معنی قفل سیاست مصرف و بودجه داخلی N.U است، نه رزرو سخت‌افزاری قطعی منابع سیستم.
-
-## 8. مسیر توسعه محصول
-- مرحله فعلی: ساخت و آزمایش نسخه وب در مخزن GitHub NUGS.
-- مرحله بعد: آماده‌سازی معماری مستقل برای اجرای محلی و بسته قابل نصب، با حفظ قراردادهای موتور مرکزی.
-- مرحله آینده و در صورت فراهم شدن منابع: امکان اتصال به سرویس آنلاین و معماری بزرگ‌تر بازی چندنفره.
-- اصل راهبردی فعلی: اولویت با زیرساخت بومی، کم‌هزینه و تا حد امکان مستقل از سرویس‌های پولی و ارائه‌دهندگان بیرونی است. دریافت پول از کاربران هدف این پروژه نیست.
-
-## 9. تصمیم‌های باز پیش از کدنویسی
-- تعریف دقیق معیار «توان شناسایی‌شده» و روش محاسبه سهم ۵۰٪.
-- تعیین سهم اولیه هر زیرموتور و حداقل بودجه لازم برای منطق اصلی.
-- تعیین کلید کش و شرایط دقیق اعتبارسنجی/ابطال آن.
-- تعیین آستانه‌های افت شبکه و نسخه‌های جایگزین دارایی‌ها.
-- تعیین رابطی که هر زیرموتور برای دریافت سهمیه و گزارش مصرف باید پیاده‌سازی کند.
-- تعیین معیارهای قبولی نسخه آزمایشی در مرورگرها و دستگاه‌های مختلف.
-
-## 10. محدودیت انتقال از مخزن تاریخی
-مخزن قدیمی صرفاً مرجع مطالعه منطق است. هیچ فایل، کد، شاخه یا تاریخچه‌ای نباید مستقیماً به NUGS منتقل شود. پیاده‌سازی NUGS باید مستقل و با بازنویسی دستی انجام شود.
-
-## 11. وضعیت اجرا
-این سند نیازمندی‌ها و تصمیم‌های فعلی را ثبت می‌کند. در این commit هیچ موتور اجرایی یا کد برنامه‌ای اضافه نشده است. پیاده‌سازی پس از نهایی‌شدن تصمیم‌های باز و تأیید کاربر آغاز می‌شود.
+See the canonical architecture and status documents:
+- docs/architecture/NU-ADR-003-engine-domain-and-budget-architecture.md
+- docs/architecture/NU-SPEC-007-camera-visibility-zones-and-temporary-render-policy.md
+- docs/STATUS.md
