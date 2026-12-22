@@ -268,3 +268,12 @@ Do not create a second competing project index. Extend this index and link new d
 - Camera Engine is a shared cross-domain service, not a third 50% pool. Its work is charged to World and/or Gameplay according to the data and processing it consumes; the Calibration Engine/Hub accounts for that work without double-counting. Camera modes are extensible and include first-person, third-person, 79-degree overhead, focus variants, cinematic and study.
 - Existing modules must be mapped into these domains through the single Engine Hub. Do not create duplicate managers or engines merely to match the new names. This is the target architecture; implementation migration and acceptance are tracked separately in STATUS.
 - Canonical detailed decision: docs/architecture/NU-ADR-003-engine-domain-and-budget-architecture.md.
+
+
+## 21. Spherical world and natural experience mission (2026-12-22)
+
+- Product direction and implementation mission: [NU-SPEC-007 — Spherical World, Natural Environment & First-Contact Experience](architecture/NU-SPEC-007-world-experience-and-spherical-world.md).
+- The approved target is a continuous player-centred world: distant cosmos, translucent atmosphere, celestial orientation to Polaris, weather, ocean/water, terrain/biomes and natural-world streaming.
+- The browser website is the first target surface. This specification records product intent; it does not claim the unimplemented 3D renderer, ephemerides, weather, ocean, terrain or streaming systems are complete.
+- Existing non-negotiable constraints remain active: offline-first core, one authoritative world, one Engine Hub/Resource Manager, strict render ownership, shared localization, no legacy source copying, and no feature-complete claims without tests/acceptance.
+- The first-contact blank-surface history is superseded only by this explicit product direction for the world experience; activation must still be implemented as a deliberate, testable scene transition.
