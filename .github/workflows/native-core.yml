@@ -14,6 +14,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+      - name: Check JavaScript runtime syntax
+        run: |
+          node --check src/core/nu-game-kernel.js
+          node --check src/runtime/nu-resource-manager.js
+          node --check src/runtime/nu-engine-hub.js
+          node --check src/runtime/nu-language-engine.js
+          node --check src/platform/nu-platform-adapter.js
+          node --check src/engines/nu-vr-engine.js
+          node --check src/engines/nu-stereo-engine.js
+          node --check src/engines/nu-anaglyph-engine.js
+          node --check src/engines/nu-audio-engine.js
+          node --check src/engines/nu-graphics-engine.js
+          node --check src/engines/nu-interaction-engine.js
       - name: Run native core tests
         working-directory: native
         run: cargo test --locked
