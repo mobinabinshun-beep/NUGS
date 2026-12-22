@@ -1,4 +1,4 @@
-/* N.U Celestial overlay V8.2 — transparent layer above atmosphere */
+/* N.U Celestial overlay V8.3 — transparent layer above atmosphere */
 #nu-celestial-root{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:1;overflow:hidden;pointer-events:none;isolation:isolate;contain:strict;opacity:var(--nu-ce-opacity,.86)}
 #nu-celestial-root svg{display:block;width:100%;height:100%;overflow:hidden}
 #nu-celestial-root [data-visual-class="art-direction-only"]{opacity:.42}
