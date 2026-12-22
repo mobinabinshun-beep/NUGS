@@ -365,3 +365,11 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Increased stored budget precision so the 50% stable budget matches the evaluated capacity without three-decimal rounding drift.
 - Added four virtual Camera workload entries, one in each leaf domain. The shared camera receives separate World and Gameplay pool totals; it does not create an independent budget.
 - Expanded browser assertions for camera visibility classes and split camera pools. Automated execution and real browser acceptance remain pending.
+
+
+### Movement-governor foundation (2026-12-22)
+
+- Connected the Scene Experience render-pressure event to the platform-neutral game kernel.
+- Physics now exposes a smoothed motion-scale target for bodies explicitly marked motionControlled; gravity and the fixed simulation timestep are unchanged.
+- The governor is bounded between 0.65 and 1.0. It only activates when a renderer supplies pressure through the Scene Experience API; no actual renderer backlog/FPS source or player movement body is connected yet.
+- Added browser-test assertions for gradual movement scaling and fixed-step preservation. Real browser/device acceptance remains pending.
