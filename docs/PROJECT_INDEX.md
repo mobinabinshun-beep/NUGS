@@ -11,7 +11,7 @@
 
 ## 1. Product definition
 
-NUGS is the browser-accessible development launcher and integration surface for N.U. The first page visit is the user's first product impression. Current test state: the first-contact page mounts the interactive visual world test scene. This is a prototype surface, not production 3D gameplay. Do not add welcome copy, controls, status, atmosphere, sample scenes, or decorative content until the product owner gives explicit placement/content instructions.
+NUGS is the browser-accessible development launcher and integration surface for N.U. The first page visit is the user's first product impression. Current test state: the first-contact page mounts a playable 2D/CSS island prototype with keyboard/touch movement, five collectible signal fragments, objective feedback, camera modes, and runtime HUD. This is a prototype surface, not production 3D gameplay. Treat the island and controls as an early user-testing slice.
 
 ## 2. Non-negotiable architecture decisions
 
