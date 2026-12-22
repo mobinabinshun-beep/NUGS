@@ -36,6 +36,8 @@ NUGS is the browser-accessible development launcher and integration surface for 
 - `src/engines/`: browser host adapters for VR, stereo, anaglyph, audio, graphics, interaction, and renderer-independent lighting core.
 - `src/platform/nu-platform-adapter.js`: host adapter contract.
 - `src/atmosphere/`: atmosphere presentation subsystem.
+- `src/celestial/celestial-layer-preview.svg`: transparent celestial preview asset (not loaded by the blank first-contact page).
+- `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md`: XYZ, sea-level, north-facing first-person camera and celestial integration contract.
 - `native/`: dependency-free Rust native foundation.
 - `tests/`: browser and native tests.
 - `docs/PROJECT_INDEX.md`: this handoff index.
