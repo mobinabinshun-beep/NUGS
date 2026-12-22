@@ -106,7 +106,7 @@ Rules:
 
 The following is a reference implementation for the existing Calibration/Resource Manager migration. It is not a new manager and must be integrated into the existing manager rather than instantiated as a second authority.
 
-\`\`\`js
+```js
 const WORLD_CHILD_WEIGHTS = Object.freeze({
   observerTime: 8,
   cosmos: 18,
@@ -156,7 +156,7 @@ function allocateNUBudget(usableBudget) {
     worldChildren: allocateWeightedBudget(domains.world, WORLD_CHILD_WEIGHTS)
   };
 }
-\`\`\`
+```
 
 Required tests:
 - World + Gameplay equals usableBudget within floating-point tolerance.
@@ -173,7 +173,7 @@ Required tests:
 
 Keep inputs explicit and provenance-aware. The runtime must distinguish a device clock, a user-selected place, browser geolocation and an optional coarse network estimate.
 
-\`\`\`ts
+```ts
 type ObserverLocationSource =
   | "user-selected"
   | "browser-geolocation"
@@ -201,7 +201,7 @@ interface WeatherSnapshot {
   windMetersPerSecond: number | null;
   precipitationRateMmPerHour: number | null;
 }
-\`\`\`
+```
 
 - Do not silently call geolocation or send coordinates to a provider.
 - A missing location is represented as null, not fabricated coordinates.
@@ -214,7 +214,7 @@ interface WeatherSnapshot {
 
 The Cosmos scene graph remains available in daytime. Atmosphere and exposure determine how much of it is visible. This simplified policy illustrates ownership and testability; it is not a physically complete scattering model.
 
-\`\`\`js
+```js
 const clamp01 = value => Math.max(0, Math.min(1, value));
 const smoothstep = (a, b, x) => {
   const t = clamp01((x - a) / (b - a));
@@ -237,7 +237,7 @@ function deriveSkyVisibility({ solarElevationDeg, cloudFraction = 0 }) {
     cloudOpacity: clouds
   };
 }
-\`\`\`
+```
 
 The renderer applies this state to atmospheric scattering, cloud compositing and celestial luminance. It must not remove the Cosmos engine from the scene at sunrise. Production work must replace this illustrative scalar with a documented luminance/transmittance/exposure model and validate Sun, Moon, bright stars and twilight transitions.
 
@@ -245,7 +245,7 @@ The renderer applies this state to atmospheric scattering, cloud compositing and
 
 Looking and locomotion are different inputs. Mouse drag/pointer lock controls camera yaw/pitch. Keyboard, touch joystick or controller controls movement. Optional pointer-edge steering may be offered as a separate configurable input mode; it must not make a single pointer gesture ambiguously rotate and translate the Player at once.
 
-\`\`\`js
+```js
 const clamp01 = value => Math.max(0, Math.min(1, value));
 const smoothstep01 = value => value * value * (3 - 2 * value);
 
@@ -268,7 +268,7 @@ function radialMovement(pointerX, pointerY, deadZone = 0.18) {
 function shouldFollowCamera(playerDistance, followRadius) {
   return playerDistance > followRadius;
 }
-\`\`\`
+```
 
 The values above are defaults for a test fixture only. Product acceptance must tune dead-zone, movement radius, acceleration, maximum speed and follow radius. Camera follow begins only after an authoritative Player transform exists; CSS panorama translation is not locomotion.
 
