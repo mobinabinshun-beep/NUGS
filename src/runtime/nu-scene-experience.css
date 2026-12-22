@@ -194,3 +194,48 @@ html,body{background:#000!important;color:#000!important}
   70%,90%{filter:brightness(1.35)}
   100%{filter:brightness(.85)}
 }
+
+/* NU-SPEC-010 owner-directed staging: invisible floor, upward lid, leftward cube transfer, subtle follow-pan. */
+.nu-loader-preview-only .nu-box-loader{width:260px;height:118px;perspective:none;overflow:visible}
+.nu-loader-preview-only .nu-box-loader::after{content:"";position:absolute;left:8px;right:8px;top:88px;height:1px;background:linear-gradient(90deg,transparent,rgba(140,222,245,.5) 18%,rgba(140,222,245,.5) 82%,transparent);box-shadow:0 2px 9px rgba(89,207,255,.13)}
+.nu-loader-preview-only .nu-box{left:50%;top:70px;width:34px;height:34px;transform:translate(-50%,-100%);transform-style:flat}
+.nu-loader-preview-only .nu-box i{width:34px;height:34px}
+.nu-loader-preview-only .nu-box b{width:34px;height:8px;transform-origin:50% 0}
+.nu-loader-preview-only .nu-box span{left:6px;top:6px;width:22px;height:22px}
+.nu-loader-preview-only .nu-box-main{animation:nu-floor-source 6.4s cubic-bezier(.35,.05,.25,1) infinite!important}
+.nu-loader-preview-only .nu-box-main b{animation:nu-floor-lid 6.4s ease-in-out infinite!important}
+.nu-loader-preview-only .nu-box-emerge{animation:nu-floor-transfer 6.4s cubic-bezier(.2,.72,.24,1) infinite!important}
+.nu-loader-preview-only .nu-box-emerge b{animation:nu-floor-next-lid 6.4s ease-in-out infinite!important}
+.nu-loader-preview-only .nu-box-emerge i{animation:nu-floor-next-light 6.4s ease-in-out infinite!important}
+@keyframes nu-floor-lid{
+  0%,17%{transform:translateY(-1px) rotateX(0)}
+  25%,43%{transform:translateY(-1px) rotateX(-150deg)}
+  51%,100%{transform:translateY(-1px) rotateX(0)}
+}
+@keyframes nu-floor-source{
+  0%,42%{opacity:1;transform:translate(-50%,-100%) translateX(0) scale(1)}
+  58%{opacity:.82;transform:translate(-50%,-100%) translateX(36px) scale(.9)}
+  73%{opacity:.32;transform:translate(-50%,-100%) translateX(82px) scale(.76)}
+  82%,94%{opacity:0;transform:translate(-50%,-100%) translateX(112px) scale(.62)}
+  100%{opacity:1;transform:translate(-50%,-100%) translateX(0) scale(1)}
+}
+@keyframes nu-floor-transfer{
+  0%,25%{opacity:0;transform:translate(-50%,-100%) translate(0,0) scale(.2)}
+  34%{opacity:1;transform:translate(-50%,-100%) translate(0,-42px) scale(.34)}
+  43%{opacity:1;transform:translate(-50%,-100%) translate(-18px,-28px) scale(.4)}
+  57%{opacity:1;transform:translate(-50%,-100%) translate(-48px,-8px) scale(.52)}
+  69%{opacity:1;transform:translate(-50%,-100%) translate(-72px,0) scale(.62)}
+  78%{opacity:1;transform:translate(-50%,-100%) translate(-38px,0) scale(.82)}
+  88%,94%{opacity:1;transform:translate(-50%,-100%) translate(0,0) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-100%) translate(0,0) scale(.2)}
+}
+@keyframes nu-floor-next-lid{
+  0%,84%{transform:translateY(-1px) rotateX(0)}
+  91%,98%{transform:translateY(-1px) rotateX(-150deg)}
+  100%{transform:translateY(-1px) rotateX(0)}
+}
+@keyframes nu-floor-next-light{
+  0%,82%{filter:brightness(.9)}
+  91%,98%{filter:brightness(1.35)}
+  100%{filter:brightness(.9)}
+}
