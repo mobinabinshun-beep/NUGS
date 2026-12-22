@@ -24,6 +24,13 @@
 
 ## Latest work record (2026-12-22)
 
+- Re-audited the first-contact entry: `index.html` remains a pure black, empty viewport with `lang=en`, `dir=ltr`; no Persian UI text, labels, buttons, status panels, or decorative content are emitted. Runtime boot remains invisible.
+- Audited the existing N.U Lighting Engine instead of creating a duplicate. JS core was advanced to v1.1 with CPU-side directional diffuse and spotlight-cone influence helpers, while retaining point attenuation, deterministic light selection, layer filtering, and bounded shadow scheduling.
+- Expanded `tests/nu-lighting-engine.test.js` with spotlight forward-cone, behind-cone rejection, and directional response assertions. The test file was updated but has **not** been executed in this work batch; do not mark the new assertions as passing until CI confirms.
+- Confirmed the dependency-free native Rust lighting policy core already exists at `native/src/lighting.rs` and is exported by `native/src/lib.rs`. It remains renderer-independent and does not render pixels.
+- Consolidated document ownership: `docs/PROJECT_INDEX.md` is the single navigation index; `docs/STATUS.md` is the implementation truth table; `NU-ADR-001` is the accepted offline-native decision; `NU-SPEC-002` is the blank-entry and lighting contract. Canonical team-facing documents are English. Persian explanatory notes are not page UI.
+- No new visible page content, sample scene, or placeholder lighting demo was added. Actual lighting remains invisible until a renderer and scene are intentionally connected.
+
 - Confirmed `index.html` is a pure black, empty first-contact surface with `lang=en`, `dir=ltr`; runtime starts invisibly and explicitly sets English. No visible Persian text or controls are present in the page source.
 - Strengthened the lighting scheduler: zero budget means zero selected lights; shadow workload scales with N.U budget; deterministic tie-breaks; batch capacity validation; renderer cleanup guard.
 - Added `native/src/lighting.rs`, a dependency-free Rust lighting policy core exported from `native/src/lib.rs`; it includes four unit tests and is designed to work without GPU/network/browser.
