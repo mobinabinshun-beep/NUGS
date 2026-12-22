@@ -40,7 +40,7 @@ class NULightingEngine{
   const dx=point.x-l.position.x,dy=point.y-l.position.y,dz=point.z-l.position.z,d=Math.hypot(dx,dy,dz);if(d>=l.range)return 0;
   const edge=Math.pow(Math.max(0,1-Math.pow(d/l.range,4)),2);
   let cone=1;
-  if(l.type==="spot"){const dir=this._normalize(l.direction),toPoint=d>1e-8?{x:dx/d,y:dy/d,z:dz/d}:dir;const cosine=-(dir.x*toPoint.x+dir.y*toPoint.y+dir.z*toPoint.z);const outer=Math.cos(l.outerCone),inner=Math.cos(l.innerCone);cone=clamp((cosine-outer)/Math.max(1e-6,inner-outer),0,1);cone=cone*cone*(3-2*cone);}
+  if(l.type==="spot"){const dir=this._normalize(l.direction),toPoint=d>1e-8?{x:dx/d,y:dy/d,z:dz/d}:dir;const cosine=dir.x*toPoint.x+dir.y*toPoint.y+dir.z*toPoint.z;const outer=Math.cos(l.outerCone),inner=Math.cos(l.innerCone);cone=clamp((cosine-outer)/Math.max(1e-6,inner-outer),0,1);cone=cone*cone*(3-2*cone);}
   const distance=Math.max(d,.01),attenuation=edge/Math.pow(distance,l.decay);
   return l.intensity*attenuation*cone;
  }
