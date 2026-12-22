@@ -2,10 +2,10 @@ html,body{background:#020711;color:#e8f1f7;font-family:system-ui,sans-serif}
 #nu-atmosphere-root{visibility:visible;z-index:0;transition:opacity .7s ease}
 #nu-scene-experience{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none;color:#f1f6fa;--nu-render-distance:1;--nu-pan-x:0;--nu-pan-y:0;--nu-detail-blur:0px}
 .nu-world{position:absolute;inset:-2%;overflow:hidden;pointer-events:none;transition:filter .7s ease,transform .9s cubic-bezier(.2,.7,.2,1);transform:translate3d(calc(var(--nu-pan-x)*18vw),calc(var(--nu-pan-y)*12vh),0) rotateY(calc(var(--nu-pan-x)*18deg))}
-.nu-world-ridge{position:absolute;left:-5%;width:110%;bottom:18%;clip-path:polygon(0 70%,12% 38%,24% 62%,38% 18%,53% 58%,67% 26%,81% 64%,92% 35%,100% 65%,100% 100%,0 100%);transition:filter .7s ease,transform .8s ease}
-.nu-ridge-far{height:44%;background:linear-gradient(145deg,#344d61,#14283a);opacity:calc(.25 + var(--nu-render-distance)*.65);transform:scale(calc(.92 + var(--nu-render-distance)*.08));filter:blur(var(--nu-detail-blur))}
-.nu-ridge-mid{height:34%;bottom:12%;background:linear-gradient(150deg,#1d3445,#091724);filter:blur(calc(1px + var(--nu-detail-blur)))}
-.nu-world-ground{position:absolute;bottom:-12%;height:34%;width:120%;left:-10%;border-radius:50% 50% 0 0;background:linear-gradient(#152a35,#050b12 70%)}
+
+
+
+
 .nu-world-character{display:none;position:absolute;bottom:12%;left:50%;width:64px;height:150px;transform:translateX(-50%);filter:drop-shadow(0 8px 18px #000)}
 .nu-world-character i{position:absolute;left:19px;top:0;width:27px;height:27px;border-radius:50%;background:#c1a58d}
 .nu-world-character b{position:absolute;left:10px;top:29px;width:46px;height:90px;border-radius:18px 18px 7px 7px;background:linear-gradient(90deg,#172b3b,#536b7d,#142433)}
@@ -23,7 +23,7 @@ html,body{background:#020711;color:#e8f1f7;font-family:system-ui,sans-serif}
 #nu-scene-experience[data-mode=third] .nu-world-character,#nu-scene-experience[data-mode=focus-third] .nu-world-character{display:block}
 #nu-scene-experience[data-mode=top] .nu-world{transform:perspective(900px) rotateX(79deg) scale(1.7) translateY(8%);transform-origin:50% 55%}
 #nu-scene-experience[data-mode=focus-first] .nu-world-focus,#nu-scene-experience[data-mode=focus-third] .nu-world-focus{opacity:1}
-#nu-scene-experience[data-mode=focus-first] .nu-world-ridge,#nu-scene-experience[data-mode=focus-third] .nu-world-ridge{filter:blur(3px)}
+
 #nu-scene-experience[data-mode^=focus-] .nu-world-nebula{filter:blur(42px)}
 #nu-scene-experience[data-mode=study] .nu-world-focus{opacity:0}
 #nu-scene-experience[data-mode=cinematic] .nu-world{transform:scale(1.08);filter:saturate(1.18) contrast(1.08)}
@@ -68,54 +68,9 @@ body.nu-study-mode #nu-scene-experience .nu-world{background:#07090d}
 @media(hover:none){#nu-scene-experience .nu-world{cursor:grab}#nu-scene-experience.nu-pointer-locked .nu-world{cursor:grabbing}}
 
 
-/* Top camera redesign: overhead terrain composition, not a tilted full-screen card. */
-#nu-scene-experience[data-mode=top] .nu-world{
-  transform:translate3d(0,0,0);transform-origin:center;
-  background:radial-gradient(ellipse at 50% 48%,#294b45 0%,#1b3938 34%,#10252d 68%,#07131d 100%);
-  filter:brightness(calc(.72 + var(--nu-daylight)*.32)) saturate(1.12);
-}
-#nu-scene-experience[data-mode=top] .nu-world-nebula,
-#nu-scene-experience[data-mode=top] .nu-world-moon{opacity:0}
-#nu-scene-experience[data-mode=top] .nu-world-ridge{
-  left:50%;bottom:auto;width:min(78vw,900px);height:min(78vw,900px);
-  transform:translate(-50%,-50%) rotate(var(--nu-yaw));clip-path:none;border-radius:50%;
-  background:transparent;filter:none;opacity:1;
-}
-#nu-scene-experience[data-mode=top] .nu-ridge-far{
-  top:48%;border:1px solid #a7c7a044;
-  box-shadow:0 0 0 26px #a7c7a012,0 0 0 54px #a7c7a00d;
-}
-#nu-scene-experience[data-mode=top] .nu-ridge-mid{
-  top:48%;width:min(54vw,620px);height:min(54vw,620px);
-  border:1px solid #b6d2a044;box-shadow:inset 0 0 70px #020b1677,0 0 0 24px #d5dfad0b;
-}
-#nu-scene-experience[data-mode=top] .nu-world-ground{
-  left:50%;top:48%;bottom:auto;width:min(34vw,390px);height:min(34vw,390px);
-  transform:translate(-50%,-50%) rotate(var(--nu-yaw));border:1px solid #c2d6ad44;border-radius:50%;
-  background:radial-gradient(ellipse at 42% 38%,#55745b,#29483f 62%,#142b2b);
-  box-shadow:0 18px 55px #0006,inset 0 0 45px #0a1a1b;
-}
-#nu-scene-experience[data-mode=top] .nu-world-character{
-  display:block;left:50%;top:48%;bottom:auto;width:52px;height:64px;
-  transform:translate(-50%,-50%) rotate(var(--nu-yaw));filter:drop-shadow(0 5px 9px #0009);
-}
-#nu-scene-experience[data-mode=top] .nu-world-character i{
-  left:18px;top:3px;width:16px;height:16px;border:2px solid #d5e5d5;
-  background:#d2b99c;box-shadow:0 0 0 5px #d7e9d022;
-}
-#nu-scene-experience[data-mode=top] .nu-world-character b{
-  left:14px;top:20px;width:24px;height:34px;border-radius:12px 12px 9px 9px;
-  background:linear-gradient(90deg,#152b35,#77918b,#1a3038);
-}
-#nu-scene-experience[data-mode=top] .nu-world-character span{
-  left:16px;top:47px;width:20px;height:14px;border-left:6px solid #172b35;border-right:6px solid #172b35;
-}
-#nu-scene-experience[data-mode=top] .nu-world-focus{opacity:0}
-@media(max-width:600px){
- #nu-scene-experience[data-mode=top] .nu-world-ridge{width:112vw;height:112vw}
- #nu-scene-experience[data-mode=top] .nu-ridge-mid{width:78vw;height:78vw}
- #nu-scene-experience[data-mode=top] .nu-world-ground{width:52vw;height:52vw}
-}
+/* Top camera has no terrain/map artwork until world geometry is defined. */
+#nu-scene-experience[data-mode=top] .nu-world{background:transparent}
+#nu-scene-experience[data-mode=top] .nu-world-nebula,#nu-scene-experience[data-mode=top] .nu-world-moon{opacity:0}
 
 
 /* v1.4 visual declutter: atmosphere/celestial own the sky; scene owns terrain only. */
@@ -123,18 +78,4 @@ body.nu-study-mode #nu-scene-experience .nu-world{background:#07090d}
 #nu-scene-experience[data-mode=top] .nu-world{background:radial-gradient(ellipse at 50% 48%,#294b45 0%,#1b3938 34%,#10252d 68%,#07131d 100%)}
 
 
-/* Shared yaw response for the ground scene.
-   The ridge/ground layers are wide enough to remain continuous while sliding
-   opposite the camera through a full 360-degree turn. */
-#nu-scene-experience:not([data-mode="top"]) .nu-world-ridge{
-  left:-115%;
-  width:330%;
-  translate:var(--nu-yaw-shift,0px) 0;
-}
-#nu-scene-experience:not([data-mode="top"]) .nu-world-ground{
-  left:-130%;
-  width:360%;
-  translate:var(--nu-yaw-shift,0px) 0;
-}
-#nu-scene-experience[data-mode="top"] .nu-world-ridge,
-#nu-scene-experience[data-mode="top"] .nu-world-ground{translate:none}
+/* Terrain and ground presentation intentionally omitted until world geometry is defined. */
