@@ -301,3 +301,8 @@ These rules are mandatory for every future implementation, documentation, asset,
 **Required pre-change check:** search existing files, engine registry, project index, package/dependency manifests and Git history for an existing equivalent. If found, extend it. If no equivalent exists, document the reason for a new artifact in the same change. PRs must explain why each new file, dependency or asset is necessary and list any intentionally retained prototype/legacy item.
 
 These rules are additive to the existing no-legacy-copy, single-Engine-Hub, single-Resource-Manager and single-owner architecture constraints; they do not authorize a second implementation of those constraints.
+
+
+## Documentation identity and recovery registry
+
+The canonical documentation catalog, stable document IDs, source-to-document cross-reference map, and source-change archival procedure are maintained in [NU-DOC-REGISTRY-001 — ARCHIVE-INDEX](ARCHIVE-INDEX.md). The initial verbatim source baseline is [NU-ARCHIVE-001](archive/NU-ARCHIVE-001-source-baseline.md). Extend those canonical records; do not create duplicate catalogs or archives.
