@@ -42,7 +42,14 @@ class NUSceneExperience{
   const mode=this.mode;
   const horizontalFovDeg=mode==="first"||mode==="focus-first"?45:mode==="third"||mode==="focus-third"?75:mode==="top"?110:mode==="study"?0:90;
   const verticalFovDeg=mode==="first"||mode==="focus-first"?45:mode==="third"||mode==="focus-third"?60:mode==="top"?80:mode==="study"?0:65;
-  return {mode,horizontalFovDeg,verticalFovDeg,guardBandDeg:this.renderGuardBandDeg,policy:"visible-inside-frustum; prewarm-in-guard-band; math-only-outside"};
+  const composition=mode==="third"||mode==="focus-third"
+   ? {priority:"avatar-and-near-ground",horizonY:.34,skyShare:"reduced",groundPriority:"high"}
+   : mode==="top"
+    ? {priority:"ground-and-world-map",horizonY:null,skyShare:"suppressed",groundPriority:"highest"}
+    : mode==="study"
+     ? {priority:"reading-surface",horizonY:null,skyShare:"off",groundPriority:"off"}
+     : {priority:"forward-world",horizonY:.52,skyShare:"normal",groundPriority:"normal"};
+  return {mode,horizontalFovDeg,verticalFovDeg,guardBandDeg:this.renderGuardBandDeg,composition,collisionPolicy:"camera-must-not-enter-solid-world-geometry",policy:"visible-inside-frustum; prewarm-in-guard-band; math-only-outside"};
  }
  classifyRenderTarget(target){
   const t=target||{};
