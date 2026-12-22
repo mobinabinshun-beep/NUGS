@@ -7,6 +7,7 @@
   <meta name="color-scheme" content="dark">
   <title>N.U</title>
   <link rel="stylesheet" href="./src/atmosphere/atmosphere.css">
+  <link rel="stylesheet" href="./src/celestial/celestial.css">
   <link rel="stylesheet" href="./src/runtime/nu-scene-experience.css">
   <style>
     html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000}
@@ -27,6 +28,7 @@
 <script src="./src/engines/nu-interaction-engine.js"></script>
 <script src="./src/engines/nu-lighting-engine.js"></script>
 <script src="./src/atmosphere/atmosphere-engine.js"></script>
+<script src="./src/celestial/celestial-engine.js"></script>
 <script src="./src/runtime/nu-scene-experience.js"></script>
 <script>
 (async function bootNU(){
@@ -54,6 +56,11 @@
     stop:()=>window.NUAtmosphere.destroy(),
     setBudget:budget=>{window.NUAtmosphere.budget=budget;window.NUAtmosphere.refresh();}
   },{weight:15,min:0,priority:60,resourceManaged:false});
+  hub.register("celestial",{
+    start:()=>window.NUCelestial.start(manager),
+    stop:()=>window.NUCelestial.destroy(),
+    setBudget:()=>window.NUCelestial.refreshQuality()
+  },{weight:5,min:0,priority:52,resourceManaged:false});
   hub.register("scene-experience",window.NUSceneExperience,{weight:10,min:0,priority:88});
   await manager.calibrate();
   await hub.startAll();
