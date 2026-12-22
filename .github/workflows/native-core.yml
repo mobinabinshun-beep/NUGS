@@ -53,7 +53,7 @@ jobs:
           ns = {"nu": "urn:nu:engine:celestial:9"}
           engine = root.find(".//nu:nu-engine", ns)
           assert engine is not None, "Missing NU-CE-009 metadata"
-          assert engine.get("id") == "NU-CE-001"
+          assert engine.get("id") == "NU-CE-009"
           assert engine.get("horizontal-span-deg") == "360"
           assert engine.get("vertical-span-deg") == "180"
           camera = root.find(".//nu:camera", ns)
