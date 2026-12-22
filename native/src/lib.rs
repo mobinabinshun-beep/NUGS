@@ -1,6 +1,8 @@
 //! N.U native runtime foundation.
 //! Deterministic simulation primitives; no network, OS, renderer, or third-party dependency.
 
+pub mod lighting;
+
 use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
