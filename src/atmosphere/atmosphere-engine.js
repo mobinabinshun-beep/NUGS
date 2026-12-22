@@ -64,7 +64,7 @@
     constructor(options){
       this.options=Object.assign({profile:"A00",quality:null,motion:"auto",role:"default"},options||{});
       this.root=null;this.manager=null;this.budget=0;this.listeners=[];this.started=false;
-      this.profileName="A00";this.quality=7;this.destroyed=false;
+      this.profileName="A00";this.quality=7;this.destroyed=false;this.cameraYawDeg=0;
     }
     resolve(context){
       const c=Object.assign({},this.options,context||{});
@@ -106,6 +106,7 @@
       this.root.setAttribute("aria-hidden","true");
       this.root.innerHTML=svgMarkup;
       root.document.body.prepend(this.root);
+      this.applyCamera();
       if(this.manager){
         this.manager.registerSubsystem("sky",{weight:15,min:0,priority:60,onBudget:(budget)=>{this.budget=budget;this.refresh();}});
         this.listeners.push(this.manager.on("network",()=>this.refresh()));
@@ -123,6 +124,20 @@
       this.started=true;
       return this;
     }
+    setCamera(camera){
+      const yaw=Number(camera&&camera.yawDeg);
+      if(Number.isFinite(yaw))this.cameraYawDeg=((yaw%360)+360)%360;
+      this.applyCamera();
+      return this.getStatus();
+    }
+    applyCamera(){
+      if(!this.root)return;
+      const offset=this.cameraYawDeg/360*1920;
+      this.root.style.setProperty("--nu-camera-shift-far",(-offset*.62)+"px");
+      this.root.style.setProperty("--nu-camera-shift-mid",(-offset*.84)+"px");
+      this.root.style.setProperty("--nu-camera-shift-near",(-offset)+"px");
+      this.root.dataset.cameraYaw=String(this.cameraYawDeg);
+    }
     refresh(context){this.apply(this.resolve(context));}
     setProfile(profile){if(PROFILES[profile]){this.options.profile=profile;this.refresh();}}
     setQuality(level){this.options.quality=clamp(Math.round(Number(level)||7),1,10);this.refresh();}
@@ -132,7 +147,7 @@
       if(this.root)this.root.remove();
       this.root=null;this.started=false;this.destroyed=true;this.budget=0;
     }
-    getStatus(){return {version:"6.0.1",profile:this.profileName,quality:this.quality,layers:10,celestialObjects:false,budget:this.budget};}
+    getStatus(){return {version:"6.1.0",cameraYawDeg:this.cameraYawDeg,profile:this.profileName,quality:this.quality,layers:10,celestialObjects:false,budget:this.budget};}
   }
   root.NUAtmosphereEngine=NUAtmosphereEngine;
   root.NUAtmosphere=root.NUAtmosphere||new NUAtmosphereEngine();
