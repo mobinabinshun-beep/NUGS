@@ -7,7 +7,7 @@ const MODES=["first","third","top","focus-first","focus-third","cinematic","stud
 const LABELS={first:"First person",third:"Third person",top:"Overhead · 79°","focus-first":"Focus · first person","focus-third":"Focus · third person",cinematic:"Cinematic",study:"Study"};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 class NUSceneExperience{
- constructor(){this.mode="first";this.budget=0;this.distance=1;this.root=null;this.listeners=[];this.panX=0;this.panY=0;this.targetX=0;this.targetY=0;this.yaw=0;this.pitch=0;this.pointerLocked=false;this.dragging=false;this.frame=0;this.lastFrame=0;this.paused=false;this.hidden=false;this.manager=null;this.hub=null;this.network="unknown";this.raf=0;this.transitionTimer=0;this.pauseTimer=0;this.reducedMotion=false;this.stats={fps:0,frames:0};this.renderPressure=0;this.renderGuardBandDeg=15;}
+ constructor(){this.mode="first";this.budget=0;this.distance=1;this.root=null;this.listeners=[];this.panX=0;this.panY=0;this.targetX=0;this.targetY=0;this.yaw=0;this.pitch=0;this.pointerLocked=false;this.dragging=false;this.frame=0;this.lastFrame=0;this.paused=false;this.hidden=false;this.manager=null;this.hub=null;this.network="unknown";this.raf=0;this.transitionTimer=0;this.pauseTimer=0;this.reducedMotion=false;this.stats={fps:0,frames:0};this.renderPressure=0;this.renderGuardBandDeg=15;this.cameraBudgets={macroWorld:0,macroGameplay:0,microWorld:0,microGameplay:0};}
  start(ctx){this.manager=ctx&&ctx.manager||root.NUResourceManager;this.hub=ctx&&ctx.hub||root.NUEngineHub;this.mount();this.apply();this.syncCelestialCamera();this.startCameraLoop();return this.getStatus();}
  setBudget(v){this.budget=clamp(Number(v)||0,0,1);this.applyQuality();}
  mount(){if(this.root)return;const d=root.document;this.root=d.createElement("main");this.root.id="nu-scene-experience";this.root.innerHTML=`<div class="nu-world" role="application" tabindex="0" aria-label="N.U interactive world preview; click to control with the mouse">
@@ -56,12 +56,22 @@ class NUSceneExperience{
   if(h<=p.horizontalFovDeg/2+p.guardBandDeg&&v<=p.verticalFovDeg/2+p.guardBandDeg)return {state:"prewarm",yawDelta,pitchDelta};
   return {state:"math-only",yawDelta,pitchDelta};
  }
+ setDomainBudgets(budgets){
+  const b=budgets||{};
+  this.cameraBudgets={macroWorld:Number(b.macroWorld)||0,macroGameplay:Number(b.macroGameplay)||0,microWorld:Number(b.microWorld)||0,microGameplay:Number(b.microGameplay)||0};
+  if(this.root)this.root.dispatchEvent(new CustomEvent("nu:camera-budget",{detail:this.getCameraBudget()}));
+  return this.getCameraBudget();
+ }
+ getCameraBudget(){
+  return {world:this.cameraBudgets.macroWorld+this.cameraBudgets.microWorld,gameplay:this.cameraBudgets.macroGameplay+this.cameraBudgets.microGameplay,
+   macroWorld:this.cameraBudgets.macroWorld,macroGameplay:this.cameraBudgets.macroGameplay,microWorld:this.cameraBudgets.microWorld,microGameplay:this.cameraBudgets.microGameplay};
+ }
  setRenderPressure(value){this.renderPressure=clamp(Number(value)||0,0,1);return this.getMotionScale();}
  getMotionScale(){
   if(this.renderPressure<=.6)return 1;
   return Number((1-Math.min(.35,(this.renderPressure-.6)*.875)).toFixed(3));
  }
- getStatus(){return{id:"scene-experience",mode:this.mode,distance:this.distance,paused:this.paused,budget:this.budget,network:this.network,renderPolicy:this.getRenderPolicy(),renderPressure:this.renderPressure,motionScale:this.getMotionScale(),pan:{x:this.panX,y:this.panY}};}
+ getStatus(){return{id:"scene-experience",mode:this.mode,distance:this.distance,paused:this.paused,budget:this.budget,network:this.network,renderPolicy:this.getRenderPolicy(),renderPressure:this.renderPressure,motionScale:this.getMotionScale(),cameraBudget:this.getCameraBudget(),pan:{x:this.panX,y:this.panY}};}
  stop(){this.clearTimers();if(this.statusTimer)root.clearInterval(this.statusTimer);if(this.timeOff)this.timeOff();this.timeOff=null;if(this.raf&&root.cancelAnimationFrame)root.cancelAnimationFrame(this.raf);this.raf=0;this.listeners.forEach(fn=>fn());this.listeners=[];root.document.body.classList.remove("nu-study-mode");const world=this.root&&this.root.querySelector(".nu-world");if(world&&root.document.pointerLockElement===world&&root.document.exitPointerLock)root.document.exitPointerLock();if(this.root)this.root.remove();this.root=null;this.paused=false;}
 }
 root.NUSceneExperienceClass=NUSceneExperience;root.NUSceneExperience=root.NUSceneExperience||new NUSceneExperience();
