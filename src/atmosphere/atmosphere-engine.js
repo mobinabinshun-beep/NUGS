@@ -76,7 +76,7 @@
       const profile=PROFILES[c.profile]?c.profile:(c.role==="content"?"A01":c.role==="cinematic"?"A02":c.role==="landing"?"A00":"A00");
       const env=this.manager&&this.manager.getProfile()?this.manager.getProfile().environment:{};
       const budget=Number.isFinite(this.budget)?this.budget:0;
-      const budgetQuality=clamp(Math.round(1+(budget/.075)*6),1,10);
+      const maxBudget=this.manager&&this.manager.getMaxChildBudget?this.manager.getMaxChildBudget("world","atmosphere"):0;const budgetQuality=maxBudget>0?clamp(Math.round(1+(budget/maxBudget)*9),1,10):7;
       const quality=clamp(Math.round(c.quality==null?budgetQuality:Number(c.quality)||budgetQuality),1,10);
       const reduced=!!(env&&env.reducedMotion)||c.motion==="off"||(c.motion==="auto"&&root.matchMedia&&root.matchMedia("(prefers-reduced-motion: reduce)").matches);
       return {profile,quality,motion:reduced?"off":"on",weather:c.weather||PROFILES[profile].weather,celestialObjects:false};
