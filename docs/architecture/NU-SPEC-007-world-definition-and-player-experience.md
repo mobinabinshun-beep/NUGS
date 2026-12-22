@@ -143,6 +143,20 @@ Do not describe the current prototype as a completed 3D world.
 - The lower Earth/local environment is not presented as finished until its ground/ocean/terrain contract is approved and implemented.
 - Automated tests, browser/device tests, console inspection, seam tests and performance measurements are recorded before acceptance.
 
+## 9.1 Ocean, water and the lower world
+
+The ocean is part of the intended world model and must be tracked as a first-class World-domain system, even while the visible ground/terrain design remains pending.
+
+- The outer cosmic enclosure is conceptually dark; the inner atmosphere is a translucent blue optical shell between the observer and distant space. It is not a mirror or an opaque blue sphere.
+- Daylight appearance comes from atmospheric scattering and solar illumination; twilight transitions smoothly; at night atmospheric brightness is subdued so stars and distant celestial bodies remain visible.
+- Clouds, haze, fog and other near-air phenomena occupy the atmospheric/weather layers between the observer and the upper sky. Their visibility and detail respond to available weather/visibility inputs.
+- Sea level remains the existing world datum Y=0m. Positions below it (Y<0) are underwater; positions above it (Y>0) are above sea level. Camera eye height remains a separate value.
+- When looking toward open water, the ocean surface and its distant horizon form the lower world view, meeting the sky at the horizon. The amount of screen space assigned to sky or sea is produced by camera pitch, curvature, waves and terrain—not a fixed 50/50 split.
+- The ocean renderer must eventually support a continuous surface, wave state, weather response, coast/island interfaces and a depth-aware transition to underwater optics. Do not substitute a static blue gradient and call it an ocean engine.
+- Underwater rendering is a distinct optical state: depth-dependent attenuation, scattering, color shift, visibility and appropriate ambient sound. It must be driven by world height/depth relative to Y=0.
+- The future water-cycle system connects evaporation, atmospheric moisture, cloud formation, precipitation, runoff, rivers/lakes and ocean replenishment. It is a staged simulation domain, not merely a particle effect.
+- Terrain, mountains, forests, coastlines and other land visuals remain a separate product/content definition. The ocean contract does not authorize inventing an unapproved ground mesh.
+
 ## 10. Related documents
 
 - NU-ADR-001 — offline-first native architecture.
