@@ -71,7 +71,7 @@
     stop:()=>window.NUCelestial.destroy(),
     setBudget:()=>window.NUCelestial.refreshQuality()
   },{resourceManaged:false,budgetKey:"cosmos",required:true});
-  hub.register("scene-experience",window.NUSceneExperience,{resourceManaged:false,required:true});
+  hub.register("scene-experience",window.NUSceneExperience,{resourceManaged:false,budgetKeys:["cameraWorld","cameraGameplay"],required:true});
   await manager.calibrate();
   await hub.startAll();
   window.NU_RUNTIME_READY=true;
