@@ -102,7 +102,7 @@
   picker.value=language.getStatus().language;$("recalibrate").parentElement.appendChild(picker);
   picker.addEventListener("change",()=>{language.setLanguage(picker.value);});
   hub.register("language",language,{weight:4,min:0,priority:70});
-  hub.register("game-kernel",{start:()=>window.NUGameKernel,stop:()=>window.NUGameKernel.simulation.pause(),setBudget:()=>{}},{weight:20,min:0,priority:100,resourceManaged:false});
+  hub.register("game-kernel",{start:()=>{window.NUGameKernel.simulation.start();return window.NUGameKernel;},stop:()=>window.NUGameKernel.simulation.pause(),setBudget:()=>{}},{weight:20,min:0,priority:100,resourceManaged:false});
   hub.register("atmosphere-engine",{start:ctx=>window.NUAtmosphere.start(ctx.manager,{profile:"A00",role:"default"}),stop:()=>window.NUAtmosphere.destroy()},{weight:8,min:0,priority:55,resourceManaged:false});
   hub.register("vr",window.NUVREngine,{weight:10,min:0,priority:65});
   hub.register("stereo",window.NUStereoEngine,{weight:8,min:0,priority:45});
