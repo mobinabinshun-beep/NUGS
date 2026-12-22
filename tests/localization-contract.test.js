@@ -13,6 +13,9 @@ language.setLanguage("fa");
 assert.equal(language.t("sceneFirstPerson"), "اول‌شخص", "Persian strings are available only after explicit selection");
 assert.equal(language.t("sceneCameraControls"), "کنترل دوربین", "Persian camera label resolves through localization dictionary");
 
+const boot = fs.readFileSync("index.html", "utf8");
+assert.ok(boot.includes("language.start();"), "boot initializes the localization engine");
+assert.equal(boot.includes('language.setLanguage("en")'), false, "boot must not overwrite an explicitly saved locale");
 const source = fs.readFileSync("src/runtime/nu-scene-experience.js", "utf8");
 assert.equal(/[\u0600-\u06FF]/.test(source), false, "scene controller contains no hard-coded Persian UI copy");
 assert.ok(source.includes('data-i18n="sceneFirstPerson"'), "scene buttons use stable localization keys");
