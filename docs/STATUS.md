@@ -11,6 +11,7 @@
 | Area | Current state | Truthful boundary |
 |---|---|---|
 | First-contact page | Browser CSS/SVG world prototype with atmosphere/celestial presentation, camera controls and runtime HUD | Not production 3D; main still requires scene/localization hardening; GitHub Pages and device acceptance remain unverified |
+| World experience | NU-SPEC-007 product contract approved; observer origin, Polaris-first intent, atmosphere/celestial/weather layers and ocean semantics documented | Scientific Polaris/solar ephemerides, true 3D camera, weather integration, ocean renderer, terrain and locomotion remain incomplete |
 | Language engine | 11 locale codes; common launcher strings extended with local translations | Not every arbitrary game-content string is translated; no remote provider is required |
 | Resource calibration | Browser capability estimate and internal 50% budget | Not OS-level CPU/GPU reservation |
 | Engine hub | Module registration, lifecycle, cooperative budget routing | Production lifecycle hardening remains |
