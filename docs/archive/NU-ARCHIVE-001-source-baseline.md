@@ -2543,3 +2543,992 @@ root.NULightClass=NULight;root.NULightingEngineClass=NULightingEngine;root.NULig
 })(typeof globalThis!=="undefined"?globalThis:this);
 ```
 
+
+## Manifest (part 2)
+
+| Path | Original blob SHA | Characters |
+|---|---|---:|
+| `src/engines/nu-stereo-engine.js` | `c02620ed289fef08f9fe8cf54d92e70cbf7a8017` | 1388 |
+| `src/engines/nu-vr-engine.js` | `5016bd14c22729dd695b65ab01f3d2a3ab2f64ac` | 1650 |
+| `src/platform/nu-platform-adapter.js` | `c748975c699a63014c801532ca22558b8c81163d` | 1189 |
+| `src/runtime/nu-engine-hub.js` | `cc9ba6dc6107054252fdf3569eb0ec9641a77da7` | 3499 |
+| `src/runtime/nu-language-engine.js` | `abee5a1edcb3a8904972645415a809eece1b4fd1` | 17784 |
+| `src/runtime/nu-resource-manager.js` | `82531615b0c593f25e78c442f24f2ae602bffa25` | 11964 |
+| `src/runtime/nu-scene-experience.css` | `1fc2a8b43cd1981b1cbdae4369b14e6669c99731` | 7193 |
+| `src/runtime/nu-scene-experience.js` | `94f28878708e94efd564a7a7523c41b56505f8e1` | 14124 |
+| `src/world/nu-earth-engine.js` | `1ab372f1433a5a3900f5610160dda45d39ab0a82` | 2754 |
+| `src/world/nu-time-engine.js` | `3c776cd00ac65b8348fcbb08387d0cabc862e4f6` | 3492 |
+| `tests/atmosphere-engine.test.html` | `ea7ec01dd8c803dc6b05ede638270907134ea00d` | 1667 |
+| `tests/atmosphere-resource-sync.test.html` | `4257aa02706b2a722cdf508793a34fce0cc9d0e8` | 1574 |
+| `tests/engine-hub-language.test.html` | `b2cf321090c83f2ffa9b85d70bc4e8395c20dd57` | 1512 |
+| `tests/engines-modules.test.html` | `1a149337d2828cda3881fab5ac78689150259141` | 1536 |
+| `tests/native-game-kernel.test.html` | `8458887300ba161d05e7d775be133c61f0a091e6` | 2118 |
+| `tests/nu-lighting-engine.test.html` | `a78941620a640a5a21cd33ce8dbb2e5ce4d2c1eb` | 1064 |
+| `tests/nu-lighting-engine.test.js` | `9676fb3f4cb892ec1b044a4833e76c5bc35a7fda` | 3213 |
+| `tests/resource-manager.test.html` | `ffb8958e4ab4c9d5042cf77ffc62929bcf1b28b5` | 1918 |
+
+## Verbatim source records (part 2)
+
+### src/engines/nu-stereo-engine.js
+
+- Original blob: `c02620ed289fef08f9fe8cf54d92e70cbf7a8017`
+
+```javascript
+/* N.U Stereo Output Engine v1.0.0 — output-mode contract; scene renderer supplies eye renders. */
+(function(root){"use strict";
+class NUStereoEngine{
+ constructor(){this.mode="mono";this.budget=0;this.renderer=null;this.status="ready";}
+ start(){return this.getStatus();}
+ setBudget(v){this.budget=Number(v)||0;}
+ attachRenderer(renderer){if(!renderer||typeof renderer.renderEye!=="function")throw new TypeError("Renderer must implement renderEye(camera, eye).");this.renderer=renderer;return true;}
+ setMode(mode){if(!["mono","stereo","anaglyph"].includes(mode))throw new RangeError("Mode must be mono, stereo or anaglyph.");this.mode=mode;return this.getStatus();}
+ async renderFrame(camera,frame){if(!this.renderer)throw new Error("No 3D renderer is attached.");if(this.mode==="mono")return this.renderer.renderEye(camera,"none",frame);const left=await this.renderer.renderEye(camera,"left",frame);const right=await this.renderer.renderEye(camera,"right",frame);if(this.mode==="stereo")return {mode:"stereo",left,right};return {mode:"anaglyph",left,right,composite:"anaglyph"};}
+ getStatus(){return {id:"stereo",mode:this.mode,rendererAttached:!!this.renderer,budget:this.budget};}
+ stop(){this.renderer=null;this.mode="mono";}
+}
+root.NUStereoEngineClass=NUStereoEngine;root.NUStereoEngine=root.NUStereoEngine||new NUStereoEngine();
+})(typeof window!=="undefined"?window:globalThis);
+```
+
+### src/engines/nu-vr-engine.js
+
+- Original blob: `5016bd14c22729dd695b65ab01f3d2a3ab2f64ac`
+
+```javascript
+/* N.U VR adapter v1.0.0 — WebXR capability/session lifecycle. */
+(function(root){"use strict";
+class NUVREngine{
+ constructor(){this.session=null;this.supported=false;this.reason="not-checked";this.manager=null;this.listeners=[];this.state="idle";}
+ async start(ctx){this.manager=ctx&&ctx.manager;const xr=root.navigator&&root.navigator.xr;if(!xr||!xr.isSessionSupported){this.reason="webxr-unavailable";this.state="unsupported";return this.getStatus();}try{this.supported=await xr.isSessionSupported("immersive-vr");this.reason=this.supported?"supported":"device-or-browser-unsupported";this.state=this.supported?"ready":"unsupported";}catch(e){this.reason=String(e);this.state="unsupported";}return this.getStatus();}
+ /* Must be called directly from a user gesture (button/controller action). */
+ async enter(options){if(!this.supported)throw new Error("Immersive VR is not supported by this browser/device.");if(!root.navigator.xr)throw new Error("WebXR unavailable.");this.state="requesting";this.session=await root.navigator.xr.requestSession("immersive-vr",options||{});this.session.addEventListener("end",()=>{this.session=null;this.state="ready";});this.state="active";return this.session;}
+ async exit(){if(this.session)await this.session.end();this.session=null;this.state=this.supported?"ready":"unsupported";}
+ setBudget(v){this.budget=Number(v)||0;}
+ getStatus(){return {id:"vr",state:this.state,supported:this.supported,reason:this.reason,active:!!this.session};}
+ async stop(){await this.exit();}
+}
+root.NUVREngineClass=NUVREngine;root.NUVREngine=root.NUVREngine||new NUVREngine();
+})(typeof window!=="undefined"?window:globalThis);
+```
+
+### src/platform/nu-platform-adapter.js
+
+- Original blob: `c748975c699a63014c801532ca22558b8c81163d`
+
+```javascript
+/* N.U Platform Adapter Contract — implement separately for browser and native hosts. */
+(function(root){"use strict";
+class NUPlatformAdapter{
+ constructor(){this.kind="abstract";}
+ getCapabilities(){throw Error("getCapabilities() must be implemented by the host");}
+ async loadLocalAsset(_path){throw Error("loadLocalAsset() must be implemented by the host");}
+ async readSave(_slot){throw Error("readSave() must be implemented by the host");}
+ async writeSave(_slot,_data){throw Error("writeSave() must be implemented by the host");}
+ async requestXR(){throw Error("requestXR() must be implemented by the host");}
+ createRenderer(){throw Error("createRenderer() must be implemented by the host");}
+ createAudio(){throw Error("createAudio() must be implemented by the host");}
+ subscribeInput(_callback){throw Error("subscribeInput() must be implemented by the host");}
+}
+class NUPlatformBridge{
+ constructor(adapter){if(!adapter)throw Error("A host adapter is required");this.adapter=adapter;}
+ capabilities(){return this.adapter.getCapabilities();}
+}
+root.NUPlatformAdapter=NUPlatformAdapter;root.NUPlatformBridge=NUPlatformBridge;
+})(typeof globalThis!=="undefined"?globalThis:this);
+```
+
+### src/runtime/nu-engine-hub.js
+
+- Original blob: `cc9ba6dc6107054252fdf3569eb0ec9641a77da7`
+
+```javascript
+/* N.U Modular Engine Hub v1.0.0
+ * Coordinates lifecycle and cooperative budgets for independently registered engines.
+ * Engines run in the page background; this does not create OS-level CPU/GPU reservations.
+ */
+(function(root){
+  "use strict";
+  class NUEngineHub{
+    constructor(manager){this.manager=manager||root.NUResourceManager;this.engines=new Map();this.started=false;this.events=new Map();this.unsubscribeBudget=this.manager&&this.manager.on("budget",budgets=>{this.engines.forEach((record,id)=>{record.budget=Number(budgets[id])||0;if(typeof record.engine.setBudget==="function")record.engine.setBudget(record.budget);this.emit("budget",{id,budget:record.budget});});});}
+    on(name,fn){if(!this.events.has(name))this.events.set(name,new Set());this.events.get(name).add(fn);return()=>this.events.get(name).delete(fn);}
+    emit(name,data){(this.events.get(name)||[]).forEach(fn=>{try{fn(data);}catch(e){setTimeout(()=>{throw e;},0);}});}
+    register(id,engine,options){
+      if(!id||!engine)throw new TypeError("Engine id and implementation are required.");
+      if(this.engines.has(id))throw new Error("Engine already registered: "+id);
+      const opts=Object.assign({weight:10,min:0,priority:10,enabled:true,resourceManaged:true},options||{});
+      const record={id,engine,options:opts,state:"registered",budget:0,error:null};
+      this.engines.set(id,record);
+      if(this.manager&&opts.resourceManaged)this.manager.registerSubsystem(id,{weight:opts.weight,min:opts.min,priority:opts.priority,onBudget:value=>{record.budget=value;if(typeof engine.setBudget==="function")engine.setBudget(value);this.emit("budget",{id,budget:value});}});
+      this.emit("registered",{id});
+      if(this.started&&opts.enabled)this.start(id);
+      return this.describe(id);
+    }
+    async start(id){
+      const r=this.engines.get(id);if(!r||r.state==="running"||!r.options.enabled)return this.describe(id);
+      try{r.state="starting";if(typeof r.engine.start==="function")await r.engine.start({manager:this.manager,hub:this,budget:r.budget});r.state="running";r.error=null;this.emit("started",{id});}
+      catch(error){r.state="error";r.error=String(error);this.emit("error",{id,error:r.error});}
+      return this.describe(id);
+    }
+    async startAll(){this.started=true;for(const [id,r] of this.engines){if(r.options.enabled)await this.start(id);}return this.getStatus();}
+    async stop(id){const r=this.engines.get(id);if(!r)return false;try{if(typeof r.engine.stop==="function")await r.engine.stop();}finally{r.state="stopped";this.emit("stopped",{id});}return true;}
+    async unregister(id){const r=this.engines.get(id);if(!r)return false;await this.stop(id);this.engines.delete(id);if(this.manager&&r.options.resourceManaged)this.manager.unregisterSubsystem(id);this.emit("unregistered",{id});return true;}
+    get(id){const r=this.engines.get(id);return r?r.engine:null;}
+    describe(id){const r=this.engines.get(id);return r?{id,state:r.state,budget:r.budget,priority:r.options.priority,error:r.error}:null;}
+    getStatus(){return Array.from(this.engines.keys()).map(id=>this.describe(id));}
+    async destroy(){for(const id of Array.from(this.engines.keys()))await this.stop(id);if(this.unsubscribeBudget)this.unsubscribeBudget();this.unsubscribeBudget=null;this.started=false;this.events.clear();}
+  }
+  root.NUEngineHubClass=NUEngineHub;
+  root.NUEngineHub=root.NUEngineHub||new NUEngineHub(root.NUResourceManager);
+})(typeof window!=="undefined"?window:globalThis);
+```
+
+### src/runtime/nu-language-engine.js
+
+- Original blob: `abee5a1edcb3a8904972645415a809eece1b4fd1`
+
+```javascript
+/* N.U Language Engine v1.0.0
+ * Default English. Built-in UI strings plus an adapter contract for translating arbitrary content.
+ * Without a configured translation provider, unknown content is preserved (never falsely marked translated).
+ */
+(function(root){
+"use strict";
+const LANGUAGES={
+ en:{name:"English",dir:"ltr"},zh:{name:"中文",dir:"ltr"},hi:{name:"हिन्दी",dir:"ltr"},es:{name:"Español",dir:"ltr"},ru:{name:"Русский",dir:"ltr"},pt:{name:"Português",dir:"ltr"},ko:{name:"한국어",dir:"ltr"},fr:{name:"Français",dir:"ltr"},ja:{name:"日本語",dir:"ltr"},fa:{name:"فارسی",dir:"rtl"},ar:{name:"العربية",dir:"rtl"}
+};
+const M={
+ en:{title:"Unified Resource Manager",subtitle:"Central calibration, stable budgets and cooperative engine management.",recalibrate:"Recalibrate",profile:"Device profile",budget:"Stable resource budget (50% of evaluated capacity)",budgetNote:"Internal N.U budget units; not actual CPU/GPU usage or hardware reservation.",network:"Network status",ready:"Ready",starting:"Starting",cache:"Loaded cached profile.",fresh:"Fresh calibration completed.",calibrating:"Recalibrating…",engine:"Atmosphere engine",active:"Active",weak:"Limited",normal:"Normal",degraded:"Degraded",footer:"Browser-managed cooperative budgets; no operating-system CPU core reservation."},
+ zh:{title:"统一资源管理器",subtitle:"集中校准、稳定预算与协作式引擎管理。",recalibrate:"重新校准",profile:"设备配置",budget:"稳定资源预算（评估容量的 50%）",budgetNote:"N.U 内部预算单位；不是实际 CPU/GPU 使用率或硬件预留。",network:"网络状态",ready:"就绪",starting:"正在启动",cache:"已加载缓存配置。",fresh:"已完成重新校准。",calibrating:"正在重新校准…",engine:"大气引擎",active:"运行中",weak:"受限",normal:"正常",degraded:"降级",footer:"浏览器协作预算；不预留操作系统 CPU 核心。"},
+ hi:{title:"एकीकृत संसाधन प्रबंधक",subtitle:"केंद्रीय अंशांकन, स्थिर बजट और सहयोगी इंजन प्रबंधन।",recalibrate:"पुनः अंशांकन",profile:"डिवाइस प्रोफ़ाइल",budget:"स्थिर संसाधन बजट (आँकी गई क्षमता का 50%)",budgetNote:"आंतरिक N.U बजट इकाइयाँ; वास्तविक CPU/GPU उपयोग या हार्डवेयर आरक्षण नहीं।",network:"नेटवर्क स्थिति",ready:"तैयार",starting:"शुरू हो रहा है",cache:"कैश प्रोफ़ाइल लोड हुई।",fresh:"नया अंशांकन पूरा हुआ।",calibrating:"पुनः अंशांकन हो रहा है…",engine:"वायुमंडल इंजन",active:"सक्रिय",weak:"सीमित",normal:"सामान्य",degraded:"कमज़ोर",footer:"ब्राउज़र-आधारित सहयोगी बजट; CPU कोर आरक्षित नहीं होते।"},
+ es:{title:"Gestor unificado de recursos",subtitle:"Calibración central, presupuestos estables y gestión cooperativa de motores.",recalibrate:"Recalibrar",profile:"Perfil del dispositivo",budget:"Presupuesto estable (50 % de la capacidad evaluada)",budgetNote:"Unidades internas de N.U; no representan uso real de CPU/GPU ni reserva de hardware.",network:"Estado de la red",ready:"Listo",starting:"Iniciando",cache:"Perfil en caché cargado.",fresh:"Calibración nueva completada.",calibrating:"Recalibrando…",engine:"Motor atmosférico",active:"Activo",weak:"Limitado",normal:"Normal",degraded:"Degradado",footer:"Presupuestos cooperativos del navegador; no se reservan núcleos de CPU."},
+ ru:{title:"Единый менеджер ресурсов",subtitle:"Центральная калибровка, стабильные бюджеты и управление движками.",recalibrate:"Перекалибровать",profile:"Профиль устройства",budget:"Стабильный бюджет (50% оценённой мощности)",budgetNote:"Внутренние единицы N.U; не фактическая загрузка CPU/GPU и не резервирование оборудования.",network:"Состояние сети",ready:"Готово",starting:"Запуск",cache:"Загружен профиль из кэша.",fresh:"Новая калибровка завершена.",calibrating:"Перекалибровка…",engine:"Атмосферный движок",active:"Активен",weak:"Ограничено",normal:"Нормально",degraded:"Снижено",footer:"Совместные бюджеты браузера; ядра CPU не резервируются."},
+ pt:{title:"Gerenciador unificado de recursos",subtitle:"Calibração central, orçamentos estáveis e gestão cooperativa de motores.",recalibrate:"Recalibrar",profile:"Perfil do dispositivo",budget:"Orçamento estável (50% da capacidade avaliada)",budgetNote:"Unidades internas N.U; não representam uso real de CPU/GPU nem reserva de hardware.",network:"Estado da rede",ready:"Pronto",starting:"Iniciando",cache:"Perfil em cache carregado.",fresh:"Nova calibração concluída.",calibrating:"Recalibrando…",engine:"Motor atmosférico",active:"Ativo",weak:"Limitado",normal:"Normal",degraded:"Degradado",footer:"Orçamentos cooperativos do navegador; sem reserva de núcleos da CPU."},
+ ko:{title:"통합 리소스 관리자",subtitle:"중앙 보정, 안정적인 예산 및 협력형 엔진 관리.",recalibrate:"재보정",profile:"장치 프로필",budget:"안정 리소스 예산 (평가 용량의 50%)",budgetNote:"N.U 내부 예산 단위이며 실제 CPU/GPU 사용량이나 하드웨어 예약이 아닙니다.",network:"네트워크 상태",ready:"준비됨",starting:"시작 중",cache:"캐시된 프로필을 불러왔습니다.",fresh:"새 보정이 완료되었습니다.",calibrating:"재보정 중…",engine:"대기 엔진",active:"활성",weak:"제한됨",normal:"정상",degraded:"저하됨",footer:"브라우저 협력 예산이며 CPU 코어를 예약하지 않습니다."},
+ fr:{title:"Gestionnaire unifié des ressources",subtitle:"Étalonnage central, budgets stables et gestion coopérative des moteurs.",recalibrate:"Recalibrer",profile:"Profil de l’appareil",budget:"Budget stable (50 % de la capacité évaluée)",budgetNote:"Unités internes N.U ; pas une utilisation réelle CPU/GPU ni une réservation matérielle.",network:"État du réseau",ready:"Prêt",starting:"Démarrage",cache:"Profil en cache chargé.",fresh:"Nouvel étalonnage terminé.",calibrating:"Nouvel étalonnage…",engine:"Moteur atmosphérique",active:"Actif",weak:"Limité",normal:"Normal",degraded:"Dégradé",footer:"Budgets coopératifs du navigateur ; aucun cœur CPU n’est réservé."},
+ ja:{title:"統合リソースマネージャー",subtitle:"中央キャリブレーション、安定した予算、協調型エンジン管理。",recalibrate:"再調整",profile:"デバイスプロファイル",budget:"安定リソース予算（評価容量の50%）",budgetNote:"N.U内部予算単位。実際のCPU/GPU使用率やハードウェア予約ではありません。",network:"ネットワーク状態",ready:"準備完了",starting:"起動中",cache:"キャッシュ済みプロファイルを読み込みました。",fresh:"新しい調整が完了しました。",calibrating:"再調整中…",engine:"大気エンジン",active:"稼働中",weak:"制限あり",normal:"正常",degraded:"低下",footer:"ブラウザー内の協調予算であり、CPUコアは予約しません。"},
+ fa:{title:"مدیر یکپارچه منابع",subtitle:"کالیبراسیون مرکزی، بودجه پایدار و مدیریت مشارکتی موتورها.",recalibrate:"کالیبراسیون مجدد",profile:"پروفایل دستگاه",budget:"بودجه پایدار منابع (۵۰٪ ظرفیت ارزیابی‌شده)",budgetNote:"واحد داخلی N.U است؛ مصرف واقعی CPU/GPU یا رزرو سخت‌افزار نیست.",network:"وضعیت شبکه",ready:"آماده",starting:"در حال راه‌اندازی",cache:"پروفایل ذخیره‌شده بارگذاری شد.",fresh:"کالیبراسیون تازه کامل شد.",calibrating:"کالیبراسیون مجدد…",engine:"موتور اتمسفر",active:"فعال",weak:"محدود",normal:"عادی",degraded:"کاهش‌یافته",footer:"بودجه مشارکتی مرورگر؛ هسته‌های CPU رزرو نمی‌شوند."},
+ ar:{title:"مدير الموارد الموحد",subtitle:"معايرة مركزية وميزانيات مستقرة وإدارة تعاونية للمحركات.",recalibrate:"إعادة المعايرة",profile:"ملف الجهاز",budget:"ميزانية الموارد المستقرة (50٪ من السعة المقدرة)",budgetNote:"وحدات ميزانية داخلية N.U؛ وليست استخدامًا فعليًا للمعالج أو حجزًا للأجهزة.",network:"حالة الشبكة",ready:"جاهز",starting:"جارٍ التشغيل",cache:"تم تحميل الملف المحفوظ.",fresh:"اكتملت المعايرة الجديدة.",calibrating:"جارٍ إعادة المعايرة…",engine:"محرك الغلاف الجوي",active:"نشط",weak:"محدود",normal:"طبيعي",degraded:"متراجع",footer:"ميزانيات تعاونية داخل المتصفح؛ لا يتم حجز أنوية المعالج."}
+};
+
+const EXTRA={
+ en:{detecting:"Detecting engine capabilities…",exitVR:"Exit VR",welcome:"Welcome to N.U",welcomeText:"A locally minded game runtime. Explore the N.U development launcher and its systems.",firstBuild:"Development preview",launchStatus:"Browser preview · Native offline runtime in development",gameEngines:"Game systems",enterVR:"Enter VR",enableAudio:"Enable audio",mono:"Standard display",stereo:"Stereoscopic display",anaglyph:"Red–cyan glasses",capacity:"Evaluated capacity",nuBudget:"N.U stable budget",processors:"Logical processors",memory:"Available memory estimate",graphicsScore:"Graphics capability",reducedMotion:"Reduced motion",vrUnavailable:"VR is not available in this browser/device",audioEnabled:"Audio enabled",modeSet:"Display mode: {mode}",rendererNeeded:"A compatible renderer is required for 3D output."},
+ zh:{welcome:"欢迎来到 N.U",welcomeText:"面向本地运行的游戏运行时。探索 N.U 开发启动器及其系统。",firstBuild:"开发预览版",launchStatus:"浏览器预览 · 原生离线运行时正在开发",gameEngines:"游戏系统",enterVR:"进入 VR",enableAudio:"启用音频",mono:"标准显示",stereo:"立体显示",anaglyph:"红青色眼镜",capacity:"评估性能",nuBudget:"N.U 稳定预算",processors:"逻辑处理器",memory:"可用内存估算",graphicsScore:"图形能力",reducedMotion:"减少动态效果",vrUnavailable:"此浏览器或设备不支持 VR",audioEnabled:"音频已启用",modeSet:"显示模式：{mode}",rendererNeeded:"3D 输出需要兼容的渲染器。"},
+ hi:{welcome:"N.U में आपका स्वागत है",welcomeText:"स्थानीय रूप से चलने वाला गेम रनटाइम। N.U लॉन्चर और इसके सिस्टम देखें।",firstBuild:"डेवलपमेंट पूर्वावलोकन",launchStatus:"ब्राउज़र पूर्वावलोकन · नेटिव ऑफ़लाइन रनटाइम विकास में",gameEngines:"गेम सिस्टम",enterVR:"VR शुरू करें",enableAudio:"ऑडियो सक्षम करें",mono:"मानक डिस्प्ले",stereo:"स्टीरियोस्कोपिक डिस्प्ले",anaglyph:"लाल-सियान चश्मा",capacity:"मूल्यांकित क्षमता",nuBudget:"N.U स्थिर बजट",processors:"लॉजिकल प्रोसेसर",memory:"अनुमानित उपलब्ध मेमोरी",graphicsScore:"ग्राफ़िक्स क्षमता",reducedMotion:"कम गति प्रभाव",vrUnavailable:"इस ब्राउज़र/डिवाइस पर VR उपलब्ध नहीं है",audioEnabled:"ऑडियो सक्षम है",modeSet:"डिस्प्ले मोड: {mode}",rendererNeeded:"3D आउटपुट के लिए संगत रेंडरर आवश्यक है।"},
+ es:{welcome:"Bienvenido a N.U",welcomeText:"Un entorno de juego pensado para ejecución local. Explora el lanzador y sus sistemas.",firstBuild:"Vista previa de desarrollo",launchStatus:"Vista previa web · El entorno nativo sin conexión está en desarrollo",gameEngines:"Sistemas del juego",enterVR:"Entrar en VR",enableAudio:"Activar audio",mono:"Pantalla estándar",stereo:"Pantalla estereoscópica",anaglyph:"Gafas rojo-cian",capacity:"Capacidad evaluada",nuBudget:"Presupuesto estable N.U",processors:"Procesadores lógicos",memory:"Memoria disponible estimada",graphicsScore:"Capacidad gráfica",reducedMotion:"Movimiento reducido",vrUnavailable:"VR no disponible en este navegador/dispositivo",audioEnabled:"Audio activado",modeSet:"Modo de pantalla: {mode}",rendererNeeded:"Se necesita un renderizador compatible para salida 3D."},
+ ru:{welcome:"Добро пожаловать в N.U",welcomeText:"Игровая среда для локального запуска. Изучите лаунчер N.U и его системы.",firstBuild:"Предварительная сборка",launchStatus:"Браузерная версия · Нативная автономная среда в разработке",gameEngines:"Игровые системы",enterVR:"Войти в VR",enableAudio:"Включить звук",mono:"Стандартный экран",stereo:"Стереоскопический экран",anaglyph:"Красно-голубые очки",capacity:"Оценённая мощность",nuBudget:"Стабильный бюджет N.U",processors:"Логические процессоры",memory:"Оценка доступной памяти",graphicsScore:"Графические возможности",reducedMotion:"Уменьшение движения",vrUnavailable:"VR недоступен в этом браузере/устройстве",audioEnabled:"Звук включён",modeSet:"Режим экрана: {mode}",rendererNeeded:"Для 3D-вывода нужен совместимый рендерер."},
+ pt:{welcome:"Bem-vindo ao N.U",welcomeText:"Um ambiente de jogo pensado para execução local. Explore o iniciador e seus sistemas.",firstBuild:"Prévia de desenvolvimento",launchStatus:"Prévia no navegador · Runtime nativo offline em desenvolvimento",gameEngines:"Sistemas do jogo",enterVR:"Entrar em VR",enableAudio:"Ativar áudio",mono:"Tela padrão",stereo:"Tela estereoscópica",anaglyph:"Óculos vermelho-ciano",capacity:"Capacidade avaliada",nuBudget:"Orçamento estável N.U",processors:"Processadores lógicos",memory:"Estimativa de memória disponível",graphicsScore:"Capacidade gráfica",reducedMotion:"Movimento reduzido",vrUnavailable:"VR indisponível neste navegador/dispositivo",audioEnabled:"Áudio ativado",modeSet:"Modo de exibição: {mode}",rendererNeeded:"Um renderizador compatível é necessário para saída 3D."},
+ ko:{welcome:"N.U에 오신 것을 환영합니다",welcomeText:"로컬 실행을 지향하는 게임 런타임입니다. N.U 런처와 시스템을 살펴보세요.",firstBuild:"개발 미리보기",launchStatus:"브라우저 미리보기 · 네이티브 오프라인 런타임 개발 중",gameEngines:"게임 시스템",enterVR:"VR 시작",enableAudio:"오디오 활성화",mono:"표준 디스플레이",stereo:"입체 디스플레이",anaglyph:"적청 안경",capacity:"평가된 성능",nuBudget:"N.U 안정 예산",processors:"논리 프로세서",memory:"사용 가능 메모리 추정",graphicsScore:"그래픽 성능",reducedMotion:"동작 줄이기",vrUnavailable:"이 브라우저/기기에서는 VR을 사용할 수 없습니다",audioEnabled:"오디오 활성화됨",modeSet:"디스플레이 모드: {mode}",rendererNeeded:"3D 출력을 위해 호환 렌더러가 필요합니다."},
+ fr:{welcome:"Bienvenue dans N.U",welcomeText:"Un environnement de jeu conçu pour fonctionner localement. Découvrez le lanceur et ses systèmes.",firstBuild:"Aperçu de développement",launchStatus:"Aperçu navigateur · Runtime natif hors ligne en développement",gameEngines:"Systèmes du jeu",enterVR:"Entrer en VR",enableAudio:"Activer l’audio",mono:"Affichage standard",stereo:"Affichage stéréoscopique",anaglyph:"Lunettes rouge-cyan",capacity:"Capacité évaluée",nuBudget:"Budget stable N.U",processors:"Processeurs logiques",memory:"Estimation de mémoire disponible",graphicsScore:"Capacité graphique",reducedMotion:"Réduire les animations",vrUnavailable:"La VR n’est pas disponible sur ce navigateur/appareil",audioEnabled:"Audio activé",modeSet:"Mode d’affichage : {mode}",rendererNeeded:"Un moteur de rendu compatible est requis pour la 3D."},
+ ja:{welcome:"N.Uへようこそ",welcomeText:"ローカル実行を目指すゲームランタイムです。N.Uランチャーと各システムをご覧ください。",firstBuild:"開発プレビュー",launchStatus:"ブラウザープレビュー · ネイティブオフラインランタイム開発中",gameEngines:"ゲームシステム",enterVR:"VRに入る",enableAudio:"音声を有効化",mono:"標準表示",stereo:"立体視表示",anaglyph:"赤青メガネ",capacity:"評価済み性能",nuBudget:"N.U安定予算",processors:"論理プロセッサ",memory:"利用可能メモリの推定",graphicsScore:"グラフィックス性能",reducedMotion:"視覚効果を減らす",vrUnavailable:"このブラウザー/デバイスではVRを利用できません",audioEnabled:"音声を有効にしました",modeSet:"表示モード：{mode}",rendererNeeded:"3D出力には互換レンダラーが必要です。"},
+ fa:{welcome:"به N.U خوش آمدید",welcomeText:"محیط اجرای بازی با هدف اجرای محلی. لانچر توسعه و سامانه‌های N.U را بررسی کنید.",firstBuild:"پیش‌نمایش توسعه",launchStatus:"پیش‌نمایش مرورگر · نسخه بومی آفلاین در حال توسعه است",gameEngines:"سامانه‌های بازی",enterVR:"ورود به VR",enableAudio:"فعال‌سازی صدا",mono:"نمایش استاندارد",stereo:"نمایش دوچشمی",anaglyph:"عینک قرمز–آبی",capacity:"ظرفیت ارزیابی‌شده",nuBudget:"بودجه پایدار N.U",processors:"پردازنده‌های منطقی",memory:"برآورد حافظه در دسترس",graphicsScore:"توان گرافیکی",reducedMotion:"کاهش حرکت",vrUnavailable:"واقعیت مجازی در این مرورگر یا دستگاه پشتیبانی نمی‌شود",audioEnabled:"صدا فعال شد",modeSet:"حالت نمایش: {mode}",rendererNeeded:"برای خروجی سه‌بعدی به رندرر سازگار نیاز است."},
+ ar:{welcome:"مرحباً بك في N.U",welcomeText:"بيئة ألعاب مصممة للتشغيل المحلي. استكشف مشغّل N.U وأنظمته.",firstBuild:"معاينة التطوير",launchStatus:"معاينة المتصفح · بيئة التشغيل الأصلية دون اتصال قيد التطوير",gameEngines:"أنظمة اللعبة",enterVR:"دخول الواقع الافتراضي",enableAudio:"تفعيل الصوت",mono:"عرض قياسي",stereo:"عرض مجسّم",anaglyph:"نظارات أحمر-سماوي",capacity:"السعة المقدّرة",nuBudget:"ميزانية N.U المستقرة",processors:"المعالجات المنطقية",memory:"تقدير الذاكرة المتاحة",graphicsScore:"قدرات الرسوميات",reducedMotion:"تقليل الحركة",vrUnavailable:"الواقع الافتراضي غير متاح في هذا المتصفح/الجهاز",audioEnabled:"تم تفعيل الصوت",modeSet:"وضع العرض: {mode}",rendererNeeded:"يلزم محرك عرض متوافق للإخراج ثلاثي الأبعاد."}
+};
+Object.keys(EXTRA).forEach(code=>{Object.assign(M[code],EXTRA[code]);if(!M[code].detecting)M[code].detecting=EXTRA.en.detecting;if(!M[code].exitVR)M[code].exitVR=EXTRA.en.exitVR;});
+class NULanguageEngine{
+ constructor(opts){this.options=opts||{};this.language="en";this.provider=null;this.cache=new Map();this.observer=null;this.started=false;}
+ start(){this.started=true;const saved=this.options.persist!==false&&root.localStorage?root.localStorage.getItem("nu.language.v2"):"";this.setLanguage(LANGUAGES[saved]?saved:"en");if(root.MutationObserver&&root.document){this.observer=new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)this.apply(n);})));this.observer.observe(root.document.documentElement,{childList:true,subtree:true});}return this;}
+ setBudget(){}
+ setProvider(provider){this.provider=typeof provider==="function"?provider:null;this.cache.clear();return !!this.provider;}
+ setLanguage(code){if(!LANGUAGES[code])throw new RangeError("Unsupported language: "+code);this.language=code;if(root.document){root.document.documentElement.lang=code;root.document.documentElement.dir=LANGUAGES[code].dir;}if(this.options.persist!==false&&root.localStorage){try{root.localStorage.setItem("nu.language.v2",code);}catch(_){}}this.apply(root.document);return this.getStatus();}
+ t(key){return (M[this.language]&&M[this.language][key])||(M.en[key])||key;}
+ apply(scope){if(!scope||!scope.querySelectorAll)return;const nodes=[];if(scope.nodeType===1&&scope.hasAttribute("data-i18n"))nodes.push(scope);nodes.push(...scope.querySelectorAll("[data-i18n]"));nodes.forEach(el=>{const key=el.getAttribute("data-i18n");if(key)el.textContent=this.t(key);});}
+ async translate(value,context){if(typeof value!=="string"||this.language==="en")return value;if(!this.provider)return value;const key=this.language+"|"+value;if(this.cache.has(key))return this.cache.get(key);try{const result=await this.provider(value,{language:this.language,sourceLanguage:"en",context:context||null});if(typeof result==="string"){this.cache.set(key,result);return result;}}catch(error){}return value;}
+ async localize(data,context){if(typeof data==="string")return this.translate(data,context);if(Array.isArray(data))return Promise.all(data.map(v=>this.localize(v,context)));if(data&&typeof data==="object"){const out={};for(const k of Object.keys(data))out[k]=await this.localize(data[k],context);return out;}return data;}
+ getLanguages(){return Object.keys(LANGUAGES).map(code=>({code,name:LANGUAGES[code].name,direction:LANGUAGES[code].dir}));}
+ getStatus(){return {language:this.language,direction:LANGUAGES[this.language].dir,defaultLanguage:"en",providerConnected:!!this.provider,supported:Object.keys(LANGUAGES)};}
+ stop(){if(this.observer)this.observer.disconnect();this.observer=null;this.started=false;}
+}
+root.NULanguageEngineClass=NULanguageEngine;
+root.NULanguageEngine=root.NULanguageEngine||new NULanguageEngine();
+})(typeof window!=="undefined"?window:globalThis);
+```
+
+### src/runtime/nu-resource-manager.js
+
+- Original blob: `82531615b0c593f25e78c442f24f2ae602bffa25`
+
+```javascript
+/* N.U Unified Resource Manager
+ * Central calibration and cooperative resource-budget enforcement.
+ * Browser limits: this governs N.U workloads; it cannot reserve or lock OS CPU cores.
+ */
+(function (root) {
+  "use strict";
+
+  const VERSION = "1.0.0";
+  const CACHE_KEY = "nu.resource-profile.v1";
+  const CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
+  const DEFAULTS = [
+    { id: "core", weight: 30, min: 20, priority: 100 },
+    { id: "ui", weight: 20, min: 12, priority: 90 },
+    { id: "sky", weight: 15, min: 0, priority: 60 },
+    { id: "effects", weight: 10, min: 0, priority: 35 },
+    { id: "assets", weight: 15, min: 4, priority: 50 },
+    { id: "other", weight: 10, min: 0, priority: 20 }
+  ];
+
+  const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+  const safeNumber = (n, fallback) => Number.isFinite(Number(n)) ? Number(n) : fallback;
+
+  class NUResourceManager {
+    constructor(options) {
+      this.options = Object.assign({ budgetRatio: 0.5, cacheTtl: CACHE_TTL, cache: true }, options || {});
+      this.subsystems = new Map(DEFAULTS.map(s => [s.id, Object.assign({}, s, { onBudget: null, usage: 0 })]));
+      this.profile = null;
+      this.budgets = {};
+      this.listeners = new Map();
+      this.started = false;
+      this.networkTier = "normal";
+      this._networkHandler = () => this._adaptNetwork();
+      this._visibilityHandler = () => this.emit("visibility", { hidden: !!(root.document && root.document.hidden) });
+    }
+
+    on(event, callback) {
+      if (typeof callback !== "function") return () => {};
+      if (!this.listeners.has(event)) this.listeners.set(event, new Set());
+      this.listeners.get(event).add(callback);
+      return () => this.listeners.get(event).delete(callback);
+    }
+
+    emit(event, detail) {
+      (this.listeners.get(event) || []).forEach(fn => {
+        try { fn(detail); } catch (error) { setTimeout(() => { throw error; }, 0); }
+      });
+      if (root.dispatchEvent && typeof root.CustomEvent === "function") {
+        root.dispatchEvent(new CustomEvent("nu:resource:" + event, { detail }));
+      }
+    }
+
+    _environmentKey() {
+      const nav = root.navigator || {};
+      // Hardware profile identity is intentionally independent of network quality.
+      // Network changes adapt presentation budgets without forcing hardware recalibration.
+      return [
+        VERSION, root.location ? root.location.origin : "local",
+        root.location ? root.location.pathname : "/",
+        nav.userAgent || "unknown", nav.platform || "unknown",
+        nav.hardwareConcurrency || "unknown", nav.deviceMemory || "unknown"
+      ].join("|");
+    }
+
+    _readCache() {
+      if (!this.options.cache || !root.localStorage) return null;
+      try {
+        const saved = JSON.parse(root.localStorage.getItem(CACHE_KEY) || "null");
+        if (!saved || saved.key !== this._environmentKey()) return null;
+        if (Date.now() - saved.createdAt > this.options.cacheTtl) return null;
+        return saved.profile || null;
+      } catch (_) { return null; }
+    }
+
+    _writeCache(profile) {
+      if (!this.options.cache || !root.localStorage) return;
+      try {
+        root.localStorage.setItem(CACHE_KEY, JSON.stringify({
+          key: this._environmentKey(), createdAt: Date.now(), profile
+        }));
+      } catch (_) { /* Private mode / storage quota: continue without cache. */ }
+    }
+
+    _measure() {
+      const nav = root.navigator || {};
+      const connection = nav.connection || nav.mozConnection || nav.webkitConnection || {};
+      const cores = clamp(safeNumber(nav.hardwareConcurrency, 2), 1, 64);
+      const memoryGb = clamp(safeNumber(nav.deviceMemory, 4), 0.5, 64);
+      let gpuScore = 0.55;
+      try {
+        const canvas = root.document && root.document.createElement("canvas");
+        const gl = canvas && (canvas.getContext("webgl2") || canvas.getContext("webgl"));
+        if (gl) {
+          const texture = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 2048;
+          const units = gl.getParameter(gl.MAX_COMBINED_TEXTURE_IMAGE_UNITS) || 8;
+          gpuScore = clamp((Math.log2(texture) - 10) / 4 * 0.7 + units / 64 * 0.3, 0.2, 1);
+          const lose = gl.getExtension("WEBGL_lose_context");
+          if (lose) lose.loseContext();
+        }
+      } catch (_) { /* GPU probing is optional and must never block startup. */ }
+
+      const saveData = !!connection.saveData;
+      const effectiveType = connection.effectiveType || "unknown";
+      const rtt = safeNumber(connection.rtt, 0);
+      const downlink = safeNumber(connection.downlink, 0);
+      const reducedMotion = !!(root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      const cpuScore = clamp(cores / 8, 0.15, 1);
+      const memoryScore = clamp(memoryGb / 8, 0.15, 1);
+      const deviceScore = clamp(cpuScore * 0.4 + memoryScore * 0.3 + gpuScore * 0.3, 0.15, 1);
+      const networkPenalty = saveData || effectiveType === "slow-2g" || effectiveType === "2g" ? 0.65 :
+        effectiveType === "3g" || rtt > 500 || (downlink > 0 && downlink < 1) ? 0.82 : 1;
+
+      return {
+        cores, memoryGb, gpuScore: Number(gpuScore.toFixed(3)),
+        deviceScore: Number(deviceScore.toFixed(3)),
+        networkPenalty, effectiveType, rtt, downlink, saveData, reducedMotion,
+        sampledAt: new Date().toISOString()
+      };
+    }
+
+    async calibrate(options) {
+      const force = !!(options && options.force);
+      if (!force) {
+        const cached = this._readCache();
+        if (cached) {
+          this.profile = cached;
+          this._allocate();
+          this.emit("calibrated", { profile: this.getProfile(), source: "cache" });
+          this._attachObservers();
+          return this.getProfile();
+        }
+      }
+      const measured = this._measure();
+      const rawCapacity = measured.deviceScore;
+      const budget = clamp(rawCapacity * this.options.budgetRatio, 0.05, 0.5);
+      this.profile = {
+        version: VERSION,
+        mode: "web",
+        capacity: Number(rawCapacity.toFixed(3)),
+        budgetRatio: this.options.budgetRatio,
+        stableBudget: Number(budget.toFixed(3)),
+        locked: true,
+        environment: measured,
+        createdAt: Date.now()
+      };
+      this._allocate();
+      this._writeCache(this.profile);
+      this.emit("calibrated", { profile: this.getProfile(), source: "fresh" });
+      this._attachObservers();
+      return this.getProfile();
+    }
+
+    _allocate() {
+      if (!this.profile) return;
+      const total = this.profile.stableBudget;
+      const specs = Array.from(this.subsystems.values()).map(s => ({
+        id: s.id, weight: s.weight, min: s.min, priority: s.priority
+      }));
+      const all = specs.length ? specs : DEFAULTS;
+      const minTotal = all.reduce((sum, s) => sum + s.min, 0);
+      const scale = minTotal > total ? total / minTotal : 1;
+      const remaining = Math.max(0, total - Math.min(total, minTotal));
+      const weightTotal = all.reduce((sum, s) => sum + s.weight, 0) || 1;
+      const next = {};
+      all.forEach(s => { next[s.id] = s.min * scale + remaining * s.weight / weightTotal; });
+      const tierFactor = this.networkTier === "limited" ? 0.65 : this.networkTier === "degraded" ? 0.82 : 1;
+      Object.keys(next).forEach(id => { next[id] = Number((next[id] * tierFactor).toFixed(4)); });
+      this.budgets = next;
+      this.emit("budget", this.getBudgets());
+    }
+
+    registerSubsystem(id, options) {
+      if (!id || typeof id !== "string") throw new TypeError("Subsystem id must be a non-empty string.");
+      const config = Object.assign({ weight: 10, min: 0, priority: 10, onBudget: null }, options || {});
+      this.subsystems.set(id, {
+        id, weight: Math.max(0, safeNumber(config.weight, 10)),
+        min: Math.max(0, safeNumber(config.min, 0)),
+        priority: safeNumber(config.priority, 10),
+        onBudget: typeof config.onBudget === "function" ? config.onBudget : null,
+        usage: 0
+      });
+      this._allocate();
+      this._notifySubsystem(id);
+      return this.getSubsystem(id);
+    }
+
+    unregisterSubsystem(id) {
+      const removed = this.subsystems.delete(id);
+      if (removed) this._allocate();
+      return removed;
+    }
+
+    _notifySubsystem(id) {
+      const sub = this.subsystems.get(id);
+      if (sub && sub.onBudget) {
+        try { sub.onBudget(this.budgets[id] || 0, this.getProfile()); } catch (error) {
+          this.emit("error", { subsystem: id, message: String(error) });
+        }
+      }
+    }
+
+    reportUsage(id, usage) {
+      const sub = this.subsystems.get(id);
+      if (!sub) return null;
+      sub.usage = clamp(safeNumber(usage, 0), 0, 1);
+      const budget = this.budgets[id] || 0;
+      const report = { id, usage: sub.usage, budget, overBudget: sub.usage > budget };
+      this.emit("usage", report);
+      return report;
+    }
+
+    getSubsystem(id) {
+      const sub = this.subsystems.get(id);
+      if (!sub) return null;
+      return { id, budget: this.budgets[id] || 0, usage: sub.usage, priority: sub.priority };
+    }
+
+    getBudgets() { return Object.assign({}, this.budgets); }
+    getProfile() { return this.profile ? JSON.parse(JSON.stringify(this.profile)) : null; }
+
+    async recalibrate() {
+      if (root.localStorage) {
+        try { root.localStorage.removeItem(CACHE_KEY); } catch (_) {}
+      }
+      return this.calibrate({ force: true });
+    }
+
+    _attachObservers() {
+      if (this.started) return;
+      this.started = true;
+      const nav = root.navigator || {};
+      const connection = nav.connection || nav.mozConnection || nav.webkitConnection;
+      if (connection && connection.addEventListener) connection.addEventListener("change", this._networkHandler);
+      if (root.addEventListener) {
+        root.addEventListener("online", this._networkHandler);
+        root.addEventListener("offline", this._networkHandler);
+      }
+      if (root.document && root.document.addEventListener) root.document.addEventListener("visibilitychange", this._visibilityHandler);
+      this._adaptNetwork();
+    }
+
+    _adaptNetwork() {
+      const nav = root.navigator || {};
+      const c = nav.connection || nav.mozConnection || nav.webkitConnection || {};
+      const type = c.effectiveType || "unknown";
+      const poor = !nav.onLine || c.saveData || type === "slow-2g" || type === "2g" || safeNumber(c.rtt, 0) > 700;
+      const moderate = type === "3g" || safeNumber(c.rtt, 0) > 350 || (safeNumber(c.downlink, 0) > 0 && c.downlink < 1.5);
+      const next = poor ? "limited" : moderate ? "degraded" : "normal";
+      if (next === this.networkTier) return;
+      this.networkTier = next;
+      this._allocate();
+      this.emit("network", { tier: next, online: nav.onLine !== false, effectiveType: type });
+      this.subsystems.forEach((_, id) => this._notifySubsystem(id));
+    }
+
+    getStatus() {
+      return {
+        version: VERSION, calibrated: !!this.profile,
+        locked: !!(this.profile && this.profile.locked),
+        profile: this.getProfile(), budgets: this.getBudgets(),
+        networkTier: this.networkTier,
+        subsystems: Array.from(this.subsystems.keys()).map(id => this.getSubsystem(id))
+      };
+    }
+
+    destroy() {
+      const nav = root.navigator || {};
+      const c = nav.connection || nav.mozConnection || nav.webkitConnection;
+      if (c && c.removeEventListener) c.removeEventListener("change", this._networkHandler);
+      if (root.removeEventListener) {
+        root.removeEventListener("online", this._networkHandler);
+        root.removeEventListener("offline", this._networkHandler);
+      }
+      if (root.document && root.document.removeEventListener) root.document.removeEventListener("visibilitychange", this._visibilityHandler);
+      this.started = false;
+      this.listeners.clear();
+    }
+  }
+
+  const manager = new NUResourceManager();
+  root.NUResourceManager = manager;
+  root.NUResourceManagerClass = NUResourceManager;
+})(typeof window !== "undefined" ? window : globalThis);
+```
+
+### src/runtime/nu-scene-experience.css
+
+- Original blob: `1fc2a8b43cd1981b1cbdae4369b14e6669c99731`
+
+```css
+html,body{background:#020711;color:#e8f1f7;font-family:system-ui,sans-serif}
+#nu-atmosphere-root{visibility:visible;z-index:0;transition:opacity .7s ease}
+#nu-scene-experience{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none;color:#f1f6fa;--nu-render-distance:1;--nu-pan-x:0;--nu-pan-y:0;--nu-detail-blur:0px}
+.nu-world{position:absolute;inset:-2%;overflow:hidden;pointer-events:none;transition:filter .7s ease,transform .9s cubic-bezier(.2,.7,.2,1);transform:translate3d(calc(var(--nu-pan-x)*18vw),calc(var(--nu-pan-y)*12vh),0) rotateY(calc(var(--nu-pan-x)*18deg))}
+
+
+
+
+.nu-world-character{display:none;position:absolute;bottom:12%;left:50%;width:64px;height:150px;transform:translateX(-50%);filter:drop-shadow(0 8px 18px #000)}
+.nu-world-character i{position:absolute;left:19px;top:0;width:27px;height:27px;border-radius:50%;background:#c1a58d}
+.nu-world-character b{position:absolute;left:10px;top:29px;width:46px;height:90px;border-radius:18px 18px 7px 7px;background:linear-gradient(90deg,#172b3b,#536b7d,#142433)}
+.nu-world-character span{position:absolute;left:12px;top:112px;width:42px;height:34px;border-left:12px solid #182a38;border-right:12px solid #182a38}
+.nu-world-focus{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .6s;background:radial-gradient(ellipse at center,transparent 22%,#02070d55 52%,#02070ddd 100%);backdrop-filter:blur(0)}
+.nu-scene-panel{position:absolute;left:18px;bottom:18px;width:min(560px,calc(100vw - 36px));padding:14px 16px;border:1px solid #a9c5d433;border-radius:14px;background:#06111dcc;backdrop-filter:blur(16px);box-shadow:0 12px 50px #0008;pointer-events:auto}
+.nu-scene-panel header,.nu-scene-panel footer,.nu-scene-readout{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px;color:#b8cbd8}
+.nu-scene-panel header strong{letter-spacing:.13em;color:#eff8ff}.nu-scene-panel header span{color:#8ed6b0}
+.nu-view-buttons{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.nu-view-buttons button{border:1px solid #7794aa55;border-radius:8px;background:#102334;color:#e6f0f7;padding:8px 11px;font-size:12px;cursor:pointer}
+.nu-view-buttons button[aria-pressed=true]{background:#31536a;border-color:#a9d8f4;box-shadow:0 0 0 1px #a9d8f455}
+.nu-distance-control{display:flex;align-items:center;gap:12px;margin:12px 0;font-size:12px;color:#c3d4df}
+.nu-distance-control input{flex:1;accent-color:#9bc9e5}
+.nu-scene-panel footer{border-top:1px solid #ffffff18;padding-top:9px}
+#nu-scene-experience[data-mode=third] .nu-world-character,#nu-scene-experience[data-mode=focus-third] .nu-world-character{display:block}
+#nu-scene-experience[data-mode=top] .nu-world{transform:perspective(900px) rotateX(79deg) scale(1.7) translateY(8%);transform-origin:50% 55%}
+#nu-scene-experience[data-mode=focus-first] .nu-world-focus,#nu-scene-experience[data-mode=focus-third] .nu-world-focus{opacity:1}
+
+#nu-scene-experience[data-mode^=focus-] .nu-world-nebula{filter:blur(42px)}
+#nu-scene-experience[data-mode=study] .nu-world-focus{opacity:0}
+#nu-scene-experience[data-mode=cinematic] .nu-world{transform:scale(1.08);filter:saturate(1.18) contrast(1.08)}
+#nu-scene-experience[data-mode=study] .nu-world{filter:grayscale(.85) brightness(.32);transform:scale(.99)}
+#nu-scene-experience.nu-slowing .nu-world{transition:filter .42s ease,transform .42s ease}
+#nu-scene-experience.nu-resuming .nu-world{transition:filter .52s ease,transform .52s ease}
+#nu-scene-experience.nu-motion-running .nu-world{transition:filter .65s ease,transform .65s ease}
+#nu-scene-experience.nu-transitioning .nu-world{filter:blur(7px) brightness(.65)}
+body.nu-study-mode #nu-atmosphere-root{visibility:hidden!important;opacity:0!important;transition:opacity .42s ease}
+body.nu-study-mode #nu-scene-experience .nu-world{background:#07090d}
+@media(max-width:600px){.nu-scene-panel{left:10px;bottom:10px;width:calc(100vw - 52px);padding:11px}.nu-view-buttons button{padding:7px 9px}.nu-world-moon{right:12%;top:12%;width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){.nu-world,.nu-world-focus{transition:none!important}}
+
+/* 360-degree camera and runtime HUD */
+#nu-scene-experience{--nu-yaw:0deg;--nu-pitch:0deg;--nu-daylight:.5}
+.nu-world{cursor:crosshair;transform:translate3d(calc(var(--nu-pan-x)*18vw),calc(var(--nu-pan-y)*12vh),0) rotateY(var(--nu-yaw)) rotateX(var(--nu-pitch))}
+.nu-runtime-hud{position:absolute;right:18px;top:18px;display:grid;gap:5px;min-width:132px;padding:12px;border:1px solid #a9c5d433;border-radius:10px;background:#06111dcc;backdrop-filter:blur(12px);font:11px/1.35 ui-monospace,monospace;color:#c4d7e4;pointer-events:none}
+.nu-runtime-hud b{color:#8ed6b0;letter-spacing:.16em}
+.nu-world{background:linear-gradient(to bottom,#020611 0%,#102b46 40%,#45637a 68%,#101c25 100%);filter:brightness(calc(.55 + var(--nu-daylight)*.55))}
+#nu-scene-experience[data-mode=top] .nu-world{transform:perspective(900px) rotateX(79deg) rotateZ(var(--nu-yaw)) scale(1.7) translateY(8%)}
+#nu-scene-experience[data-mode=study] .nu-runtime-hud{opacity:.5}
+@media(max-width:600px){.nu-runtime-hud{right:10px;top:10px;min-width:104px}}
+
+/* Pan the panorama layers instead of rotating the entire viewport edge-on. */
+#nu-scene-experience .nu-world{transform:translate3d(calc(var(--nu-pan-x)*18vw),calc(var(--nu-pan-y)*12vh),0)}
+#nu-scene-experience[data-mode=top] .nu-world{transform:perspective(900px) rotateX(79deg) scale(1.7) translateY(8%)}
+
+/* Input reliability: direct touch-drag and keyboard camera navigation. */
+#nu-scene-experience .nu-world{touch-action:none;user-select:none;-webkit-user-select:none}
+#nu-scene-experience .nu-world:focus-visible{outline:2px solid #a9d8f4;outline-offset:-4px}
+#nu-scene-experience .nu-view-buttons button:focus-visible,
+#nu-scene-experience input:focus-visible{outline:2px solid #a9d8f4;outline-offset:2px}
+@media(hover:none){#nu-scene-experience .nu-world{cursor:grab}#nu-scene-experience.nu-pointer-locked .nu-world{cursor:grabbing}}
+
+
+/* Input hit-testing correction: the scene root is transparent to page input,
+   while the world surface explicitly receives mouse and touch interaction. */
+#nu-scene-experience .nu-world{pointer-events:auto;cursor:crosshair;touch-action:none}
+#nu-scene-experience .nu-world:focus{outline:none}
+#nu-scene-experience .nu-world:focus-visible{outline:2px solid #a9d8f4;outline-offset:-4px}
+#nu-scene-experience .nu-world>*{pointer-events:none}
+@media(hover:none){#nu-scene-experience .nu-world{cursor:grab}#nu-scene-experience.nu-pointer-locked .nu-world{cursor:grabbing}}
+
+
+/* Top camera has no terrain/map artwork until world geometry is defined. */
+#nu-scene-experience[data-mode=top] .nu-world{background:transparent}
+#nu-scene-experience[data-mode=top] .nu-world-nebula,#nu-scene-experience[data-mode=top] .nu-world-moon{opacity:0}
+
+
+/* v1.4 visual declutter: atmosphere/celestial own the sky; scene owns terrain only. */
+#nu-scene-experience .nu-world{background:transparent}
+#nu-scene-experience[data-mode=top] .nu-world{background:radial-gradient(ellipse at 50% 48%,#294b45 0%,#1b3938 34%,#10252d 68%,#07131d 100%)}
+
+
+/* Terrain and ground presentation intentionally omitted until world geometry is defined. */
+```
+
+### src/runtime/nu-scene-experience.js
+
+- Original blob: `94f28878708e94efd564a7a7523c41b56505f8e1`
+
+```javascript
+/* N.U Scene Experience Controller v1.6.0
+ * Central-hub-managed camera presentation and render governor.
+ * Visual prototype: no duplicate calibration or engine manager.
+ */
+(function(root){"use strict";
+const MODES=["first","third","top","focus-first","focus-third","cinematic","study"];
+const LABELS={first:"اول‌شخص",third:"سوم‌شخص",top:"نمای بالا · ۷۹°","focus-first":"فوکوس اول‌شخص","focus-third":"فوکوس سوم‌شخص",cinematic:"سینماتیک",study:"مطالعه"};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+class NUSceneExperience{
+ constructor(){this.mode="first";this.budget=0;this.distance=1;this.root=null;this.listeners=[];this.panX=0;this.panY=0;this.targetX=0;this.targetY=0;this.yaw=0;this.pitch=0;this.pointerLocked=false;this.dragging=false;this.frame=0;this.lastFrame=0;this.paused=false;this.hidden=false;this.manager=null;this.hub=null;this.network="unknown";this.raf=0;this.transitionTimer=0;this.pauseTimer=0;this.reducedMotion=false;this.stats={fps:0,frames:0};}
+ start(ctx){this.manager=ctx&&ctx.manager||root.NUResourceManager;this.hub=ctx&&ctx.hub||root.NUEngineHub;this.mount();this.apply();this.syncCelestialCamera();this.startCameraLoop();return this.getStatus();}
+ setBudget(v){this.budget=clamp(Number(v)||0,0,1);this.applyQuality();}
+ mount(){if(this.root)return;const d=root.document;this.root=d.createElement("main");this.root.id="nu-scene-experience";this.root.innerHTML=`<div class="nu-world" role="application" tabindex="0" aria-label="پیش‌نمایش تعاملی جهان N.U؛ برای کنترل با ماوس کلیک کنید">
+ <div class="nu-world-character" aria-hidden="true"><i></i><b></b><span></span></div>
+ <div class="nu-world-focus"></div>
+ </div><section class="nu-scene-panel" aria-label="کنترل دوربین">
+ <header><strong>N.U · WORLD VIEW</strong><span data-state>LIVE</span></header>
+ <nav class="nu-view-buttons">
+ <button data-mode="first">اول‌شخص</button><button data-mode="third">سوم‌شخص</button><button data-mode="top">نمای بالا ۷۹°</button>
+ <button data-mode="focus-first">فوکوس اول‌شخص</button><button data-mode="focus-third">فوکوس سوم‌شخص</button><button data-mode="cinematic">سینماتیک</button><button data-mode="study">مطالعه</button>
+ </nav><div class="nu-scene-readout"><span data-mode-label>اول‌شخص</span><span data-distance>فاصله دید: ۱۰۰٪</span><span data-quality>سهمیه: —</span></div>
+ <label class="nu-distance-control">فاصله رندر <input data-distance-input type="range" min="15" max="100" value="100"></label>
+ <footer><span data-camera-help>ماوس: کلیک و حرکت · لمس: کشیدن · صفحه‌کلید: کلیدهای جهت‌دار / WASD</span><span data-network>شبکه: —</span></footer></section><aside class="nu-runtime-hud"><b>RUNTIME</b><span data-clock>--:--:--</span><span data-date>----</span><span data-phase>EARTH · --</span><span data-yaw>YAW 000°</span><span data-engines>ENGINES --</span></aside>`;
+ d.body.appendChild(this.root);
+ this.root.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>this.setMode(b.dataset.mode)));
+ this.root.querySelector("[data-distance-input]").addEventListener("input",e=>{this.distance=Number(e.target.value)/100;this.applyQuality();});if(root.NUTimeEngine){this.timeOff=root.NUTimeEngine.onChange(t=>this.updateClock(t));this.updateClock(root.NUTimeEngine.last||root.NUTimeEngine.now());}if(root.NUEarthEngine){const update=()=>{const p=root.NUEarthEngine.getStatus().phase;this.root&&(this.root.querySelector("[data-phase]").textContent="EARTH · "+p.toUpperCase());};update();if(this.manager)this.listeners.push(this.manager.on("budget",update));}this.statusTimer=root.setInterval(()=>this.updateRuntimeStatus(),1000);
+ const world=this.root.querySelector(".nu-world");world.addEventListener("pointerdown",e=>{if(this.mode==="study")return;if(e.pointerType==="touch"){this.dragging=true;this.lastPointerX=e.clientX;this.lastPointerY=e.clientY;if(world.setPointerCapture)world.setPointerCapture(e.pointerId);}else if(world.requestPointerLock&&!this.pointerLocked){world.requestPointerLock();}});const endDrag=()=>{this.dragging=false;};world.addEventListener("pointerup",endDrag);world.addEventListener("pointercancel",endDrag);const lock=()=>{this.pointerLocked=d.pointerLockElement===world;this.root.classList.toggle("nu-pointer-locked",this.pointerLocked);};d.addEventListener("pointerlockchange",lock);const lockError=()=>{this.pointerLocked=false;this.root&&this.root.classList.remove("nu-pointer-locked");const help=this.root&&this.root.querySelector("[data-camera-help]");if(help)help.textContent="قفل ماوس در دسترس نیست؛ از کشیدن لمس یا کلیدهای جهت‌دار استفاده کنید.";};d.addEventListener("pointerlockerror",lockError);this.listeners.push(()=>d.removeEventListener("pointerlockchange",lock),()=>d.removeEventListener("pointerlockerror",lockError));const pointer=e=>{if(this.mode==="study"||this.hidden)return;if(this.dragging){const dx=e.clientX-this.lastPointerX,dy=e.clientY-this.lastPointerY;this.lastPointerX=e.clientX;this.lastPointerY=e.clientY;this.yaw=(this.yaw+dx*.22+360)%360;this.pitch=clamp(this.pitch-dy*.16,-80,80);this.root.style.setProperty("--nu-pitch",this.pitch+"deg");this.syncCelestialCamera();this.updateRuntimeStatus();return;}if(this.pointerLocked){this.yaw=(this.yaw+e.movementX*.18+360)%360;this.pitch=clamp(this.pitch-e.movementY*.12,-65,65);this.root.style.setProperty("--nu-yaw",this.yaw+"deg");this.root.style.setProperty("--nu-yaw-shift",(-this.yaw/360*root.innerWidth)+"px");this.root.style.setProperty("--nu-pitch",this.pitch+"deg");this.syncCelestialCamera();return;}const w=root.innerWidth,h=root.innerHeight,edge=Math.max(36,Math.min(96,w*.075));const zone=(v,size)=>v<edge?-(1-v/edge):v>size-edge?(v-(size-edge))/edge:0;this.targetX=clamp(zone(e.clientX,w),-1,1);this.targetY=clamp(zone(e.clientY,h),-1,1);this.startCameraLoop();};
+ const leave=()=>{this.targetX=0;this.targetY=0;this.startCameraLoop();};
+ d.addEventListener("pointermove",pointer);d.addEventListener("pointerleave",leave);const resize=()=>{};root.addEventListener("resize",resize,{passive:true});const blur=()=>{this.targetX=this.targetY=0;this.dragging=false;};root.addEventListener("blur",blur);this.listeners.push(()=>root.removeEventListener("resize",resize),()=>root.removeEventListener("blur",blur));const keyboard=e=>{if(this.mode==="study"||this.hidden||/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||""))return;const key=e.key.toLowerCase();if(key==="home"){this.yaw=0;this.pitch=0;this.panX=this.panY=this.targetX=this.targetY=0;this.root.style.setProperty("--nu-pitch","0deg");this.syncCelestialCamera();this.root.style.setProperty("--nu-pan-x","0");this.root.style.setProperty("--nu-pan-y","0");this.startCameraLoop();this.updateRuntimeStatus();return;}if(!["arrowleft","arrowright","arrowup","arrowdown","a","d","w","s","[","]"].includes(key))return;e.preventDefault();const step=e.shiftKey?12:4;if(key==="arrowleft"||key==="a")this.yaw=(this.yaw-step+360)%360;if(key==="arrowright"||key==="d")this.yaw=(this.yaw+step)%360;if(key==="arrowup"||key==="w")this.pitch=clamp(this.pitch+step,-80,80);if(key==="arrowdown"||key==="s")this.pitch=clamp(this.pitch-step,-80,80);if(key==="[")this.distance=clamp(this.distance-.05,.15,1);if(key==="]")this.distance=clamp(this.distance+.05,.15,1);this.root.style.setProperty("--nu-yaw-shift",(-this.yaw/360*root.innerWidth)+"px");this.root.style.setProperty("--nu-pitch",this.pitch+"deg");this.syncCelestialCamera();this.applyQuality();this.updateRuntimeStatus();};d.addEventListener("keydown",keyboard);this.listeners.push(()=>d.removeEventListener("pointermove",pointer),()=>d.removeEventListener("pointerleave",leave),()=>d.removeEventListener("keydown",keyboard));
+ const visibility=()=>{this.hidden=!!d.hidden;this.setPaused(this.hidden);};d.addEventListener("visibilitychange",visibility);this.listeners.push(()=>d.removeEventListener("visibilitychange",visibility));
+ if(this.manager){this.listeners.push(this.manager.on("network",e=>{this.network=e.tier||"unknown";this.applyNetwork();}));this.listeners.push(this.manager.on("budget",()=>this.applyQuality()));}
+ if(root.matchMedia){const mq=root.matchMedia("(prefers-reduced-motion: reduce)");this.reducedMotion=mq.matches;const fn=()=>{this.reducedMotion=mq.matches;if(this.reducedMotion){this.targetX=this.targetY=0;} };if(mq.addEventListener){mq.addEventListener("change",fn);this.listeners.push(()=>mq.removeEventListener("change",fn));}}
+ }
+ updateClock(t){if(!this.root||!t)return;const d=new Date(t.timestamp);this.root.querySelector("[data-clock]").textContent=d.toLocaleTimeString();this.root.querySelector("[data-date]").textContent=d.toLocaleDateString();}syncCelestialCamera(){const camera={yawDeg:this.yaw,pitchDeg:this.pitch,rollDeg:0};const celestial=root.NUCelestial;if(celestial&&typeof celestial.setCamera==="function")celestial.setCamera(camera);const atmosphere=root.NUAtmosphere;if(atmosphere&&typeof atmosphere.setCamera==="function")atmosphere.setCamera(camera);root.dispatchEvent(new CustomEvent("nu:camera-change",{detail:camera}));}updateRuntimeStatus(){if(!this.root)return;this.root.querySelector("[data-yaw]").textContent="YAW "+String(Math.round(this.yaw)).padStart(3,"0")+"°";const rows=this.hub?this.hub.getStatus():[];this.root.querySelector("[data-engines]").textContent="ENGINES "+rows.filter(x=>x.state==="running").length+"/"+rows.length;}startCameraLoop(){if(this.raf||!root.requestAnimationFrame||this.paused||this.hidden)return;const tick=()=>{this.raf=0;if(!this.root||this.paused||this.hidden)return;const rate=this.reducedMotion?1:.075;this.panX+=(this.targetX-this.panX)*rate;this.panY+=(this.targetY-this.panY)*rate;if(!this.pointerLocked){this.yaw=(this.yaw+this.panX*1.1+360)%360;this.pitch+=(this.panY*24-this.pitch)*rate;}this.root.style.setProperty("--nu-pan-x",this.panX.toFixed(3));this.root.style.setProperty("--nu-pan-y",this.panY.toFixed(3));this.root.style.setProperty("--nu-yaw",this.yaw.toFixed(2)+"deg");this.root.style.setProperty("--nu-yaw-shift",(-this.yaw/360*root.innerWidth)+"px");this.root.style.setProperty("--nu-pitch",this.pitch.toFixed(2)+"deg");this.syncCelestialCamera();if(Math.abs(this.targetX-this.panX)>.002||Math.abs(this.targetY-this.panY)>.002||Math.abs(this.panX)>.002||Math.abs(this.panY)>.002)this.raf=root.requestAnimationFrame(tick);};this.raf=root.requestAnimationFrame(tick);}
+ setMode(mode){if(!MODES.includes(mode)||!this.root)return false;if(mode===this.mode)return true;this.clearTimers();this.root.classList.add("nu-transitioning");this.root.classList.remove("nu-motion-running");this.targetX=this.targetY=0;this.pauseTimer=root.setTimeout(()=>{this.paused=true;this.root.classList.add("nu-render-paused");this.mode=mode;this.apply();this.root.classList.remove("nu-transitioning");this.root.classList.add("nu-motion-running");this.transitionTimer=root.setTimeout(()=>{this.paused=mode==="study"||this.hidden;this.root.classList.toggle("nu-render-paused",this.paused);this.root.classList.remove("nu-motion-running");if(!this.paused)this.startCameraLoop();},520);},260);return true;}
+ clearTimers(){if(this.pauseTimer)root.clearTimeout(this.pauseTimer);if(this.transitionTimer)root.clearTimeout(this.transitionTimer);this.pauseTimer=this.transitionTimer=0;}
+ setPaused(value){if(!this.root)return;const next=!!value||this.mode==="study";if(next===this.paused)return;this.clearTimers();this.root.classList.add("nu-motion-running");if(next){this.root.classList.add("nu-slowing");this.pauseTimer=root.setTimeout(()=>{if(!this.root)return;this.paused=true;if(this.raf&&root.cancelAnimationFrame)root.cancelAnimationFrame(this.raf);this.raf=0;this.root.classList.add("nu-render-paused");this.root.classList.remove("nu-slowing","nu-motion-running");},420);}else{this.root.classList.add("nu-resuming");this.root.classList.remove("nu-render-paused");this.transitionTimer=root.setTimeout(()=>{if(this.root){this.paused=false;this.root.classList.remove("nu-resuming","nu-motion-running");this.startCameraLoop();}},520);}}
+ apply(){if(!this.root)return;root.document.body.classList.toggle("nu-study-mode",this.mode==="study");this.root.dataset.mode=this.mode;this.root.querySelector("[data-mode-label]").textContent=LABELS[this.mode];this.root.querySelector("[data-state]").textContent=this.mode==="study"?"مطالعه · رندر متوقف":"LIVE";this.root.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===this.mode)));this.paused=this.mode==="study"||this.hidden;this.root.classList.toggle("nu-render-paused",this.paused);this.applyQuality();this.applyNetwork();}
+ applyQuality(){if(!this.root)return;const budgetCap=this.budget>0?clamp(this.budget/.12,.15,1):.15;const q=clamp(Math.min(this.distance,budgetCap),.15,1);this.root.style.setProperty("--nu-render-distance",String(q));this.root.style.setProperty("--nu-detail-blur",((1-q)*4).toFixed(2)+"px");this.root.querySelector("[data-distance]").textContent="فاصله دید: "+Math.round(q*100)+"٪";this.root.querySelector("[data-quality]").textContent="سهمیه: "+(this.budget?Math.round(this.budget*100)+"٪":"در انتظار کالیبراسیون");const input=this.root.querySelector("[data-distance-input]");input.value=String(Math.round(this.distance*100));}
+ applyNetwork(){if(!this.root)return;this.root.querySelector("[data-network]").textContent="شبکه: "+this.network;}
+ getStatus(){return{id:"scene-experience",mode:this.mode,distance:this.distance,paused:this.paused,budget:this.budget,network:this.network,pan:{x:this.panX,y:this.panY}};}
+ stop(){this.clearTimers();if(this.statusTimer)root.clearInterval(this.statusTimer);if(this.timeOff)this.timeOff();this.timeOff=null;if(this.raf&&root.cancelAnimationFrame)root.cancelAnimationFrame(this.raf);this.raf=0;this.listeners.forEach(fn=>fn());this.listeners=[];root.document.body.classList.remove("nu-study-mode");const world=this.root&&this.root.querySelector(".nu-world");if(world&&root.document.pointerLockElement===world&&root.document.exitPointerLock)root.document.exitPointerLock();if(this.root)this.root.remove();this.root=null;this.paused=false;}
+}
+root.NUSceneExperienceClass=NUSceneExperience;root.NUSceneExperience=root.NUSceneExperience||new NUSceneExperience();
+})(typeof window!=="undefined"?window:globalThis);
+```
+
+### src/world/nu-earth-engine.js
+
+- Original blob: `1ab372f1433a5a3900f5610160dda45d39ab0a82`
+
+```javascript
+/* N.U Earth Environment Engine v1.2.0
+ * Local-clock day/night presentation proxy. No geolocation or solar ephemeris is implied.
+ */
+(function(root){
+  "use strict";
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  class NUEarthEngine{
+    constructor(){
+      this.time=null;this.unsubscribe=null;this.running=false;this.budget=0;
+      this.daylight=0;this.twilight=0;this.phase="unknown";this.rootEl=null;this.updates=0;
+    }
+    start(){
+      if(this.running)return this.getStatus();
+      this.running=true;this.rootEl=root.document&&root.document.querySelector("#nu-scene-experience");
+      const time=root.NUTimeEngine;
+      if(time){
+        this.unsubscribe=time.onChange(t=>this.update(t));
+        this.update(time.last||time.now());
+        if(!time.getStatus().running)time.start();
+      }
+      return this.getStatus();
+    }
+    update(t){
+      if(!t||!Number.isFinite(t.hour))return this.getStatus();
+      const h=t.hour+t.minute/60+(t.second||0)/3600;
+      // Smooth local-clock proxy: dawn 05:00–07:00, day 07:00–17:00,
+      // dusk 17:00–19:00. Deliberately not latitude/season-aware solar physics.
+      const smooth=(a,b,x)=>{const u=clamp((x-a)/(b-a),0,1);return u*u*(3-2*u);};
+      const dawn=smooth(5,7,h),dusk=1-smooth(17,19,h);
+      this.daylight=clamp(Math.min(dawn,dusk),0,1);
+      this.twilight=clamp(Math.max(smooth(4.5,6.5,h)*(1-smooth(6.5,7.5,h)),smooth(16.5,17.5,h)*(1-smooth(17.5,19.5,h))),0,1);
+      this.phase=h<4.5||h>=19.5?"night":h<7?"dawn":h<17?"day":"dusk";
+      const d=root.document;
+      if(!this.rootEl&&d)this.rootEl=d.querySelector("#nu-scene-experience");
+      if(this.rootEl){
+        this.rootEl.style.setProperty("--nu-daylight",this.daylight.toFixed(3));
+        this.rootEl.style.setProperty("--nu-twilight",this.twilight.toFixed(3));
+        this.rootEl.dataset.dayphase=this.phase;
+      }
+      this.time=t;this.updates++;
+      if(root.dispatchEvent&&typeof root.CustomEvent==="function"){
+        root.dispatchEvent(new root.CustomEvent("nu:earth-environment",{detail:this.getStatus()}));
+      }
+      return this.getStatus();
+    }
+    setBudget(value){this.budget=clamp(Number(value)||0,0,1);}
+    getStatus(){
+      return{running:this.running,budget:this.budget,daylight:Number(this.daylight.toFixed(3)),
+        twilight:Number(this.twilight.toFixed(3)),phase:this.phase,updates:this.updates,
+        source:"device-local-clock-visual-proxy",scientificEphemeris:false};
+    }
+    stop(){
+      if(this.unsubscribe)this.unsubscribe();this.unsubscribe=null;this.running=false;
+      return this.getStatus();
+    }
+  }
+  root.NUEarthEngine=root.NUEarthEngine||new NUEarthEngine();
+  root.NUEarthEngineClass=NUEarthEngine;
+})(typeof window!=="undefined"?window:globalThis);
+```
+
+### src/world/nu-time-engine.js
+
+- Original blob: `3c776cd00ac65b8348fcbb08387d0cabc862e4f6`
+
+```javascript
+/* N.U World Time & Calendar Engine v1.1.0
+ * Local-first clock with drift-corrected scheduling and visibility-aware lifecycle.
+ * Device-local civil time is authoritative; this is not a network-synchronized clock.
+ */
+(function(root){
+  "use strict";
+  const SECOND=1000;
+  class NUTimeEngine{
+    constructor(){
+      this.listeners=new Set();this.timer=0;this.running=false;this.last=null;
+      this.nextAt=0;this.tickCount=0;this.errorCount=0;this.visibilityHandler=()=>this.handleVisibility();
+    }
+    onChange(fn){
+      if(typeof fn!=="function")return()=>{};
+      this.listeners.add(fn);return()=>this.listeners.delete(fn);
+    }
+    now(){
+      const d=new Date(),tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"local";
+      return{
+        timestamp:d.getTime(),iso:d.toISOString(),year:d.getFullYear(),month:d.getMonth()+1,
+        day:d.getDate(),hour:d.getHours(),minute:d.getMinutes(),second:d.getSeconds(),
+        millisecond:d.getMilliseconds(),weekday:d.getDay(),dayOfYear:Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,1))/86400000)+1,
+        timezone:tz,timezoneOffsetMinutes:-d.getTimezoneOffset()
+      };
+    }
+    emitError(error){
+      this.errorCount++;
+      if(root.dispatchEvent&&typeof root.CustomEvent==="function"){
+        root.dispatchEvent(new root.CustomEvent("nu:engine-error",{detail:{engine:"world-time",message:String(error)}}));
+      }
+    }
+    tick(){
+      const value=this.now();this.last=value;this.tickCount++;
+      for(const fn of Array.from(this.listeners)){try{fn(value);}catch(error){this.emitError(error);}}
+      if(root.dispatchEvent&&typeof root.CustomEvent==="function"){
+        root.dispatchEvent(new root.CustomEvent("nu:time",{detail:value}));
+      }
+      return value;
+    }
+    schedule(){
+      if(!this.running||this.timer|| (root.document&&root.document.hidden))return;
+      const now=Date.now();
+      if(!this.nextAt||this.nextAt<=now-SECOND)this.nextAt=(Math.floor(now/SECOND)+1)*SECOND;
+      const delay=Math.max(16,this.nextAt-now);
+      this.timer=root.setTimeout(()=>{
+        this.timer=0;if(!this.running)return;
+        this.tick();this.nextAt+=SECOND;
+        if(this.nextAt<Date.now()-SECOND)this.nextAt=(Math.floor(Date.now()/SECOND)+1)*SECOND;
+        this.schedule();
+      },delay);
+    }
+    handleVisibility(){
+      if(!this.running)return;
+      if(root.document&&root.document.hidden){if(this.timer)root.clearTimeout(this.timer);this.timer=0;return;}
+      this.nextAt=0;this.tick();this.schedule();
+    }
+    start(){
+      if(this.running)return this.last||this.tick();
+      this.running=true;
+      if(root.document&&root.document.addEventListener)root.document.addEventListener("visibilitychange",this.visibilityHandler);
+      this.tick();this.nextAt=(Math.floor(Date.now()/SECOND)+1)*SECOND;this.schedule();
+      return this.last;
+    }
+    stop(){
+      if(this.timer)root.clearTimeout(this.timer);this.timer=0;this.running=false;this.nextAt=0;
+      if(root.document&&root.document.removeEventListener)root.document.removeEventListener("visibilitychange",this.visibilityHandler);
+    }
+    getStatus(){
+      return{running:this.running,now:this.last||this.now(),source:"device-local-clock",scheduler:"aligned-timeout",ticks:this.tickCount,listenerErrors:this.errorCount};
+    }
+  }
+  root.NUTimeEngine=root.NUTimeEngine||new NUTimeEngine();
+  root.NUTimeEngineClass=NUTimeEngine;
+})(typeof window!=="undefined"?window:globalThis);
+```
+
+### tests/atmosphere-engine.test.html
+
+- Original blob: `ea7ec01dd8c803dc6b05ede638270907134ea00d`
+
+```html
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آزمون موتور اتمسفر N.U</title>
+<style>body{font:15px Tahoma;background:#101827;color:#e8eef8;padding:24px;line-height:2}pre{white-space:pre-wrap;background:#172337;padding:16px;border-radius:10px}</style>
+<h1>آزمون موتور اتمسفر N.U</h1><p>آزمون ساختار ده‌لایه، پروفایل و کیفیت.</p><pre id="out">در حال اجرا…</pre>
+<script src="../src/atmosphere/atmosphere-engine.js"></script>
+<script>
+(()=>{const out=document.getElementById("out"),lines=[];const a=(n,v)=>{lines.push((v?"PASS ":"FAIL ")+n);};
+try{
+ const engine=new NUAtmosphereEngine();
+ const resolved=engine.resolve({profile:"A00",quality:7});
+ a("پروفایل پیش‌فرض A00",resolved.profile==="A00");
+ a("کیفیت پیش‌فرض ۷",resolved.quality===7);
+ a("اجرای بدون اجرام آسمانی",resolved.celestialObjects===false);
+ engine.start(null);
+ a("ساخت ریشه پس‌زمینه",!!document.getElementById("nu-atmosphere-root"));
+ a("وجود ده لایه",Array.from({length:10},(_,i)=>document.querySelector("#nu-atmosphere-root #L"+String(i+1).padStart(2,"0"))).every(Boolean));
+ for(let q=1;q<=10;q++){engine.setQuality(q);a("سطح کیفیت "+q,engine.getStatus().quality===q);}
+ for(let p=0;p<=9;p++){engine.setProfile("A"+String(p).padStart(2,"0"));a("پروفایل A"+String(p).padStart(2,"0"),engine.getStatus().profile==="A"+String(p).padStart(2,"0"));}
+ const markup=document.getElementById("nu-atmosphere-root").textContent;
+ a("عدم درج اجرام آسمانی",!/(<circle|sun|moon|star|planet)/i.test(markup));
+ engine.destroy();
+}catch(e){lines.push("ERROR "+e.message);}
+out.textContent=lines.join("\n");
+})();
+</script>
+```
+
+### tests/atmosphere-resource-sync.test.html
+
+- Original blob: `4257aa02706b2a722cdf508793a34fce0cc9d0e8`
+
+```html
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>آزمون اتصال موتور اتمسفر</title></head>
+<body>
+<h1>آزمون اتصال موتور اتمسفر به مدیر منابع</h1>
+<p id="status">در حال آزمون…</p><ol id="results"></ol>
+<script src="../src/runtime/nu-resource-manager.js"></script>
+<script src="../src/atmosphere/atmosphere-engine.js"></script>
+<script>
+(async function(){
+ const out=document.getElementById("results"),status=document.getElementById("status");
+ let passed=0,failed=0;
+ function check(name,condition){const li=document.createElement("li");li.textContent=(condition?"موفق: ":"ناموفق: ")+name;out.appendChild(li);if(condition)passed++;else failed++;}
+ const manager=window.NUResourceManager;
+ await manager.calibrate();
+ const sky=window.NUAtmosphere;
+ sky.start(manager,{profile:"A00"});
+ check("ثبت خودکار زیرسیستم sky",!!manager.getSubsystem("sky"));
+ check("دریافت سهمیه از مدیر منابع",Math.abs(sky.getStatus().budget-manager.getSubsystem("sky").budget)<0.00001);
+ check("کیفیت رندر در بازه ۱ تا ۱۰",sky.getStatus().quality>=1&&sky.getStatus().quality<=10);
+ manager.registerSubsystem("sky",{weight:0,min:0,priority:60,onBudget:b=>{sky.budget=b;sky.refresh();}});
+ check("بودجه صفر باعث انتخاب کیفیت حداقلی می‌شود",sky.getStatus().quality===1);
+ sky.destroy();
+ check("آزادسازی ثبت زیرسیستم هنگام توقف",manager.getSubsystem("sky")===null);
+ status.textContent=failed?"نتیجه: "+passed+" موفق، "+failed+" ناموفق":"همه آزمون‌ها موفق بودند ("+passed+")";
+})();
+</script>
+</body></html>
+```
+
+### tests/engine-hub-language.test.html
+
+- Original blob: `b2cf321090c83f2ffa9b85d70bc4e8395c20dd57`
+
+```html
+<!doctype html><html lang="en"><meta charset="utf-8"><title>N.U Engine Hub and Language Tests</title><body><pre id="out">Running…</pre>
+<script src="../src/runtime/nu-resource-manager.js"></script><script src="../src/runtime/nu-engine-hub.js"></script><script src="../src/runtime/nu-language-engine.js"></script>
+<script>
+(async()=>{const lines=[];const ok=(name,condition)=>lines.push((condition?"PASS ":"FAIL ")+name);const manager=window.NUResourceManager;await manager.calibrate();const hub=window.NUEngineHub;let started=0,stopped=0,budget=0;const engine={start(){started++;},stop(){stopped++;},setBudget(v){budget=v;}};hub.register("test-engine",engine,{weight:5});await hub.start("test-engine");ok("engine starts",started===1);ok("engine receives central budget",budget>=0);await hub.stop("test-engine");ok("engine stops",stopped===1);await hub.unregister("test-engine");const lang=window.NULanguageEngine;lang.start();ok("default language is English",lang.getStatus().language==="en");ok("eleven languages available",lang.getLanguages().length===11);lang.setLanguage("fa");ok("Persian uses RTL",document.documentElement.dir==="rtl");lang.setLanguage("ar");ok("Arabic uses RTL",document.documentElement.dir==="rtl");lang.setLanguage("en");const original={title:"Unknown dynamic content"};const localized=await lang.localize(original);ok("unknown content preserved without provider",localized.title===original.title);document.getElementById("out").textContent=lines.join("\n");})();
+</script></body></html>
+```
+
+### tests/engines-modules.test.html
+
+- Original blob: `1a149337d2828cda3881fab5ac78689150259141`
+
+```html
+<!doctype html><html lang="en"><meta charset="utf-8"><title>N.U Modular Engines Tests</title><body><pre id="out">Running…</pre>
+<script src="../src/engines/nu-vr-engine.js"></script><script src="../src/engines/nu-stereo-engine.js"></script><script src="../src/engines/nu-anaglyph-engine.js"></script><script src="../src/engines/nu-audio-engine.js"></script><script src="../src/engines/nu-graphics-engine.js"></script><script src="../src/engines/nu-interaction-engine.js"></script>
+<script>
+(()=>{const out=[];const ok=(n,v)=>out.push((v?"PASS ":"FAIL ")+n);const s=new NUStereoEngineClass();s.setMode("stereo");ok("stereo mode selectable",s.getStatus().mode==="stereo");let eyes=[];s.attachRenderer({renderEye:async(c,e)=>{eyes.push(e);return e;}});s.renderFrame({},{}).then(async r=>{ok("stereo renders two eyes",eyes.join(",")==="left,right"&&r.mode==="stereo");const a=new NUAnaglyphEngineClass();a.attachRenderer({compositeAnaglyph:(l,r,o)=>({l,r,o})});const comp=await a.compose("L","R");ok("anaglyph composition adapter called",comp.o.mode==="red-cyan");const g=new NUGraphicsEngineClass();g.setBudget(.06);ok("graphics budget maps to quality",g.getStatus().qualityScale>0);const i=new NUInteractionEngineClass();ok("interaction module exposes gamepad polling",typeof i.pollGamepads==="function");const v=new NUVREngineClass();ok("VR adapter exposes capability/session status",typeof v.enter==="function"&&typeof v.getStatus==="function");document.getElementById("out").textContent=out.join("\n");});})();
+</script></body></html>
+```
+
+### tests/native-game-kernel.test.html
+
+- Original blob: `8458887300ba161d05e7d775be133c61f0a091e6`
+
+```html
+<!doctype html><html lang="en"><meta charset="utf-8"><title>N.U Kernel Tests</title><body><pre id="result">Running…</pre><script src="../src/core/nu-game-kernel.js"></script><script>
+(()=>{const out=[];const assert=(name,ok)=>out.push((ok?"PASS ":"FAIL ")+name);const K=window.NUGameKernelClass;const game=new K();game.simulation.start();
+const id=game.world.create(["player"]);game.world.add(id,"transform",{x:0,y:0});game.world.add(id,"body",{mass:1,vx:2,vy:0,gravityScale:0});
+game.update(1/30);assert("fixed-step simulation advances two 60Hz ticks",game.simulation.tick===2);assert("physics updates entity transform",game.world.get(id,"transform").x>0);
+const npc=game.world.create(["npc"]);game.world.add(npc,"ai",{behavior:"idle"});let aiRan=false;game.ai.register("idle",()=>{aiRan=true;});game.update(1/60);assert("AI behavior system executes",aiRan);
+game.gameplay.defineMission("intro",{objectives:[{id:"find",target:2}]});game.gameplay.progress("intro","find",2);assert("mission objective and completion state",game.gameplay.missions.get("intro").complete);
+game.animation.addClip("walk",{duration:1,loop:true});game.animation.play(id,"walk");game.animation.update(.25);assert("animation state advances",game.animation.get(id).time===.25);
+game.camera.setProjection({fov:80,near:.1,far:500});assert("camera validates and stores projection",game.camera.fov===80&&game.camera.far===500);
+game.assets.define("mesh",{path:"assets/mesh.bin",type:"binary"});assert("asset catalog accepts local relative asset paths",game.assets.manifest.has("mesh"));
+game.world.add(id,"health",{value:100});const snapshot=game.world.snapshot();game.world.destroy(id);game.world.restore(snapshot);assert("world snapshot restore",!!game.world.get(id,"health"));
+game.ui.addLocale("en",{hello:"Hello {name}"});assert("UI localization and parameter interpolation",game.ui.t("hello",{name:"N.U"})==="Hello N.U");
+assert("kernel declares platform-independent systems",game.getStatus().platformIndependent&&game.getStatus().systems.length>=10);
+document.getElementById("result").textContent=out.join("\n");
+})();
+</script></body></html>
+```
+
+### tests/nu-lighting-engine.test.html
+
+- Original blob: `a78941620a640a5a21cd33ce8dbb2e5ce4d2c1eb`
+
+```html
+<!doctype html><meta charset="utf-8"><title>N.U Lighting Engine Tests</title><pre id="result">Running…</pre><script src="../src/engines/nu-lighting-engine.js"></script><script>
+(()=>{const e=new NULightingEngineClass({maxLights:4,maxShadowedLights:1});e.start();e.setBudget(.12);e.addLight("sun",{type:"directional",intensity:2,castShadow:true,priority:10});e.addLight("lamp",{type:"point",position:{x:0,y:0,z:2},range:8,intensity:4});const p=e.select({x:0,y:0,z:0});const checks=[["light registration",e.getStatus().lightCount===2],["directional and point selection",p.lights.length===2],["shadow budget",p.shadows.length===1],["point attenuation",e.evaluatePoint("lamp",{x:0,y:0,z:2})>0],["backend contract",(()=>{try{e.attachRenderer({beginLighting(){},applyLighting(){},endLighting(){}});return true}catch(_){return false}})()],["renderer invocation",(()=>{try{e.render({x:0,y:0,z:0});return e.getStatus().frame===1}catch(_){return false}})()]];document.getElementById("result").textContent=checks.map(([n,v])=>(v?"PASS ":"FAIL ")+n).join("\n");})();
+</script>
+```
+
+### tests/nu-lighting-engine.test.js
+
+- Original blob: `9676fb3f4cb892ec1b044a4833e76c5bc35a7fda`
+
+```javascript
+const assert=require("node:assert/strict");
+require("../src/engines/nu-lighting-engine.js");
+const Engine=globalThis.NULightingEngineClass;
+const engine=new Engine({maxLights:4,maxShadowedLights:1,shadowBudget:1});
+engine.start();
+engine.setBudget(.12);
+engine.addLight("sun",{type:"directional",intensity:2,castShadow:true,priority:10});
+engine.addLight("lamp",{type:"point",position:{x:0,y:0,z:2},range:8,intensity:4});
+const packet=engine.select({x:0,y:0,z:0});
+assert.equal(engine.getStatus().lightCount,2,"registers lights");
+assert.equal(packet.lights.length,2,"selects lights");
+assert.equal(packet.shadows.length,1,"respects shadow budget");
+assert.ok(engine.evaluatePoint("lamp",{x:0,y:0,z:2})>0,"evaluates point-light attenuation");
+const spot=engine.addLight("spot",{type:"spot",position:{x:0,y:0,z:0},direction:{x:0,y:-1,z:0},range:10,innerCone:.2,outerCone:.5,intensity:3});
+assert.ok(engine.evaluateLightAt(spot,{x:0,y:-2,z:0})>0,"evaluates points inside spotlight cone");
+assert.equal(engine.evaluateLightAt(spot,{x:0,y:2,z:0}),0,"rejects points behind spotlight");
+const directional=engine.addLight("directional-test",{type:"directional",direction:{x:0,y:-1,z:0},intensity:2});
+assert.equal(engine.evaluateLightAt(directional,{x:0,y:0,z:0},{x:0,y:1,z:0}),2,"evaluates directional diffuse response");
+let calls=[];
+engine.attachRenderer({beginLighting(){calls.push("begin");},applyLighting(l,s){calls.push(["apply",l.length,s.length]);},endLighting(){calls.push("end");}});
+engine.render({x:0,y:0,z:0});
+assert.equal(calls[0],"begin");
+assert.deepEqual(calls[1],["apply",4,1]);
+assert.equal(calls[2],"end");
+assert.equal(engine.getStatus().frame,1);
+engine.setBudget(0);
+assert.equal(engine.select({x:0,y:0,z:0}).lights.length,0,"zero budget disables light workload");
+engine.setBudget(.12);
+assert.equal(engine.select({x:0,y:0,z:0}).shadows.length,1,"shadow scheduler restores capacity with budget");
+assert.throws(()=>engine.configure({maxLights:-1}),/non-negative integer/,"rejects invalid scheduler limits");
+assert.throws(()=>engine.addLights([{id:"bad"},{id:"bad2"},{id:"bad3"},{id:"bad4"},{id:"bad5"}]),/Maximum light count exceeded/,"batch registration is capacity checked");
+assert.equal(engine.removeLight("lamp"),true);
+assert.equal(engine.getStatus().lightCount,3);
+engine.addLight("lamp",{type:"point",position:{x:0,y:0,z:2},range:8,intensity:4});
+assert.equal(engine.updateLight("lamp",{intensity:7}).range,8,"partial update preserves unspecified light fields");
+engine.setLightChannels("lamp",["interior"]);
+assert.equal(engine.select({x:0,y:0,z:0},0xffffffff,["exterior"]).lights.some(x=>x.id==="lamp"),false,"filters lights by render channel");
+assert.equal(engine.setLightTemperature("lamp",2700),true,"sets correlated color temperature");
+assert.ok(engine.getLight("lamp").color.r>engine.getLight("lamp").color.b,"warm temperature produces warm color");
+assert.equal(engine.setLightEnabled("lamp",false),true,"supports runtime light toggles");
+assert.equal(engine.getLight("lamp").enabled,false,"light toggle changes state");
+assert.equal(engine.clearLights(),4,"clears light registry and scheduler state");
+process.stdout.write("N.U lighting tests passed (24 assertions).\\n");
+```
+
+### tests/resource-manager.test.html
+
+- Original blob: `ffb8958e4ab4c9d5042cf77ffc62929bcf1b28b5`
+
+```html
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آزمون موتور مدیریت منابع N.U</title>
+<style>body{font:15px Tahoma;background:#101827;color:#e8eef8;padding:24px;line-height:2}pre{white-space:pre-wrap;background:#172337;padding:16px;border-radius:10px}</style>
+<h1>آزمون‌های پایه موتور مدیریت منابع</h1><p>این صفحه آزمون‌های دستی/خودکار مرورگری را اجرا می‌کند.</p><pre id="out">در حال اجرا…</pre>
+<script src="../src/runtime/nu-resource-manager.js"></script>
+<script>
+(async()=>{
+ const out=document.getElementById("out"), lines=[];
+ const assert=(name,ok)=>{lines.push((ok?"PASS ":"FAIL ")+name);if(!ok)throw new Error(name);};
+ try{
+  const a=new NUResourceManagerClass({cache:true,budgetRatio:.5});
+  const p=await a.calibrate({force:true});
+  assert("پروفایل قفل می‌شود",p.locked===true);
+  assert("سهم بودجه برابر ۵۰٪ ظرفیت است",Math.abs(p.stableBudget-p.capacity*.5)<.00001);
+  const sum=Object.values(a.getBudgets()).reduce((x,y)=>x+y,0);
+  assert("مجموع سهمیه‌ها از سقف پایدار بیشتر نیست",sum<=p.stableBudget+.001);
+  assert("همه زیرسیستم‌های پیش‌فرض سهمیه دارند",["core","ui","sky","effects","assets","other"].every(k=>k in a.getBudgets()));
+  let notified=false;
+  a.registerSubsystem("test-plugin",{weight:3,min:0,onBudget:()=>{notified=true;}});
+  assert("زیرموتور جدید در سیستم ثبت می‌شود",!!a.getSubsystem("test-plugin"));
+  assert("سهمیه به زیرموتور اعلام می‌شود",notified);
+  assert("گزارش مصرف پذیرفته می‌شود",a.reportUsage("test-plugin",.1).usage===.1);
+  const b=new NUResourceManagerClass({cache:true,budgetRatio:.5});
+  const cached=await b.calibrate();
+  assert("پروفایل یکسان از کش قابل بازیابی است",cached.createdAt===p.createdAt);
+  a.destroy();b.destroy();
+  lines.push("\nنتیجه: همه آزمون‌ها موفق بودند.");
+ }catch(e){lines.push("\nخطا: "+e.message);}
+ out.textContent=lines.join("\n");
+})();
+</script>
+```
+
