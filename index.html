@@ -72,15 +72,14 @@
     $("network").textContent="وضعیت: "+(names[s.networkTier]||s.networkTier)+" — با تغییر کیفیت اتصال، بودجه اجرای بصری به‌صورت کنترل‌شده تنظیم می‌شود.";
   }
   let sourceUsed="fresh";
-  manager.on("calibrated", e=>{sourceUsed=e.source;});
+  manager.on("calibrated", e=>{sourceUsed=e.source;render(e.profile,e.source);});
   manager.on("network",updateNetwork);
   $("recalibrate").addEventListener("click",async()=>{
     $("recalibrate").disabled=true;
     $("source").textContent="کالیبراسیون مجدد در حال انجام است…";
     try{await manager.recalibrate();}finally{$("recalibrate").disabled=false;}
   });
-  const profile=await manager.calibrate();
-  render(profile, sourceUsed);
+  await manager.calibrate();
   updateNetwork();
 })();
 </script>
