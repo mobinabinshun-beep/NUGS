@@ -7,6 +7,12 @@
 ## Historical first-load contract (superseded)
 The former empty black viewport requirement is superseded by NU-SPEC-007 following explicit product-owner approval on 2026-12-22. The current target is an observer-centered world first-contact experience. The localization rules below remain active: English is the unconditional default; no locale is auto-selected from browser/device/location; visible strings use stable keys and local dictionaries.
 
+## Language selection policy
+- English (`en`) is the default language for the entire project and website, independent of browser locale, operating-system locale or inferred user preference.
+- Persian (`fa`) must not be auto-selected. It may be activated only after an explicit user request.
+- Other supported languages are opt-in through an explicit language choice; locale detection may suggest a choice but must not silently switch the interface.
+- The shared Language Engine owns localization for the website, launcher and all engines. Engines must not maintain independent default languages.
+
 ## Supported locale codes
 en, zh, hi, es, ru, pt, ko, fr, ja, fa, ar.
 
