@@ -52,3 +52,8 @@ body.nu-study-mode #nu-scene-experience .nu-world{background:#07090d}
 #nu-scene-experience[data-mode=top] .nu-world{transform:perspective(900px) rotateX(79deg) rotateZ(var(--nu-yaw)) scale(1.7) translateY(8%)}
 #nu-scene-experience[data-mode=study] .nu-runtime-hud{opacity:.5}
 @media(max-width:600px){.nu-runtime-hud{right:10px;top:10px;min-width:104px}}
+
+/* Pan the panorama layers instead of rotating the entire viewport edge-on. */
+#nu-scene-experience .nu-world{transform:translate3d(calc(var(--nu-pan-x)*18vw),calc(var(--nu-pan-y)*12vh),0)}
+#nu-scene-experience .nu-world-stars,#nu-scene-experience .nu-world-nebula,#nu-scene-experience .nu-world-moon,#nu-scene-experience .nu-world-ridge{transform:translateX(var(--nu-yaw-shift,0px))}
+#nu-scene-experience[data-mode=top] .nu-world{transform:perspective(900px) rotateX(79deg) scale(1.7) translateY(8%)}
