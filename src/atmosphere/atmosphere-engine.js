@@ -115,7 +115,7 @@
       root.document.body.prepend(this.root);
       this.applyCamera();
       if(this.manager){
-        this.manager.registerSubsystem("sky",{weight:15,min:0,priority:60,onBudget:(budget)=>{this.budget=budget;this.refresh();}});
+        this.manager.registerSubsystem("sky",{domain:"world",budgetKey:"atmosphere",weight:20,min:0,priority:60,onBudget:(budget)=>{this.budget=budget;this.refresh();}});
         this.listeners.push(this.manager.on("network",()=>this.refresh()));
         this.listeners.push(this.manager.on("budget",()=>{const sub=this.manager.getSubsystem("sky");if(sub){this.budget=sub.budget;this.refresh();}}));
         this.listeners.push(this.manager.on("visibility",e=>{if(this.root)this.root.dataset.paused=String(!!e.hidden);}));
