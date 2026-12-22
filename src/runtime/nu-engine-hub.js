@@ -5,7 +5,7 @@
 (function(root){
   "use strict";
   class NUEngineHub{
-    constructor(manager){this.manager=manager||root.NUResourceManager;this.engines=new Map();this.started=false;this.events=new Map();this.unsubscribeBudget=this.manager&&this.manager.on("budget",budgets=>{this.engines.forEach((record,id)=>{record.budget=Number(budgets[id])||0;if(typeof record.engine.setBudget==="function")record.engine.setBudget(record.budget);this.emit("budget",{id,budget:record.budget});});});}
+    constructor(manager){this.manager=manager||root.NUResourceManager;this.engines=new Map();this.started=false;this.events=new Map();this.unsubscribeBudget=this.manager&&this.manager.on("budget",budgets=>{this.engines.forEach((record,id)=>{record.budget=Number(budgets[id])||0;this.emit("budget",{id,budget:record.budget});});});}
     on(name,fn){if(!this.events.has(name))this.events.set(name,new Set());this.events.get(name).add(fn);return()=>this.events.get(name).delete(fn);}
     emit(name,data){(this.events.get(name)||[]).forEach(fn=>{try{fn(data);}catch(e){setTimeout(()=>{throw e;},0);}});}
     register(id,engine,options){
