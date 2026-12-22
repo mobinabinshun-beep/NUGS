@@ -1,0 +1,29 @@
+# NU-SPEC-006 — Interactive Camera and Render Test Pass
+
+**Status:** Browser visual prototype implemented; browser acceptance pending  
+**Date:** 2026-12-22
+
+## Implemented test experience
+The existing central Engine Hub manages the existing Scene Experience controller. The first-contact page now presents a visual world preview and camera control panel. Seven modes are exposed: first-person, third-person, 79-degree top, focus-first, focus-third, cinematic and study.
+
+Pointer movement near the viewport edges smoothly steers the preview. Horizontal movement now uses a larger panoramic translation plus yaw-like rotation, rather than a small fixed pixel offset. Pointer leave recenters.
+
+Render distance is a user request capped by the budget delivered by the central manager. It is currently a visual detail/blur proxy, not real 3D geometry LOD.
+
+Mode transitions ease through a short slow/blur phase. Study mode neutralizes the world, hides atmosphere and pauses the scene controller's animation loop. Leaving a paused/hidden state eases back into the camera loop. Reduced-motion preference is respected.
+
+## Engine governance
+No new calibration engine, camera manager, renderer manager or atmosphere manager is created. Scene Experience remains registered once in the existing Engine Hub. Atmosphere remains the existing atmosphere engine and its visibility is controlled by Study mode.
+
+## Explicit prototype limitations
+- The environment and character are CSS/SVG visual placeholders, not a 3D playable world.
+- First-person currently hides the character; it does not yet render a true character-eye camera.
+- Third-person uses a silhouette, not the live game character model.
+- Top view is a CSS perspective transform, not a 3D camera with a measured 79-degree optical axis.
+- Focus uses vignette/blur, not depth-buffer depth-of-field.
+- Render distance is not world-space culling, chunk streaming or object LOD.
+- Atmosphere contains cloud/haze layers; rain and location/time-driven particles are not yet implemented.
+- Browser tests and deployed GitHub Pages behavior must still be verified.
+
+## Test
+Open the GitHub Pages URL, switch all seven camera modes, move pointer to each edge and leave, test distance slider, enter/exit Study, hide/show tab, and inspect browser console.
