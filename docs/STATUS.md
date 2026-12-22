@@ -436,3 +436,13 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Camera policy already classifies targets as visible, prewarm or math-only for the active view mode. The full object-level no-draw enforcement is still pending a real 3D render-target registry, streaming/LOD and renderer queue adapter.
 - The background/world render policy remains temporary until the world is complete and user controls are available. At that point entry calibration should switch to cached-profile reuse unless explicitly requested or invalidated.
 - No claim is made that GPU/CPU time is physically reserved or that the Speed Engine has completed real task time-slicing; those require renderer/audio queue integration and measured device tests.
+
+
+## Calibrated concentric camera interaction (2026-12-22)
+
+- Resource Manager capability samples now include viewport width/height, physical screen dimensions and device pixel ratio.
+- Scene Experience refreshes live viewport metrics on resize and exposes the calibration viewport in camera policy/status.
+- Implemented four concentric pointer zones: 12% central dead zone, 12–34% soft steering, 34–48% progressive frame acceleration, and 48–62% bounded pre-render guard band (radii normalized to half the shorter viewport dimension).
+- Added subtle concentric on-screen guides and a live zone readout. Pointer-lock mode uses a virtual pointer and follows the same zone logic; touch drag remains direct.
+- This implements camera input zoning, not world object streaming. Coarse-to-fine pre-render, actual GPU queue measurement, and object-level no-draw enforcement remain renderer dependencies.
+- Updated NU-SPEC-007 as the canonical interaction and viewport calibration contract. Browser/mobile/Pages acceptance remains pending.
