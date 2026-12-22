@@ -409,3 +409,12 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Environmental mix descriptors now respond to biome, settlement, population/activity, weather, wind and day phase. This is a soundscape policy/mix description; actual city/weather/wildlife sound assets and world-state feeds are not yet connected.
 - Audio budget is combined from its four virtual entries. It does not create a fifth pool or take a fixed share outside the hierarchical economy.
 - Browser audio playback remains opt-in after a user gesture. No sound is emitted automatically at first contact.
+
+
+### Per-domain audio and lighting enforcement (2026-12-22)
+
+- Audio source voice selection is capped separately by Macro World, Macro Gameplay, Micro World and Micro Gameplay allocations; zero global or leaf budget prevents playback from that pool.
+- Lighting sources now declare World/Gameplay ownership and Macro/Micro tier. Light selection is independently capped by the matching leaf allocation; legacy single-budget callers retain a Micro World fallback.
+- Isolated JavaScript smoke checks passed for audio zones, occlusion, pan, ambient mix, zero-budget silence, and lighting per-domain selection. JavaScript syntax checks passed for audio, lighting and launcher boot; the committed audio test script syntax is valid.
+- GitHub Actions run 51135976193 was still executing the JavaScript check at last inspection; run 51136040471 was queued for the latest audio-test correction. Do not mark CI or Pages deployment complete until those runs finish.
+- Actual browser audio playback, listener transform, city sound assets, world-state event feed, geometry occlusion and native audio remain pending.
