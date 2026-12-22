@@ -196,7 +196,7 @@ The product-specific world mission is maintained in [NU-PLAN-002 — World First
 - [NU-SPEC-007 — Observer-Centered World Experience](architecture/NU-SPEC-007-world-experience.md)
 - [NU-SPEC-008 — World Child Domains and Budget Routing](architecture/NU-SPEC-008-world-subengines-and-budget-routing.md)
 
-The world delivery sequence is:
+The World parent is currently a logical budget domain in the existing Resource Manager, not yet a standalone coordinator class. The Engine Hub remains the only lifecycle coordinator. The world delivery sequence is:
 1. Stabilize the browser boot and hierarchical World/Gameplay budget routing.
 2. Implement ObserverContext, consented location, UTC/timezone and scientifically valid Polaris/solar/lunar directions.
 3. Implement a real browser camera/projection and renderer; the current equirectangular CSS/SVG preview is not sufficient.
