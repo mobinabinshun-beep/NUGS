@@ -281,3 +281,9 @@ Do not create a second competing project index. Extend this index and link new d
 - The enclosing black sphere is a conceptual cosmic boundary, not a visible black mesh or the physical center of Earth. The Player is at the logical observer origin.
 - Atmosphere, Celestial, Lighting, shared Camera, offline-first, privacy and localization ownership restrictions remain active. The lower Earth/ground visual is intentionally undefined pending product/design approval.
 - Current CSS/SVG scene remains a prototype; true 3D projection, scientific ephemerides, consented observer context, weather integration and real locomotion are pending.
+
+## 14. Ocean and water-cycle workstream — 2026-12-22
+
+- NU-SPEC-007 now records the ocean as a first-class World-domain system: Y=0m sea-level datum, Y<0 underwater, open-water horizon, waves, underwater optics and a staged water cycle.
+- The atmosphere remains a translucent optical layer (not a reflective/opaque blue sphere); the cosmos remains visible at night according to atmospheric conditions.
+- Land/terrain visuals remain a separate pending product definition. No ocean or terrain production backend is claimed complete.
