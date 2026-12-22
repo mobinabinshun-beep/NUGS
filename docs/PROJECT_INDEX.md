@@ -292,3 +292,13 @@ Do not create a second competing project index. Extend this index and link new d
 ### Cross-domain support-engine accounting
 
 Camera, Lighting and Audio each receive virtual allocations from all four rendering leaves. Each engine must enforce its own per-leaf workload cap, not merely sum the four values into one unrestricted pool. Audio v2 uses listener-centred audibility and environment descriptors; its canonical specification is NU-SPEC-008.
+
+
+## 22. Calibration economy and speed scheduling
+
+- Calibration and allocation authority: `src/runtime/nu-resource-manager.js`; every current page entry forces fresh calibration by explicit temporary policy.
+- Hierarchy: stable render budget (50% of capability score) → Macro/Micro (50% each) → World/Gameplay (50% each per tier) → weighted child engines.
+- Shared pacing governor: `src/runtime/nu-speed-engine.js`; normalized 100% pacing envelope split 50% visual / 50% audio. It is a scheduler contract, not another hardware pool.
+- Camera visibility zones and limitations: `docs/architecture/NU-SPEC-007-camera-visibility-zones-and-temporary-render-policy.md`.
+- Spatial sound and speed handoff: `docs/architecture/NU-SPEC-008-spatial-audio-and-environmental-soundscape.md`.
+- Canonical ownership and accounting: `docs/architecture/NU-ADR-003-engine-domain-and-budget-architecture.md`.
