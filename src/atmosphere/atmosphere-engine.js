@@ -171,7 +171,7 @@
       if(this.root)this.root.remove();
       this.root=null;this.svg=null;this.panorama=null;this.started=false;this.destroyed=true;this.budget=0;
     }
-    getStatus(){return {version:"6.1.0",cameraYawDeg:this.cameraYawDeg,cameraPitchDeg:this.cameraPitchDeg,projection:"equirectangular-360x180",profile:this.profileName,quality:this.quality,layers:10,celestialObjects:false,budget:this.budget};}
+    getStatus(){return {version:"6.2.0",cameraYawDeg:this.cameraYawDeg,cameraPitchDeg:this.cameraPitchDeg,projection:"equirectangular-360x180",profile:this.profileName,quality:this.quality,layers:10,celestialObjects:false,budget:this.budget};}
   }
   root.NUAtmosphereEngine=NUAtmosphereEngine;
   root.NUAtmosphere=root.NUAtmosphere||new NUAtmosphereEngine();
