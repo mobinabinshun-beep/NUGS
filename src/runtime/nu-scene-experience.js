@@ -10,7 +10,7 @@ const format=(key,values)=>Object.keys(values).reduce((out,name)=>out.split("{"+
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 class NUSceneExperience{
  constructor(){this.mode="first";this.budget=0;this.distance=1;this.root=null;this.listeners=[];this.panX=0;this.panY=0;this.targetX=0;this.targetY=0;this.yaw=0;this.pitch=0;this.pointerLocked=false;this.dragging=false;this.frame=0;this.lastFrame=0;this.paused=false;this.hidden=false;this.manager=null;this.hub=null;this.network="unknown";this.raf=0;this.transitionTimer=0;this.pauseTimer=0;this.reducedMotion=false;this.stats={fps:0,frames:0};}
- start(ctx){this.manager=ctx&&ctx.manager||root.NUResourceManager;this.hub=ctx&&ctx.hub||root.NUEngineHub;this.mount();this.apply();this.syncCelestialCamera();this.startCameraLoop();return this.getStatus();}
+ start(ctx){this.manager=ctx&&ctx.manager||root.NUResourceManager;this.hub=ctx&&ctx.hub||root.NUEngineHub;if(this.manager&&this.manager.on){const syncCameraBudget=budgets=>this.setBudget((Number(budgets.cameraWorld)||0)+(Number(budgets.cameraGameplay)||0));this.listeners.push(this.manager.on("budget",syncCameraBudget));syncCameraBudget(this.manager.getBudgets());}this.mount();this.apply();this.syncCelestialCamera();this.startCameraLoop();return this.getStatus();}
  setBudget(v){this.budget=clamp(Number(v)||0,0,1);this.applyQuality();}
  mount(){if(this.root)return;const d=root.document;this.root=d.createElement("main");this.root.id="nu-scene-experience";this.root.innerHTML=`<div class="nu-world" role="application" tabindex="0" data-i18n-aria-label="sceneApplicationLabel">
  
