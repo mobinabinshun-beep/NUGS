@@ -303,7 +303,8 @@ Do not resolve these by guessing. Record the decision and its owner when supplie
 - `docs/architecture/NU-SPEC-002-blank-surface-and-lighting.md` — lighting core and historical blank-entry requirements (presentation rule superseded by this spec).
 - `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md` — XYZ and celestial camera contract.
 - `docs/architecture/NU-SPEC-008-world-subengines-and-budget-routing.md` — World child ownership, nested budgets and reference implementation code.
-- `docs/NU-PLAN-001-world-first-contact-mission.md` — phased implementation roadmap.
+- `docs/NU-PLAN-001-development-roadmap.md` — master engineering roadmap.
+- `docs/NU-PLAN-002-world-first-contact-mission.md` — world-specific implementation mission.
 - GitHub Issue #7 — current implementation mission.
 - `docs/architecture/NU-SPEC-004-interactive-view-render-experience.md` through `NU-SPEC-006-interactive-camera-render-test-pass.md` — current browser prototype and camera limitations.
 - GitHub Issue #7 — current implementation mission.
