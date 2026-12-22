@@ -1,61 +1,67 @@
-# NUGS Engine Registry & First-Contact Contract
+# N.U Engine Registry and First-Contact Contract
 
-**شناسه:** NUGS-DOC-REG-001  
-**دامنه:** مسیر ورود کاربر و موتورهای دیداری پایه  
-**مخزن:** https://github.com/mobinabinshun-beep/NUGS  
-**صفحه ورود:** https://mobinabinshun-beep.github.io/NUGS/
+**Document ID:** NUGS-DOC-REG-001  
+**Status:** Active browser prototype; production renderer and world geometry pending  
+**Repository:** https://github.com/mobinabinshun-beep/NUGS  
+**Entry page:** https://mobinabinshun-beep.github.io/NUGS/
 
-## تعریف تجربه ورود
+## 1. Engine ownership
 
-صفحه NUGS تجربه نخستین مواجهه کاربر است. قاب اولیه، دید اول‌شخص دارد؛ دوربین با yaw=0 و pitch=0 رو به شمال حقیقی آغاز می‌شود. در قرارداد تصویری، نصف‌النهار شمال در مرکز افقی قاب قرار می‌گیرد. این سند قرارداد معماری و ارجاع تیم است، نه ادعای صحت نجومی یا تکمیل تجربه سه‌بعدی.
-
-## شناسه و مالکیت موتور‌ها
-
-| شناسه | موتور | مالکیت | وضعیت |
+| Engine / domain | Runtime owner | Responsibility | Current status |
 |---|---|---|---|
-| NUGS-ATM-FOUNDATION-001 | NUAtmosphereEngine | آسمان، ابر، مه، scattering، افق و زمینه جوی | پایه موجود؛ تست دیداری نهایی لازم |
-| NUGS-CE-FOUNDATION-001 | NUCelestialEngine | لایه شفاف اجرام، anchor شمال/قطبیس، pan دوربین | یکپارچه‌سازی preview؛ اپمریس در انتظار |
-| NUGS-BOOT-001 | index.html / Engine Hub | ترتیب بارگذاری و شروع موتور‌ها | اتصال کد انجام شده |
+| Calibration Engine | NUResourceManager + NUEngineHub | Fresh entry calibration, hierarchical resource allocation, health/network signals, engine lifecycle and fixing policy | Hierarchical prototype implemented; browser/device acceptance pending |
+| Language Engine | NULanguageEngine | Shared localization for site, launcher and engines | English forced at boot; other locales opt-in |
+| Macro Rendering / World | world-time, earth-environment, atmosphere, celestial | Broad world state, time, Earth environment, sky and celestial panorama | Existing prototype engines; scientific/world integration incomplete |
+| Macro Rendering / Gameplay | NUGameKernel | High-level gameplay simulation, rules, physics, agents and state | Platform-neutral JS kernel; game content and movement adapters pending |
+| Micro Rendering / World | lighting, audio, graphics | Local environmental detail, lighting and ambient output | Policy/adapters exist; production GPU/audio backends incomplete |
+| Micro Rendering / Gameplay | interaction, VR, stereo, anaglyph | Near-field interactions and gameplay presentation adapters | Browser adapters; production compositor/backends pending |
+| Camera Engine | NUSceneExperience + camera workload entries | Shared view modes, view-zone classification, World/Gameplay budget attribution and render-pressure movement signal | Policy scaffold implemented; real 3D culling/backlog source pending |
 
-## اسناد مرجع
+## 2. Hierarchical resource economy
 
-- [Atmosphere 360 Foundation](./ATMOSPHERE-360-FOUNDATION.md) — معماری آسمان پیوسته و مرزبندی لایه جوی.
-- [Celestial Engine Foundation](./CELESTIAL-ENGINE-FOUNDATION.md) — مختصات XYZ، ناظر، دوربین اول‌شخص، قطبیس و قرارداد overlay.
-- [Celestial SVG Preview](../src/celestial/celestial-layer-preview.svg) — پیش‌نمایش XML/SVG.
-- [Celestial Runtime](../src/celestial/celestial-engine.js) — موتور بارگذاری و کنترل دوربین.
-- [Celestial CSS](../src/celestial/celestial.css) — لایه‌بندی بصری overlay.
-- [Runtime entry](../index.html) — نقطه اتصال در صفحه ورود.
+The stable N.U rendering budget is 50% of the browser-estimated device capability. It is an internal cooperative budget, not an operating-system reservation.
 
-## قرارداد مختصات مشترک
+- Macro Rendering: 50% of the stable rendering budget.
+- Micro Rendering: 50% of the stable rendering budget.
+- Inside each tier, World: 50%; Gameplay: 50%.
+- The four leaf domains therefore receive 25% each before their child engines divide their parent allocation.
+- Camera has no independent pool. Its workload is attributed through virtual entries across macro/micro World and Gameplay.
+- Language is a shared service outside the rendering budget.
 
-- XYZ راست‌دست؛ X شرق، Y بالا، Z جنوب؛ شمال برابر -Z.
-- ناظر پیش‌فرض: (0.5609, 0, 2.0) متر.
-- سطح مبنای دریا: Y=0؛ زیر آب Y<0؛ بالای آب Y>0.
-- Y ناظر، ارتفاع چشم نیست؛ eye-height باید پارامتر جداگانه باشد.
-- مختصات X/Z محلی‌اند و بدون ژئودزی/latitude-longitude به مکان زمینی تبدیل نمی‌شوند.
-- عرض جغرافیایی برای ارتفاع واقعی قطبیس لازم است؛ نقطه ثابت SVG صرفاً preview anchor است.
+## 3. Temporary calibration policy
 
-## قواعد جلوگیری از انحراف تیم
+Until the background renderer and world are complete and user controls are available, every normal page entry/reload forces a fresh capability estimate and bypasses the cached profile. This is temporary. After the world/rendering section is complete, the intended policy is cached-profile reuse on unchanged environments, with recalibration on explicit request or meaningful invalidation.
 
-1. موتور اجرام حق رسم دوباره آسمان، ابر، مه، افق یا scattering را ندارد.
-2. هیچ مختصات هنری SVG نباید به‌عنوان مختصات نجومی زنده استفاده شود.
-3. هر داده نجومی باید timestamp/UTC، latitude، longitude و منبع/نسخه مدل داشته باشد.
-4. occlusion اجرام پشت ابرها باید از طریق قرارداد داده‌ای با اتمسفر انجام شود، نه کپی‌کردن سیستم ابر.
-5. روشنایی خورشید/ماه تا تست مستقل Lighting Adapter غیرفعال بماند.
-6. تغییر قرارداد XYZ یا datum دریا باید هم‌زمان در هر دو سند موتور و این رجیستری ثبت شود.
+The browser probe uses exposed capability signals. It is not a GPU stress benchmark and cannot reserve physical CPU/GPU resources.
 
-## وضعیت آزمون
+## 4. Camera visibility contract
 
-- بررسی syntax جاوااسکریپت موتور V8.1: PASS.
-- بررسی اتصال stylesheet، script و ثبت موتور در Engine Hub: PASS.
-- بررسی ساختار متنی SVG: PASS؛ آزمون رندر واقعی مرورگر انجام نشده.
-- آزمون visual seam، موبایل، عملکرد، occlusion و صحت اپمریس: PENDING.
+- First-person target field of view: 45 degrees horizontal and vertical.
+- Initial guard band: 15 degrees outside the frustum.
+- Inside the frustum: visible and eligible for rendering.
+- Inside the guard band: prewarm at bounded priority.
+- Outside both zones or occluded: math-only; do not submit visual rendering work.
+- Third-person gives more frame area to the avatar and nearby ground; overhead mode prioritizes ground/world content.
+- Camera must not enter solid terrain/buildings. The terrain/building collision engine remains undefined.
 
-## مسیر توسعه
+Render-pressure signals can gradually reduce movement speed for bodies explicitly marked motionControlled. The game kernel eases the scale and preserves fixed simulation time. Automatic activation still requires a real renderer backlog source and a connected player body.
 
-1. آزمون واقعی صفحه ورود و overlay روی اتمسفر.
-2. آزمون yawهای 0/90/180/270/359 درجه و pitch.
-3. تعیین latitude/longitude/UTC معتبر برای ناظر.
-4. افزودن اپمریس خورشید، ماه، سیارات و ستاره‌ها و تبدیل به azimuth/elevation.
-5. اتصال occlusion ابر و lighting adapter.
-6. تأیید موبایل، reduced motion و بودجه منابع.
+## 5. Shared world coordinates
+
+- Right-handed XYZ, metres.
+- +X east, +Y up, +Z south; north is -Z.
+- Sea datum: Y=0; below sea level Y<0; above sea level Y>0.
+- Eye height remains a separate unresolved parameter.
+- Scientific celestial positions require real observer location and timestamp; preview art anchors are not ephemerides.
+
+## 6. Canonical documents
+
+- NU-ADR-002: unified runtime calibration and engine governance.
+- NU-ADR-003: engine domains and hierarchical rendering economy.
+- NU-SPEC-007: camera visibility zones and temporary render policy.
+- PROJECT_INDEX.md: canonical project handoff and navigation.
+- STATUS.md: implementation truth table and pending acceptance.
+
+## 7. Acceptance boundary
+
+JavaScript syntax and isolated runtime smoke checks have passed for the new allocation and camera-policy APIs. Browser UI execution, GitHub Pages deployment, target-device performance, true 3D object culling, terrain/building collision, measured renderer backlog and native desktop acceptance remain pending. Do not treat policy scaffolding as a production renderer.
