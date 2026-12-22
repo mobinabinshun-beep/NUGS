@@ -553,3 +553,12 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - No floor or baseline is shown.
 - CSS commit: dfac2d841863a2e35aa692a747ad39028158b523.
 - This remains an unapproved animation iteration. Because the current markup has only two box elements, a genuinely seamless indefinitely chained relay may require staggered/recycled instances; do not claim final continuity until browser-tested and owner-approved.
+
+
+## Box relay review implementation (2026-12-23)
+
+- Revised the existing `animation-lab.html` starter preview to the owner-defined continuous carton relay.
+- The preview uses exactly two reusable box elements with phase-offset CSS animation; no growing chain or dynamically created boxes.
+- Replaced conflicting motion descriptions in `docs/architecture/NU-SPEC-010-entry-window-and-box-calibration-loader.md` with the current authoritative two-box choreography, three-quarter view, carton flaps, right-to-left handoff, and strict simplicity constraints.
+- Updated `docs/NU-TEST-005-entry-window-and-box-loader.md` with a focused owner-review procedure.
+- The launcher/runtime were not changed. The animation remains isolated in the existing Animation Lab. GitHub Pages deployment and visual owner acceptance are pending.
