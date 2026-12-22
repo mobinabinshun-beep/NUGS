@@ -181,3 +181,17 @@ Do not create a second competing project index. Extend this index and link new d
 - Both are registered in the existing Engine Hub from `index.html`. No parallel manager or duplicate camera controller was created.
 - Browser visual test entry: https://mobinabinshun-beep.github.io/NUGS/
 - Prototype limitations and outstanding verification are documented in `docs/STATUS.md` and `docs/architecture/NU-SPEC-006-interactive-camera-render-test-pass.md`.
+
+
+## 16. Celestial Engine V8.4 — first-person preview handoff (2026-12-22)
+
+- Canonical visual asset remains the existing path `src/celestial/celestial-layer-preview.svg`, upgraded in place to V8.4. No duplicate preview or parallel engine was created.
+- Canonical technical contract: `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md` V1.6. Visual/integration record: `docs/CELESTIAL-ENGINE-V8.3.md` (document path retained for continuity; current content V8.4).
+- World coordinates: right-handed metres; +X east, +Y up, +Z south, north=-Z. Sea/ocean datum Y=0m; Y<0 underwater; Y>0 above sea level.
+- Provisional observer: X=0.5609m, Y=0m datum placeholder, Z=2.0m. Camera eye-height offset remains a separate pending value.
+- First-person scene entry faces true north/-Z, yaw/pitch/roll 0°, with north at preview x=960. Polaris screen elevation is latitude-dependent; preview y=230 is not universal.
+- Atmospheric Foundation remains sole owner of sky, clouds, haze, scattering, atmospheric depth, horizon and lighting. Celestial remains transparent and upper-hemisphere only.
+- World vertical bands are specified as upper sky / middle land-horizon / lower sea-ocean. This metadata does not mean the celestial overlay renders land or water; those belong to world/terrain/water presentation.
+- Sun, Moon, planet, Milky Way and nebula remain visual art-direction anchors, not a simultaneous physical sky or ephemeris.
+- Full camera-space projection, eye-height handling, cloud occlusion, scientific ephemerides, lighting adapter and browser/mobile seam/performance acceptance remain pending.
+- Team reading order: PROJECT_INDEX → STATUS → ATMOSPHERE-360-FOUNDATION → NU-SPEC-003 → CELESTIAL-ENGINE-V8.3.
