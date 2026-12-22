@@ -2,7 +2,7 @@
 
 **Project ID:** NU-NUGS-001  
 **Document ID:** NU-DOC-INDEX-001  
-**Status:** Active prototype / native foundation started  
+**Status:** Active prototype / blank first-contact surface / native foundation started  
 **Repository:** https://github.com/mobinabinshun-beep/NUGS  
 **First-contact experience (GitHub Pages):** https://mobinabinshun-beep.github.io/NUGS/  
 **Default branch:** main  
@@ -11,7 +11,7 @@
 
 ## 1. Product definition
 
-NUGS is the browser-accessible development launcher and integration surface for N.U. The first page visit is the user's first product impression: it must explain what N.U is, show a clear English-first welcome, indicate runtime readiness, and provide truthful capability/status information. It must not expose internal engineering jargon as the first message.
+NUGS is the browser-accessible development launcher and integration surface for N.U. The first page visit is the user's first product impression. Current approved state: an intentionally empty black surface while the runtime initializes invisibly. Do not add welcome copy, controls, status, atmosphere, sample scenes, or decorative content until the product owner gives explicit placement/content instructions.
 
 ## 2. Non-negotiable architecture decisions
 
@@ -33,26 +33,26 @@ NUGS is the browser-accessible development launcher and integration surface for 
 - `src/runtime/nu-resource-manager.js`: calibration and cooperative budget policy.
 - `src/runtime/nu-engine-hub.js`: module registration, lifecycle and budget routing.
 - `src/runtime/nu-language-engine.js`: built-in locale and UI translation engine.
-- `src/engines/`: browser host adapters for VR, stereo, anaglyph, audio, graphics, interaction.
+- `src/engines/`: browser host adapters for VR, stereo, anaglyph, audio, graphics, interaction, and renderer-independent lighting core.
 - `src/platform/nu-platform-adapter.js`: host adapter contract.
 - `src/atmosphere/`: atmosphere presentation subsystem.
 - `native/`: dependency-free Rust native foundation.
 - `tests/`: browser and native tests.
 - `docs/PROJECT_INDEX.md`: this handoff index.
 - `docs/architecture/nu-offline-native-architecture-fa.md`: offline/native architecture decision record.
+- `docs/architecture/NU-SPEC-002-blank-surface-and-lighting.md`: blank first-contact contract and lighting engine specification.
 - `docs/STATUS.md`: implementation truth table and next steps.
 - `docs/architecture/NU-SPEC-001-first-contact-and-i18n.md`: first-contact and localization acceptance criteria.
 - `docs/architecture/NU-ADR-001-offline-native-first.md`: accepted offline-first native architecture decision.
 
 ## 4. User first-contact definition
 
-On first visit, show:
-- N.U identity and a plain-language one-sentence purpose.
-- A calm welcome and clear "Launch / Explore" next action (only if that action exists).
-- Runtime status: browser prototype, not claim of installed native runtime.
-- English by default; language selector available.
-- No Persian content in the English first-load state.
-- Avoid false claims: VR, 3D rendering, native packaging, and physics are not complete until real backends and tests exist.
+Current first-contact state:
+- Pure black empty viewport; no visible text, controls, panels, logos, sample objects, gradients, or atmosphere.
+- Runtime initializes behind the blank surface.
+- Document locale is en/ltr; language engine is forced to English at boot.
+- Do not invent content. Wait for explicit step-by-step placement instructions.
+- Keep capability claims out of the visible page until requested.
 
 ## 5. Handoff protocol for future chats
 
