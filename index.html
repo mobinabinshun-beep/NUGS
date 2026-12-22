@@ -18,6 +18,8 @@
 <script src="./src/runtime/nu-resource-manager.js"></script>
 <script src="./src/runtime/nu-engine-hub.js"></script>
 <script src="./src/runtime/nu-language-engine.js"></script>
+<script src="./src/world/nu-time-engine.js"></script>
+<script src="./src/world/nu-earth-engine.js"></script>
 <script src="./src/core/nu-game-kernel.js"></script>
 <script src="./src/platform/nu-platform-adapter.js"></script>
 <script src="./src/engines/nu-vr-engine.js"></script>
@@ -39,6 +41,8 @@
   language.start();
   language.setLanguage("en");
   hub.register("language",language,{weight:2,min:0,priority:70});
+  hub.register("world-time",window.NUTimeEngine,{weight:1,min:0,priority:95});
+  hub.register("earth-environment",window.NUEarthEngine,{weight:5,min:0,priority:62});
   hub.register("game-kernel",{
     start:()=>{window.NUGameKernel.simulation.start();return window.NUGameKernel;},
     stop:()=>window.NUGameKernel.simulation.pause(),
