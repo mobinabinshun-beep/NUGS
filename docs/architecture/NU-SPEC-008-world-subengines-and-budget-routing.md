@@ -41,8 +41,8 @@ The following domains are proposed as children of the existing World Engine. The
 | Observer, time & calendar | ObserverContext, UTC instant, timezone, local clock, date, seasons and source/accuracy metadata | Camera matrices, weather-provider networking, celestial artwork |
 | Void / cosmic backdrop | Passive deep-black 360° background and far-field clear state | Collision, touch, player interaction, physics, independent update loop or a visible opaque shell |
 | Cosmos / celestial | Sun, Moon, stars, Polaris, planets, deep-sky object data and astronomical direction state | Sky gradient, scattering, clouds, fog, atmospheric horizon |
-| Lighting | The single world-light policy and light packets for the renderer | A second lighting registry or independent global light budget |
-| Atmosphere | Translucent atmospheric shell, sky luminance/color, scattering, atmospheric depth and horizon optical treatment | Star/planet artwork or a second celestial registry |
+| Lighting | The single world-light policy, the Sky Phase Controller (dawn/morning/noon/afternoon/dusk/night) and renderer-neutral light packets | Sky pixels, clouds, star/planet artwork, a second lighting registry or independent global light budget |
+| Atmosphere | Translucent atmospheric shell, sky luminance/color, scattering, atmospheric depth and horizon optical treatment driven by SkyPhase + weather snapshots | Star/planet artwork or a second celestial registry |
 | Weather & meteorology | Cloud state, wind, humidity, visibility, fog/mist, precipitation state and provenance of optional observations | Celestial object positions or a mandatory online dependency |
 | Near-atmosphere phenomena | Birds, insects, dust, droplets, vapor/condensation and other localized/particle phenomena | Cloud-layer ownership, celestial bodies, arbitrary decorative content |
 | Ocean & water | Sea surface, waves, sea/underwater optical state, water-cycle state and coast/water interfaces when terrain is approved | Terrain/biome ownership or a second atmosphere renderer |
@@ -70,6 +70,13 @@ A real renderer should eventually use atmospheric transmittance/scattering and e
 ### 3.3 Clouds versus near-atmosphere objects
 
 Clouds, fog, haze, precipitation state and atmospheric visibility remain under Atmosphere/Weather ownership, consistent with NU-ADR-003. The Near-atmosphere Phenomena child handles localized objects/effects such as birds, insects, dust, droplets and vapor/condensation particles. It may consume weather state and render budgets, but it may not create a competing cloud system.
+
+
+### 3.4 Sky phases are a Lighting controller, not a second sky renderer
+
+The product owner's "Sky Engine" behavior is represented by a Sky Phase Controller inside the existing Lighting child domain. It derives named phases (dawn, morning, noon, afternoon, dusk and night) from the UTC instant, observer location, solar elevation and the accepted phase thresholds. It consumes Sun direction from Cosmos/ephemeris and publishes an immutable SkyPhase snapshot. The single Lighting owner converts that state into one light packet; Atmosphere consumes it to render sky luminance/scattering; Weather supplies cloud, fog, visibility and precipitation inputs.
+
+This logical controller does not draw sky pixels, own clouds, create a second lighting engine or receive an independent top-level budget. Device-local clock labels may be shown as local civil time, but must not be used as a substitute for solar geometry. Until observer coordinates and ephemeris are valid, the phase must be marked approximate rather than presented as scientific truth.
 
 ## 4. Proposed initial World child budget profile
 
