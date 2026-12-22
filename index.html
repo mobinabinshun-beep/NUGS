@@ -71,7 +71,8 @@
     const names={normal:"عادی",degraded:"محدود",limited:"ضعیف"};
     $("network").textContent="وضعیت: "+(names[s.networkTier]||s.networkTier)+" — با تغییر کیفیت اتصال، بودجه اجرای بصری به‌صورت کنترل‌شده تنظیم می‌شود.";
   }
-  manager.on("calibrated", e=>render(e.profile,e.source));
+  let sourceUsed="fresh";
+  manager.on("calibrated", e=>{sourceUsed=e.source;});
   manager.on("network",updateNetwork);
   $("recalibrate").addEventListener("click",async()=>{
     $("recalibrate").disabled=true;
@@ -79,7 +80,7 @@
     try{await manager.recalibrate();}finally{$("recalibrate").disabled=false;}
   });
   const profile=await manager.calibrate();
-  render(profile, manager.getStatus().profile.createdAt===profile.createdAt && $("source").textContent.includes("کش") ? "cache":"fresh");
+  render(profile, sourceUsed);
   updateNetwork();
 })();
 </script>
