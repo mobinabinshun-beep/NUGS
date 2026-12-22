@@ -3,7 +3,7 @@
      width="1920" height="1080" viewBox="0 0 1920 1080"
      preserveAspectRatio="xMidYMid slice"
      role="img" aria-labelledby="nu-ce-title nu-ce-desc">
-  <title id="nu-ce-title">N.U Celestial Engine V7 — North-facing 360° preview</title>
+  <title id="nu-ce-title">N.U Celestial Engine V7.1 — North-facing 360° preview</title>
   <desc id="nu-ce-desc">Transparent upper-sky celestial overlay. First-person camera faces true north. The atmosphere engine owns sky, clouds, haze, scattering and horizon.</desc>
 
   <metadata>
@@ -154,7 +154,7 @@
 
   <!-- Transparent overlay: atmosphere remains responsible for every atmospheric pixel. -->
   <g id="nu-celestial-layer" data-engine="N.U" data-layer="celestial"
-     data-version="7.0" data-projection="equirectangular-360x180"
+     data-version="7.1" data-projection="equirectangular-360x180"
      data-camera-mode="first-person" data-camera-forward="north"
      data-camera-forward-axis="-Z" data-camera-yaw-deg="0"
      data-camera-pitch-deg="0" data-camera-roll-deg="0"
