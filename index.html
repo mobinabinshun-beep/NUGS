@@ -66,6 +66,17 @@
     setBudget:()=>window.NUCelestial.refreshQuality()
   },{parentId:"macro-world",weight:20,min:0,priority:52});
   hub.register("scene-experience",window.NUSceneExperience,{enabled:true,resourceManaged:false});
+  const cameraBudgetIds=[
+    ["camera-macro-world","macro-world",8],
+    ["camera-macro-gameplay","macro-gameplay",8],
+    ["camera-micro-world","micro-world",8],
+    ["camera-micro-gameplay","micro-gameplay",8]
+  ];
+  cameraBudgetIds.forEach(([id,parentId,weight])=>manager.registerSubsystem(id,{parentId,weight,min:0,priority:88}));
+  manager.on("budget",budgets=>window.NUSceneExperience.setDomainBudgets({
+    macroWorld:budgets["camera-macro-world"],macroGameplay:budgets["camera-macro-gameplay"],
+    microWorld:budgets["camera-micro-world"],microGameplay:budgets["camera-micro-gameplay"]
+  }));
   await manager.calibrate({force:true});
   await hub.startAll();
   window.NU_RUNTIME_READY=true;
