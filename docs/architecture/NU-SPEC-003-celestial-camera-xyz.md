@@ -57,7 +57,7 @@ Right-handed XYZ coordinates, metres:
 
 - Preview projection: equirectangular, 360° horizontal and 180° vertical.
 - At default yaw, north is centered at x=960. A production adapter must map celestial directions to camera-space and then to equirectangular screen coordinates.
-- The V6 star field uses a horizontally repeating SVG pattern with paired boundary stars at x=0 and x=1920.
+- The V6 star field uses a horizontally repeating SVG pattern with paired boundary stars at x=0 and x=1920; the Milky Way band is repeated at +/-1920px so the horizontal wrap has matching artwork.
 - The SVG itself does not implement camera rotation, world-to-screen transforms, spherical geometry or live ephemerides.
 - Seamlessness is a design intention, not a verified test result until rendered at the 0°/360° wrap in target browsers.
 - This is not a WebGL sky sphere or infinite physical space.
@@ -66,7 +66,7 @@ Right-handed XYZ coordinates, metres:
 
 - Transparent full-viewport SVG overlay; no opaque background.
 - Layered sparse star field with brighter star accents.
-- Soft Milky Way band and restrained blue/violet nebula/galaxy artwork.
+- Soft Milky Way band repeated at one panorama width in both directions, plus restrained blue/violet nebula/galaxy artwork.
 - Polaris north-reference marker centered horizontally in the default north-facing preview.
 - Sun, moon and illustrative planet for art-direction quality review.
 - Unique `nu-ce-` SVG IDs reduce collision risk when the asset is embedded beside the atmosphere SVG.
