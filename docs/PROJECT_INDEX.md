@@ -2,7 +2,7 @@
 
 **Project ID:** NU-NUGS-001  
 **Document ID:** NU-DOC-INDEX-001  
-**Status:** Active browser visual prototype / native foundation started  
+**Status:** Engine/world experience prototype / native foundation started  
 **Repository:** https://github.com/mobinabinshun-beep/NUGS  
 **First-contact experience (GitHub Pages):** https://mobinabinshun-beep.github.io/NUGS/  
 **Default branch:** main  
@@ -318,3 +318,13 @@ Camera, Lighting and Audio each receive virtual allocations from all four render
 - The star field is procedural and is not an astronomical catalogue. This preview does not claim ephemerides, physically based lighting, Milky Way structure, atmosphere, clouds, or production renderer readiness.
 - Automated core checks: `tests/nu-cosmos-preview.test.js`; workflow: `.github/workflows/native-core.yml`.
 - Manual browser/device acceptance is tracked in `docs/NU-TEST-002-cosmos-preview.md`; do not infer it from CI alone.
+
+
+## Root entry scope — locked boundary (2026-12-22)
+
+- Root URL is the N.U engine/world first-contact experience, not a game page.
+- Current test target: place the viewer inside the spherical environment and let them experience camera orientation/modes, calibrated camera zones, atmosphere, celestial/lighting behavior and runtime resource management.
+- The temporary island/collectible/minigame implementation was removed. It was undefined gameplay and did not represent the product.
+- No game UI, character movement, mission, quest, pickups, economy, tutorials or additional layout is to be introduced until the owner completes and confirms the root-page composition.
+- The Open World game is a separate future experience. Its launcher/menu and gameplay must not be mounted on the root first-contact page.
+- Keep defined engines and their existing integration; remove only duplicated or unapproved experiments after checking dependencies and documenting the decision.
