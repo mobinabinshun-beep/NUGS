@@ -121,6 +121,10 @@ The world is not complete when the sky is rendered. The vertical experience must
 9. **No copied legacy code:** implementation must be authored and maintained within this repository.
 10. **Honest capability claims:** prototypes, approximations and unverified behavior must be labeled accurately.
 
+## 4A. Repository minimalism and anti-duplication
+
+All implementation and documentation work under this mission is subject to the owner-approved rules 10–13 in `docs/PROJECT_INDEX.md`: no duplicate work branches, no parallel equivalent systems/artifacts, no clones or copied variants, and no unnecessary repository weight. The repository is to contain only the minimal useful source, assets, tests and documentation required by approved scope. Search and extend canonical files before creating anything new. This mission does not authorize extra engines, duplicate render paths, speculative packages, generated output or copied assets.
+
 ## 5. Proposed subsystem ownership
 
 | Domain | Responsibility | Existing starting point / boundary |
