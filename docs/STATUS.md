@@ -287,3 +287,13 @@
 - Connected the existing Scene Experience camera to the existing Celestial Engine. Initial camera state, pointer-lock mouse-look, touch drag, keyboard steering, Home reset and the smoothed edge-steering frame loop now forward yaw/pitch to NUCelestial.setCamera(); no duplicate camera or celestial engine was added.
 - The Celestial Engine's current equirectangular panorama translation now responds to yaw, so celestial artwork should move across the viewport as the view turns. Pitch is still a vertical panorama offset, not a perspective-correct 3D projection. The SVG objects remain art-direction preview anchors, not live astronomical ephemerides. Terrain is still CSS presentation and is not yet a unified 3D world.
 - Acceptance required: verify 0°/90°/180°/270°/360° and seam continuity; confirm stars/galaxy/illustrative bodies move with camera; test pointer-lock, touch, keyboard and Home reset; inspect top/study mode, resize and mobile; confirm no duplicate sky ownership. No browser execution or deployed-page verification is claimed by this source update.
+
+
+## Camera-to-world motion correction — 2026-12-22
+
+- Root cause: the camera controller changed its own CSS terrain preview, while the independent sky/celestial presentation layers did not share a robust camera viewport update. The earlier celestial adapter translated a clipped SVG group; this was insufficiently reliable as a visible camera projection.
+- Celestial Engine V8.5 now advances the equirectangular viewBox across its three-tile 360° panorama from camera yaw and adjusts vertical view from pitch.
+- Atmospheric Foundation V6.1 now accepts the same camera yaw and offsets far, mid and near cloud layers with depth-scaled parallax. Existing cloud drift animation is retained through the independent CSS translate property.
+- Scene Experience V1.5 forwards the same yaw/pitch state to both existing engines. No duplicate camera, atmosphere or celestial engine was added.
+- This is still a panoramic 2D camera presentation, not perspective-correct 3D geometry. Celestial objects remain illustrative preview anchors; scientific ephemerides and a unified 3D terrain/world renderer remain unimplemented.
+- Acceptance: test yaw 0/90/180/270/359/360, confirm stars and celestial artwork move continuously, confirm cloud parallax and drift coexist, test pitch up/down, Home reset, pointer lock, touch, keyboard, top/study modes, resize and mobile. Browser/deployed Pages acceptance remains pending.
