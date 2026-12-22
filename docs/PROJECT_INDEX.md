@@ -124,3 +124,13 @@ Do not create a second competing project index. Extend this index and link new d
 - `src/runtime/nu-engine-hub.js` remains the only modular engine lifecycle/budget router.
 - `index.html` now loads and registers the existing atmosphere engine through the hub. The atmosphere visual root remains hidden pending explicit scene activation, preserving the blank first-contact screen.
 - No legacy source files, branches, commits or history were copied into NUGS.
+
+
+## 11. Celestial Engine V8 / first-contact direction (2026-12-22)
+
+- Canonical visual preview: `src/celestial/celestial-layer-preview.svg` (V8); specification: `docs/CELESTIAL-ENGINE-V8.md`.
+- The intended user experience is a first-person camera facing true north on first scene entry; north is world -Z and the north meridian is centered at preview x=960.
+- Observer horizontal world reference: X=0.5609m, Z=2.0m. Sea/ocean datum: Y=0m; above water is positive Y and underwater is negative Y. Eye height is a separate unresolved parameter.
+- The first-contact URL remains the public first encounter. V8 defines the target visual/camera contract, but the currently deployed page remains blank until the camera adapter, scene activation and product acceptance are complete. Do not claim that V8 is live on GitHub Pages.
+- The atmosphere owns sky/clouds/haze/scattering/horizon; celestial preview is transparent and must be composited above atmosphere only in an approved scene.
+- Scientific positions require geographic latitude/longitude and date-time; preview object positions are art-direction anchors only.
