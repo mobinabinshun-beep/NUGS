@@ -48,6 +48,7 @@ The following domains are proposed as children of the existing World Engine. The
 | Ocean & water | Sea surface, waves, sea/underwater optical state, water-cycle state and coast/water interfaces when terrain is approved | Terrain/biome ownership or a second atmosphere renderer |
 | Terrain & biomes | Approved ground, coastlines, elevation, mountains, forests, biome metadata and chunk/LOD selection | Sky and ocean surface ownership |
 | Environmental audio | World ambience, wind, rain, ocean and biome soundscape state | Audio device/driver lifecycle; that is a platform service |
+| Shared Camera attribution | One camera service consumes separately attributed World-facing and Gameplay-facing slices | A third independent budget pool or a second camera instance |
 | Environmental detail / streaming | Visibility tiers, culling, LOD requests and bounded environment asset preparation | Authoritative simulation time or a second asset/resource manager |
 
 ### 3.1 Void is passive, not an interactive world
@@ -90,9 +91,10 @@ Within World, the following weights are a proposed starting profile for calibrat
 | Ocean / water | 9 |
 | Terrain / biomes | 5 |
 | Environmental audio | 3 |
-| **Total relative weight** | **100** |
+| Shared Camera (World-facing attribution) | 15 |
+| **Total relative weight** | **115** |
 
-The Void backdrop is passive and shares the Cosmos/presentation allocation; it is not assigned a separate independent weight.
+The Void backdrop is passive and shares the Cosmos/presentation allocation; it is not assigned a separate independent weight. The single Camera Engine receives two accounting slices: World-facing camera work is charged to World (initial relative weight 15); Gameplay-facing follow/targeting work is charged to Gameplay (initial relative weight 15). These are child allocations inside the two existing parent domains, not a third Camera pool. The initial weights are provisional and must be replaced by measured attribution where profiling permits.
 
 Rules:
 1. Normalize child weights within the World parent budget.
@@ -116,7 +118,14 @@ const WORLD_CHILD_WEIGHTS = Object.freeze({
   nearAir: 7,
   ocean: 9,
   terrain: 5,
-  ambientAudio: 3
+  ambientAudio: 3,
+  cameraWorld: 15
+});
+
+const GAMEPLAY_CHILD_WEIGHTS = Object.freeze({
+  simulation: 70,
+  interaction: 15,
+  cameraGameplay: 15
 });
 
 function allocateWeightedBudget(parentBudget, weights) {
@@ -153,7 +162,11 @@ function allocateNUBudget(usableBudget) {
 
   return {
     domains,
-    worldChildren: allocateWeightedBudget(domains.world, WORLD_CHILD_WEIGHTS)
+    worldChildren: allocateWeightedBudget(domains.world, WORLD_CHILD_WEIGHTS),
+    gameplayChildren: allocateWeightedBudget(domains.gameplay, GAMEPLAY_CHILD_WEIGHTS),
+    sharedCameraBudget:
+      domains.world * WORLD_CHILD_WEIGHTS.cameraWorld / 115 +
+      domains.gameplay * GAMEPLAY_CHILD_WEIGHTS.cameraGameplay / 100
   };
 }
 ```
@@ -164,7 +177,7 @@ Required tests:
 - Zero parent budget yields zero child budgets.
 - Invalid, negative, NaN and all-zero weights are rejected.
 - Changing a child weight never changes the World/Gameplay parent split.
-- Camera work is attributed, not added as a third domain.
+- Camera work is attributed through cameraWorld and cameraGameplay slices, not added as a third domain. The single camera consumes the sum of those two slices; neither slice may be counted again.
 - Network online/offline transitions do not rerun hardware calibration or change authoritative simulation time.
 
 **Integration warning:** current NUResourceManager flat allocator distributes a single list of subsystem weights. That is not hierarchical accounting. Do not copy the helper beside the current allocator and call the migration complete; replace the flat allocation path inside the existing manager with parent/child routing and regression tests.
@@ -283,7 +296,7 @@ Recommended dependency flow:
 5. Lighting converts world illumination policy into one renderer-neutral light packet.
 6. Near-atmosphere phenomena consume weather and visibility but do not own clouds.
 7. Ocean and Terrain consume the same world/time/weather snapshot and publish their own render data.
-8. Shared Camera projects every layer through one view/projection state.
+8. The one shared Camera consumes its World and Gameplay attribution slices and projects every layer through one view/projection state.
 9. Renderer composites in depth/order while keeping simulation and presentation clocks separate.
 
 No child engine may call another child engine's private methods. Exchange immutable snapshots/events through documented contracts. The Engine Hub starts/stops modules; the existing Resource Manager routes budgets.
@@ -305,7 +318,7 @@ No child engine may call another child engine's private methods. Exchange immuta
 
 ## 11. Team implementation order
 
-1. Migrate the current flat Resource Manager allocation to hierarchical World/Gameplay domains. Keep Engine Hub lifecycle unchanged.
+1. Migrate the current flat Resource Manager allocation to hierarchical World/Gameplay domains, including the two accounting slices for the single shared Camera. Keep Engine Hub lifecycle unchanged.
 2. Add budget-routing unit tests and verify no network-tier change recalibrates or globally mutates simulation policy.
 3. Extract ObserverContext and explicit location/time provenance.
 4. Separate the current panorama preview's presentation state from authoritative sky/astronomy data.
