@@ -23,7 +23,7 @@
   class NUResourceManager {
     constructor(options) {
       this.options = Object.assign({ budgetRatio: 0.5, cacheTtl: CACHE_TTL, cache: true }, options || {});
-      this.subsystems = new Map();
+      this.subsystems = new Map(DEFAULTS.map(s => [s.id, Object.assign({}, s, { onBudget: null, usage: 0 })]));
       this.profile = null;
       this.budgets = {};
       this.listeners = new Map();
