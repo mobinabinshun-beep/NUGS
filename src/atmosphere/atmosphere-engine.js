@@ -53,7 +53,7 @@
   </svg>`;
   class NUAtmosphereEngine{
     constructor(options){
-      this.options=Object.assign({profile:"A00",quality:7,motion:"auto",role:"default"},options||{});
+      this.options=Object.assign({profile:"A00",quality:null,motion:"auto",role:"default"},options||{});
       this.root=null;this.manager=null;this.budget=0;this.listeners=[];this.started=false;
       this.profileName="A00";this.quality=7;this.destroyed=false;
     }
@@ -63,7 +63,7 @@
       const env=this.manager&&this.manager.getProfile()?this.manager.getProfile().environment:{};
       const budget=this.budget||0.075;
       const budgetQuality=clamp(Math.round(1+(budget/.075)*6),1,10);
-      const quality=clamp(Math.round(Number(c.quality)||Math.min(7,budgetQuality)),1,10);
+      const quality=clamp(Math.round(c.quality==null?budgetQuality:Number(c.quality)||budgetQuality),1,10);
       const reduced=!!(env&&env.reducedMotion)||c.motion==="off"||(c.motion==="auto"&&root.matchMedia&&root.matchMedia("(prefers-reduced-motion: reduce)").matches);
       return {profile,quality,motion:reduced?"off":"on",weather:c.weather||PROFILES[profile].weather,celestialObjects:false};
     }
@@ -100,7 +100,7 @@
       if(this.manager){
         this.manager.registerSubsystem("sky",{weight:15,min:0,priority:60,onBudget:(budget)=>{this.budget=budget;this.refresh();}});
         this.listeners.push(this.manager.on("network",()=>this.refresh()));
-        this.listeners.push(this.manager.on("visibility",e=>{if(this.root)this.root.dataset-paused=String(!!e.hidden);}));
+        this.listeners.push(this.manager.on("visibility",e=>{if(this.root)this.root.dataset.paused=String(!!e.hidden);}));
         const env=this.manager.getProfile()&&this.manager.getProfile().environment;
         if(env&&env.reducedMotion)this.options.motion="off";
       }
