@@ -385,6 +385,8 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - PR #9, stacked on Sprint 0 PR #4, adds hierarchical allocation to the existing Resource Manager: World and Gameplay parent shares are 50/50; child weights remain nested; unimplemented child domains retain their declared share.
 - The single Camera is charged through cameraWorld and cameraGameplay attribution slices, not a third pool. Atmosphere and Celestial register under World.
 - Network-tier changes no longer multiply the global local-workload budget; network-dependent presentation receives a signal and must adapt locally.
+- Resource Manager exposes max-child-budget calculations and conserved dynamic day/twilight/night child-weight reallocation. Atmosphere/Celestial preview quality uses assigned child capacity. A real Sky Phase Controller has not yet been wired to these profiles.
+- Required-engine boot failure now rolls back already-started engines; optional engine failures remain non-blocking.
 - Scene Experience now consumes the combined Camera attribution slices, uses localization keys, and no longer mounts fabricated terrain/avatar placeholders.
 - CI run #151 passed JavaScript syntax/regression tests, localization/placeholder tests, celestial XML validation, Rust tests and Rust release build. PR #9 remains unmerged; target-browser visual/offline acceptance is still pending.
 
