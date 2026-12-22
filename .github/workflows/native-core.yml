@@ -24,6 +24,11 @@ jobs:
           node --check src/core/nu-game-kernel.js
           node --check src/runtime/nu-resource-manager.js
           node --check src/runtime/nu-engine-hub.js
+          node --check src/runtime/nu-scene-experience.js
+          node --check src/world/nu-time-engine.js
+          node --check src/world/nu-earth-engine.js
+          node --check src/atmosphere/atmosphere-engine.js
+          node --check src/celestial/celestial-engine.js
           node --check src/runtime/nu-language-engine.js
           node --check src/platform/nu-platform-adapter.js
           node --check src/engines/nu-vr-engine.js
@@ -36,6 +41,8 @@ jobs:
           node tests/nu-lighting-engine.test.js
           node -e "const fs=require('fs');const s=fs.readFileSync('index.html','utf8');const m=s.match(/<script>([\\s\\S]*?)<\\/script>/);if(!m)process.exit(1);fs.writeFileSync('/tmp/nugs-inline.js',m[1]);"
           node --check /tmp/nugs-inline.js
+          node -e "const fs=require('fs');const s=fs.readFileSync('tests/resource-manager.test.html','utf8');const m=s.match(/<script>([\\s\\S]*?)<\\/script>/);if(!m)process.exit(1);fs.writeFileSync('/tmp/nugs-resource-test.js',m[1]);"
+          node --check /tmp/nugs-resource-test.js
       - name: Validate celestial preview XML
         run: |
           python - <<'PY'
@@ -43,15 +50,15 @@ jobs:
           path = "src/celestial/celestial-layer-preview.svg"
           root = ET.parse(path).getroot()
           assert root.tag.endswith("svg"), "Root element must be SVG"
-          ns = {"nu": "urn:nu:engine:celestial:7"}
+          ns = {"nu": "urn:nu:engine:celestial:9"}
           engine = root.find(".//nu:nu-engine", ns)
-          assert engine is not None, "Missing NU-CE-001 metadata"
+          assert engine is not None, "Missing NU-CE-009 metadata"
           assert engine.get("id") == "NU-CE-001"
           assert engine.get("horizontal-span-deg") == "360"
           assert engine.get("vertical-span-deg") == "180"
           camera = root.find(".//nu:camera", ns)
           assert camera is not None and camera.get("forward-axis") == "-Z"
-          assert root.find(".//*[@id='nu-ce-sky-hemisphere']") is not None
+          assert root.find(".//*[@id='nu-ce-upper-hemisphere']") is not None
           print("Celestial SVG XML and core metadata: PASS")
           PY
       - name: Run native core tests
