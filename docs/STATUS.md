@@ -357,3 +357,11 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Added a camera visibility-policy scaffold: mode-specific frusta, 45-degree first-person horizontal FOV, a 15-degree guard band, and visible/prewarm/math-only classification. A bounded motion-scale API is exposed for future measured render-backlog integration.
 - Important boundary: current browser calibration estimates exposed capabilities; it is not a GPU stress benchmark or physical CPU/GPU reservation. The current scene remains a panoramic/CSS prototype. World-object culling, a real render queue, movement slowdown wiring, terrain/building collision and the full 3D renderer are not complete.
 - Added hierarchical allocation browser assertions. GitHub Actions and real browser/device acceptance must be checked before claiming tests passed.
+
+
+### Follow-up correction — stable hierarchy and camera attribution (2026-12-22)
+
+- Network tier changes no longer shrink the base hierarchical allocations; they remain quality/network signals and cannot distort the defined 50/50 macro/micro and World/Gameplay ownership ratios.
+- Increased stored budget precision so the 50% stable budget matches the evaluated capacity without three-decimal rounding drift.
+- Added four virtual Camera workload entries, one in each leaf domain. The shared camera receives separate World and Gameplay pool totals; it does not create an independent budget.
+- Expanded browser assertions for camera visibility classes and split camera pools. Automated execution and real browser acceptance remain pending.
