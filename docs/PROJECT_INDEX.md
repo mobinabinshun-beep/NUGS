@@ -99,3 +99,17 @@ Do not create a second competing project index. Extend this index and link new d
 - Renderer backends are not yet present. PBR/BRDF shaders, GPU clustered/tiled assignment, shadow maps/cascades, area-light LTC, volumetrics and GPU resource/device-loss handling remain future work.
 - Tests: `tests/nu-lighting-engine.test.js` (24 assertions currently committed; run #25 exposed a test-fixture order error and commit `00c5374` corrected it; run #26 (50974442038) was queued at last check, so do not mark the test update passed until it completes).
 - The public first-contact page remains a pure black empty surface. No sample lights, geometry, controls, copy, logos, status or demo scene may be mounted until the product owner gives explicit placement instructions.
+
+
+## 9. Celestial V7 visual-preview handoff (2026-12-22)
+
+- Current preview asset: `src/celestial/celestial-layer-preview.svg` (V7).
+- Canonical specification: `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md` (V1.3).
+- V7 is a transparent upper-hemisphere overlay using equirectangular 360° × 180° metadata. Camera horizon/equator is preview y=540; only the upper hemisphere is drawn by the celestial layer.
+- First-person default remains true north / -Z, yaw=0°, pitch=0°, roll=0°; north is x=960. Polaris is a preview bearing anchor; its actual elevation is latitude-derived at runtime.
+- XYZ and sea-level contract is unchanged: +X east, +Y up, +Z south, north=-Z; observer X=0.5609m, Z=2.0m; Y=0m is sea level, negative Y underwater. Camera eye-height offset remains pending.
+- Atmospheric Foundation continues to own sky, clouds, haze, scattering, depth and horizon. Celestial V7 draws none of those.
+- Star tile and Milky Way/nebula artwork are authored for a horizontal wrap; visual seam verification remains pending.
+- Sun/moon/planet are art-direction anchors, not live ephemerides or physical world coordinates. Nebula/galaxy art is stylized.
+- V7 is not loaded by `index.html`; keep the first-contact page blank unless the product owner separately approves visible scene activation.
+- Runtime camera adapter, latitude/time ephemerides, cloud occlusion, lighting adapter and browser/mobile visual tests remain pending.
