@@ -390,3 +390,5 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 
 
 - Architecture clarification: PR #9 implements a logical World budget parent inside the existing Resource Manager. A standalone World Engine coordinator class is still future work; the Engine Hub remains the only module lifecycle coordinator.
+
+- Additional camera/astronomy audit: current Scene Experience uses rectangular edge strips to rotate/pitch the panorama; it does not translate an authoritative Player, implement a circular dead-zone, speed ramp or follow radius. syncCelestialCamera sends yaw/pitch only and does not pass ObserverContext to Celestial.setObserver. The initial heading is north (yaw 0), but Polaris is not yet scientifically centered; Celestial's latitude-derived SVG placement is explicitly preview-only and currently has no integrated consented location source.
