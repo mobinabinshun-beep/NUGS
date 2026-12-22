@@ -34,9 +34,17 @@
    const status=this.getStatus();
    const failures=status.filter(item=>{const record=this.engines.get(item.id);return record&&record.options.required&&item.state!=="running";});
    if(failures.length){
+    const rollbackErrors=[];
+    for(const [id,record] of Array.from(this.engines.entries()).reverse()){
+     if(record.state==="running"){
+      try{await this.stop(id);}catch(error){rollbackErrors.push({id,message:String(error)});}
+     }
+    }
+    this.started=false;
     const error=new Error("Required N.U engines failed to start: "+failures.map(x=>x.id+" ("+x.error+")").join(", "));
     error.failures=failures;
-    this.emit("required-start-failed",{failures});
+    error.rollbackErrors=rollbackErrors;
+    this.emit("required-start-failed",{failures,rollbackErrors});
     throw error;
    }
    return status;
