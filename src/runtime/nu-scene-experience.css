@@ -96,7 +96,7 @@ body.nu-study-mode #nu-scene-experience .nu-world{background:#07090d}
 /* Playable first-contact slice: bounded explorable island and collection objective. */
 #nu-scene-experience{--nu-player-x:0px;--nu-player-y:0px}
 #nu-scene-experience .nu-playfield{position:absolute;inset:0;overflow:hidden;pointer-events:none;perspective:900px}
-#nu-scene-experience .nu-world-map{position:absolute;left:50%;top:50%;width:2600px;height:1900px;transform:translate(-50%,-50%) translate(calc(-1 * var(--nu-player-x)),calc(-1 * var(--nu-player-y)));transform-style:preserve-3d}
+#nu-scene-experience .nu-world-map{position:absolute;left:50%;top:50%;width:2600px;height:1900px;transform:translate(-50%,-50%) translate(calc(0px - var(--nu-player-x)),calc(0px - var(--nu-player-y)));transform-style:preserve-3d}
 #nu-scene-experience .nu-ground-disc{position:absolute;left:50%;top:50%;width:2100px;height:1550px;transform:translate(-50%,-50%) rotateX(58deg);border-radius:48%;background:radial-gradient(ellipse at 48% 42%,#688b70 0%,#456e5d 27%,#294c49 53%,#142e37 72%,#0b1c29 100%);box-shadow:0 0 140px #7bbda133,inset 0 0 110px #06141b}
 #nu-scene-experience .nu-ground-disc:before{content:"";position:absolute;inset:8%;border:2px solid #b1c99b25;border-radius:48%;background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 70px,#c3d6aa0b 72px 74px)}
 #nu-scene-experience .nu-path{position:absolute;left:50%;top:50%;width:1150px;height:900px;transform:translate(-50%,-50%) rotateX(58deg) rotate(-17deg);border:42px solid #a69b7455;border-left-color:transparent;border-right-color:transparent;border-radius:48%;filter:blur(2px)}
