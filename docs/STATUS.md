@@ -487,3 +487,13 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Browser deployment, refresh, touch input, and runtime acceptance have not yet been verified.
 
 - Corrected an existing missing listener-cleanup registration in the shared Scene Experience controller after the first Actions run exposed a JavaScript syntax failure. This retains the existing camera and removes event listeners through its existing cleanup list. Follow-up CI is pending.
+
+
+## Latest work record (2026-12-23) — NU-SPEC-010
+
+- Added the first-contact entry window before the black-void scene. It uses the existing runtime-ready signal and waits for both browser load and N.U runtime readiness.
+- Added a CSS-only repeating box-open / box-emerge / fade / close animation. No new engine, renderer, calibration manager, external dependency, image or network request was introduced.
+- After readiness, the only visible text is «ورود به دنیا». Explicit activation removes the window and reveals the existing black void.
+- Historical N.U Launcher calibration styling was inspected for visual direction; no old source files or code were transferred.
+- Added NU-SPEC-010 and NU-TEST-005 and indexed them in PROJECT_INDEX.
+- GitHub Pages deployment, browser visual acceptance, mobile/touch, keyboard and reduced-motion checks remain pending.
