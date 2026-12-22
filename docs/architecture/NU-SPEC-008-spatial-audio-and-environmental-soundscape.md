@@ -49,6 +49,7 @@ Example city layers include traffic bed and human activity; nature layers includ
 The engine accepts:
 - nu:listener-update: listener XYZ and yaw.
 - nu:world-environment: biome, settlement, weather, day phase, wind, precipitation, population and activity.
+- nu:earth-environment: the current Earth phase is synchronized automatically into the ambient soundscape.
 - nu:game-event: gameplay sound event metadata.
 - Direct APIs setListener, setEnvironment, upsertSource, selectAudible, syncPlayback and playOneShot.
 
