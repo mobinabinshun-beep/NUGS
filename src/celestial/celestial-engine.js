@@ -79,7 +79,8 @@
       const yaw=norm(Number(o.yawDeg)||0),pitch=clamp(Number(o.pitchDeg)||0,-89,89);
       const latitude=Number.isFinite(Number(o.latitude))&&o.latitude!==null?clamp(Number(o.latitude),-90,90):null;
       const offset=yaw/360*WIDTH;
-      this.svg.setAttribute("viewBox",offset+" "+(pitch/180*HEIGHT)+" "+WIDTH+" "+HEIGHT);
+      this.svg.setAttribute("viewBox","0 0 "+WIDTH+" "+HEIGHT);
+      if(this.panorama)this.panorama.setAttribute("transform","translate("+(-offset)+" "+(pitch/180*HEIGHT)+")");
       this.svg.querySelector("#nu-celestial-layer")?.setAttribute("data-camera-yaw-deg",String(yaw));
       this.svg.querySelector("#nu-celestial-layer")?.setAttribute("data-camera-pitch-deg",String(pitch));
       this.svg.querySelector("#nu-celestial-layer")?.setAttribute("data-camera-forward",yaw===0?"north":"rotated-from-north");
