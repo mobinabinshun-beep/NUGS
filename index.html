@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <title>N.U</title>
+  <link rel="stylesheet" href="./src/atmosphere/atmosphere.css">
   <style>
     html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000}
     body{min-height:100vh}
@@ -24,6 +25,7 @@
 <script src="./src/engines/nu-graphics-engine.js"></script>
 <script src="./src/engines/nu-interaction-engine.js"></script>
 <script src="./src/engines/nu-lighting-engine.js"></script>
+<script src="./src/atmosphere/atmosphere-engine.js"></script>
 <script>
 (async function bootNU(){
   "use strict";
@@ -45,6 +47,11 @@
   hub.register("graphics",window.NUGraphicsEngine,{weight:12,min:0,priority:80});
   hub.register("interaction",window.NUInteractionEngine,{weight:8,min:0,priority:85});
   hub.register("lighting",window.NULightingEngine,{weight:12,min:0,priority:78});
+  hub.register("atmosphere",{
+    start:()=>window.NUAtmosphere.start(manager,{profile:"A00"}),
+    stop:()=>window.NUAtmosphere.destroy(),
+    setBudget:budget=>{window.NUAtmosphere.budget=budget;window.NUAtmosphere.refresh();}
+  },{weight:15,min:0,priority:60,resourceManaged:false});
   await manager.calibrate();
   await hub.startAll();
   window.NU_RUNTIME_READY=true;
