@@ -46,7 +46,7 @@ Right-handed XYZ coordinates in metres:
 ## 5. Projection and visual-quality scope
 - Preview canvas: 1920×1080; projection declaration: equirectangular 360°×180°.
 - Celestial artwork is clipped to the upper hemisphere, y=0..540. Row y=540 is a screen-space horizon/equator convention, not world sea level.
-- Star and nebula artwork use a 1920-unit horizontal repeat. The panorama loader creates adjacent copies to support horizontal rotation.
+- Star artwork is separated into sparse brighter stars and a second fine-grain depth layer; both use 1920-unit horizontal repeat tiles. The panorama loader creates adjacent copies to support horizontal rotation. Milky Way and nebula remain restrained art-direction layers.
 - Sun, Moon, planet, Milky Way and nebula are visual art-direction anchors, not a simultaneous real sky, ephemerides or physical XYZ object positions.
 - Nebula/galaxy artwork is stylized and is not a claim that diffuse nebulae are visible to the naked eye in an ordinary Earth sky.
 - The SVG remains transparent so Atmospheric Foundation remains visible underneath.
