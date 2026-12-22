@@ -11,7 +11,7 @@
 
 ## 1. Product definition
 
-NUGS is the browser-accessible development launcher and integration surface for N.U. The first page visit is the user's first product impression. Current test state: the first-contact page mounts the interactive visual world test scene. This is a prototype surface, not production 3D gameplay. Do not add welcome copy, controls, status, atmosphere, sample scenes, or decorative content until the product owner gives explicit placement/content instructions.
+NUGS is the browser-accessible development launcher and first integration surface for N.U. The product owner has now approved a direct first-person world-entry experience, initially targeting Polaris, with layered cosmos, atmosphere, weather, land and ocean. The current browser scene remains a prototype, not production 3D gameplay. The approved product mission is docs/missions/NU-MISSION-001-world-experience.md.
 
 ## 2. Non-negotiable architecture decisions
 
@@ -268,3 +268,17 @@ Do not create a second competing project index. Extend this index and link new d
 - Camera Engine is a shared cross-domain service, not a third 50% pool. Its work is charged to World and/or Gameplay according to the data and processing it consumes; the Calibration Engine/Hub accounts for that work without double-counting. Camera modes are extensible and include first-person, third-person, 79-degree overhead, focus variants, cinematic and study.
 - Existing modules must be mapped into these domains through the single Engine Hub. Do not create duplicate managers or engines merely to match the new names. This is the target architecture; implementation migration and acceptance are tracked separately in STATUS.
 - Canonical detailed decision: docs/architecture/NU-ADR-003-engine-domain-and-budget-architecture.md.
+
+
+## 21. Approved immersive world mission (2026-12-22)
+
+- Product owner approved replacing the blank first-contact presentation with direct first-person world entry. This is an explicit product decision, not an inferred design change.
+- Mission specification: [NU-MISSION-001 — Immersive World, Sky, Earth and Ocean Experience](missions/NU-MISSION-001-world-experience.md).
+- Initial orientation targets Polaris at the center using its latitude-dependent apparent altitude when observer data is available; unknown/denied location must use a clearly labeled fallback, never fabricated astronomy.
+- The world is defined as a conceptual outer cosmic render boundary, a translucent atmospheric shell, celestial field, near environment, land/horizon and an ocean/underwater vertical domain. The black outer boundary is not a visible wall.
+- Existing XYZ contract remains: +X east, +Y above sea level, +Z south, north=-Z; sea level Y=0; underwater Y<0; eye height is separate.
+- Camera look and locomotion are separate. Movement uses a radial dead zone, progressive speed and a bounded player-follow radius; mouse, touch and keyboard are required input paths.
+- Time, location, weather and ephemeris must preserve provenance. Geolocation is permission-based; online weather is optional; offline operation remains complete for core experience.
+- Existing CSS/SVG scene, atmosphere and celestial layers are prototypes. Production renderer, real terrain, ocean, underwater and scientifically validated astronomy remain implementation work.
+- This mission supersedes only the previous blank first-contact presentation for the approved scene. Offline-first, no-legacy-copy, single-manager/engine ownership, centralized budgets, English-first localization and honest test reporting remain binding.
+- Work branch: `mission/world-experience-001`; no runtime code was changed in this documentation-only batch.
