@@ -536,3 +536,13 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Loop intent is continuous right-to-left progression with central focus; no forward/depth jump and no world camera movement.
 - CSS update commit: a366a3901354efda207cee0bad407ef453627da3.
 - Owner visual approval and live Pages verification remain pending.
+
+
+## Continuity correction (2026-12-23)
+
+- Owner identified visible teleport/reset of the first box as unacceptable.
+- Latest CSS pass removes the old box's visible return-to-center and holds the predecessor off-stage after it fades; incoming box moves from right toward the centered focal point.
+- Lid choreography now distinguishes the floating rear/right lid and carton flaps, plus an inner tongue that extends outward only after the lid is raised.
+- No floor or baseline is shown.
+- CSS commit: dfac2d841863a2e35aa692a747ad39028158b523.
+- This remains an unapproved animation iteration. Because the current markup has only two box elements, a genuinely seamless indefinitely chained relay may require staggered/recycled instances; do not claim final continuity until browser-tested and owner-approved.
