@@ -175,7 +175,7 @@
     <!-- Art-direction-only galactic band, repeated beyond both edges for wrap continuity. -->
     <g id="nu-ce-milky-way" opacity=".42" data-visual-class="art-direction-only">
       <g transform="translate(-1920 0)">
-        <path d="M0 270 C240 270 360 120 600 180 S960 360 1200 270 S1680 270 1920 270"
+        <path d="M0 270 C240 270 480 180 600 180 C720 180 840 360 960 360 C1080 360 1200 270 1320 270 C1440 180 1680 270 1920 270"
           fill="none" stroke="#9bb6d7" stroke-width="170" stroke-opacity=".050"
           filter="url(#nu-ce-blur-30)"/>
         <path d="M0 270 C240 270 360 120 600 180 S960 360 1200 270 S1680 270 1920 270"
