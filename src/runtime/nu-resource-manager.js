@@ -51,13 +51,13 @@
 
     _environmentKey() {
       const nav = root.navigator || {};
-      const connection = nav.connection || nav.mozConnection || nav.webkitConnection || {};
+      // Hardware profile identity is intentionally independent of network quality.
+      // Network changes adapt presentation budgets without forcing hardware recalibration.
       return [
         VERSION, root.location ? root.location.origin : "local",
         root.location ? root.location.pathname : "/",
         nav.userAgent || "unknown", nav.platform || "unknown",
-        nav.hardwareConcurrency || "unknown", nav.deviceMemory || "unknown",
-        connection.effectiveType || "unknown", connection.saveData ? "save-data" : "normal"
+        nav.hardwareConcurrency || "unknown", nav.deviceMemory || "unknown"
       ].join("|");
     }
 
