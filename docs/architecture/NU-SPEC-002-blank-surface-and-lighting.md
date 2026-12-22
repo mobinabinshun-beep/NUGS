@@ -7,13 +7,13 @@
 **Date:** 2026-12-22
 
 ## Product first-contact contract
-The public GitHub Pages URL is the user's first encounter with N.U. Until the product owner supplies scene content, the page must be an intentionally empty black surface: no welcome copy, panels, controls, status text, cards, sample scene, decorative atmosphere, gradients, or placeholder geometry. The runtime may initialize invisibly behind this surface. Do not invent content or visual composition; wait for explicit direction.
+The earlier blank-black first-contact requirement is superseded by NU-SPEC-007 following explicit product-owner approval on 2026-12-22. The target is an observer-centered world experience on the website, initially oriented to true north and Polaris when astronomically visible. The lower Earth/ground visual remains undefined until separately approved. See NU-SPEC-007 for the canonical experience and restrictions.
 
 ## Language contract
 - Document language is English (en), direction left-to-right.
-- The blank surface has no user-visible strings.
-- Locale engine remains bundled and available for later UI work, but the first-contact boot must not restore a legacy Persian locale into the empty page.
-- When UI is introduced later, every string must use locale keys; English is default and dictionaries remain local/offline.
+- English is the unconditional default; Persian and other locales require explicit user selection.
+- Do not silently select a locale from browser/device/geolocation or restore a legacy Persian preference.
+- Every visible string uses locale keys; dictionaries remain local/offline.
 
 ## Lighting engine goals
 N.U Lighting Engine is authored from scratch in this repository. It is renderer-independent and must not depend on third-party lighting packages. The core owns:

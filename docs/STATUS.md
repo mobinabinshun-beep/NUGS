@@ -5,9 +5,13 @@
 **Repository:** https://github.com/mobinabinshun-beep/NUGS  
 **Public entry:** https://mobinabinshun-beep.github.io/NUGS/
 
+
+> **Current-truth notice (2026-12-22):** The dated work-log entries below preserve historical state. Any earlier statement that the public first-contact page must remain blank/empty is superseded by NU-SPEC-007 and the product owner's explicit approval of the observer-centered world entry. The current code path mounts a CSS/SVG prototype; it is not a production 3D world and deployed browser acceptance remains unverified. Ocean semantics are now specified; land/terrain art direction and the ocean renderer remain future implementation work. See PR #8 (docs) and stacked PR #9 (runtime candidate).
+
 | Area | Current state | Truthful boundary |
 |---|---|---|
-| First-contact page | Interactive visual world test scene with camera controls and runtime HUD | GitHub Pages deployment and browser acceptance remain unverified |
+| First-contact page | Browser CSS/SVG world prototype with atmosphere/celestial presentation, camera controls and runtime HUD | Not production 3D; main still requires scene/localization hardening; GitHub Pages and device acceptance remain unverified |
+| World experience | NU-SPEC-007 product contract approved; observer origin, Polaris-first intent, atmosphere/celestial/weather layers and ocean semantics documented | Scientific Polaris/solar ephemerides, true 3D camera, weather integration, ocean renderer, terrain and locomotion remain incomplete |
 | Language engine | 11 locale codes; common launcher strings extended with local translations | Not every arbitrary game-content string is translated; no remote provider is required |
 | Resource calibration | Browser capability estimate and internal 50% budget | Not OS-level CPU/GPU reservation |
 | Engine hub | Module registration, lifecycle, cooperative budget routing | Production lifecycle hardening remains |
@@ -346,3 +350,47 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 4. Ensure the Language Engine boots in English regardless of browser locale or stored Persian preference; Persian requires an explicit user action/request.
 5. Add tests for 50/50 accounting, temporary rebalance/restoration, no duplicate allocations, language boot behavior and offline locale availability.
 6. Verify cache reuse, recalibration, network degradation, browser/device behavior and native-host parity before marking acceptance.
+
+
+## World first-contact mission — 2026-12-22
+
+- Product owner explicitly approved a visible, observer-centered world experience as the website first-contact target, superseding the earlier blank black viewport rule. This is a product-contract update, not proof that the deployed site has changed.
+- Added canonical `docs/architecture/NU-SPEC-007-world-experience.md`, `NU-SPEC-008`, master roadmap `docs/NU-PLAN-001-development-roadmap.md`, and world sub-plan `docs/NU-PLAN-002-world-first-contact-mission.md`.
+- First orientation: true north / world -Z; Polaris is centered as the first celestial target only when astronomically visible. The north meridian is the truthful fallback.
+- World model: Player at the logical observer origin; conceptual enclosing cosmic darkness; atmosphere and weather between observer and celestial sphere. The ground/Earth local surface remains undefined and must not be fabricated.
+- Restrictions retained: offline-first; no mandatory remote services/CDN/telemetry/auth/licensing; explicit location consent; no false scientific claims; one Engine Hub/Resource Manager/shared Camera and authoritative Atmosphere/Celestial/Lighting owners; English default and no automatic Persian; World/Gameplay 50/50 cooperative budget; no copied legacy source; no claims of 3D/performance/acceptance without tests.
+- Current implementation remains a CSS/SVG prototype. Browser and deployed GitHub Pages acceptance, scientific sky, geolocation/weather, real 3D renderer, ground and locomotion are not yet implemented or verified.
+
+### Ocean and water-cycle product clarification — 2026-12-22
+
+- Product direction now explicitly includes an ocean/water World-domain workstream: sea-level datum Y=0m, underwater below Y=0, open-water horizon, underwater optics, waves/coast interfaces and a staged water cycle.
+- The atmosphere is a translucent blue optical layer, not a mirror or opaque sphere; daylight/twilight/night behavior must preserve distant celestial visibility.
+- The lower land/terrain visual remains unapproved/undefined. Defining ocean semantics does not authorize an invented ground mesh.
+- No ocean renderer, underwater renderer, weather provider or water-cycle simulation is currently verified as implemented. This is a specification/workstream only.
+
+## World child-domain audit — 2026-12-22
+
+- Added proposed child-domain contract NU-SPEC-008. It defines Void as passive/non-interactive, Cosmos as continuously available through day/night, Atmosphere as sole owner of scattering/cloud/haze/horizon, and Near-atmosphere Phenomena as a separate owner for birds/dust/droplets/vapor rather than a second cloud system.
+- Proposed World child relative weights are documented in NU-SPEC-008 and remain provisional pending profiling. The World/Gameplay parent split remains 50/50 per NU-ADR-003.
+- Source audit on main commit 23288e9346a5e6e53536f20cbe720ba49274b8c4 confirms main still uses flat subsystem allocation. Stacked runtime PR #9 implements hierarchical World/Gameplay parent-child routing and shared Camera attribution; GitHub Actions run #151 passed on its head commit, but the code is not merged yet.
+- Main Scene Experience contains hard-coded Persian labels/ARIA copy, contrary to English-default/localization-key policy. PR #9 routes these labels through localization keys (English default; Persian only by explicit selection), removes unapproved ground/ridge/avatar placeholders and disables overhead/third-person modes pending real world/avatar geometry. It remains CSS/SVG panorama presentation, not a production 3D camera/renderer.
+- Celestial camera code currently manipulates an equirectangular SVG viewBox and uses a latitude-derived preview anchor; this is not a scientific ephemeris or a perspective 3D projection.
+- World Time is device-local civil time. Earth Environment uses a fixed local-clock phase proxy; neither currently establishes accurate season/solar geometry.
+- Sprint 0 PR #4 is still open, but its latest workflow run #103 completed successfully: JavaScript syntax/regression checks, celestial XML validation, Rust tests and release build. The branch is not yet merged into main.
+- PR #8 is documentation-only. Runtime work is isolated in stacked PR #9; no runtime changes are part of this documentation branch.
+
+
+### Hierarchical runtime implementation candidate — 2026-12-22
+
+- PR #9, stacked on Sprint 0 PR #4, adds hierarchical allocation to the existing Resource Manager: World and Gameplay parent shares are 50/50; child weights remain nested; unimplemented child domains retain their declared share.
+- The single Camera is charged through cameraWorld and cameraGameplay attribution slices, not a third pool. Atmosphere and Celestial register under World.
+- Network-tier changes no longer multiply the global local-workload budget; network-dependent presentation receives a signal and must adapt locally.
+- Resource Manager exposes max-child-budget calculations and conserved dynamic day/twilight/night child-weight reallocation. Atmosphere/Celestial preview quality uses assigned child capacity. A real Sky Phase Controller has not yet been wired to these profiles.
+- Required-engine boot failure now rolls back already-started engines; optional engine failures remain non-blocking.
+- Scene Experience now consumes the combined Camera attribution slices, uses localization keys, and no longer mounts fabricated terrain/avatar placeholders.
+- CI run #151 passed JavaScript syntax/regression tests, localization/placeholder tests, celestial XML validation, Rust tests and Rust release build. PR #9 remains unmerged; target-browser visual/offline acceptance is still pending.
+
+
+- Architecture clarification: PR #9 implements a logical World budget parent inside the existing Resource Manager. A standalone World Engine coordinator class is still future work; the Engine Hub remains the only module lifecycle coordinator.
+
+- Additional camera/astronomy audit: current Scene Experience uses rectangular edge strips to rotate/pitch the panorama; it does not translate an authoritative Player, implement a circular dead-zone, speed ramp or follow radius. syncCelestialCamera sends yaw/pitch only and does not pass ObserverContext to Celestial.setObserver. The initial heading is north (yaw 0), but Polaris is not yet scientifically centered; Celestial's latitude-derived SVG placement is explicitly preview-only and currently has no integrated consented location source.
