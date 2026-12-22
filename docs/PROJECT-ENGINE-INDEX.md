@@ -57,3 +57,13 @@ Atmosphere is the sole owner of sky color, clouds, haze, scattering and horizon.
 ## Team change protocol
 
 When changing shared axes, sea datum, camera angle convention, horizon mapping, projection, or layer ownership, update both engine specifications and the relevant SVG metadata in the same change. Keep preview-only art separate from scientific/runtime coordinates. Before calling a feature production-ready, run XML validation, browser rendering, horizontal seam checks, mobile/desktop viewport checks, and resource/performance tests.
+
+
+## Interactive view experience (2026-12-22)
+
+- Canonical controller: `src/runtime/nu-scene-experience.js`; styles: `src/runtime/nu-scene-experience.css`.
+- Canonical specification: `docs/architecture/NU-SPEC-004-interactive-view-render-experience.md`.
+- Modes: first-person, third-person, focus first/third, cinematic and study.
+- Existing atmosphere remains the sole sky/cloud/haze owner and is now visible beneath the scene preview.
+- Scene Experience is registered with the existing Engine Hub; no parallel controller/hub is introduced.
+- Terrain/player are illustrative presentation placeholders; true 3D camera, chunk/LOD and depth-of-field integration remain future work.
