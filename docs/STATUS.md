@@ -578,3 +578,12 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - The closed flaps lie over the top opening; their opening poses articulate away from the opening as connected cardboard panels. No decorative effects or ground elements were introduced.
 - CSS source commit: `bca09d97c698f280c822ccce0959664bb3e4c2d3`.
 - Browser inspection is still required; this source correction is not a visual pass.
+
+
+## Entry Gate lifecycle and motion recovery (2026-12-23)
+
+- Removed the preview-only marker from the production Entry Gate markup.
+- Added the documented readiness-gated `Enter World` control: it appears only after both browser `load` and `nu:runtime-ready`; activation fades/removes the gate and exposes the existing black-void first-person stage.
+- Found and removed three box-specific `prefers-reduced-motion` rules that forcibly set the boxes to `animation:none`/static transforms. The box relay now remains animated on systems with reduced-motion enabled, as explicitly required by the owner; unrelated application motion policy is unchanged.
+- HTML commit: `e0fa7246ba729758d7ab8f8580f76b2b81ad4aba`; CSS commit: `024d64f8f220790916d6f13096edb14cf6603d44`.
+- Source readback and structural checks are pending. Real browser and Pages verification remain pending; do not mark acceptance.
