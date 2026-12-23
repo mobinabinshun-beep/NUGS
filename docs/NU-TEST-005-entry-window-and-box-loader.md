@@ -541,3 +541,13 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - [ ] A و خط بستر در اوج B محو شوند؛ قاب تاریک نشود.
 - [ ] هر دو مربع در چرخهٔ بعد حاضر باشند؛ پنج چرخه desktop/mobile بررسی شود.
 - Source commit: 769206918fb967c6c053a682b5039b03b0ef8233. Browser visual acceptance: PENDING.
+
+
+## NUGS-ANIM-TRACK-008-R3 — نمایش/سازگاری و cache bust
+- [x] query نسخه‌دار به لینک stylesheet فعال اضافه شد تا فایل CSS جدید با URL تازه درخواست شود.
+- [x] محاسبهٔ موقعیت مربع A از تقسیم `/3` در `calc()` به `clamp()` تغییر کرد.
+- [x] همهٔ مسیرهای JS/CSS ارجاع‌شده در `index.html` از `main` بررسی و موجود بودند.
+- [ ] تنظیم GitHub Pages و آخرین deployment در GitHub تأیید شود.
+- [ ] صفحهٔ زنده در مرورگر واقعی باز شود؛ Console و Network بررسی شوند.
+- [ ] نمایش دو مربع، خط بستر و پنج چرخه در desktop/mobile تأیید شود.
+- نتیجه: اصلاحات سورس ثبت شده‌اند؛ تست واقعی مرورگر انجام نشده و علت نهایی صفحهٔ کاملاً خالی هنوز تأیید نشده است.
