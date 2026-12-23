@@ -121,3 +121,13 @@
 - **Deferred:** restore readiness-gated Enter World only after explicit owner approval; it is not part of the current review phase.
 - **Commits:** HTML 7f80997d2ce6aa40b887abbfd1bdc2ac8fcf90f8; CSS eea16b684dbf1385093307952ab7c3b797e992ae.
 - **Status:** source committed; deployment/browser rendering not yet verified.
+
+
+## Iteration 3 — reduce Entry Gate scene to one baseline line (2026-12-23)
+
+- **Changed:** `index.html` — replaced the two box structures with one `.nu-scene-baseline` node inside `.nu-entry-window`.
+- **Changed:** `src/runtime/nu-scene-experience.css` — removed the box animation and geometry block; added one centered, solid, 1px horizontal line (max 240px / 72vw).
+- **Preserved:** loader window framing, calibration/runtime scripts, Entry Gate lifecycle and later Enter World flow.
+- **Removed from active scene:** boxes, flaps, ground plane, platform, ground shadow, glow, particles and decorative elements.
+- **Commits:** `1425cf4ccc47709502d79e3a4da74f8fc7b5c8da`, `19639256dba789ed8290033681566ca7ea5e9dc3`.
+- **Review:** waiting for owner to specify the next scene construction step; deployment/browser rendering has not yet been confirmed.
