@@ -110,3 +110,14 @@
 - **Commit:** 8626ac1d63597dad53dfe7c220631a5e855c643c.
 - **Intentionally untouched:** box HTML, box geometry, relay keyframes/timing, reduced-motion animation behavior, calibration/runtime logic, readiness state and Enter World action.
 - **Status:** source committed; deployed/browser appearance not yet verified. This is a loader-window restoration only and does not authorize progression to the next entry phase.
+
+
+## Iteration 3 — defer Enter World until animation approval (2026-12-23)
+
+- **Files:** index.html; src/runtime/nu-scene-experience.css.
+- **Defect:** Enter World was part of the active Entry Gate before the owner had accepted the animation stage.
+- **Change:** removed the button, readiness reveal/focus handler, click-to-close/remove behavior, button styling and closing-transition styles. The calibration gate remains visible while the two-box animation is under review.
+- **Intentionally untouched:** calibration/runtime initialization, loader-window appearance, two-box markup, all box geometry/keyframes/timing and reduced-motion relay rules.
+- **Deferred:** restore readiness-gated Enter World only after explicit owner approval; it is not part of the current review phase.
+- **Commits:** HTML 7f80997d2ce6aa40b887abbfd1bdc2ac8fcf90f8; CSS eea16b684dbf1385093307952ab7c3b797e992ae.
+- **Status:** source committed; deployment/browser rendering not yet verified.
