@@ -128,8 +128,8 @@ html,body{background:#000!important;color:#000!important}
 .nu-scene-baseline{width:min(240px,72vw);height:1px;background:#aeb8bf;opacity:1;transform:translateY(26px)}
 .nu-scene-baseline{position:relative}
 .nu-scene-baseline::before{display:none!important}
-.nu-scene-baseline::after{content:"";position:absolute;top:calc(50% - 65px);left:100%;width:130px;height:130px;box-sizing:border-box;border:2px solid #f5fbff;border-radius:50%;background:linear-gradient(0deg,transparent calc(50% - 1px),#f5fbff 50%,transparent calc(50% + 1px));transform:translate(-50%,-50%);animation:nu-baseline-ring 2.4s linear infinite}
-@keyframes nu-baseline-ring{0%{left:100%;opacity:1;scale:1}100%{left:0;opacity:1;scale:1}}
+.nu-scene-baseline::after{content:"";position:absolute;top:calc(50% - 65px);left:100%;width:130px;height:130px;box-sizing:border-box;border:2px solid #25f5e4;border-radius:50%;background:linear-gradient(0deg,transparent calc(50% - 1px),#25f5e4 50%,transparent calc(50% + 1px));filter:drop-shadow(0 0 3px #25f5e4) drop-shadow(0 0 9px #00d9ff);transform:translate(-50%,-50%) rotate(0deg);animation:nu-baseline-ring 2.4s linear infinite}
+@keyframes nu-baseline-ring{0%{left:100%;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(0deg)}100%{left:0;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(-211.6deg)}}
 
 
 
