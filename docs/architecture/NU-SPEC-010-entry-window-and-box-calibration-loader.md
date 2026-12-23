@@ -2,7 +2,7 @@
 
 **Document ID:** NU-SPEC-010  
 **Version:** 1.1  
-**Status:** Animation specification revised; visual approval pending  
+**Status:** Integrated into the main Entry Gate; browser verification pending  
 **Date:** 2026-12-23  
 **Related:** NU-SPEC-009, NU-ADR-004, NU-TEST-005
 
