@@ -580,3 +580,11 @@
 - **Intentionally untouched:** CSS, HTML, Entry Gate lifecycle, runtime, geometry, square count/size/color, unrelated docs and historical entries.
 - **Deployment:** GitHub Pages workflow run 51309208439 on source commit 86ddd4227c5bc64de1a54ea9e72e7b6fc049955d completed successfully; build, deploy and report jobs all passed.
 - **Verification boundary:** live page retrieval failed in the available browser interface; no real-browser visual test was run. Browser acceptance remains open; no visual success is claimed.
+
+
+## Entry Gate source comment alignment — NUGS-ANIM-TRACK-008-R1
+
+- **Changed:** index.html, one HTML comment only; replaced the stale description of a box relay with the active two-square horizontal Tracking description.
+- **Preserved:** both existing square spans, parent markup, stylesheet link, Entry Gate lifecycle, scripts, runtime and all rendered behavior.
+- **Reason:** keep source comments aligned with the actual active CSS and prevent the superseded box-relay label from misleading future edits.
+- **Verification:** source read-back follows this commit; Pages workflow status and live browser visual acceptance are checked separately.
