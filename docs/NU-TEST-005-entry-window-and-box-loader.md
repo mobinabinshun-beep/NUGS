@@ -197,3 +197,13 @@
 - Files: `index.html`, `src/runtime/nu-scene-experience.css`.
 - Commits: `b7a3ba473a6b719d157878c89f4852fc6104cda0`, `717c206824a0d375675eadf65e91788425b89d6d`.
 - Visual/browser and Pages deployment verification are pending.
+
+
+## Owner iteration — direct two-carton Entry Gate integration (2026-12-23)
+
+- Source: `index.html` and `src/runtime/nu-scene-experience.css` on `main`.
+- Replaced the temporary baseline, rotating ring and two square markers with exactly two CSS carton nodes mounted inside the existing Entry Gate window.
+- Added articulated lid, rear flap, side flap and front tongue; three-quarter front/side/top carton faces; 12-second phase-offset relay; child rise and curved leftward travel; parent rightward fade.
+- Ground/baseline/platform/shadow visuals are absent from the replacement loader block.
+- Protected: Entry Gate frame, calibration scripts and parameters, runtime initialization, readiness and world-entry logic.
+- Source/browser verification status: pending post-commit read-back and public browser observation. Do not mark visual acceptance until the live page is inspected.
