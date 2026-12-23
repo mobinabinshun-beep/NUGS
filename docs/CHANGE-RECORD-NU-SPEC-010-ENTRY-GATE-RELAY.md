@@ -81,3 +81,14 @@
 - Added a sole `Enter World` button revealed only after both browser load and `nu:runtime-ready`; clicking fades and removes the gate.
 - Commits: HTML `e0fa7246ba729758d7ab8f8580f76b2b81ad4aba`; CSS `024d64f8f220790916d6f13096edb14cf6603d44`.
 - Source changes are not visual acceptance. Verify normal/reduced-motion, runtime readiness, button activation, desktop/mobile and five animation cycles in a real deployed browser.
+
+
+## Iteration 1 — reduced-motion fade correction (2026-12-23)
+
+- **File:** `src/runtime/nu-scene-experience.css`.
+- **Selector:** `@media(prefers-reduced-motion:reduce) .nu-box`.
+- **Defect:** `opacity:1!important` defeated the relay's opacity keyframes, blocking fade-out of the outgoing box.
+- **Change:** removed that single declaration; kept the `nu-box-relay-final` animation declaration and all flap animations intact.
+- **Untouched by design:** all keyframe percentages/transforms, box geometry, markup, two-instance count, Entry Gate lifecycle, black-void scene, camera/runtime modules and unrelated reduced-motion policies.
+- **Commit:** pending.
+- **Verification:** source read-back, Actions and Pages deployment to be checked; visual acceptance remains pending.
