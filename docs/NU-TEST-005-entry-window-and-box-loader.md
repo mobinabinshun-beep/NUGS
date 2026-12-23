@@ -592,3 +592,14 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - بستر عرض `min(720px,190vw)` و حرکت 0→8.333333%→16.666667% دارد؛ مربع B مختصات محلی 50→41.666667→33.333333% می‌گیرد تا در مرکز زون B بماند. A مسیر جبرانی و fade مستند را دارد. هیچ span یا صفحهٔ تازه‌ای اضافه نشد.
 - فقط بلوک CSS انتهایی و cache key به r7 تغییر کردند؛ HTML/runtime و بخش‌های نامرتبط دست‌نخورده‌اند.
 - پذیرش بصری واقعی مرورگر و Pages deployment هنوز pending است؛ از روی سورس موفقیت بصری ادعا نمی‌شود.
+
+
+## NUGS-ANIM-TRACK-008-R8 — تست بازمهندسی containing block
+- [x] baseline دیگر transform/translate/rotate/scale/filter/contain/will-change ندارد؛ position:static.
+- [x] stage horizontal pan با margin-left روی grid item انجام می‌شود؛ نه transform.
+- [x] ارتفاع ریل 104px؛ خط در y=77px؛ کف مربع در فرود y=26px پایین‌تر از مرکز قاب قرار می‌گیرد.
+- [x] مربع‌ها نسبت به Entry Window محاسبه می‌شوند؛ A/B/C سه‌زون و B پرش عمودی/Tracking حفظ شده است.
+- [x] دو span موجود، HTML/runtime حفظ؛ cache key به r8 تغییر یافت.
+- [ ] مرورگر واقعی desktop/mobile، پنج چرخه و محوشدن/فرود بررسی شود.
+- [ ] Console/Network و GitHub Pages deployment تأیید شود.
+- نتیجه: سورس بازمهندسی شده؛ پذیرش بصری/انتشار هنوز تأیید نشده.
