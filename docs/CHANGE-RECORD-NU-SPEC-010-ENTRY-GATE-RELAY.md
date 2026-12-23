@@ -321,3 +321,16 @@
 - **Untouched:** all unrelated scene, loader, runtime and page styles; no markup or JavaScript changes.
 - **CSS commit:** `84bba73c1b083bad09737adc9ec57f70daad0e95`.
 - **Verification boundary:** GitHub source and documentation read-back are required; deployed Pages/browser rendering has not been verified by this source-only change.
+
+
+## Owner correction — two squares on the moving ring diameter (2026-12-23)
+
+- **Request:** two squares on opposite sides of the diameter of the moving ring; neither may cross the baseline.
+- **Markup:** two spans added inside the existing `.nu-scene-baseline` in `index.html`.
+- **CSS:** `.nu-ring-square`, `.nu-ring-square-a`, `.nu-ring-square-b`, and `@keyframes nu-ring-square-travel` added to `src/runtime/nu-scene-experience.css`.
+- **Placement:** offsets −11.375px and +11.375px along the rotating local diameter; 8×8px each.
+- **Motion:** 2.4s linear, same horizontal travel and angle phases as the ring: 61.11° → −90° → −241.11°.
+- **Clearance calculation:** ring radius 45.5px; square half-size 4px; offset 11.375px. Worst downward extent = 15.375px from ring center, so minimum baseline clearance = 45.5 − 15.375 = 30.125px.
+- **Intentionally untouched:** ring geometry and animation, baseline geometry, loader window, calibration/runtime, readiness and entry behavior.
+- **Commits:** HTML `b7a3ba473a6b719d157878c89f4852fc6104cda0`; CSS `717c206824a0d375675eadf65e91788425b89d6d`.
+- **Status:** source changes committed; deployment and rendered appearance not yet verified.
