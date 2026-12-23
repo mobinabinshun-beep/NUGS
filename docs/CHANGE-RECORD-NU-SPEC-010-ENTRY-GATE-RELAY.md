@@ -542,3 +542,11 @@
 - Square B lands and visibly holds at C, then resets to B only while fully transparent and begins the next pass.
 - Stage tracking follows the pass and resets with the hidden reposition; background frame remains fixed.
 - 3.6s cycle and 94px apex retained. Real-browser and deployed Pages acceptance remain unverified.
+
+
+## NUGS-ANIM-STEP-STOP-011 — A fade and B tracked anchor handoff
+- **Observed request:** A must disappear fully at C; B then leaps from B to C; on landing, C becomes the next cycle's B.
+- **Implementation:** A traverses B→C and fades fully. B follows B→C, visibly holds at C, then is hidden while the tracking stage rebases to the next B origin.
+- **Reusable library pattern:** `NU-ANIM-TRACK-HANDOFF-001` in Danesh NU Library.
+- **Protected:** Entry Gate markup/lifecycle, fixed background frame, two-square count, 3.6s cycle and 94px apex.
+- **Verification:** GitHub source/docs read-back required; real-browser visual acceptance and Pages deployment remain unverified.
