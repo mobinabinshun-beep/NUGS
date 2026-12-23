@@ -1,6 +1,15 @@
 # N.U / NUGS — Implementation Status
 
-## Latest work record (2026-12-23) — Entry Gate relay integration
+## Current work record (2026-12-23) — Entry Gate moving ring with perimeter markers
+
+- Current Entry Gate composition is the original horizontal baseline plus the animated pseudo-element ring/circle and diameter chord; no `.nu-moving-ring` wrapper is used.
+- Exactly two 8×8px square markers remain direct children of `.nu-scene-baseline`; their centers are placed at the two diameter/circumference intersections (±45.5px for the 91px ring).
+- The marker-placement change touched only `src/runtime/nu-scene-experience.css`; HTML, Entry Gate frame, runtime, calibration and readiness logic were not changed in this iteration.
+- CSS commit: `fd40be92bc7fc95b0d31c2612f8099c9a6b9c5db`.
+- Architecture, test and Change Record entries were updated in the existing files.
+- **NOT VERIFIED:** Pages deployment and real-browser rendering. Inspect the lower marker at the baseline-contact pose before accepting the no-crossing behavior.
+
+## Historical work record (superseded) — cardboard Entry Gate relay integration
 
 - Replaced the two generic loader squares in the existing Entry Gate with two reusable three-quarter cardboard box assemblies and attached lid/flap geometry.
 - The CSS relay uses a half-cycle phase offset: one box is the source while the other is its emerging child; roles alternate without generating additional box nodes.
