@@ -272,3 +272,20 @@
 6. Ring enlarged to 130px and its lower edge aligned with the baseline center (vertical offset -65px).
 7. A centered 2px diameter was added, then changed to neon turquoise and coupled to rotation during the 2.4s travel (CSS commit `98131d9ed2dd3179b7ac4912252b06bc9ed55ba0`).
 8. The exact current source snapshot above was read from main; browser rendering and deployed Pages appearance remain unverified.
+
+
+## Documentation standard enforcement and reusable animation reconstruction
+
+- **Owner requirement:** project documentation must preserve the actual reusable code and the complete reasoning/change sequence, not merely dates or update titles. This requirement is now mandatory at the beginning of this Change Record, NU-SPEC-010 and NU-TEST-005.
+- **Files updated:** `docs/architecture/NU-SPEC-010-entry-window-and-box-calibration-loader.md`, `docs/NU-TEST-005-entry-window-and-box-loader.md`, this Change Record.
+- **Technical record:** NU-SPEC-010 now contains the exact current baseline/ring/diameter CSS snapshot, live markup shape, dimensions, colors, travel duration, rolling-angle calculation, parameter table, known geometric limits and chronological reconstruction. NU-TEST-005 now has reusable desktop/mobile visual checks and explicit pending acceptance criteria.
+- **Reconstructed sequence:** restore framed Entry Window → defer Enter World during owner review → replace box scene with one baseline → lower baseline (+14px then +26px) → experiment with marker/trail → remove trail and use outlined ring → enlarge ring to 130px → align its lower tangent with the baseline → add centered diameter → change diameter/outline to neon turquoise and rotate it with ring travel.
+- **Reusable source reference:** `src/runtime/nu-scene-experience.css`; current CSS commit `98131d9ed2dd3179b7ac4912252b06bc9ed55ba0`. Exact current CSS is copied into NU-SPEC-010 and must be kept synchronized with source.
+- **Preserved:** index markup, existing Entry Window, calibration/runtime scripts, Entry Gate lifecycle and all unrelated styles. No new page, runtime, repository or branch was created.
+- **Verification:** all three documentation files were written to `main`. Source/documentation read-back comparison is the next required check. No deployed visual test is claimed.
+
+### Pending owner-defined contact geometry — do not guess
+
+- The owner identified the desired contact location as the midpoint of the lower baseline (`x=50%`).
+- The current ring's lower tangent touches the baseline while the ring translates; the current full diameter rotates through the ring center. This does **not** yet create a finite angled diameter-end joint or a clipped/angled termination at the baseline midpoint.
+- Before changing geometry, establish whether the midpoint is a **fixed pivot/contact** for rotation in place, or a **crossing point** that the translating rolling ring passes through. The endpoint/cut angle and contact behavior must then be encoded as reusable parameters and documented with exact source code.
