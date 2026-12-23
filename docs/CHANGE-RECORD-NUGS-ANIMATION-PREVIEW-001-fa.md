@@ -69,3 +69,11 @@ Unless explicitly requested, the preview must not be copied into `index.html` or
 ## 8. Next action
 
 Verify the GitHub Pages route after deployment, then collect owner feedback. Apply each correction only within its explicitly named region and document the patch.
+
+
+## Retirement — consolidate review in the portable Animation Lab (2026-12-23)
+
+- `animation-preview.html` is retired and removed from NUGS/main.
+- The isolated editor is maintained at `mobinabinshun-beep/N.U_G_S_Tools/tools/animation-lab/index.html`.
+- The real animation is now implemented only in the production Entry Gate (`index.html` + `src/runtime/nu-scene-experience.css`).
+- No parallel NUGS preview page remains. This record is retained as historical traceability.
