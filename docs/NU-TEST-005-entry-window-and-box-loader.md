@@ -25,7 +25,7 @@
 9. Confirm the three-quarter perspective remains stable and both front and side faces remain visible.
 10. Confirm no floor, ground line, platform, ground shadow, glow, gradient or particle is visible.
 11. Resize to a narrow/mobile viewport and repeat.
-12. Enable reduced motion and confirm a single static open box is shown.
+12. Enable reduced motion and confirm the two-box relay still animates; the owner requires this loader motion to remain active.
 
 ## Acceptance checklist
 
@@ -53,3 +53,12 @@
 
 - Added a full-width lid, rear-edge flap, side tabs and front tongue with explicit hinge origins and closed/open transforms. The test checklist remains intentionally unchecked until desktop/mobile visual verification.
 - CSS commit: `bca09d97c698f280c822ccce0959664bb3e4c2d3`.
+
+
+### Entry lifecycle and motion recovery (2026-12-23)
+
+- Removed the production preview-only marker.
+- Added `Enter World`, gated on both browser load and N.U runtime readiness; activation closes the gate and reveals the existing black-void stage.
+- Removed the box-specific reduced-motion overrides that froze all movement. The loader relay remains animated with the OS reduced-motion preference enabled, as explicitly requested.
+- Source commits: HTML `e0fa7246ba729758d7ab8f8580f76b2b81ad4aba`; CSS `024d64f8f220790916d6f13096edb14cf6603d44`.
+- Keep acceptance unchecked until actual desktop/mobile browser testing confirms the gate lifecycle and motion.
