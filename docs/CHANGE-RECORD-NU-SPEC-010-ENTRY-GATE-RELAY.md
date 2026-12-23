@@ -520,3 +520,10 @@
 - Square B remains near the horizontal center during visible travel; the parked square A shifts with the scene frame.
 - Reuses the existing 3.6s animation phase points; square trajectory, jump height, landing/hold, hidden reset, markup and runtime remain unchanged.
 - Real-browser and deployed-page verification remain pending.
+
+
+## NUGS-ANIM-STEP-STOP-008 — fixed-frame stage tracking
+- Replaced whole-window translation from STEP-STOP-007; the background frame is now stationary.
+- Increased baseline width and animated the baseline/stage translation beneath square B to maintain the tracking composition without exposing the baseline end.
+- Re-authored B's tracked keyframes: B→C leap, landing/hold at C, fade/hidden reset to B, repeat. 3.6s cycle and apex height retained.
+- Desktop/mobile real-browser visual checks remain pending.
