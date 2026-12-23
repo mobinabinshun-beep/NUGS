@@ -42,3 +42,9 @@
 - [ ] Deployed GitHub Pages output matches the source.
 
 **Important:** Source integration is not visual acceptance. Record browser, viewport, cycle count and any defect before marking this test passed.
+
+## Source correction — relay choreography rebuild (2026-12-23)
+
+- The previous CSS review pass was not visually accepted and is superseded by source commit `8ffa8a5aee4684f2aebfe4e322da320133bee9ed`.
+- Rebuilt the two-box alternating relay: parent flap opening and rightward exit/fade; one occluded child emerging upward, following a leftward arc, landing at center and growing to become the next parent.
+- Keep every acceptance item unchecked until the deployed Entry Gate has been observed through at least five complete handoffs on desktop and mobile. Source integration is not visual acceptance.
