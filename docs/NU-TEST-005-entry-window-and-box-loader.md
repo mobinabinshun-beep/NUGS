@@ -317,3 +317,21 @@ This section supersedes the immediately preceding checklist that placed square c
 - **Preserved:** exactly two 40×40px solid-color squares, ±25.5px diameter offsets, inverse-angle upright orientation, fixed horizontal baseline, no ring circumference, no added platform/shadow/particles/gradient, existing Entry Gate markup and runtime. No JavaScript or parallel page added.
 - **Interpretation boundary:** this is a stylized kinematic spring (phase lag + connector extension/recoil), not a physical mass/spring simulation. Tune only spring amplitude, lag and recoil timing in this block; leave the baseline geometry, colors, marker dimensions, camera, lifecycle and unrelated systems untouched.
 - **Verification:** source change recorded. Real-browser motion, no-crossing, continuous loop and GitHub Pages deployment are NOT VERIFIED yet.
+
+
+## Owner iteration — alternating A/B leap and fully occluded dive (2026-12-23)
+
+- **Request/behavior:** remove the diameter line; A moves first and lands on the fixed baseline. Only after A lands, B leaps from behind, dives into the same landing position and becomes completely hidden behind A at overlap before landing. Then A moves after B lands; B moves after A lands. This A→B→A→B relay is continuous.
+- **Implementation:** `.nu-scene-baseline::after` is disabled; the two existing square spans are retained. A/B receive independent keyframes, controlled stacking order, overlap scale/opacity occlusion, a 94px jump apex, baseline-aligned landing and a 4.8s alternating choreography.
+- **Preserved:** exactly two 40×40px solid cyan squares, the fixed 1px baseline, Entry Gate markup/window/lifecycle, runtime and all unrelated scene systems. No connector, ring, third square, JS or parallel page.
+- **Source commit:** `c25f410c0816cd0f884422011462f3bc5048fa5b`.
+- **Acceptance (not yet verified):**
+  - [ ] Diameter/connector is completely absent; baseline remains.
+  - [ ] A visibly jumps and lands before B starts.
+  - [ ] B dives behind A and is fully occluded at overlap, then lands.
+  - [ ] A moves only after B lands; the lead role alternates continuously.
+  - [ ] No snap, flash, overlap glitch or visible reset across at least five A/B handoffs.
+  - [ ] Exactly two squares; no additional visual objects.
+  - [ ] Desktop and mobile viewport checks pass.
+  - [ ] Deployed GitHub Pages output matches source.
+- **Verification boundary:** source read-back and Actions deployment status are separate from browser visual acceptance. Keep every visual checkbox open until observed in a real browser.
