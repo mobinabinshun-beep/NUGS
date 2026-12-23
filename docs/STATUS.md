@@ -587,3 +587,12 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Found and removed three box-specific `prefers-reduced-motion` rules that forcibly set the boxes to `animation:none`/static transforms. The box relay now remains animated on systems with reduced-motion enabled, as explicitly required by the owner; unrelated application motion policy is unchanged.
 - HTML commit: `e0fa7246ba729758d7ab8f8580f76b2b81ad4aba`; CSS commit: `024d64f8f220790916d6f13096edb14cf6603d44`.
 - Source readback and structural checks are pending. Real browser and Pages verification remain pending; do not mark acceptance.
+
+
+## Iterative visual-review implementation — 2026-12-23
+
+- The owner directly instructed that the animation be implemented in the real Entry Gate and published for review; the former document-only/no-implementation gate is superseded.
+- First source correction: removed the reduced-motion rule's forced `.nu-box` opacity of `1!important`, which blocked the outgoing box's fade keyframes. The relay animation itself remains active for reduced-motion users.
+- No keyframe timing, box geometry, markup, entry lifecycle, black-void stage, camera/runtime modules or unrelated styles were changed in this correction.
+- Documentation baseline: `Documentation/05-PROJECT-SPECIFICATIONS/NUGS-ANIMATION-LOADER-MOTION-SPEC-001-fa.md` v1.1.0. Iterative review authorized; visual acceptance pending.
+- Real-browser and deployed Pages verification remain required before claiming the visible result is correct.
