@@ -409,3 +409,13 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - [ ] B jumps from B, lands at C, holds, then resets invisibly to B before repeating.
 - [ ] 3.6s cycle and jump apex remain unchanged; verify desktop/mobile in a real browser.
 - Status: implementation and docs committed; visual acceptance pending.
+
+
+## NUGS-ANIM-STEP-STOP-009 — terminal stop at C
+- [ ] Square B performs exactly one visible B→C leap.
+- [ ] No second leap or hidden reset occurs.
+- [ ] Square B lands at C and remains stationary there.
+- [ ] Stage tracking completes and holds; background frame remains fixed.
+- [ ] Initial 3.6s duration and 94px apex are preserved.
+- [ ] Verify desktop/mobile in a real browser and confirm deployed Pages output.
+- Status: source and documentation change recorded; visual acceptance/deployment pending.
