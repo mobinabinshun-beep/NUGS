@@ -840,3 +840,11 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - بستر عرض `min(720px,190vw)` و حرکت 0→8.333333%→16.666667% دارد؛ مربع B مختصات محلی 50→41.666667→33.333333% می‌گیرد تا در مرکز زون B بماند. A مسیر جبرانی و fade مستند را دارد. هیچ span یا صفحهٔ تازه‌ای اضافه نشد.
 - فقط بلوک CSS انتهایی و cache key به r7 تغییر کردند؛ HTML/runtime و بخش‌های نامرتبط دست‌نخورده‌اند.
 - پذیرش بصری واقعی مرورگر و Pages deployment هنوز pending است؛ از روی سورس موفقیت بصری ادعا نمی‌شود.
+
+
+## وضعیت فعال NUGS-ANIM-TRACK-008-R8 + ZONE-TRACK-012-R2
+- بلوک فعال CSS از روی R7 بازمهندسی شد؛ خط بستر دیگر containing block مربع‌ها نیست، حتی از طریق transform/translate.
+- baseline: position:static، بدون transform/translate/filter/contain/will-change؛ height:104px و خط در y=77px؛ مربع‌ها absolute نسبت به قاب ثابت Entry Window.
+- Tracking افقی stage با margin-left روی grid item (بدون transform) انجام می‌شود؛ B در زون B مرکز می‌ماند و پرش عمودی دارد؛ A و خط در اوج B محو می‌شوند؛ A/B/C سه‌یکم راست به چپ.
+- دو span، HTML، runtime و بخش‌های نامرتبط حفظ شده‌اند؛ cache key برابر track008-r8.
+- سورس و مستندات پس از commit بازخوانی می‌شوند. تست مرورگر واقعی و تأیید Pages هنوز PENDING است.
