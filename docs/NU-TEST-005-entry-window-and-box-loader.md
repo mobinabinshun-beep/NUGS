@@ -231,3 +231,13 @@
 - [ ] Existing Entry Gate frame and runtime/calibration/readiness behavior remain intact.
 - [ ] Inspect at least five complete loops on desktop and mobile; record browser, viewport and visual evidence.
 - **Source verification:** HTML and CSS read-back confirms the expected ring and two markers. This does not constitute visual acceptance or proof of deployment.
+
+
+## Owner correction — preserve baseline line and original pseudo-element ring (2026-12-23)
+
+- [ ] Baseline remains the original 1px horizontal line at the established offset.
+- [ ] Moving circle and its 2px diameter/chord are drawn by `.nu-scene-baseline::after`, retaining cyan outline and glow.
+- [ ] Two 8×8px square markers are direct children of `.nu-scene-baseline`, positioned at ±11.375px on the rotating diameter.
+- [ ] Ring and markers travel right-to-left in phase over 2.4s; midpoint pose remains −90deg.
+- [ ] No wrapper-based `.nu-moving-ring` element is present; no ground plane, platform or shadow is introduced.
+- [ ] Verify desktop/mobile rendering in a real browser; source read-back alone is not visual acceptance.
