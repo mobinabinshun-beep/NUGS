@@ -119,219 +119,39 @@ html,body{background:#000!important;color:#000!important}
 #nu-scene-experience .nu-runtime-hud{display:none!important;visibility:hidden!important;opacity:0!important}
 
 
-/* NU-SPEC-010 — first-contact entry window and lightweight calibration loader. */
-.nu-entry-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:#000;opacity:1;transition:opacity .36s ease}
-.nu-entry-window{width:min(440px,calc(100vw - 40px));min-height:220px;display:grid;place-items:center;padding:28px;border:1px solid rgba(140,222,245,.28);border-radius:18px;background:linear-gradient(145deg,rgba(18,39,55,.94),rgba(7,17,28,.96));box-shadow:0 18px 58px #000b,0 0 34px rgba(89,207,255,.07);backdrop-filter:blur(12px)}
-.nu-box-loader{position:relative;width:76px;height:76px;perspective:420px;transition:opacity .28s ease,transform .28s ease}
-.nu-box-loader.nu-loader-complete{opacity:0;transform:scale(.72)}
-.nu-box{position:absolute;left:50%;top:50%;width:36px;height:36px;transform:translate(-50%,-50%);transform-style:preserve-3d}
-.nu-box i,.nu-box b,.nu-box span{position:absolute;display:block;box-sizing:border-box}
-.nu-box i{left:0;top:0;width:36px;height:36px;border:1px solid #8cdef5;background:linear-gradient(145deg,#244f65,#102a3b);box-shadow:inset 0 0 12px #9deaff22,0 0 14px #61c6e622;transform:rotateX(0deg);transform-origin:50% 0}
-.nu-box b{left:0;top:0;width:36px;height:9px;border:1px solid #a9eaff;background:linear-gradient(90deg,#39728a,#1b455b);transform-origin:50% 0;transform:translateY(-1px) rotateX(0deg)}
-.nu-box span{left:7px;top:7px;width:22px;height:22px;border:1px solid #b5e9f8aa;background:#8cdef522;transform:translateZ(1px)}
-.nu-box-main{animation:nu-box-open 2.8s cubic-bezier(.45,0,.2,1) infinite}
-.nu-box-main b{animation:nu-box-lid 2.8s ease-in-out infinite}
-.nu-box-emerge{opacity:0;animation:nu-box-emerge 2.8s cubic-bezier(.18,.72,.24,1) infinite}
-.nu-box-emerge i{background:linear-gradient(145deg,#9deaff,#4d91aa);box-shadow:0 0 22px #65cbe888}
-.nu-box-emerge b{background:#a9eaff}
-.nu-enter-world{min-width:190px;padding:13px 24px;border:1px solid rgba(140,222,245,.7);border-radius:12px;background:linear-gradient(145deg,#153c50,#0a1c2a);color:#eafaff;font:600 16px/1.2 system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 0 24px rgba(89,207,255,.12);transition:background .2s ease,box-shadow .2s ease,transform .2s ease}
-.nu-enter-world:hover{background:#1b4b62;box-shadow:0 0 30px rgba(89,207,255,.2);transform:translateY(-1px)}
-.nu-enter-world:focus-visible{outline:2px solid #b5e9f8;outline-offset:4px}
-.nu-entry-leaving{opacity:0;pointer-events:none}
-@keyframes nu-box-open{0%,8%{transform:translate(-50%,-50%) rotateY(0)}18%,68%{transform:translate(-50%,-50%) rotateY(12deg)}84%,100%{transform:translate(-50%,-50%) rotateY(0)}}
-@keyframes nu-box-lid{0%,10%{transform:translateY(-1px) rotateX(0)}22%,66%{transform:translateY(-1px) rotateX(-112deg)}82%,100%{transform:translateY(-1px) rotateX(0)}}
-@keyframes nu-box-emerge{0%,18%{opacity:0;transform:translate(-50%,-12%) scale(.2) rotateX(-22deg)}32%{opacity:1;transform:translate(-50%,-92%) scale(1.02) rotateX(0)}52%{opacity:1;transform:translate(-50%,-92%) scale(1.02) rotateX(0)}66%,100%{opacity:0;transform:translate(-50%,-128%) scale(.82) rotateX(14deg)}}
-@media(max-width:600px){.nu-entry-window{min-height:190px;padding:22px;border-radius:16px}.nu-enter-world{width:100%;max-width:260px}}
-@media(prefers-reduced-motion:reduce){.nu-box-main,.nu-box-main b,.nu-box-emerge{animation:none!important}.nu-box-emerge{display:none}.nu-box-loader.nu-loader-complete,.nu-entry-gate,.nu-enter-world{transition:none!important}}
-
-/* NU-SPEC-010 temporary visual-review mode: animation stays in a continuous loop. */
-.nu-loader-preview-only .nu-box-loader{opacity:1!important;transform:none!important}
-.nu-loader-preview-only .nu-box-main{animation:nu-box-open 2.8s cubic-bezier(.45,0,.2,1) infinite!important}
-.nu-loader-preview-only .nu-box-main b{animation:nu-box-lid 2.8s ease-in-out infinite!important}
-.nu-loader-preview-only .nu-box-emerge{display:block!important;animation:nu-box-emerge 2.8s cubic-bezier(.18,.72,.24,1) infinite!important}
-@media(prefers-reduced-motion:reduce){
-  .nu-loader-preview-only .nu-box-main{animation:nu-box-open 2.8s cubic-bezier(.45,0,.2,1) infinite!important}
-  .nu-loader-preview-only .nu-box-main b{animation:nu-box-lid 2.8s ease-in-out infinite!important}
-  .nu-loader-preview-only .nu-box-emerge{animation:nu-box-emerge 2.8s cubic-bezier(.18,.72,.24,1) infinite!important}
+/* NU-SPEC-010 — Entry Gate box relay. Two reusable boxes, no ground or effects. */
+.nu-entry-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;padding:0;background:#000;opacity:1}
+.nu-entry-window{display:grid;place-items:center;width:100%;height:100%;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
+.nu-box-loader{position:relative;width:min(360px,92vw);height:260px;perspective:900px;overflow:visible}
+.nu-box{position:absolute;left:50%;top:54%;width:58px;height:54px;transform-style:preserve-3d;transform-origin:center;animation:nu-box-relay 12.8s linear infinite}
+.nu-box-main{animation-delay:0s}.nu-box-emerge{animation-delay:-6.4s}
+.nu-box-face,.nu-box-flap{position:absolute;display:block;box-sizing:border-box;border:1px solid #b8b8b8;backface-visibility:hidden}
+.nu-box-front{left:0;top:0;width:58px;height:54px;transform:translateZ(22px);background:#888}
+.nu-box-side{left:58px;top:0;width:44px;height:54px;transform:rotateY(90deg) translateZ(22px);transform-origin:left center;background:#666}
+.nu-box-top{left:0;top:-44px;width:58px;height:44px;transform:rotateX(90deg) translateZ(22px);transform-origin:center bottom;background:#aaa}
+.nu-box-lid{left:0;top:-44px;width:58px;height:22px;transform-origin:center bottom;background:#aaa;transform:rotateX(-108deg) translateZ(22px)}
+.nu-box-left-tab{left:-17px;top:-43px;width:18px;height:22px;transform-origin:right bottom;background:#777;transform:rotateY(-72deg) rotateX(-80deg) translateZ(22px)}
+.nu-box-right-tab{right:-17px;top:-43px;width:18px;height:22px;transform-origin:left bottom;background:#777;transform:rotateY(72deg) rotateX(-80deg) translateZ(22px)}
+.nu-box-tongue{left:0;top:-22px;width:58px;height:17px;transform-origin:center top;background:#999;transform:rotateX(-88deg) translateZ(22px)}
+.nu-box-flap{animation:nu-box-flaps 12.8s ease-in-out infinite}
+.nu-box-main .nu-box-flap{animation-delay:0s}.nu-box-emerge .nu-box-flap{animation-delay:-6.4s}
+@keyframes nu-box-relay{
+  0%,8%{opacity:1;transform:translate(-50%,-50%) translate(0,0) scale(1) rotateY(-26deg) rotateX(-7deg)}
+  18%,26%{opacity:1;transform:translate(-50%,-50%) translate(0,0) scale(1) rotateY(-26deg) rotateX(-7deg)}
+  38%{opacity:.82;transform:translate(-50%,-50%) translate(66px,-2px) scale(.94) rotateY(-26deg) rotateX(-7deg)}
+  46%{opacity:.18;transform:translate(-50%,-50%) translate(150px,4px) scale(.78) rotateY(-26deg) rotateX(-7deg)}
+  50%,53%{opacity:0;transform:translate(-50%,-50%) translate(188px,8px) scale(.62) rotateY(-26deg) rotateX(-7deg)}
+  56%{opacity:1;transform:translate(-50%,-50%) translate(0,0) scale(.18) rotateY(-26deg) rotateX(-7deg)}
+  62%{opacity:1;transform:translate(-50%,-50%) translate(10px,-78px) scale(.24) rotateY(-26deg) rotateX(-7deg)}
+  69%{opacity:1;transform:translate(-50%,-50%) translate(-72px,-66px) scale(.38) rotateY(-26deg) rotateX(-7deg)}
+  76%{opacity:1;transform:translate(-50%,-50%) translate(-84px,-20px) scale(.58) rotateY(-26deg) rotateX(-7deg)}
+  84%{opacity:1;transform:translate(-50%,-50%) translate(-42px,0) scale(.82) rotateY(-26deg) rotateX(-7deg)}
+  92%,100%{opacity:1;transform:translate(-50%,-50%) translate(0,0) scale(1) rotateY(-26deg) rotateX(-7deg)}
 }
-
-/* NU-SPEC-010 motion revision: cube transfers right-to-left, not toward the viewer. */
-.nu-loader-preview-only .nu-box-loader{width:220px;height:90px;perspective:none;overflow:visible}
-.nu-loader-preview-only .nu-box{left:50%;top:50%;width:36px;height:36px;transform:translate(-50%,-50%);transform-style:flat}
-.nu-loader-preview-only .nu-box-main{animation:nu-box-source 5.2s ease-in-out infinite!important}
-.nu-loader-preview-only .nu-box-main b{animation:nu-box-source-lid 5.2s ease-in-out infinite!important}
-.nu-loader-preview-only .nu-box-emerge{animation:nu-box-transfer 5.2s cubic-bezier(.2,.72,.24,1) infinite!important}
-.nu-loader-preview-only .nu-box-emerge b{animation:nu-box-next-lid 5.2s ease-in-out infinite!important}
-.nu-loader-preview-only .nu-box-emerge i{animation:nu-box-next-glow 5.2s ease-in-out infinite!important}
-@keyframes nu-box-source{
-  0%,8%{opacity:1;transform:translate(-50%,-50%) scale(1)}
-  15%,28%{opacity:1;transform:translate(-50%,-50%) scale(1)}
-  48%{opacity:.9;transform:translate(calc(-50% - 24px),-50%) scale(.82)}
-  58%,88%{opacity:0;transform:translate(calc(-50% - 42px),-50%) scale(.55)}
-  96%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@keyframes nu-box-flaps{
+  0%,17%{transform:rotateX(-108deg) translateZ(22px)}
+  26%,86%{transform:rotateX(0deg) translateZ(22px)}
+  92%,100%{transform:rotateX(-108deg) translateZ(22px)}
 }
-@keyframes nu-box-source-lid{
-  0%,10%{transform:translateY(-1px) rotateX(0)}
-  18%,32%{transform:translateY(-1px) rotateX(-118deg)}
-  48%,100%{transform:translateY(-1px) rotateX(0)}
-}
-@keyframes nu-box-transfer{
-  0%,15%{opacity:0;transform:translate(-50%,-50%) scale(.18)}
-  23%{opacity:1;transform:translate(calc(-50% + 66px),-50%) scale(.28)}
-  38%{opacity:1;transform:translate(calc(-50% + 34px),-50%) scale(.48)}
-  54%{opacity:1;transform:translate(calc(-50% - 8px),-50%) scale(.88)}
-  64%,78%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}
-  84%,90%{opacity:1;transform:translate(-50%,-50%) scale(1)}
-  96%,100%{opacity:0;transform:translate(-50%,-50%) scale(.18)}
-}
-@keyframes nu-box-next-lid{
-  0%,62%{transform:translateY(-1px) rotateX(0)}
-  72%,88%{transform:translateY(-1px) rotateX(-118deg)}
-  96%,100%{transform:translateY(-1px) rotateX(0)}
-}
-@keyframes nu-box-next-glow{
-  0%,60%{filter:brightness(.85)}
-  70%,90%{filter:brightness(1.35)}
-  100%{filter:brightness(.85)}
-}
-
-/* NU-SPEC-010 owner-directed staging: invisible floor, upward lid, leftward cube transfer, subtle follow-pan. */
-.nu-loader-preview-only .nu-box-loader{width:260px;height:118px;perspective:none;overflow:visible}
-.nu-loader-preview-only .nu-box-loader::after{content:"";position:absolute;left:8px;right:8px;top:88px;height:1px;background:linear-gradient(90deg,transparent,rgba(140,222,245,.5) 18%,rgba(140,222,245,.5) 82%,transparent);box-shadow:0 2px 9px rgba(89,207,255,.13)}
-.nu-loader-preview-only .nu-box{left:50%;top:70px;width:34px;height:34px;transform:translate(-50%,-100%);transform-style:flat}
-.nu-loader-preview-only .nu-box i{width:34px;height:34px}
-.nu-loader-preview-only .nu-box b{width:34px;height:8px;transform-origin:50% 0}
-.nu-loader-preview-only .nu-box span{left:6px;top:6px;width:22px;height:22px}
-.nu-loader-preview-only .nu-box-main{animation:nu-floor-source 6.4s cubic-bezier(.35,.05,.25,1) infinite!important}
-.nu-loader-preview-only .nu-box-main b{animation:nu-floor-lid 6.4s ease-in-out infinite!important}
-.nu-loader-preview-only .nu-box-emerge{animation:nu-floor-transfer 6.4s cubic-bezier(.2,.72,.24,1) infinite!important}
-.nu-loader-preview-only .nu-box-emerge b{animation:nu-floor-next-lid 6.4s ease-in-out infinite!important}
-.nu-loader-preview-only .nu-box-emerge i{animation:nu-floor-next-light 6.4s ease-in-out infinite!important}
-@keyframes nu-floor-lid{
-  0%,17%{transform:translateY(-1px) rotateX(0)}
-  25%,43%{transform:translateY(-1px) rotateX(-150deg)}
-  51%,100%{transform:translateY(-1px) rotateX(0)}
-}
-@keyframes nu-floor-source{
-  0%,42%{opacity:1;transform:translate(-50%,-100%) translateX(0) scale(1)}
-  58%{opacity:.82;transform:translate(-50%,-100%) translateX(36px) scale(.9)}
-  73%{opacity:.32;transform:translate(-50%,-100%) translateX(82px) scale(.76)}
-  82%,94%{opacity:0;transform:translate(-50%,-100%) translateX(112px) scale(.62)}
-  100%{opacity:1;transform:translate(-50%,-100%) translateX(0) scale(1)}
-}
-@keyframes nu-floor-transfer{
-  0%,25%{opacity:0;transform:translate(-50%,-100%) translate(0,0) scale(.2)}
-  34%{opacity:1;transform:translate(-50%,-100%) translate(0,-42px) scale(.34)}
-  43%{opacity:1;transform:translate(-50%,-100%) translate(-18px,-28px) scale(.4)}
-  57%{opacity:1;transform:translate(-50%,-100%) translate(-48px,-8px) scale(.52)}
-  69%{opacity:1;transform:translate(-50%,-100%) translate(-72px,0) scale(.62)}
-  78%{opacity:1;transform:translate(-50%,-100%) translate(-38px,0) scale(.82)}
-  88%,94%{opacity:1;transform:translate(-50%,-100%) translate(0,0) scale(1)}
-  100%{opacity:0;transform:translate(-50%,-100%) translate(0,0) scale(.2)}
-}
-@keyframes nu-floor-next-lid{
-  0%,84%{transform:translateY(-1px) rotateX(0)}
-  91%,98%{transform:translateY(-1px) rotateX(-150deg)}
-  100%{transform:translateY(-1px) rotateX(0)}
-}
-@keyframes nu-floor-next-light{
-  0%,82%{filter:brightness(.9)}
-  91%,98%{filter:brightness(1.35)}
-  100%{filter:brightness(.9)}
-}
-
-/* NU-SPEC-010: continuous right-to-left box relay, cardboard lid sweep, three-quarter side view.
-   No floor, baseline, shadow-line or world/camera movement is rendered. */
-.nu-loader-preview-only .nu-box-loader{width:280px;height:150px;perspective:700px;overflow:visible}
-.nu-loader-preview-only .nu-box-loader::after{content:none!important}
-.nu-loader-preview-only .nu-box{left:50%;top:104px;width:38px;height:38px;transform-style:preserve-3d;transform:translate(-50%,-100%) rotateY(-18deg)}
-.nu-loader-preview-only .nu-box i{width:38px;height:38px;transform:rotateY(-18deg)}
-.nu-loader-preview-only .nu-box span{left:7px;top:7px;width:24px;height:24px}
-.nu-loader-preview-only .nu-box b{left:0;top:-2px;width:38px;height:9px;transform-origin:50% 100%;transform-style:preserve-3d}
-.nu-loader-preview-only .nu-box b::before,.nu-loader-preview-only .nu-box b::after{content:"";position:absolute;top:0;width:10px;height:9px;background:linear-gradient(145deg,#8bcfe4,#315b70);border:1px solid rgba(164,229,245,.75);transform-origin:50% 100%;backface-visibility:hidden}
-.nu-loader-preview-only .nu-box b::before{left:-7px;transform:skewY(-24deg) rotateY(-10deg)}
-.nu-loader-preview-only .nu-box b::after{right:-7px;transform:skewY(24deg) rotateY(10deg)}
-.nu-loader-preview-only .nu-box-main{animation:nu-relay-old 7.2s cubic-bezier(.35,.05,.22,1) infinite!important}
-.nu-loader-preview-only .nu-box-main b{animation:nu-relay-flaps 7.2s cubic-bezier(.3,.05,.2,1) infinite!important}
-.nu-loader-preview-only .nu-box-emerge{animation:nu-relay-new 7.2s cubic-bezier(.2,.72,.24,1) infinite!important}
-.nu-loader-preview-only .nu-box-emerge b{animation:nu-relay-new-flaps 7.2s ease-in-out infinite!important}
-.nu-loader-preview-only .nu-box-emerge i{animation:nu-relay-new-shell 7.2s ease-in-out infinite!important}
-@keyframes nu-relay-flaps{
-  0%,12%{transform:translateY(0) rotateX(0) rotateZ(0)}
-  18%{transform:translate(-5px,-4px) rotateX(-35deg) rotateZ(-28deg)}
-  24%{transform:translate(-2px,-9px) rotateX(-82deg) rotateZ(-12deg)}
-  30%,43%{transform:translate(5px,-8px) rotateX(-115deg) rotateZ(24deg)}
-  50%,100%{transform:translateY(0) rotateX(0) rotateZ(0)}
-}
-@keyframes nu-relay-old{
-  0%,28%{opacity:1;transform:translate(-50%,-100%) translateX(0) scale(1) rotateY(-18deg)}
-  43%{opacity:.82;transform:translate(-50%,-100%) translateX(20px) scale(.96) rotateY(-18deg)}
-  62%{opacity:.42;transform:translate(-50%,-100%) translateX(66px) scale(.88) rotateY(-18deg)}
-  78%,91%{opacity:0;transform:translate(-50%,-100%) translateX(112px) scale(.78) rotateY(-18deg)}
-  100%{opacity:1;transform:translate(-50%,-100%) translateX(0) scale(1) rotateY(-18deg)}
-}
-@keyframes nu-relay-new{
-  0%,24%{opacity:0;transform:translate(-50%,-100%) translate(0,0) scale(.18) rotateY(-18deg)}
-  31%{opacity:1;transform:translate(-50%,-100%) translate(0,-35px) scale(.25) rotateY(-18deg)}
-  43%{opacity:1;transform:translate(-50%,-100%) translate(-20px,-57px) scale(.34) rotateY(-18deg)}
-  55%{opacity:1;transform:translate(-50%,-100%) translate(-44px,-48px) scale(.48) rotateY(-18deg)}
-  66%{opacity:1;transform:translate(-50%,-100%) translate(-58px,-22px) scale(.68) rotateY(-18deg)}
-  76%{opacity:1;transform:translate(-50%,-100%) translate(-34px,0) scale(.86) rotateY(-18deg)}
-  84%,92%{opacity:1;transform:translate(-50%,-100%) translate(0,0) scale(1) rotateY(-18deg)}
-  100%{opacity:0;transform:translate(-50%,-100%) translate(0,0) scale(.18) rotateY(-18deg)}
-}
-@keyframes nu-relay-new-flaps{
-  0%,82%{transform:translateY(0) rotateX(0) rotateZ(0)}
-  88%{transform:translate(-5px,-4px) rotateX(-35deg) rotateZ(-28deg)}
-  93%{transform:translate(-2px,-9px) rotateX(-82deg) rotateZ(-12deg)}
-  97%,99%{transform:translate(5px,-8px) rotateX(-115deg) rotateZ(24deg)}
-  100%{transform:translateY(0) rotateX(0) rotateZ(0)}
-}
-@keyframes nu-relay-new-shell{
-  0%,80%{filter:brightness(.88)}
-  88%,98%{filter:brightness(1.3)}
-  100%{filter:brightness(.88)}
-}
-
-/* Continuous relay revision: hide/reset only off-stage; never teleport a visible predecessor to center. */
-.nu-loader-preview-only .nu-box-main{animation:nu-relay-continuous-old 8.4s linear infinite!important}
-.nu-loader-preview-only .nu-box-main b{animation:nu-relay-carton-lid 8.4s ease-in-out infinite!important}
-.nu-loader-preview-only .nu-box-emerge{animation:nu-relay-continuous-new 8.4s cubic-bezier(.36,.02,.2,1) infinite!important}
-.nu-loader-preview-only .nu-box-emerge b{animation:nu-relay-tongue 8.4s ease-in-out infinite!important}
-.nu-loader-preview-only .nu-box-emerge i{animation:nu-relay-shell 8.4s ease-in-out infinite!important}
-@keyframes nu-relay-continuous-old{
-  0%,3%{opacity:1;transform:translate(-50%,-100%) translateX(0) scale(1) rotateY(-22deg)}
-  18%{opacity:1;transform:translate(-50%,-100%) translateX(8px) scale(1) rotateY(-22deg)}
-  35%{opacity:.94;transform:translate(-50%,-100%) translateX(34px) scale(.96) rotateY(-22deg)}
-  52%{opacity:.65;transform:translate(-50%,-100%) translateX(76px) scale(.88) rotateY(-22deg)}
-  68%,82%{opacity:0;transform:translate(-50%,-100%) translateX(128px) scale(.76) rotateY(-22deg)}
-  100%{opacity:0;transform:translate(-50%,-100%) translateX(128px) scale(.76) rotateY(-22deg)}
-}
-@keyframes nu-relay-continuous-new{
-  0%,12%{opacity:0;transform:translate(-50%,-100%) translate(128px,0) scale(.16) rotateY(-22deg)}
-  24%{opacity:1;transform:translate(-50%,-100%) translate(84px,-31px) scale(.25) rotateY(-22deg)}
-  38%{opacity:1;transform:translate(-50%,-100%) translate(45px,-53px) scale(.38) rotateY(-22deg)}
-  52%{opacity:1;transform:translate(-50%,-100%) translate(8px,-37px) scale(.58) rotateY(-22deg)}
-  66%{opacity:1;transform:translate(-50%,-100%) translate(-12px,-12px) scale(.82) rotateY(-22deg)}
-  78%,88%{opacity:1;transform:translate(-50%,-100%) translate(0,0) scale(1) rotateY(-22deg)}
-  100%{opacity:1;transform:translate(-50%,-100%) translate(0,0) scale(1) rotateY(-22deg)}
-}
-@keyframes nu-relay-carton-lid{
-  0%,13%{transform:translate(0,0) rotateX(0) rotateZ(0)}
-  18%{transform:translate(-5px,-3px) rotateX(-24deg) rotateZ(-24deg)}
-  23%{transform:translate(-8px,-9px) rotateX(-66deg) rotateZ(-38deg)}
-  29%,39%{transform:translate(7px,-12px) rotateX(-112deg) rotateZ(35deg)}
-  45%,100%{transform:translate(0,0) rotateX(0) rotateZ(0)}
-}
-@keyframes nu-relay-tongue{
-  0%,39%{transform:translate(0,0) scale(1)}
-  43%{transform:translate(-1px,-2px) scale(1.02)}
-  49%{transform:translate(-2px,-7px) scale(1.08)}
-  54%,61%{transform:translate(-3px,-10px) scale(1.12)}
-  67%,100%{transform:translate(0,0) scale(1)}
-}
-@keyframes nu-relay-shell{
-  0%,43%{filter:brightness(.9)}
-  54%,65%{filter:brightness(1.18)}
-  78%,100%{filter:brightness(1)}
-}
+@media(max-width:600px){.nu-box-loader{height:220px;transform:scale(.82)}}
+@media(prefers-reduced-motion:reduce){.nu-box,.nu-box-flap{animation-duration:12.8s!important}}
