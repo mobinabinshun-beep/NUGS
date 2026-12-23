@@ -220,18 +220,10 @@ html,body{background:#000!important;color:#000!important}
 
 /* Restores the original NU-SPEC-010 calibration loader window; box motion remains isolated. */
 /* Implements NUGS-ANIM-MOTION-SPEC-001 v1.1.0 — iterative owner-review baseline. */
-/* NU-SPEC-010 ENTRY LIFECYCLE + MOTION FIX — 2026-12-23 */
-.nu-entry-gate{transition:opacity .6s ease,visibility .6s ease}
-.nu-entry-gate--closing{opacity:0;visibility:hidden;pointer-events:none}
-.nu-enter-world{position:absolute;left:50%;bottom:clamp(28px,9vh,84px);transform:translateX(-50%);min-width:132px;padding:11px 20px;border:1px solid #a9a9a9;border-radius:0;background:#111;color:#ededed;font:600 12px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-.nu-enter-world[hidden]{display:none}
-.nu-enter-world:focus-visible{outline:2px solid #ddd;outline-offset:5px}
-.nu-enter-world:disabled{cursor:default}
-@media(max-width:600px){.nu-enter-world{bottom:7vh;min-width:124px;padding:12px 16px}}
+/* Enter World presentation is intentionally deferred until owner approves the box animation. */
 /* The owner explicitly requires this loader to remain animated even when the OS
    requests reduced motion; the rest of the application keeps its own policy. */
 @media(prefers-reduced-motion:reduce){
- .nu-entry-gate--closing{transition:none}
  .nu-box{animation:nu-box-relay-final 14s linear infinite!important}
  .nu-box-main .nu-box-lid{animation:nu-box-lid-final 14s ease-in-out infinite!important}
  .nu-box-main .nu-box-rear-flap{animation:nu-box-rear-final 14s ease-in-out infinite!important}
