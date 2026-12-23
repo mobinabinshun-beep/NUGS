@@ -704,3 +704,10 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - Square B is kept near horizontal center by panning the entry-window frame; square A remains parked relative to the scene.
 - Square path, leap, landing, hold, hidden reset and cycle timing are unchanged.
 - Deployment and real-browser visual acceptance remain unverified.
+
+
+## Tracking correction — NUGS-ANIM-STEP-STOP-008
+- Fixed the entry frame in place; removed camera animation from `.nu-entry-window`.
+- The baseline/stage is extended and pans beneath square B so the line/frame edge does not run out during tracking.
+- Square B stays horizontally centered, leaps from B, lands and holds at C, then resets invisibly to B before the next leap.
+- Existing 3.6s cycle retained. Real-browser visual acceptance remains pending.
