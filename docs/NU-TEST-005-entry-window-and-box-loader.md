@@ -563,3 +563,15 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - [ ] اجرای صفحه در مرورگر واقعی و مشاهدهٔ پنج چرخه در desktop/mobile.
 - [ ] تأیید Pages deployment و بررسی Console/Network.
 - CSS commit: `0c048a285762563c6b907219dbf0740438222929`; HTML commit: `99643bbb528a029f99bbc336c0d823a15aa3b01d`. پذیرش بصری هنوز pending است.
+
+
+## NUGS-ANIM-TRACK-008-R5 + ZONE-TRACK-013 — تست بازیابی حرکت و سه زون
+- [x] قفل !important از مختصات top/left/transform مربع متحرک برداشته شد تا keyframeها قابل اجرا باشند.
+- [x] زون A راست: مربع A با جبران حرکت بستر در مختصات صفحه‌ای ثابت می‌ماند.
+- [x] زون B مرکز: مربع B در مسیر Tracking افقی screen-space ثابت و در محور عمودی از baseline تا اوج 94px و فرود متحرک است.
+- [x] زون C چپ: مرز خروج/ظهور مرحله بعد و انتهای ماسک‌شده بستر تعریف شد؛ span سوم اضافه نشد.
+- [x] قاب ثابت، چرخه 3.6s، دو span اصلی و runtime حفظ شدند؛ cache key به r5 تغییر کرد.
+- [ ] در مرورگر واقعی desktop پنج چرخه و پیوستگی reset بررسی شود.
+- [ ] در viewport موبایل پنج چرخه و سه‌زون بررسی شود.
+- [ ] Console/Network و خروجی منتشرشدهٔ Pages تأیید شود.
+- وضعیت: source-level integration ثبت شد؛ پذیرش بصری/انتشار هنوز تأیید نشده است.
