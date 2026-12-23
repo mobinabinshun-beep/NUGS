@@ -403,3 +403,16 @@
 - **Exact change:** only `.nu-ring-square-a/b` custom-property offsets in `src/runtime/nu-scene-experience.css`; no HTML, runtime, calibration or loader lifecycle changes.
 - **CSS commit:** `b7ca106216b94999d3770bc659ae0fee837165d7`.
 - **Status:** source recorded; Pages deployment and browser visual acceptance remain NOT VERIFIED.
+
+
+## Change Record — NUGS-ANIM-GRAVITY-001 (2026-12-23)
+
+- **Request:** keep both walking-step squares oriented toward the fixed baseline/gravity while their positions continue moving with the rotating ring and diameter; represent a heavier lower side and lighter upper side.
+- **Changed:** `src/runtime/nu-scene-experience.css`, selectors `.nu-ring-square` and `@keyframes nu-ring-square-travel`.
+- **Mechanism:** inverse-angle counter-rotation (`-61.11deg`, `+90deg`, `+241.11deg`) cancels the parent path rotation for marker orientation while preserving the rotated diameter offset for position. A lighter upper face and darker lower band/border visually encode the weighted foot.
+- **Commit:** `f03e3f85e4b6724c37c60774f83bf5ed70781cf1`.
+- **Preserved:** fixed baseline, animated ring/circle, rotating diameter, cyan glow, exactly two markers, 8×8px size, ±41.5px center offsets, ±45.5px outward reach, 2.4s cycle, Entry Gate markup and runtime.
+- **Not claimed:** physical rigid-body simulation, browser visual acceptance, or successful Pages deployment. These remain unverified until inspected.
+- **Cross-repository record:** [NU-REPO-LINK-001](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/REPOSITORY-DOCUMENTATION-ARCHIVE-LIBRARY-LINK-REGISTER-001-fa.md); archive mirror at [N.U-Game-Studio-Archive](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/blob/main/04-OPERATIONAL-EVIDENCE/REPOSITORY-LINK-REGISTER-001-fa.md).
+
+
