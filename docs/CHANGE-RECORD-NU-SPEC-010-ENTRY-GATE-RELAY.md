@@ -100,3 +100,13 @@
 - GitHub Actions returned no workflow run associated with the correction commit; no CI pass is claimed for this CSS-only change.
 - The GitHub Pages URL could not be retrieved by the available page-inspection endpoint during this pass. Deployment of the latest commit and actual browser appearance are therefore **not verified**.
 - Next check: open the public NUGS URL in a real browser, verify the outgoing fade with normal and reduced-motion preferences, then observe at least five complete handoffs on desktop and mobile. Record exact browser/viewport and defects before acceptance.
+
+## Iteration 2 — restore the previously defined loader window (2026-12-23)
+
+- **File:** src/runtime/nu-scene-experience.css.
+- **Selectors:** .nu-entry-gate, .nu-entry-window.
+- **Defect:** the original framed calibration window was overwritten by a full-viewport transparent container.
+- **Recovery:** restored the original responsive 440px window, 220px minimum height, 28px padding, cyan-tinted border, rounded corners, dark translucent blue background, restrained shadow and backdrop blur; restored 20px gate padding.
+- **Commit:** 8626ac1d63597dad53dfe7c220631a5e855c643c.
+- **Intentionally untouched:** box HTML, box geometry, relay keyframes/timing, reduced-motion animation behavior, calibration/runtime logic, readiness state and Enter World action.
+- **Status:** source committed; deployed/browser appearance not yet verified. This is a loader-window restoration only and does not authorize progression to the next entry phase.
