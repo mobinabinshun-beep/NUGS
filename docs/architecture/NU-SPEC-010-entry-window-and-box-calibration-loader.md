@@ -274,3 +274,44 @@ File: `index.html`, inside `.nu-entry-window`:
 - Protected: Entry Gate outer wrapper and window framing; all calibration, Resource Manager, Engine Hub, readiness and world-entry JavaScript; all world/engine styles above the replaced loader block.
 - Future motion corrections must name the exact carton selector or keyframe interval. Preserve every unlisted selector, HTML node, runtime script, calibration parameter and lifecycle rule.
 - Verification boundary: source read-back and structural checks only until a real browser observes the public Pages deployment.
+
+
+### Exact production CSS source snapshot
+
+The following block is the complete loader-owned CSS appended after the existing runtime stylesheet. For future corrections, change only the named selector/keyframe interval and retain the rest verbatim.
+
+```css
+/* NU-SPEC-010 — production two-carton relay; no floor, baseline, platform or ground shadow. */
+.nu-entry-window{position:relative}
+.nu-scene-baseline{position:relative;width:min(320px,82vw);height:156px;background:transparent;opacity:1;transform:none;perspective:850px;transform-style:preserve-3d;overflow:visible}
+.nu-carton{position:absolute;left:50%;top:67%;width:64px;height:56px;transform-style:preserve-3d;transform-origin:50% 70%;will-change:transform,opacity;animation:nu-carton-relay 12s linear infinite}
+.nu-carton-a{z-index:2}
+.nu-carton-b{z-index:1;animation-delay:-6s}
+.nu-carton-shell{position:absolute;inset:0;transform:rotateY(-27deg) rotateX(-4deg);transform-style:preserve-3d}
+.nu-carton-shell i{position:absolute;display:block;box-sizing:border-box;border:2px solid #dedede}
+.nu-carton-front{left:0;top:14px;width:48px;height:40px;background:#bdbdbd;border-color:#e4e4e4!important}
+.nu-carton-side{left:47px;top:8px;width:17px;height:46px;background:#858585;clip-path:polygon(0 13%,100% 0,100% 87%,0 100%)}
+.nu-carton-top{left:0;top:0;width:49px;height:17px;background:#dedede;clip-path:polygon(0 38%,72% 0,100% 28%,28% 100%)}
+.nu-carton-lid{left:0;top:0;width:49px;height:9px;background:#e5e5e5;border-color:#f4f4f4!important;transform-origin:4px 5px;animation:nu-carton-lid 12s ease-in-out infinite}
+.nu-carton-rear-flap{left:39px;top:-5px;width:21px;height:14px;background:#d0d0d0;transform-origin:0 100%;animation:nu-carton-rear 12s ease-in-out infinite}
+.nu-carton-side-flap{left:-8px;top:6px;width:13px;height:19px;background:#a5a5a5;transform-origin:100% 100%;animation:nu-carton-side 12s ease-in-out infinite}
+.nu-carton-front-tongue{left:8px;top:5px;width:31px;height:9px;background:#f0f0f0;border-color:#fff!important;transform-origin:50% 100%;animation:nu-carton-tongue 12s ease-in-out infinite}
+.nu-carton-b .nu-carton-lid,.nu-carton-b .nu-carton-rear-flap,.nu-carton-b .nu-carton-side-flap,.nu-carton-b .nu-carton-front-tongue{animation-delay:-6s}
+@keyframes nu-carton-relay{
+  0%,16%{opacity:1;z-index:2;transform:translate(-50%,-50%) translate3d(0,0,0) scale(1)}
+  22%{opacity:1;z-index:2;transform:translate(-50%,-50%) translate3d(22px,-1px,0) scale(.99)}
+  34%{opacity:.72;z-index:2;transform:translate(-50%,-50%) translate3d(118px,1px,0) scale(.9)}
+  43%,49%{opacity:0;z-index:0;transform:translate(-50%,-50%) translate3d(224px,5px,0) scale(.72)}
+  50%,53%{opacity:1;z-index:1;transform:translate(-50%,-50%) translate3d(0,18px,-42px) scale(.32)}
+  61%{opacity:1;z-index:1;transform:translate(-50%,-50%) translate3d(10px,-48px,-24px) scale(.38)}
+  70%{opacity:1;z-index:1;transform:translate(-50%,-50%) translate3d(-48px,-76px,8px) scale(.52)}
+  80%{opacity:1;z-index:2;transform:translate(-50%,-50%) translate3d(-76px,-34px,30px) scale(.68)}
+  91%{opacity:1;z-index:2;transform:translate(-50%,-50%) translate3d(-36px,-2px,48px) scale(.86)}
+  100%{opacity:1;z-index:2;transform:translate(-50%,-50%) translate3d(0,0,64px) scale(1)}
+}
+@keyframes nu-carton-lid{0%,5%{transform:rotate(0)}12%,24%{transform:rotate(-82deg)}43%,49%{transform:rotate(-82deg)}50%,82%{transform:rotate(0)}92%,100%{transform:rotate(-82deg)}}
+@keyframes nu-carton-rear{0%,5%{transform:rotate(0) skewY(-18deg)}12%,24%{transform:rotate(-64deg) skewY(-18deg)}43%,49%{transform:rotate(-64deg) skewY(-18deg)}50%,82%{transform:rotate(0) skewY(-18deg)}92%,100%{transform:rotate(-64deg) skewY(-18deg)}}
+@keyframes nu-carton-side{0%,5%{transform:rotate(0)}12%,24%{transform:rotate(-52deg)}43%,49%{transform:rotate(-52deg)}50%,82%{transform:rotate(0)}92%,100%{transform:rotate(-52deg)}}
+@keyframes nu-carton-tongue{0%,5%{transform:rotate(0)}12%,24%{transform:rotate(58deg)}43%,49%{transform:rotate(58deg)}50%,82%{transform:rotate(0)}92%,100%{transform:rotate(58deg)}}
+@media(prefers-reduced-motion:reduce){.nu-carton,.nu-carton-shell i{animation:none!important}.nu-carton-a{opacity:1;transform:translate(-50%,-50%)}.nu-carton-b{opacity:0}}
+```
