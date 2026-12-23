@@ -871,3 +871,14 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - مربع A در 83.333% (زون راست) ثابت و هنگام اوج B محو می‌شود؛ مربع B در 50% (زون وسط) پرش 54px دارد و همیشه قابل مشاهده است؛ زون چپ C رزرو شده است.
 - قاب/خط/مربع‌ها بدون gradient، glow، particle، shadow یا overlay تیره؛ دو span و runtime حفظ شده‌اند. Cache key: track008-r11.
 - بازخوانی سورس و مستندات پس از ثبت لازم؛ تست مرورگر واقعی desktop/mobile و تأیید Pages همچنان pending تا اجرای واقعی.
+
+
+## Recovery audit — 2026-12-23 — NUGS-ANIM-TRACK-RECOVERY-013
+
+- Audited the project handoff documents before editing: `docs/PROJECT_INDEX.md`, `docs/STATUS.md`, and the motion specification links embedded in the canonical Entry Gate CSS.
+- Found that the later appended zone-marker overrides did not use the actual stage geometry. The markers were children of a 1px-high `.nu-scene-baseline` and their percentages were calculated against the moving bed width, not the visible Entry Window's zone boundaries. This explains why their apparent zone placement did not match the requested thirds.
+- Found contradictory history: STATUS describes R11 as the active state, but its referenced source commit/blob does not contain the claimed R11 block. Do not treat that status line as proof of the deployed implementation.
+- Recovery action: restore the last explicitly documented integrated Tracking source checkpoint `769206918fb967c6c053a682b5039b03b0ef8233` for the Entry Gate CSS and markup, removing the later experimental marker overrides and preserving the existing two-square stage/runtime.
+- The recovered checkpoint uses the actual Entry Window as the visible frame, an extended tracking baseline, and compensating local square positions for B tracking. It is the last source checkpoint in STATUS with an explicit integrated motion contract.
+- No three-marker implementation is claimed complete in this recovery commit. Correct marker geometry must use the visible Entry Window's zone boundaries and must not use the 1px baseline as the containing block.
+- Browser/mobile acceptance and Pages deployment are still pending. Source restoration is not visual acceptance.
