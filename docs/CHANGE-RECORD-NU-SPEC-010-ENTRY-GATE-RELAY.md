@@ -43,10 +43,7 @@
 - NUGS lab-only test deletion: `09c1db51fbf149e7c7497acea12eed7eb656562b`
 - Tools editor initial preservation: `a395f608f27b85d7e4a736109488f6ec874f2956`
 - Tools editor final geometry/flaps: `8dfe245267ae84369b1e0372f95a938b1fe56a18`
-- Tools editor migrated from NUGS main history with current starter: `<div id="nu-entry-gate" class="nu-entry-gate"><div class="nu-entry-window"><div class="nu-box-loader" aria-hidden="true">
-  <div class="nu-box nu-box-main"><div class="nu-box-face nu-box-front"></div><div class="nu-box-face nu-box-side"></div><div class="nu-box-face nu-box-top"></div><div class="nu-box-flap nu-box-lid"></div><div class="nu-box-flap nu-box-rear-flap"></div><div class="nu-box-flap nu-box-left-tab"></div><div class="nu-box-flap nu-box-right-tab"></div><div class="nu-box-flap nu-box-tongue"></div></div>
-  <div class="nu-box nu-box-emerge"><div class="nu-box-face nu-box-front"></div><div class="nu-box-face nu-box-side"></div><div class="nu-box-face nu-box-top"></div><div class="nu-box-flap nu-box-lid"></div><div class="nu-box-flap nu-box-rear-flap"></div><div class="nu-box-flap nu-box-left-tab"></div><div class="nu-box-flap nu-box-right-tab"></div><div class="nu-box-flap nu-box-tongue"></div></div>
-</div></div></div>`
+- Tools editor migrated from NUGS main history with current starter: `b7bc6226c0d191c58c8a21b7f86a0da83846a9f3`
 - Tools guide: `370d7ce7eb378f87bc583240e9181fb7616a9538`
 - Tools Change Record: `13ab4389735f56c7210d5a15cf9978ccde5c9fb6`
 - Tools README: `ecaa9598a158facddc181ecd377676528426ca7a`
