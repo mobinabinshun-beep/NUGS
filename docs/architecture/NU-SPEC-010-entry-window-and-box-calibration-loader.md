@@ -169,7 +169,7 @@ The animation is independently authored for NUGS. Do not copy source code, marku
 .nu-scene-baseline{position:relative}
 .nu-scene-baseline::before{display:none!important}
 .nu-scene-baseline::after{content:"";position:absolute;top:calc(50% - 65px);left:100%;width:130px;height:130px;box-sizing:border-box;border:2px solid #25f5e4;border-radius:50%;background:linear-gradient(0deg,transparent calc(50% - 1px),#25f5e4 50%,transparent calc(50% + 1px));filter:drop-shadow(0 0 3px #25f5e4) drop-shadow(0 0 9px #00d9ff);transform:translate(-50%,-50%) rotate(0deg);animation:nu-baseline-ring 2.4s linear infinite}
-@keyframes nu-baseline-ring{0%{left:100%;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(0deg)}100%{left:0;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(-211.6deg)}}
+@keyframes nu-baseline-ring{0%{left:100%;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(15.8deg)}50%{left:50%;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(-90deg)}100%{left:0;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(-195.8deg)}}
 ```
 
 ### Reuse parameters and motion model
@@ -198,3 +198,15 @@ The animation is independently authored for NUGS. Do not copy source code, marku
 6. Ring enlarged to 130px and its lower edge aligned with the baseline center (vertical offset -65px).
 7. A centered 2px diameter was added, then changed to neon turquoise and coupled to rotation during the 2.4s travel (CSS commit `98131d9ed2dd3179b7ac4912252b06bc9ed55ba0`).
 8. The exact current source snapshot above was read from main; browser rendering and deployed Pages appearance remain unverified.
+
+
+## Owner-defined pass-through contact — baseline midpoint
+
+- **Owner decision:** the diameter must reach the baseline midpoint only while the translating ring passes that midpoint; the midpoint is not a fixed pivot.
+- **Geometry:** the ring's lower tangent remains aligned with the baseline. At the instant the ring center is at `left:50%`, the diameter is vertical (`rotate(-90deg)` in CSS screen coordinates); its lower endpoint touches the baseline exactly at `x=50%`. Before and after this instant, the diameter rotates continuously with the rolling ring and the endpoint moves away from the midpoint.
+- **Phase alignment:** preserve the existing total rolling rotation of `-211.6deg`. Shift its phase so the midpoint pose is vertical: start `15.8deg`, midpoint `-90deg`, end `-195.8deg`. This is a phase offset, not a change to the travel distance, duration or angular travel.
+- **Keyframes:** the exact 0% / 50% / 100% keyframes are included in the reusable CSS snapshot above. The explicit 50% keyframe guarantees the contact pose coincides with the midpoint of the leftward pass.
+- **Contact/cut interpretation:** the diameter remains a finite chord ending at the circle circumference; its lower endpoint makes a point contact with the baseline at the specified instant. No permanent joint, hinge, extra line, fixed pivot, or cutout is added.
+- **Preserved:** ring 130px, outline/diameter 2px, neon colors and glow, baseline 1px / max 240px / 72vw / +26px, leftward 2.4s linear loop, Entry Window, calibration/runtime and Entry Gate behavior.
+- **CSS source commit:** `c480fe5fd6b1a59df8a1f900e53af1c9e6615d71`.
+- **Verification boundary:** GitHub source and document read-back are required; deployed browser appearance remains unverified.
