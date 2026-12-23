@@ -120,8 +120,8 @@ html,body{background:#000!important;color:#000!important}
 
 
 /* NU-SPEC-010 — Entry Gate box relay. Two reusable boxes, no ground or effects. */
-.nu-entry-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;padding:0;background:#000;opacity:1}
-.nu-entry-window{display:grid;place-items:center;width:100%;height:100%;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
+.nu-entry-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;padding:20px;background:#000;opacity:1}
+.nu-entry-window{width:min(440px,calc(100vw - 40px));min-height:220px;display:grid;place-items:center;padding:28px;border:1px solid rgba(140,222,245,.28);border-radius:18px;background:linear-gradient(145deg,rgba(18,39,55,.94),rgba(7,17,28,.96));box-shadow:0 18px 58px #000b,0 0 34px rgba(89,207,255,.07);backdrop-filter:blur(12px)}
 .nu-box-loader{position:relative;width:min(360px,92vw);height:260px;perspective:900px;overflow:visible}
 .nu-box{position:absolute;left:50%;top:54%;width:58px;height:54px;transform-style:preserve-3d;transform-origin:center;animation:nu-box-relay 12.8s linear infinite}
 .nu-box-main{animation-delay:0s}.nu-box-emerge{animation-delay:-6.4s}
@@ -163,8 +163,8 @@ html,body{background:#000!important;color:#000!important}
 
 
 /* NU-SPEC-010 FINAL RELAY REBUILD — alternating parent/child choreography */
-.nu-entry-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;padding:0;background:#000;opacity:1}
-.nu-entry-window{display:grid;place-items:center;width:100%;height:100%;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
+.nu-entry-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;padding:20px;background:#000;opacity:1}
+.nu-entry-window{width:min(440px,calc(100vw - 40px));min-height:220px;display:grid;place-items:center;padding:28px;border:1px solid rgba(140,222,245,.28);border-radius:18px;background:linear-gradient(145deg,rgba(18,39,55,.94),rgba(7,17,28,.96));box-shadow:0 18px 58px #000b,0 0 34px rgba(89,207,255,.07);backdrop-filter:blur(12px)}
 .nu-box-loader{position:relative;width:min(380px,94vw);height:300px;perspective:820px;overflow:visible;isolation:isolate}
 .nu-box{position:absolute;left:50%;top:51%;width:64px;height:60px;transform-style:preserve-3d;transform-origin:50% 50%;animation:nu-box-relay-final 14s linear infinite;will-change:transform,opacity}
 .nu-box-main{animation-delay:0s}
@@ -218,6 +218,7 @@ html,body{background:#000!important;color:#000!important}
 @keyframes nu-box-tongue-final{0%,7%,34%,100%{transform:rotateX(90deg) translateZ(22px)}14%,28%{transform:rotateX(188deg) translateZ(22px)}}
 
 
+/* Restores the original NU-SPEC-010 calibration loader window; box motion remains isolated. */
 /* Implements NUGS-ANIM-MOTION-SPEC-001 v1.1.0 — iterative owner-review baseline. */
 /* NU-SPEC-010 ENTRY LIFECYCLE + MOTION FIX — 2026-12-23 */
 .nu-entry-gate{transition:opacity .6s ease,visibility .6s ease}
