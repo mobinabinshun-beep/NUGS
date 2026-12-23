@@ -603,3 +603,14 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - [ ] مرورگر واقعی desktop/mobile، پنج چرخه و محوشدن/فرود بررسی شود.
 - [ ] Console/Network و GitHub Pages deployment تأیید شود.
 - نتیجه: سورس بازمهندسی شده؛ پذیرش بصری/انتشار هنوز تأیید نشده.
+
+
+## NUGS-ANIM-TRACK-008-R9
+- [x] baseline 1px و position:relative بازیابی شد؛ line y=26px.
+- [x] مربع‌ها نسبت به baseline و نه grid item بزرگ محاسبه می‌شوند.
+- [x] B مسیر left 50→37.5→25 و top از -40 به -94 و بازگشت به -40 را طی می‌کند؛ opacity=1 در تمام چرخه.
+- [x] stage translate 0→12.5→25؛ قاب ثابت.
+- [x] A ثابت و در اوج B محو؛ خط بستر هم‌زمان fade.
+- [ ] تست واقعی مرورگر desktop/mobile و پنج چرخه.
+- [ ] تأیید GitHub Pages deployment.
+- وضعیت: اصلاح سورس ثبت شد؛ تأیید بصری pending.
