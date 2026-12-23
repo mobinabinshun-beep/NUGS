@@ -120,35 +120,21 @@ html,body{background:#000!important;color:#000!important}
 
 
 
-/* NUGS ENTRY WINDOW — bounded frame, static bed, compositor-friendly vertical motion. */
+/* NUGS ENTRY WINDOW — square-free bounded frame and static A/B/C zones. */
 .nu-entry-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;padding:20px;background:#000;opacity:1}
 .nu-entry-gate::after{content:"";position:absolute;z-index:5;top:0;bottom:0;left:50%;width:2px;pointer-events:none;background:#ff173b;box-shadow:0 0 5px #ff173b,0 0 12px #ff173b,0 0 24px #ff002f}
-.nu-entry-window{position:relative;z-index:2;isolation:isolate;width:min(440px,calc(100vw - 40px));height:220px;box-sizing:border-box;overflow:hidden;padding:0;border:1px solid rgba(140,222,245,.34);border-radius:18px;background:linear-gradient(145deg,#122737,#07111c)}
+.nu-entry-window{position:relative;z-index:2;isolation:isolate;width:min(440px,calc(100vw - 40px));height:220px;box-sizing:border-box;overflow:hidden;padding:0;border:1px solid rgba(140,222,245,.34);border-radius:18px;background:linear-gradient(145deg,rgba(18,39,55,.94),rgba(7,17,28,.96));box-shadow:0 18px 58px #000b,0 0 34px rgba(89,207,255,.07);backdrop-filter:blur(12px)}
 .nu-entry-zone-lines{position:absolute;inset:0;z-index:1;pointer-events:none}
 .nu-zone-boundary{position:absolute;top:0;bottom:0;width:1px;background:#25f5e4;box-shadow:0 0 4px #25f5e4,0 0 10px #00d9ff,0 0 18px #00d9ff88}
 .nu-zone-boundary-a{left:33.333333%}
 .nu-zone-boundary-c{left:66.666667%}
+
 .nu-zone-label{position:absolute;top:12px;transform:translateX(-50%);font:700 11px/1 ui-monospace,monospace;letter-spacing:.18em;color:#8efcf4;text-shadow:0 0 8px #00d9ff}
 .nu-zone-label-a{left:83.333333%}
-.nu-zone-label-b{left:50%;color:#ff627a;text-shadow:0 0 8px #ff173b}
+.nu-zone-label-b{left:50%}
 .nu-zone-label-c{left:16.666667%}
-
-/* Continuous moving belt: world texture travels right-to-left beneath a center-locked object. */
-.nu-scene-baseline{position:absolute;z-index:2;left:0;top:calc(50% + 26px);width:100%;height:3px;transform:none;background:linear-gradient(90deg,#aeb8bf 0%,#e0e8ed 50%,#aeb8bf 100%);animation:none}
-.nu-scene-baseline::before{content:"";position:absolute;left:-100vw;top:-2px;width:300vw;height:7px;background:repeating-linear-gradient(90deg,#84949f 0 42px,#dce5eb 42px 48px,#aeb8bf 48px 52px);pointer-events:none;will-change:transform;animation:nu-bed-world-right-to-left 1.2s linear infinite}
-@keyframes nu-bed-world-right-to-left{from{transform:translate3d(0,0,0)}to{transform:translate3d(-33.333333%,0,0)}}
-.nu-zone-center-axis{position:absolute;z-index:4;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:#ff173b;box-shadow:0 0 5px #ff173b,0 0 12px #ff173b,0 0 24px #ff002f;pointer-events:none}
-
-/* Both squares share the same x-center; B only moves in y. */
-.nu-ring-square{position:absolute;z-index:3;top:0;left:50%;width:40px;height:40px;box-sizing:border-box;background:#e5e5e5;border:0;box-shadow:none;pointer-events:none;transform:translate3d(-50%,-100%,0)}
-.nu-ring-square-a{z-index:3;opacity:1;animation:none}
-.nu-ring-square-b{z-index:4;opacity:1;will-change:transform,opacity;animation:nu-square-b-vertical-repeat 3.6s cubic-bezier(.22,.72,.24,1) infinite}
-@keyframes nu-square-b-vertical-repeat{
-  0%,12%{transform:translate3d(-50%,-100%,0) translateY(0) scale(1);opacity:1}
-  30%{transform:translate3d(-50%,-100%,0) translateY(-54px) scale(1.04);opacity:1}
-  48%,72%{transform:translate3d(-50%,-100%,0) translateY(0) scale(1);opacity:1}
-  82%{transform:translate3d(-50%,-100%,0) translateY(-54px) scale(.9);opacity:.35}
-  88%,100%{transform:translate3d(-50%,-100%,0) translateY(0) scale(.8);opacity:0}
-}
-@media(max-width:480px){.nu-entry-window{width:calc(100vw - 32px);height:200px;border-radius:14px}.nu-ring-square{width:34px;height:34px}}
-@media(prefers-reduced-motion:reduce){.nu-ring-square-b{animation-duration:7.2s}.nu-scene-baseline::before{animation-duration:2.4s}}
+.nu-zone-label-b{color:#ff627a;text-shadow:0 0 8px #ff173b}
+.nu-scene-baseline{position:absolute;z-index:2;left:0;top:50%;width:100%;height:1px;transform:translateY(26px);background:#aeb8bf;animation:none}
+.nu-scene-baseline::before{content:"";position:absolute;left:-100vw;top:0;width:300vw;height:1px;background:#aeb8bf;box-shadow:0 0 5px #aeb8bf66}
+@media(max-width:480px){.nu-entry-window{width:calc(100vw - 32px);height:200px;border-radius:14px}}
+@media(prefers-reduced-motion:reduce){.nu-scene-baseline{animation:none}}
