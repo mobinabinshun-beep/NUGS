@@ -315,3 +315,36 @@ The following block is the complete loader-owned CSS appended after the existing
 @keyframes nu-carton-tongue{0%,5%{transform:rotate(0)}12%,24%{transform:rotate(58deg)}43%,49%{transform:rotate(58deg)}50%,82%{transform:rotate(0)}92%,100%{transform:rotate(58deg)}}
 @media(prefers-reduced-motion:reduce){.nu-carton,.nu-carton-shell i{animation:none!important}.nu-carton-a{opacity:1;transform:translate(-50%,-50%)}.nu-carton-b{opacity:0}}
 ```
+
+
+## Current owner override — moving ring with two diameter squares (2026-12-23)
+
+This section supersedes the later two-carton implementation sections above for the current Entry Gate iteration. Historical carton design details remain as history and are not active source.
+
+- **Active files:** `index.html` and `src/runtime/nu-scene-experience.css`.
+- **Markup:** one `.nu-moving-ring` inside the existing `.nu-scene-baseline`; exactly two `.nu-ring-square` children.
+- **Placement:** square centers at `x = 50% ± 11.375px`, `y = 50%` of the ring. They sit at opposite ends of the ring's rotating diameter, not on the circumference.
+- **Dimensions:** ring 91×91px, 2px outline; diameter 2px; squares 8×8px.
+- **Motion:** 2.4s linear infinite; center travels from `left:100%` through `left:50%` to `left:0`; rotation phases 61.11° → −90° → −241.11°. Both squares are children of the ring, so travel and rotation are shared without timing drift.
+- **Clearance:** maximum downward square extent is 11.375px + 4px = 15.375px from ring center. With the center 45.5px above the baseline, minimum clearance is 30.125px; neither square intersects the baseline.
+- **Appearance:** existing cyan ring and diameter retained; squares are flat solid cyan with no individual shadow/glow/gradient. No ground plane, platform or ground shadow is introduced. The 1px baseline remains as the explicitly requested motion reference.
+- **Protected:** Entry Gate wrapper/window, all runtime scripts, calibration parameters, readiness and entry lifecycle; all CSS before the NU-SPEC-010 loader block.
+- **Future corrections:** change only the named `.nu-ring-square-a/b`, `.nu-moving-ring` or `@keyframes nu-moving-ring-travel` values. Leave every unlisted selector and all runtime/loader logic unchanged.
+- **Commits:** HTML `41294b2990dc4f377e7e650a550902d2cd067763`; CSS `651ec7074487da2d5b452141e79451d38655f0c1`.
+- **Verification boundary:** GitHub source read-back confirms one ring and two square spans, no carton markup or carton animation CSS. Pages workflow and live browser visual verification are tracked separately; source verification is not visual acceptance.
+
+### Exact active loader CSS
+
+```css
+.nu-scene-baseline{position:relative;width:min(240px,72vw);height:1px;background:#aeb8bf;opacity:1;transform:translateY(26px);overflow:visible}
+.nu-moving-ring{position:absolute;top:calc(50% - 45.5px);left:100%;width:91px;height:91px;box-sizing:border-box;border:2px solid #25f5e4;border-radius:50%;transform:translate(-50%,-50%) rotate(61.11deg);animation:nu-moving-ring-travel 2.4s linear infinite}
+.nu-moving-ring::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;transform:translateY(-50%);background:#25f5e4}
+.nu-ring-square{position:absolute;top:50%;width:8px;height:8px;background:#25f5e4;transform:translate(-50%,-50%)}
+.nu-ring-square-a{left:calc(50% - 11.375px)}
+.nu-ring-square-b{left:calc(50% + 11.375px)}
+@keyframes nu-moving-ring-travel{
+  0%{left:100%;transform:translate(-50%,-50%) rotate(61.11deg)}
+  50%{left:50%;transform:translate(-50%,-50%) rotate(-90deg)}
+  100%{left:0;transform:translate(-50%,-50%) rotate(-241.11deg)}
+}
+```
