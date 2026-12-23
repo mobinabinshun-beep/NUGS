@@ -1,0 +1,50 @@
+# Change Record — NU-SPEC-010 Entry Gate Box Relay
+
+- ID: NUGS-ANIMATION-ENTRY-GATE-001
+- Date: 2026-12-23
+- Branch: `main`
+- Status: SOURCE INTEGRATED / DEPLOYED BROWSER QA PENDING
+
+## Scope
+
+1. Preserve a reusable HTML/CSS Animation Lab in `mobinabinshun-beep/N.U_G_S_Tools`.
+2. Remove the NUGS-only Animation Lab test record and stale public-lab references.
+3. Integrate the box relay directly into the existing NUGS `index.html` Entry Gate.
+4. Keep the technical animation contract in NU-SPEC-010 and update the project index/status.
+
+## Repository changes
+
+### NUGS
+
+- `index.html`: replaced the two generic box placeholders with two reusable box assemblies; no parallel page or runtime added.
+- `src/runtime/nu-scene-experience.css`: replaced the legacy NU-SPEC-010 animation overrides with a two-phase CSS relay, three-quarter box faces and attached lid/tabs/tongue. Active animation styling has no ground line, platform, ground shadow, gradient, glow or particles.
+- `docs/architecture/NU-SPEC-010-entry-window-and-box-calibration-loader.md`: updated integration and acceptance contract.
+- `docs/PROJECT_INDEX.md` and `docs/STATUS.md`: updated navigation and work record.
+- Removed `docs/NU-TEST-004-animation-lab.md`.
+- The documented root `animation-lab.html` did not exist on NUGS/main when read; no deletion of a missing file is claimed.
+
+### N.U_G_S_Tools
+
+- Recreated the reusable editor at `tools/animation-lab/index.html` because the documented NUGS source page returned 404 on main.
+- Added tool README, root README link and this transfer/preservation record.
+- The editor supports HTML/CSS editing, isolated sandbox preview, live refresh, manual refresh and reset. Browser edits are local and do not write to GitHub.
+
+## Commit evidence
+
+- NUGS CSS: `ebb804b322805dd0a42b50ee1f0141bf9c94340d`
+- NUGS Entry Gate markup: `ebbf391648f43691b344a5e292a65494b67eb80d`
+- NUGS NU-SPEC-010: `731c7515ce75cd7f2aa8f26dc4f35aebb1cce247`
+- NUGS Project Index: `c91c97fc99edde6267671c866fbe74210f8fdf8e`
+- NUGS Status: `15285068ae87195454109945c26cffb23f86e3c1`
+- NUGS lab-only test deletion: `09c1db51fbf149e7c7497acea12eed7eb656562b`
+- Tools editor: `a395f608f27b85d7e4a736109488f6ec874f2956`
+- Tools guide: `370d7ce7eb378f87bc583240e9181fb7616a9538`
+- Tools Change Record: `13ab4389735f56c7210d5a15cf9978ccde5c9fb6`
+- Tools README: `ecaa9598a158facddc181ecd377676528426ca7a`
+
+## Verification boundary
+
+- Source commits were accepted by GitHub.
+- The exact files must be read back from main.
+- GitHub Actions/Pages deployment and real browser rendering, multiple loop handoffs, mobile, reduced-motion and the strict two-box/zero-ground visual constraints are not yet verified by this record.
+- Do not mark the animation accepted or production-ready until those checks are performed.
