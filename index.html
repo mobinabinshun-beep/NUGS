@@ -19,7 +19,7 @@
   <div class="nu-entry-window"><div class="nu-box-loader" aria-hidden="true">
     <div class="nu-box nu-box-main"><div class="nu-box-face nu-box-front"></div><div class="nu-box-face nu-box-side"></div><div class="nu-box-face nu-box-top"></div><div class="nu-box-flap nu-box-lid"></div><div class="nu-box-flap nu-box-rear-flap"></div><div class="nu-box-flap nu-box-left-tab"></div><div class="nu-box-flap nu-box-right-tab"></div><div class="nu-box-flap nu-box-tongue"></div></div>
     <div class="nu-box nu-box-emerge"><div class="nu-box-face nu-box-front"></div><div class="nu-box-face nu-box-side"></div><div class="nu-box-face nu-box-top"></div><div class="nu-box-flap nu-box-lid"></div><div class="nu-box-flap nu-box-rear-flap"></div><div class="nu-box-flap nu-box-left-tab"></div><div class="nu-box-flap nu-box-right-tab"></div><div class="nu-box-flap nu-box-tongue"></div></div>
-  </div><button id="nu-enter-world" class="nu-enter-world" type="button" hidden>Enter World</button></div>
+  </div></div>
 </div>
 <!-- Owner-approved continuous box relay in the real Entry Gate. -->
 
@@ -107,33 +107,7 @@
 });
 </script>
 
-<script>
-(function(){
-  "use strict";
-  const gate=document.getElementById("nu-entry-gate");
-  const enter=document.getElementById("nu-enter-world");
-  if(!gate||!enter)return;
-  let browserReady=document.readyState==="complete";
-  let runtimeReady=window.NU_RUNTIME_READY===true;
-  function updateEntryState(){
-    if(browserReady&&runtimeReady){
-      enter.hidden=false;
-      gate.classList.add("nu-entry-gate--ready");
-      enter.focus({preventScroll:true});
-    }
-  }
-  window.addEventListener("load",()=>{browserReady=true;updateEntryState();},{once:true});
-  window.addEventListener("nu:runtime-ready",()=>{runtimeReady=true;updateEntryState();},{once:true});
-  enter.addEventListener("click",()=>{
-    if(!browserReady||!runtimeReady)return;
-    enter.disabled=true;
-    gate.classList.add("nu-entry-gate--closing");
-    gate.setAttribute("aria-hidden","true");
-    window.setTimeout(()=>gate.remove(),650);
-  });
-  updateEntryState();
-})();
-</script>
+
 
 </body>
 </html>
