@@ -143,4 +143,5 @@ html,body{background:#000!important;color:#000!important}
   82%{left:16.666667%;opacity:1}
   94%,100%{left:16.666667%;opacity:0}
 }
-@media(max-width:480px){.nu-entry-window{width:calc(100vw - 32px);height:200px;border-radius:14px}.nu-ring-square{width:34px;height:34px}}\n@media(prefers-reduced-motion:reduce){.nu-ring-square-b{animation:none;left:50%;opacity:1}}
+@media(max-width:480px){.nu-entry-window{width:calc(100vw - 32px);height:200px;border-radius:14px}.nu-ring-square{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){.nu-ring-square-b{animation:none;left:50%;opacity:1}}
