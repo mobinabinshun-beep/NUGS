@@ -266,3 +266,16 @@ This section supersedes the immediately preceding checklist that placed square c
 - [ ] Baseline, pseudo-element ring/chord, glow, 2.4s timing and angle phases remain unchanged.
 - [ ] Inspect at least five complete cycles on desktop and mobile; confirm contact/touch behavior visually. Source read-back alone is not acceptance.
 - CSS commit: `b7ca106216b94999d3770bc659ae0fee837165d7`.
+
+
+## Gravity balance marker test — NUGS-ANIM-GRAVITY-001 (2026-12-23)
+
+- [ ] Confirm both markers travel with the rotating diameter/ring without positional drift.
+- [ ] Confirm each marker remains screen-upright through the full 360° angular progression (inverse-angle counter-rotation).
+- [ ] Confirm the darker/heavier lower edge always faces the fixed downward gravity direction.
+- [ ] Confirm the baseline remains horizontal and fixed; no marker crosses it at the lower tangent pose.
+- [ ] Confirm ring diameter, glow, marker offsets (±41.5px centers / ±45.5px outward edges), 8×8px dimensions and 2.4s cycle remain unchanged.
+- [ ] Inspect at least five complete cycles on desktop and mobile in a real browser.
+- Status: SOURCE CHANGE RECORDED; BROWSER VISUAL TEST / PAGES DEPLOYMENT NOT VERIFIED.
+
+
