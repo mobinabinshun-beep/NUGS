@@ -527,3 +527,10 @@
 - Increased baseline width and animated the baseline/stage translation beneath square B to maintain the tracking composition without exposing the baseline end.
 - Re-authored B's tracked keyframes: B→C leap, landing/hold at C, fade/hidden reset to B, repeat. 3.6s cycle and apex height retained.
 - Desktop/mobile real-browser visual checks remain pending.
+
+
+## NUGS-ANIM-STEP-STOP-009 — single landing at C and terminal hold
+- Removed square B's repeated second leap and invisible reset.
+- Square B performs one B→C leap, lands at C, and remains there indefinitely; no subsequent jump cycle.
+- Stage tracking completes with the landing and holds its final translated position; the background frame remains fixed.
+- Preserves the 3.6s travel duration and 94px apex. Real-browser visual acceptance and Pages deployment remain unverified.
