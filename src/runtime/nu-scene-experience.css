@@ -128,8 +128,8 @@ html,body{background:#000!important;color:#000!important}
 .nu-scene-baseline::after{content:"";position:absolute;top:calc(50% - 45.5px);left:100%;width:91px;height:91px;box-sizing:border-box;border:2px solid #25f5e4;border-radius:50%;background:linear-gradient(0deg,transparent calc(50% - 1px),#25f5e4 50%,transparent calc(50% + 1px));filter:drop-shadow(0 0 3px #25f5e4) drop-shadow(0 0 9px #00d9ff);transform:translate(-50%,-50%) rotate(0deg);animation:nu-baseline-ring 2.4s linear infinite}
 @keyframes nu-baseline-ring{0%{left:100%;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(61.11deg)}50%{left:50%;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(-90deg)}100%{left:0;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(-241.11deg)}}
 .nu-ring-square{position:absolute;z-index:2;top:calc(50% - 45.5px);left:100%;width:8px;height:8px;box-sizing:border-box;background:#25f5e4;border:1px solid #25f5e4;box-shadow:none;pointer-events:none;animation:nu-ring-square-travel 2.4s linear infinite}
-.nu-ring-square-a{--diameter-offset:-45.5px}
-.nu-ring-square-b{--diameter-offset:45.5px}
+.nu-ring-square-a{--diameter-offset:-41.5px}
+.nu-ring-square-b{--diameter-offset:41.5px}
 @keyframes nu-ring-square-travel{
   0%{left:100%;transform:translate(-50%,-50%) rotate(61.11deg) translateX(var(--diameter-offset))}
   50%{left:50%;transform:translate(-50%,-50%) rotate(-90deg) translateX(var(--diameter-offset))}
