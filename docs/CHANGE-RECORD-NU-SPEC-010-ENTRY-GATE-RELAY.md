@@ -373,3 +373,13 @@
 - CSS commit: `651ec7074487da2d5b452141e79451d38655f0c1`.
 - Read-back: one `.nu-moving-ring`, two `.nu-ring-square` spans, zero `.nu-carton` nodes; carton CSS/keyframes absent.
 - Pages build/deployment workflow was triggered by the CSS commit; verify its final status and public page before claiming deployment or visual success.
+
+
+## Owner correction — restore established moving line and circle (2026-12-23)
+
+- The previous update unnecessarily changed the established pseudo-element circle/chord into a new `.nu-moving-ring` wrapper and nested the markers inside it. This altered the existing composition and was not required by the request.
+- Restored the original `.nu-scene-baseline` line, `.nu-scene-baseline::after` moving circle/chord and synchronized square-marker keyframes. Two square spans are again direct children of the baseline, placed at ±11.375px along the ring diameter.
+- No Entry Gate wrapper, runtime script, calibration or lifecycle code was changed.
+- CSS restoration: `73f6b2addea55dfc3f55570c1c608855bc3ef29e`.
+- HTML restoration: `93d7ee2d348954b3f2c4b1d805514c60ec49d49c`.
+- Public Pages deployment and visual rendering are not yet verified.
