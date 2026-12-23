@@ -190,3 +190,38 @@ html,body{background:#000!important;color:#000!important}
   65%{left:76%;top:calc(50% - 94px);transform:translate(-50%,0) scale(1.04);opacity:1;z-index:2}
   75%,99%{left:50%;top:calc(50% - 40px);transform:translate(-50%,0) scale(1);opacity:1;z-index:2}
 }
+
+
+/* NUGS-ANIM-STEP-BY-STEP-003 — preserve full A→B→C route; change only gait.
+   Path anchors: A=right edge (100%), B=midpoint (50%), C=left edge (0%).
+   Square A traverses A→B→C→A. Square B follows the identical route one landing later.
+   Each segment is a leap with a visible apex; no marker is parked at the midpoint.
+   The C→A return is also animated as a leap so the route remains continuous. */
+.nu-scene-baseline::after{display:none!important;content:none!important}
+.nu-ring-square{
+  top:calc(50% - 40px);
+  left:100%;
+  transform:translate(-50%,0);
+  animation-duration:3.6s;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+  animation-fill-mode:both;
+}
+.nu-ring-square-a{z-index:3;animation-name:nu-step-a-route;animation-delay:0s}
+.nu-ring-square-b{z-index:2;animation-name:nu-step-b-route;animation-delay:1.2s}
+@keyframes nu-step-a-route{
+  0%,100%{left:100%;top:calc(50% - 40px);transform:translate(-50%,0) scale(1);opacity:1}
+  16.6667%{left:75%;top:calc(50% - 94px);transform:translate(-50%,0) scale(1.04);opacity:1}
+  33.3333%{left:50%;top:calc(50% - 40px);transform:translate(-50%,0) scale(1);opacity:1}
+  50%{left:25%;top:calc(50% - 94px);transform:translate(-50%,0) scale(1.04);opacity:1}
+  66.6667%{left:0%;top:calc(50% - 40px);transform:translate(-50%,0) scale(1);opacity:1}
+  83.3333%{left:50%;top:calc(50% - 94px);transform:translate(-50%,0) scale(1.04);opacity:1}
+}
+@keyframes nu-step-b-route{
+  0%,100%{left:100%;top:calc(50% - 40px);transform:translate(-50%,0) scale(1);opacity:1}
+  16.6667%{left:75%;top:calc(50% - 94px);transform:translate(-50%,0) scale(1.04);opacity:1}
+  33.3333%{left:50%;top:calc(50% - 40px);transform:translate(-50%,0) scale(1);opacity:1}
+  50%{left:25%;top:calc(50% - 94px);transform:translate(-50%,0) scale(1.04);opacity:1}
+  66.6667%{left:0%;top:calc(50% - 40px);transform:translate(-50%,0) scale(1);opacity:1}
+  83.3333%{left:50%;top:calc(50% - 94px);transform:translate(-50%,0) scale(1.04);opacity:1}
+}
