@@ -79,3 +79,12 @@
 - GitHub Actions run for CSS correction commit: none returned; no automated pass claimed.
 - Public GitHub Pages retrieval: unavailable during this pass; deployment and rendered appearance remain unverified.
 - Keep all visual acceptance checkboxes open until a real browser confirms at least five handoffs on desktop and mobile, including reduced-motion fade.
+
+
+## Iteration 2 — restore the calibration loader window (2026-12-23)
+
+- **Defect:** the previously defined framed loader window had been replaced by a transparent full-screen .nu-entry-window.
+- **Restoration:** recovered the original window dimensions, spacing, border, rounded corners, dark translucent blue background, restrained shadow and backdrop blur; restored the Entry Gate's 20px outer padding.
+- **Commit:** CSS 8626ac1d63597dad53dfe7c220631a5e855c643c.
+- **Preserved:** box markup and animation/keyframes, calibration process, runtime, readiness logic and Enter World lifecycle.
+- **Verification:** source commit only; deployment and rendered browser result are not yet verified. Owner visual review is pending.
