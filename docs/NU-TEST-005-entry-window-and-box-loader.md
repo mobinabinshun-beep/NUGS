@@ -98,3 +98,13 @@
 - Commits: HTML 7f80997d2ce6aa40b887abbfd1bdc2ac8fcf90f8; CSS eea16b684dbf1385093307952ab7c3b797e992ae.
 - This is a temporary phase boundary, not deletion of the future entry requirement. Re-add the readiness-gated control only after explicit owner approval of the two-box animation.
 - Deployment and real-browser verification are pending.
+
+
+## Iteration 3 — one-line scene baseline (2026-12-23)
+
+- Replaced both box assemblies with one `.nu-scene-baseline` element inside the existing Entry Window.
+- Removed box faces, flaps, animation keyframes, relay rules and box-specific reduced-motion overrides from the active scene stylesheet.
+- The line is 1px high, neutral solid color, centered, responsive, maximum width 240px. No ground plane, platform, or shadow is present.
+- Preserved the existing Entry Gate/window styles and all calibration/runtime scripts.
+- Commits: HTML `1425cf4ccc47709502d79e3a4da74f8fc7b5c8da`; CSS `19639256dba789ed8290033681566ca7ea5e9dc3`.
+- Live deployment and visual review remain pending.
