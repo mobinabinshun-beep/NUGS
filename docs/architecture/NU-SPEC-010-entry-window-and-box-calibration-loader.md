@@ -231,3 +231,15 @@ The animation is independently authored for NUGS. Do not copy source code, marku
 - **Untouched:** all unrelated scene, loader, runtime and page styles; no markup or JavaScript changes.
 - **CSS commit:** `84bba73c1b083bad09737adc9ec57f70daad0e95`.
 - **Verification boundary:** GitHub source and documentation read-back are required; deployed Pages/browser rendering has not been verified by this source-only change.
+
+
+## Owner iteration — two squares on the moving ring diameter (2026-12-23)
+
+- **Request:** place two squares on the diameter of the moving ring, on opposite sides of its center, without either square crossing the baseline.
+- **Files:** `index.html` adds two marker spans inside the existing `.nu-scene-baseline`; `src/runtime/nu-scene-experience.css` positions and animates them.
+- **Geometry:** 8×8px squares at local diameter offsets −11.375px and +11.375px from ring center. Both use the same 2.4s linear horizontal travel and angular phases as `nu-baseline-ring` (61.11°, −90°, −241.11°).
+- **Baseline clearance:** ring center is 45.5px above the baseline; the farthest square edge can extend 15.375px downward from center, leaving at least 30.125px clearance. The squares therefore remain above the baseline throughout the rotation.
+- **Appearance:** flat single-color cyan squares; no square shadow, gradient, particle, or glow.
+- **Commits:** HTML `b7a3ba473a6b719d157878c89f4852fc6104cda0`; CSS `717c206824a0d375675eadf65e91788425b89d6d`.
+- **Preserved:** ring diameter, travel path, rotation, baseline, loader window, calibration/runtime and Entry Gate behavior. No loading-completion or Enter World behavior was changed.
+- **Verification:** source commits only; deployed browser appearance remains pending owner review.
