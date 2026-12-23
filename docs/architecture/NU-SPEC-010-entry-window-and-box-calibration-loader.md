@@ -45,7 +45,7 @@ Define the restrained entry window and its continuous cardboard-box relay animat
 - The review implementation is CSS-only and uses exactly two reusable box elements, phase-offset to hand off the primary role.
 - No dynamically generated box nodes, unbounded instance creation, canvas, WebGL, image assets, external libraries, sound, network requests, or continuous JavaScript animation loop.
 - Use simple solid monochrome faces and flap shapes; prioritize silhouette, perspective, timing, and continuity over effects.
-- The standalone Animation Lab is the visual test surface. It must not mount into or alter the first-contact launcher while owner review is in progress.
+- The two reusable CSS box elements are mounted directly in the existing `index.html` Entry Gate. The shared stylesheet owns presentation; no parallel page or animation runtime is created.
 - This animation specification does not change the existing runtime, camera, Resource Manager, Engine Hub, or entry lifecycle.
 
 ## 5. Entry lifecycle
@@ -70,7 +70,7 @@ The animation is independently authored for NUGS. Do not copy source code, marku
 - [ ] The child lands at center, grows to primary size, and opens to repeat the handoff.
 - [ ] No visible reset, snap-back, return to the original box, or growing chain.
 - [ ] No floor, line, platform, shadow, glow, gradient, particle, or complex visual effect.
-- [ ] The Animation Lab runs on desktop and mobile browsers.
-- [ ] Owner visually approves the animation before integration into the launcher.
+- [ ] Verify the integrated Entry Gate in desktop and mobile browsers.
+- [ ] Verify the loop across multiple handoffs without a visible reset.
 
-**Current test status:** revised CSS preview is provided in the Animation Lab; deployment and owner visual approval remain pending.
+**Current implementation status:** integrated directly into the main Entry Gate under the owner's explicit instruction. Real-browser and deployed Pages verification remain pending.
