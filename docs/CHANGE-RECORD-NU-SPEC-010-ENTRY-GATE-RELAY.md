@@ -507,3 +507,9 @@
 - [ ] Exactly two existing square nodes; no added connector, platform or scene.
 - [ ] Verify five cycles on desktop and mobile in a real browser; confirm deployed Pages output.
 - Status: source change recorded; real-browser and live deployment acceptance NOT VERIFIED.
+
+
+## NUGS-ANIM-STEP-STOP-006 — role swap
+- Swapped only the active/parked square roles: B moves B→C; A stays at B.
+- Reuses the existing leap keyframes and preserves timing, path, HTML and runtime.
+- Visual/browser and deployment acceptance remain open.
