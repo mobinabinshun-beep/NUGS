@@ -131,3 +131,11 @@
 - **Removed from active scene:** boxes, flaps, ground plane, platform, ground shadow, glow, particles and decorative elements.
 - **Commits:** `1425cf4ccc47709502d79e3a4da74f8fc7b5c8da`, `19639256dba789ed8290033681566ca7ea5e9dc3`.
 - **Review:** waiting for owner to specify the next scene construction step; deployment/browser rendering has not yet been confirmed.
+
+
+## Iteration 3 verification correction
+
+- Source read-back caught that the Entry Gate and Entry Window selector block shared the removed animation section and had also been removed in the first CSS cleanup.
+- Restored the existing `.nu-entry-gate` and `.nu-entry-window` presentation rules unchanged in value, while keeping all box-specific CSS removed.
+- Correction commit: `6b5f8994ba959f2acf61954d4ca6e5dc2312db84`.
+- Verified from `main`: one baseline element; no box markup or box animation CSS; Entry Gate and Entry Window styles present. Public Pages rendering is not verified in this source-only check.
