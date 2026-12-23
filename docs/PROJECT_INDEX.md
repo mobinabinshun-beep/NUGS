@@ -11,7 +11,7 @@
 
 ## 1. Product definition
 
-NUGS is the browser-accessible development launcher and integration surface for N.U. The first page visit is the user's first product impression. Current test state: the first-contact page mounts a spherical environment for testing camera modes, calibrated view zones, atmosphere/celestial layers and runtime engine behavior. It is not a game page. The root-page layout remains provisional and under the product owner’s control.
+NUGS is the browser-accessible development launcher and integration surface for N.U. The root Entry Gate now contains the continuous two-box cardboard relay; after the gate, the existing first-person black-void stage remains the destination. This is not a game page. The animation is source-integrated, while deployed browser acceptance is still pending.
 
 ## 2. Non-negotiable architecture decisions
 
