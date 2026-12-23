@@ -188,3 +188,11 @@
 - **Change:** increased `.nu-scene-baseline::after` ring diameter from 13px to 130px (10×). Kept the 2px outline, transparent fill, 8px vertical offset, constant opacity, leftward travel and 2.4s duration.
 - **Preserved:** disabled fading trail, baseline geometry, loader window, calibration/runtime behavior and unrelated styles.
 - **Verification:** source read-back required; deployed rendering and desktop/mobile appearance remain unverified.
+
+
+## Owner iteration — position ring above line (2026-12-23)
+
+- **File:** `src/runtime/nu-scene-experience.css`.
+- **Change:** changed ring vertical position from `top: calc(50% - 8px)` to `top: calc(50% - 65px)`. With a 130px diameter, its lower edge now aligns with the baseline center, keeping the ring above the line throughout its leftward travel.
+- **Preserved:** ring size/stroke/fill, constant opacity, 2.4s travel, removed fading trail, baseline, loader window and calibration/runtime behavior.
+- **Verification:** source read-back required; deployed browser rendering remains unverified.
