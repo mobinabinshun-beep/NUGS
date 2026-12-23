@@ -334,3 +334,13 @@
 - **Intentionally untouched:** ring geometry and animation, baseline geometry, loader window, calibration/runtime, readiness and entry behavior.
 - **Commits:** HTML `b7a3ba473a6b719d157878c89f4852fc6104cda0`; CSS `717c206824a0d375675eadf65e91788425b89d6d`.
 - **Status:** source changes committed; deployment and rendered appearance not yet verified.
+
+
+## Iteration — replace ring markers with production carton relay (2026-12-23)
+
+- **Files:** `index.html`; `src/runtime/nu-scene-experience.css`; this specification; `docs/NU-TEST-005-entry-window-and-box-loader.md`.
+- **Owner request:** implement the two-box carton motion directly in the real Entry Gate; no separate preview page; remove ground line/plane/platform/shadow; retain only two boxes; preserve unlisted systems.
+- **Markup delta:** replaced the two `.nu-ring-square` spans with two `.nu-carton` nodes, each containing front, side, top, lid, rear flap, side flap and front tongue.
+- **CSS delta:** removed `.nu-scene-baseline::after`, `.nu-ring-square*`, `nu-baseline-ring` and `nu-ring-square-travel`; added carton faces, articulated flap keyframes and `nu-carton-relay` (12s, second box phase -6s).
+- **Protected:** outer gate/window framing; all runtime/calibration scripts, readiness and entry lifecycle; all CSS preceding the former baseline section.
+- **Not claimed:** visual acceptance or successful Pages deployment until the deployed page is opened in a real browser.
