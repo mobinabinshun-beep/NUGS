@@ -1,3 +1,14 @@
+> **قانون اجباری مستندسازی و بازاستفاده (برای تمام تغییرات این پروژه)**
+>
+> 1. تاریخ یا عنوان به‌روزرسانی به‌تنهایی مستند محسوب نمی‌شود. هر درخواست مالک باید به زنجیرهٔ قابل‌بازسازیِ «درخواست دقیق ← رفتار/هندسهٔ موردنظر ← فایل و selector/markup ← کد نهاییِ واقعی ← منطق و پارامترها ← موارد عمداً دست‌نخورده ← commit ← روش و نتیجهٔ آزمون» تبدیل شود.
+> 2. کد نهاییِ قابل‌استفادهٔ مجدد (HTML/CSS/JS لازم، keyframeها، مقادیر هندسی، رنگ‌ها، زمان‌بندی، easing، نقطهٔ لنگر/تماس و وابستگی‌ها) باید عیناً در مستند فنی یا فایل نمونهٔ مرجع ثبت شود؛ توضیح کلی یا ارجاع به commit کافی نیست. کد مستند باید با سورس main تطبیق داده شود.
+> 3. مراحل از اولین وضعیت واقعی و به ترتیب تغییرات ثبت شوند؛ هر مرحله باید مسئله، تصمیم مالک، تغییر دقیق، دلیل هندسی/حرکتی، کد پیش/پس از تغییر در حد لازم، commit و مرز راستی‌آزمایی را داشته باشد. خطاها و اصلاح مستندات نیز پنهان یا با تاریخ جدید جایگزین نشوند؛ زنجیرهٔ قبلی حفظ و تصحیح شود.
+> 4. هر نمونهٔ انیمیشن باید مستقل از نام/صفحهٔ فعلی قابل‌انتقال و اقتباس باشد: ساختار، پارامترهای قابل‌تنظیم، فرمول حرکت، نقطهٔ تماس/محور، محدودیت‌ها و روش تنظیم مجدد مشخص باشند.
+> 5. فقط تغییر درخواستی انجام شود. بخش‌های خارج از دامنه دست‌نخورده بمانند و صریحاً فهرست شوند. هیچ تست، انتشار یا تأیید بصری بدون مشاهدهٔ واقعی موفق اعلام نشود.
+> 6. پیش از هر اصلاح، سورس main خوانده شود؛ پس از اصلاح، سورس و مستندات از GitHub دوباره خوانده و با هم تطبیق داده شوند. اگر مفهوم هندسی یا رفتاری دوپهلو است، پیش از تغییر کد فقط همان نکتهٔ ضروری از مالک پرسیده شود.
+
+---
+
 # NU-TEST-005 — Two-Box Continuous Carton Relay
 
 **Document ID:** NU-TEST-005  
@@ -131,3 +142,17 @@
 - [ ] Verify the 130px ring moves entirely above the baseline on desktop and mobile.
 - [ ] Confirm the ring's lower edge aligns with the baseline center and no trail appears.
 - Source read-back required; deployed browser verification remains pending.
+
+
+## Reusable visual test — rolling ring and diameter
+
+- [ ] Existing Entry Gate window remains framed and centered; no alternate page/runtime appears.
+- [ ] Baseline remains 1px and max 240px / 72vw, offset +26px.
+- [ ] Ring is 130px diameter with 2px neon turquoise outline.
+- [ ] Diameter is 2px, crosses the ring center, and uses the same neon color/glow.
+- [ ] Diameter rotates continuously with the ring; no independent drift or visible reset at loop boundary.
+- [ ] Ring's lower tangent aligns with the baseline center throughout travel.
+- [ ] Check desktop and mobile, and record viewport, browser, observed cycle count and screenshot/evidence.
+- [ ] Do not mark visual acceptance from source read-back alone.
+
+**Next geometry acceptance is intentionally blocked pending the owner's precise joint definition:** identify whether the contact point at baseline midpoint is a fixed pivot or a point the rolling ring passes through; specify the diameter endpoint/segment that meets it, the angle, and the angled cut/termination. Once specified, record exact coordinates and CSS/SVG construction here so the mechanism can be reused in other animations.
