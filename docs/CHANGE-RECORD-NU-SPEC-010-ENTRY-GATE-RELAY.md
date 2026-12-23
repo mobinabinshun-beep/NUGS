@@ -155,3 +155,11 @@
 - **Preserved:** line dimensions/color, Entry Gate framing, markup and calibration/runtime behavior.
 - **Commit:** `d6b4887a3b286cc12224b3e113a661e45b68b18f`.
 - **Status:** source committed; live deployment/browser appearance not verified.
+
+## Iteration 6 — moving noise point on the baseline (2026-12-23)
+
+- **File:** `src/runtime/nu-scene-experience.css`.
+- **Change:** added a 5px high-contrast point directly centered on the 1px baseline; it travels continuously from left to right and varies subtly in opacity/size to create a restrained signal-noise effect.
+- **Preserved:** baseline position (+26px), line dimensions/color, Entry Gate framing, markup and calibration/runtime behavior.
+- **CSS commit:** `181505b63171b985447e3915dc04f5cd30db8ceb`.
+- **Status:** source committed; public deployment and actual browser appearance remain unverified.
