@@ -400,3 +400,12 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - [ ] Existing 3.6s timing, leap, landing, hold and invisible reset remain unchanged.
 - [ ] Check desktop/mobile and deployed GitHub Pages in a real browser.
 - Status: CSS and documentation recorded; visual acceptance/deployment not verified.
+
+
+## NUGS-ANIM-STEP-STOP-008 — tracking and continuous stage acceptance
+- [ ] Background frame remains fixed throughout the tracking cycle.
+- [ ] Baseline/stage remains visually continuous across the visible frame; no endpoint appears.
+- [ ] Square B remains horizontally centered while the stage tracks beneath it.
+- [ ] B jumps from B, lands at C, holds, then resets invisibly to B before repeating.
+- [ ] 3.6s cycle and jump apex remain unchanged; verify desktop/mobile in a real browser.
+- Status: implementation and docs committed; visual acceptance pending.
