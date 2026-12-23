@@ -1,3 +1,14 @@
+> **قانون اجباری مستندسازی و بازاستفاده (برای تمام تغییرات این پروژه)**
+>
+> 1. تاریخ یا عنوان به‌روزرسانی به‌تنهایی مستند محسوب نمی‌شود. هر درخواست مالک باید به زنجیرهٔ قابل‌بازسازیِ «درخواست دقیق ← رفتار/هندسهٔ موردنظر ← فایل و selector/markup ← کد نهاییِ واقعی ← منطق و پارامترها ← موارد عمداً دست‌نخورده ← commit ← روش و نتیجهٔ آزمون» تبدیل شود.
+> 2. کد نهاییِ قابل‌استفادهٔ مجدد (HTML/CSS/JS لازم، keyframeها، مقادیر هندسی، رنگ‌ها، زمان‌بندی، easing، نقطهٔ لنگر/تماس و وابستگی‌ها) باید عیناً در مستند فنی یا فایل نمونهٔ مرجع ثبت شود؛ توضیح کلی یا ارجاع به commit کافی نیست. کد مستند باید با سورس main تطبیق داده شود.
+> 3. مراحل از اولین وضعیت واقعی و به ترتیب تغییرات ثبت شوند؛ هر مرحله باید مسئله، تصمیم مالک، تغییر دقیق، دلیل هندسی/حرکتی، کد پیش/پس از تغییر در حد لازم، commit و مرز راستی‌آزمایی را داشته باشد. خطاها و اصلاح مستندات نیز پنهان یا با تاریخ جدید جایگزین نشوند؛ زنجیرهٔ قبلی حفظ و تصحیح شود.
+> 4. هر نمونهٔ انیمیشن باید مستقل از نام/صفحهٔ فعلی قابل‌انتقال و اقتباس باشد: ساختار، پارامترهای قابل‌تنظیم، فرمول حرکت، نقطهٔ تماس/محور، محدودیت‌ها و روش تنظیم مجدد مشخص باشند.
+> 5. فقط تغییر درخواستی انجام شود. بخش‌های خارج از دامنه دست‌نخورده بمانند و صریحاً فهرست شوند. هیچ تست، انتشار یا تأیید بصری بدون مشاهدهٔ واقعی موفق اعلام نشود.
+> 6. پیش از هر اصلاح، سورس main خوانده شود؛ پس از اصلاح، سورس و مستندات از GitHub دوباره خوانده و با هم تطبیق داده شوند. اگر مفهوم هندسی یا رفتاری دوپهلو است، پیش از تغییر کد فقط همان نکتهٔ ضروری از مالک پرسیده شود.
+
+---
+
 # Change Record — NU-SPEC-010 Entry Gate Box Relay
 
 - ID: NUGS-ANIMATION-ENTRY-GATE-001
@@ -215,3 +226,49 @@
 - **Preserved:** 130px ring diameter, 2px outline/diameter, ring's position above the baseline, baseline dimensions/position, 2.4s loop duration, loader window, calibration/runtime and Entry Gate behavior.
 - **CSS commit:** `98131d9ed2dd3179b7ac4912252b06bc9ed55ba0`.
 - **Verification boundary:** source read-back is required; public Pages deployment and actual browser appearance are not yet verified.
+
+
+## Reusable animation record — baseline ring and rolling diameter (source snapshot)
+
+### Active structure and coordinate system
+
+- **Live markup:** index.html contains exactly one `<div class="nu-scene-baseline" aria-hidden="true"></div>` inside the existing `.nu-entry-window`. There is no separate animation page or extra runtime.
+- **Baseline:** `.nu-scene-baseline` is a centered, responsive line with `width:min(240px,72vw)`, `height:1px`, `transform:translateY(26px)`. Its center is the local horizontal reference axis; the line's midpoint is `x=50%`.
+- **Ring:** `.nu-scene-baseline::after` is a 130px circle, 2px outline, positioned with its lower tangent at the baseline's vertical center (`top:calc(50% - 65px)`). It travels from `left:100%` to `left:0` over 2.4s, linear and infinitely.
+- **Neon diameter:** the 2px horizontal diameter is drawn with a linear gradient; outline and diameter use `#25f5e4`, with cyan drop-shadows. Its rotation is animated with the ring.
+
+### Current reusable CSS snapshot (must match source)
+
+```css
+.nu-scene-baseline{width:min(240px,72vw);height:1px;background:#aeb8bf;opacity:1;transform:translateY(26px);position:relative}
+.nu-scene-baseline::before{display:none!important}
+.nu-scene-baseline::after{content:"";position:absolute;top:calc(50% - 65px);left:100%;width:130px;height:130px;box-sizing:border-box;border:2px solid #25f5e4;border-radius:50%;background:linear-gradient(0deg,transparent calc(50% - 1px),#25f5e4 50%,transparent calc(50% + 1px));filter:drop-shadow(0 0 3px #25f5e4) drop-shadow(0 0 9px #00d9ff);transform:translate(-50%,-50%) rotate(0deg);animation:nu-baseline-ring 2.4s linear infinite}
+@keyframes nu-baseline-ring{0%{left:100%;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(0deg)}100%{left:0;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(-211.6deg)}}
+```
+
+### Reuse parameters and motion model
+
+| Parameter | Current value | Reuse meaning |
+|---|---:|---|
+| Baseline width | max 240px / 72vw | Travel reference length |
+| Baseline thickness | 1px | Contact/reference line |
+| Ring diameter | 130px | Wheel diameter |
+| Radius | 65px | Rolling radius |
+| Ring stroke | 2px | Outline width |
+| Diameter stroke | 2px | Center chord/diameter width |
+| Duration | 2.4s | One leftward pass |
+| Rotation | -211.6deg | Approx. 240px / 65px × 360deg rolling angle |
+| Neon | #25f5e4 / #00d9ff | Main turquoise and glow |
+
+**Important geometric boundary:** the current implementation rotates a full diameter through the ring center; it does not yet model a finite angled joint/cut at a user-defined point on the baseline. Do not invent that geometry. The next owner-defined contact/joint must be recorded with its exact baseline coordinate, angle convention, endpoint/cut shape, and whether that contact point remains fixed or moves with the rolling ring before implementing it.
+
+### Chronological reconstruction of this scene
+
+1. Existing Entry Gate and Entry Window were restored after the full-screen transparent override; the original framed window is preserved (CSS commit `8626ac1d63597dad53dfe7c220631a5e855c643c`).
+2. Enter World was deferred during owner review; runtime calibration remains in the background and no later entry action is shown (HTML `7f80997d2ce6aa40b887abbfd1bdc2ac8fcf90f8`, CSS `eea16b684dbf1385093307952ab7c3b797e992ae`).
+3. Owner replaced the box scene with one baseline element (HTML `1425cf4ccc47709502d79e3a4da74f8fc7b5c8da`, CSS `19639256dba789ed8290033681566ca7ea5e9dc3`).
+4. Baseline moved down to +14px, then +26px (CSS `e208f7726094468fb59dd0e476ce54aebe12d251`, `d6b4887a3b286cc12224b3e113a661e45b68b18`).
+5. A moving marker/trail was tried, reversed, then the trail was disabled and the marker became a 13px outlined ring; these were exploratory owner iterations, not a final reusable design.
+6. Ring enlarged to 130px and its lower edge aligned with the baseline center (vertical offset -65px).
+7. A centered 2px diameter was added, then changed to neon turquoise and coupled to rotation during the 2.4s travel (CSS commit `98131d9ed2dd3179b7ac4912252b06bc9ed55ba0`).
+8. The exact current source snapshot above was read from main; browser rendering and deployed Pages appearance remain unverified.
