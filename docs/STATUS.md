@@ -683,3 +683,10 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - Deployment check: no push workflow run was returned for animation commit `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2` or current documentation head. The GitHub Pages URL could not be fetched in this session. Deployment is UNVERIFIED.
 - Real-browser animation test was not executable in the available session; desktop/mobile five-cycle acceptance remains OPEN. No visual success is claimed.
 
+
+
+## Latest work record — NUGS-ANIM-STEP-STOP-005 (2026-12-23)
+- CSS-only: square A repeats midpoint B → left C with a visible leap, landing and hold; hidden reset to B.
+- Square B remains parked at midpoint B. Exactly two existing square nodes remain.
+- No visible rightward return; baseline, Entry Gate markup, lifecycle and runtime unchanged.
+- Source change recorded; Pages deployment and real-browser visual acceptance remain NOT VERIFIED.
