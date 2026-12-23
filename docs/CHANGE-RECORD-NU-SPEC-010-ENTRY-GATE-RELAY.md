@@ -497,3 +497,13 @@
 - CSS comment-only commit: `4067129021776ee85c0de989a049767777a80e5a`.
 - Deployment status: UNVERIFIED (no push workflow run returned for source commit; deployed URL inaccessible through current browser fetch).
 - Real browser animation test: NOT RUN; visual acceptance remains pending.
+
+
+## NUGS-ANIM-STEP-STOP-005 — single-square repeat acceptance
+- [ ] Square B remains fixed at midpoint B.
+- [ ] Only square A leaps from B to C and lands.
+- [ ] A distinct hold follows the landing at C.
+- [ ] A resets to B only while fully invisible; no visible reverse travel.
+- [ ] Exactly two existing square nodes; no added connector, platform or scene.
+- [ ] Verify five cycles on desktop and mobile in a real browser; confirm deployed Pages output.
+- Status: source change recorded; real-browser and live deployment acceptance NOT VERIFIED.
