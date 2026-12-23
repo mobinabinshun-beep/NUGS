@@ -622,3 +622,11 @@
 - Square A and baseline opacity fade progressively around B's jump apex; the frame itself receives no dark veil. Baseline end-mask remains element-level.
 - Preserved exactly two existing square spans, HTML, Entry Gate lifecycle and runtime.
 - CSS commit: 94df769fa1a3a37595b89cfaa2241ac463913622. Browser visual acceptance remains pending.
+
+
+## NUGS-ANIM-TRACK-008-R2 + ZONE-TRACK-012 — integrate zone choreography into first tracking stage
+- Replaced the first active tracking stage block and removed the later appended 009/011 override tail from the active CSS cascade.
+- The first tracking stage now directly owns the equal-third A/B/C contract (right-to-left), fixed screen-space A, active jumping/tracked B, and C appearance zone.
+- B jumps vertically and lands on the baseline at the center of zone B; stage counter-translation follows B. A counter-moves locally to remain fixed in zone A.
+- A and baseline fade at B's apex and return for the next cycle; no dark frame veil. Both existing square spans and runtime preserved.
+- CSS commit: 769206918fb967c6c053a682b5039b03b0ef8233. Browser visual acceptance pending.
