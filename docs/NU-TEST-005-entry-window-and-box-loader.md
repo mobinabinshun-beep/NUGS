@@ -187,3 +187,13 @@
 - **Untouched:** all unrelated scene, loader, runtime and page styles; no markup or JavaScript changes.
 - **CSS commit:** `84bba73c1b083bad09737adc9ec57f70daad0e95`.
 - **Verification boundary:** GitHub source and documentation read-back are required; deployed Pages/browser rendering has not been verified by this source-only change.
+
+
+## Iteration — two squares on the moving ring diameter (2026-12-23)
+
+- Added two 8×8px square markers at ±11.375px along the ring's local diameter, synchronized to the ring's 2.4s travel and rotation.
+- Markers remain at least 30.125px above the baseline at the lowest point of their rotation; no baseline crossing is possible with this geometry.
+- Squares are flat cyan with no shadow or glow. The existing ring and baseline are unchanged.
+- Files: `index.html`, `src/runtime/nu-scene-experience.css`.
+- Commits: `b7a3ba473a6b719d157878c89f4852fc6104cda0`, `717c206824a0d375675eadf65e91788425b89d6d`.
+- Visual/browser and Pages deployment verification are pending.
