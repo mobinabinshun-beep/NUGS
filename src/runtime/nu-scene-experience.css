@@ -373,15 +373,31 @@ html,body{background:#000!important;color:#000!important}
 }
 
 
-/* NUGS-ANIM-TRACK-008-R10 — decouple all animation coordinates from the baseline element.
-   The baseline wrapper is static and zero-sized. Its ::before line and both square spans
-   are absolutely positioned against the fixed .nu-entry-window containing block.
-   Thus neither the line nor a square can become the other's coordinate system. */
+/* NUGS-ANIM-TRACK-008-R11 — stable fixed-frame reconstruction from proven R1 choreography.
+   Coordinate contract:
+   - .nu-entry-window is the ONLY containing block for line and both squares.
+   - .nu-scene-baseline remains a zero-size static wrapper; it never positions descendants.
+   - Frame uses explicit border-box dimensions and zero padding, so 50% is unambiguous.
+   - A=right third, B=center third, C=left third. B stays centered and visibly jumps.
+   - Baseline sweeps beneath B and fades at apex; A fades at the same time.
+   Keep the existing two spans and Entry Gate markup. */
 .nu-entry-window{
   position:relative!important;
-  display:grid!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  width:min(440px,calc(100vw - 40px))!important;
+  height:220px!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
   overflow:hidden!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
   animation:none!important;
+  transform:none!important;
   translate:none!important;
 }
 .nu-scene-baseline{
@@ -389,6 +405,8 @@ html,body{background:#000!important;color:#000!important}
   display:block!important;
   width:0!important;
   height:0!important;
+  min-width:0!important;
+  min-height:0!important;
   margin:0!important;
   padding:0!important;
   border:0!important;
@@ -418,12 +436,12 @@ html,body{background:#000!important;color:#000!important}
   background:#aeb8bf!important;
   opacity:1;
   transform:translateX(-50%);
-  animation:nu-track-r10-baseline 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
+  animation:nu-track-r11-baseline 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
 }
 .nu-ring-square{
   position:absolute!important;
-  z-index:2!important;
   display:block!important;
+  z-index:2!important;
   width:40px!important;
   height:40px!important;
   box-sizing:border-box!important;
@@ -444,29 +462,30 @@ html,body{background:#000!important;color:#000!important}
   left:83.333333%;
   top:calc(50% - 14px);
   opacity:1;
-  animation:nu-track-r10-square-a 3.6s linear infinite!important;
+  animation:nu-track-r11-square-a 3.6s linear infinite!important;
 }
 .nu-ring-square-b{
   left:50%;
   top:calc(50% - 14px);
   opacity:1!important;
-  animation:nu-track-r10-square-b 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
+  animation:nu-track-r11-square-b 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
 }
-@keyframes nu-track-r10-baseline{
+@keyframes nu-track-r11-baseline{
   0%,12%{left:50%;opacity:1}
-  30%{left:62.5%;opacity:.25}
+  22%{left:56.25%;opacity:.55}
+  30%{left:62.5%;opacity:.12}
   48%,72%{left:75%;opacity:0}
   88%{left:62.5%;opacity:.25}
   100%{left:50%;opacity:1}
 }
-@keyframes nu-track-r10-square-a{
+@keyframes nu-track-r11-square-a{
   0%,12%{left:83.333333%;opacity:1}
   22%{left:83.333333%;opacity:.55}
   30%,72%{left:83.333333%;opacity:0}
   88%{left:83.333333%;opacity:.25}
   96%,100%{left:83.333333%;opacity:1}
 }
-@keyframes nu-track-r10-square-b{
+@keyframes nu-track-r11-square-b{
   0%,12%{left:50%;top:calc(50% - 14px);opacity:1;transform:translate(-50%,0) scale(1)}
   30%{left:50%;top:calc(50% - 68px);opacity:1;transform:translate(-50%,0) scale(1.04)}
   48%,72%{left:50%;top:calc(50% - 14px);opacity:1;transform:translate(-50%,0) scale(1)}
