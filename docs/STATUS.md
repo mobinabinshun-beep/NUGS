@@ -690,3 +690,10 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - Square B remains parked at midpoint B. Exactly two existing square nodes remain.
 - No visible rightward return; baseline, Entry Gate markup, lifecycle and runtime unchanged.
 - Source change recorded; Pages deployment and real-browser visual acceptance remain NOT VERIFIED.
+
+
+## Latest role swap — NUGS-ANIM-STEP-STOP-006
+- Square B performs the existing B→C leap, landing, hold and hidden reset.
+- Square A is parked at midpoint B.
+- Trajectory, timing and scene/runtime structure are unchanged.
+- Browser visual acceptance and Pages deployment remain unverified.
