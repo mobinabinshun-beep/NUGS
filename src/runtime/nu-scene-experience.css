@@ -303,29 +303,25 @@ html,body{background:#000!important;color:#000!important}
 }
 
 
-/* NUGS-ANIM-TRACK-008-R5 + ZONE-TRACK-013 — moving square restored; three-zone tracking integrated.
-   Viewport zones are ordered right-to-left: A (parked square), B (active tracking anchor), C (left exit/appearance boundary).
-   Stage travel is 0→12.5%→25%; A counter-travels 75→62.5→50 and B 50→37.5→25,
-   keeping A in zone A and moving square B visibly jumping in zone B while the baseline tracks beneath.
-   Critical fix: do not pin animated top/left/transform with !important; those declarations suppress keyframe motion. */
-.nu-entry-window{
-  position:relative!important;
-  overflow:hidden!important;
-  animation:none!important;
-}
+/* NUGS-ANIM-TRACK-008-R6 — restore square visibility by giving the baseline a real positioning box.
+   R5 made the baseline a 1px-high positioned containing block; its child squares were consequently placed ~40px above that 1px line and clipped by the entry window.
+   The baseline is now an 80px-high positioning rail; the visible 1px baseline is drawn at its vertical center. */
+.nu-entry-window{position:relative!important;overflow:hidden!important;animation:none!important}
 .nu-entry-window::after{content:none!important;display:none!important}
 .nu-scene-baseline{
   width:min(480px,144vw)!important;
-  height:1px!important;
+  height:80px!important;
   position:relative!important;
-  transform:translateY(26px)!important;
-  background:#aeb8bf!important;
+  transform:translateY(0)!important;
+  background:linear-gradient(to bottom,transparent 39px,#aeb8bf 39px 40px,transparent 40px)!important;
   animation:nu-stage-track-three-zones 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 13%,#000 87%,transparent 100%);
   mask-image:linear-gradient(90deg,transparent 0%,#000 13%,#000 87%,transparent 100%);
 }
 .nu-ring-square{
-  top:calc(50% - 40px);
+  position:absolute!important;
+  width:40px!important;height:40px!important;
+  top:20px!important;
   transform:translate(-50%,0);
   opacity:1;
   animation-duration:3.6s;
@@ -333,20 +329,8 @@ html,body{background:#000!important;color:#000!important}
   animation-iteration-count:infinite;
   animation-fill-mode:both;
 }
-.nu-ring-square-a{
-  z-index:2!important;
-  left:75%;
-  top:calc(50% - 40px);
-  opacity:1;
-  animation:nu-square-a-zone-anchor 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
-}
-.nu-ring-square-b{
-  z-index:3!important;
-  left:50%;
-  top:calc(50% - 40px);
-  opacity:1;
-  animation:nu-square-b-zone-tracking 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
-}
+.nu-ring-square-a{z-index:2!important;left:75%;animation:nu-square-a-zone-anchor 3.6s cubic-bezier(.22,.72,.24,1) infinite!important}
+.nu-ring-square-b{z-index:3!important;left:50%;animation:nu-square-b-zone-tracking 3.6s cubic-bezier(.22,.72,.24,1) infinite!important}
 @keyframes nu-stage-track-three-zones{
   0%,12%{translate:0 0}
   30%{translate:12.5% 0}
@@ -354,15 +338,15 @@ html,body{background:#000!important;color:#000!important}
   100%{translate:0 0}
 }
 @keyframes nu-square-a-zone-anchor{
-  0%,12%{left:75%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0)}
-  30%{left:62.5%;top:calc(50% - 40px);opacity:.28;transform:translate(-50%,0)}
-  48%,72%{left:50%;top:calc(50% - 40px);opacity:.28;transform:translate(-50%,0)}
-  88%,99%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0)}
-  100%{left:75%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0)}
+  0%,12%{left:75%;opacity:1;transform:translate(-50%,0)}
+  30%{left:62.5%;opacity:.28;transform:translate(-50%,0)}
+  48%,72%{left:50%;opacity:.28;transform:translate(-50%,0)}
+  88%,99%{left:50%;opacity:1;transform:translate(-50%,0)}
+  100%{left:75%;opacity:1;transform:translate(-50%,0)}
 }
 @keyframes nu-square-b-zone-tracking{
-  0%,12%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
-  30%{left:37.5%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
-  48%,99%{left:25%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
-  100%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  0%,12%{left:50%;top:20px;opacity:1;transform:translate(-50%,0) scale(1)}
+  30%{left:37.5%;top:-34px;opacity:1;transform:translate(-50%,0) scale(1.04)}
+  48%,99%{left:25%;top:20px;opacity:1;transform:translate(-50%,0) scale(1)}
+  100%{left:50%;top:20px;opacity:1;transform:translate(-50%,0) scale(1)}
 }
