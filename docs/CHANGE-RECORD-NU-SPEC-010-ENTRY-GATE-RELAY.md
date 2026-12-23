@@ -171,3 +171,12 @@
 - **Preserved:** baseline position, dimensions/color, Entry Gate framing, markup and calibration/runtime behavior.
 - **CSS commit:** `2a66511d565897d88871a86d8751e61a27931449`.
 - **Status:** source committed; public deployment and actual browser appearance remain unverified.
+
+
+## Iteration — remove baseline trail and enlarge indicator ring (2026-12-23)
+
+- **File:** `src/runtime/nu-scene-experience.css`.
+- **Selectors/keyframes:** `.nu-scene-baseline::before`, `.nu-scene-baseline::after`, `@keyframes nu-baseline-noise`, `@keyframes nu-baseline-trail`.
+- **Change:** disabled the fading trail; changed the moving filled dot into a 13px outlined ring with 2px stroke, transparent center, constant opacity and no glow; retained the ring's existing 2.4s leftward travel.
+- **Untouched:** horizontal baseline, loader window, calibration/runtime, box animation and all unrelated styles.
+- **Commit:** CSS commit recorded in GitHub history; deployment and rendered appearance remain pending owner review.
