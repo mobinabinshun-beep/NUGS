@@ -156,3 +156,13 @@
 - [ ] Do not mark visual acceptance from source read-back alone.
 
 **Next geometry acceptance is intentionally blocked pending the owner's precise joint definition:** identify whether the contact point at baseline midpoint is a fixed pivot or a point the rolling ring passes through; specify the diameter endpoint/segment that meets it, the angle, and the angled cut/termination. Once specified, record exact coordinates and CSS/SVG construction here so the mechanism can be reused in other animations.
+
+
+## Owner-defined geometry test — diameter touches midpoint only on pass-through
+
+- [ ] At 0% the ring starts right of center with diameter at `15.8deg`; it does not touch the baseline midpoint.
+- [ ] At 50% the ring center is exactly at `left:50%` and diameter is vertical at `-90deg`; its lower endpoint touches baseline midpoint `x=50%`.
+- [ ] At 100% the ring has moved left of center and diameter reaches `-195.8deg`; contact with midpoint has ended.
+- [ ] Confirm the midpoint is not a stationary pivot and no extra connector/hinge/line appears.
+- [ ] Confirm 130px ring, 2px neon outline/chord, glow, baseline dimensions/offset and 2.4s linear duration remain unchanged.
+- [ ] Observe at least three complete loops on desktop and mobile; record browser, viewport and visual evidence. Source read-back alone is not visual acceptance.
