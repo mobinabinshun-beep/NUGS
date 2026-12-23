@@ -218,3 +218,16 @@
 - GitHub Actions: workflow `N.U Native Core` for HTML commit `af45fbbc634930d2dcf5574c56ae773e4154c010` completed with conclusion `success`. No workflow run was returned for CSS commit `006c6309bdb15a824c0305548af29f510751703a`.
 - Public Pages URL could not be inspected with the available browser endpoint. Deployment and visual rendering are **NOT VERIFIED**; no visual acceptance is claimed.
 - Next real test: open the published NUGS page, verify at least five complete relay cycles on desktop and mobile, and check that no baseline, floor, platform or ground shadow appears.
+
+
+## Current visual test — two squares on the moving ring diameter (2026-12-23)
+
+- [ ] Exactly one ring and two square markers appear in the existing Entry Gate.
+- [ ] Both squares remain centered on opposite sides of the ring's diameter (±11.375px); neither is attached to the circumference.
+- [ ] Squares rotate with the diameter and translate with the ring; no independent timing drift.
+- [ ] Ring travel is continuous right-to-left over 2.4s, with no visible reset/pop at loop boundary.
+- [ ] Neither square crosses or touches the 1px baseline; calculated minimum clearance is 30.125px.
+- [ ] No carton, lid, flap, floor plane, platform or ground shadow is visible.
+- [ ] Existing Entry Gate frame and runtime/calibration/readiness behavior remain intact.
+- [ ] Inspect at least five complete loops on desktop and mobile; record browser, viewport and visual evidence.
+- **Source verification:** HTML and CSS read-back confirms the expected ring and two markers. This does not constitute visual acceptance or proof of deployment.
