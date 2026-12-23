@@ -150,8 +150,8 @@ html,body{background:#000!important;color:#000!important}
   0%,12%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
   30%{left:37.5%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
   48%,72%{left:25%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
-  82%{left:13%;top:calc(50% - 94px);opacity:.35;transform:translate(-50%,0) scale(.9)}
-  88%,99%{left:1%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
+  82%{left:25%;top:calc(50% - 94px);opacity:.35;transform:translate(-50%,0) scale(.9)}
+  88%,99%{left:25%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
   100%{left:50%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
 }
 @media(max-width:480px){.nu-entry-window{width:calc(100vw - 32px);height:200px;border-radius:14px}.nu-ring-square{width:34px;height:34px}}
