@@ -142,9 +142,9 @@ html,body{background:#000!important;color:#000!important}
 }
 
 /* NUGS-ANIM-SPRING-001 — right-to-left walking-step handoff.
-   A (left / negative diameter offset) is the leading, landed marker.
-   B (right / positive diameter offset) is the trailing marker.
-   The connector stretches as B lags, then recoils as B catches A.
+   Negative/positive offsets identify opposite diameter sides, not permanent foot identities.
+   At each phase, the screen-left marker is leading and lands first; the screen-right marker trails.
+   The connector stretches during the lag and recoils as the trailing marker catches up.
    Keep the shared 2.4s cycle, fixed baseline, marker size/color and counter-rotation. */
 .nu-scene-baseline::after{animation:nu-baseline-diameter-travel 2.4s linear infinite,nu-diameter-spring 2.4s linear infinite}
 .nu-ring-square-b{animation:nu-ring-square-trail 2.4s linear infinite}
