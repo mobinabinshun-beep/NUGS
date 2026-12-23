@@ -126,3 +126,6 @@ html,body{background:#000!important;color:#000!important}
    Temporary single-line stage marker; no box, ground plane, platform, or shadow. */
 .nu-entry-window{position:relative}
 .nu-scene-baseline{width:min(240px,72vw);height:1px;background:#aeb8bf;opacity:1;transform:translateY(26px)}
+.nu-scene-baseline{position:relative}
+.nu-scene-baseline::after{content:"";position:absolute;top:50%;left:0;width:5px;height:5px;border-radius:50%;background:#eef4f7;transform:translate(-50%,-50%);animation:nu-baseline-noise 2.4s linear infinite;box-shadow:0 0 1px 1px #eef4f755}
+@keyframes nu-baseline-noise{0%{left:0;opacity:.65;scale:.8}8%{opacity:1;scale:1.15}18%{opacity:.55;scale:.85}31%{opacity:1;scale:1.1}46%{opacity:.7;scale:.9}63%{opacity:1;scale:1.2}79%{opacity:.6;scale:.85}100%{left:100%;opacity:.9;scale:1}}
