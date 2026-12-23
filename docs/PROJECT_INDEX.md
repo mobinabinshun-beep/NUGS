@@ -44,8 +44,6 @@ NUGS is the browser-accessible development launcher and integration surface for 
 - `docs/architecture/nu-offline-native-architecture-fa.md`: offline/native architecture decision record.
 - `docs/architecture/NU-SPEC-002-blank-surface-and-lighting.md`: canonical blank first-contact contract and lighting-engine specification (JS + native Rust).
 - `docs/STATUS.md`: implementation truth table and next steps.
-- `animation-lab.html`: standalone live HTML/CSS editor and isolated animation preview.
-- `docs/NU-TEST-004-animation-lab.md`: animation lab scope and acceptance record.
 - `docs/architecture/NU-SPEC-001-first-contact-and-i18n.md`: first-contact and localization acceptance criteria.
 - `docs/architecture/NU-ADR-001-offline-native-first.md`: accepted offline-first native architecture decision.
 - docs/architecture/NU-ADR-003-engine-domain-and-budget-architecture.md: canonical engine hierarchy, 50/50 World/Gameplay budget split, shared Camera Engine policy, and English-first language governance.
@@ -359,6 +357,7 @@ Camera, Lighting and Audio each receive virtual allocations from all four render
 - Historical launcher styling was inspected as a visual reference; old repository code was not copied. The new markup, styles and lifecycle hook were authored independently.
 - Canonical contract: docs/architecture/NU-SPEC-010-entry-window-and-box-calibration-loader.md.
 - Manual acceptance: docs/NU-TEST-005-entry-window-and-box-loader.md. Browser and deployment verification remain pending.
+- Reusable editor/tool: https://github.com/mobinabinshun-beep/N.U_G_S_Tools/tree/main/tools/animation-lab/
 
 
-- Temporary visual-review state: root page is loader-only, with a continuous two-box loop and no entry button or auto-dismiss. See NU-SPEC-010 and NU-TEST-005. Restore the final readiness-gated entry after animation approval.
+- The two-box relay is integrated in the real root Entry Gate; no separate public lab page is used. The reusable Animation Lab editor is preserved in the private Tools repository at `tools/animation-lab/index.html`.
