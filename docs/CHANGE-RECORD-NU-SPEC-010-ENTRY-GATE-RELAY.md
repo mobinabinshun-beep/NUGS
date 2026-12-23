@@ -90,5 +90,13 @@
 - **Defect:** `opacity:1!important` defeated the relay's opacity keyframes, blocking fade-out of the outgoing box.
 - **Change:** removed that single declaration; kept the `nu-box-relay-final` animation declaration and all flap animations intact.
 - **Untouched by design:** all keyframe percentages/transforms, box geometry, markup, two-instance count, Entry Gate lifecycle, black-void scene, camera/runtime modules and unrelated reduced-motion policies.
-- **Commit:** pending.
+- **Commit:** `0809369428ed1d31163a3d126613e46949e6573f`.
 - **Verification:** source read-back, Actions and Pages deployment to be checked; visual acceptance remains pending.
+
+
+## Deployment check boundary — 2026-12-23
+
+- Source files were read back from `main` after the correction.
+- GitHub Actions returned no workflow run associated with the correction commit; no CI pass is claimed for this CSS-only change.
+- The GitHub Pages URL could not be retrieved by the available page-inspection endpoint during this pass. Deployment of the latest commit and actual browser appearance are therefore **not verified**.
+- Next check: open the public NUGS URL in a real browser, verify the outgoing fade with normal and reduced-motion preferences, then observe at least five complete handoffs on desktop and mobile. Record exact browser/viewport and defects before acceptance.
