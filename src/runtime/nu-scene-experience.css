@@ -127,11 +127,11 @@ html,body{background:#000!important;color:#000!important}
 .nu-scene-baseline::before{display:none!important}
 .nu-scene-baseline::after{content:"";position:absolute;top:calc(50% - 45.5px);left:100%;width:91px;height:91px;box-sizing:border-box;border:2px solid #25f5e4;border-radius:50%;background:linear-gradient(0deg,transparent calc(50% - 1px),#25f5e4 50%,transparent calc(50% + 1px));filter:drop-shadow(0 0 3px #25f5e4) drop-shadow(0 0 9px #00d9ff);transform:translate(-50%,-50%) rotate(0deg);animation:nu-baseline-ring 2.4s linear infinite}
 @keyframes nu-baseline-ring{0%{left:100%;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(61.11deg)}50%{left:50%;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(-90deg)}100%{left:0;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(-241.11deg)}}
-.nu-ring-square{position:absolute;z-index:2;top:calc(50% - 45.5px);left:100%;width:8px;height:8px;box-sizing:border-box;background:#25f5e4;border:1px solid #25f5e4;box-shadow:none;pointer-events:none;animation:nu-ring-square-travel 2.4s linear infinite}
+.nu-ring-square{position:absolute;z-index:2;top:calc(50% - 45.5px);left:100%;width:8px;height:8px;box-sizing:border-box;background:linear-gradient(to bottom,#b9fff8 0 22%,#25f5e4 22% 68%,#087b78 68% 100%);border:1px solid #25f5e4;border-bottom:2px solid #064f52;box-shadow:inset 0 1px 0 #d9fffb;pointer-events:none;animation:nu-ring-square-travel 2.4s linear infinite}
 .nu-ring-square-a{--diameter-offset:-41.5px}
 .nu-ring-square-b{--diameter-offset:41.5px}
 @keyframes nu-ring-square-travel{
-  0%{left:100%;transform:translate(-50%,-50%) rotate(61.11deg) translateX(var(--diameter-offset))}
-  50%{left:50%;transform:translate(-50%,-50%) rotate(-90deg) translateX(var(--diameter-offset))}
-  100%{left:0;transform:translate(-50%,-50%) rotate(-241.11deg) translateX(var(--diameter-offset))}
+  0%{left:100%;transform:translate(-50%,-50%) rotate(61.11deg) translateX(var(--diameter-offset)) rotate(-61.11deg)}
+  50%{left:50%;transform:translate(-50%,-50%) rotate(-90deg) translateX(var(--diameter-offset)) rotate(90deg)}
+  100%{left:0;transform:translate(-50%,-50%) rotate(-241.11deg) translateX(var(--diameter-offset)) rotate(241.11deg)}
 }
