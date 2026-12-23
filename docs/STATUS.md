@@ -752,3 +752,15 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - مربع پیشرو B در طول مسیر، فرود و مکث کاملاً قابل مشاهده است؛ opacity آن در اوج یا فرود صفر نمی‌شود.
 - چرخه در مرز انتهایی به مختصات شروع برمی‌گردد؛ حرکت Tracking در تمام چرخه فعال است.
 - تغییر فقط در بلوک CSS انیمیشن و اسناد ثبت شد؛ آزمون مرورگر واقعی و انتشار Pages هنوز تأیید نشده‌اند.
+
+
+## Current authoritative motion state — NUGS-ANIM-TRACK-008-R1 (2026-12-23)
+
+- Active source: src/runtime/nu-scene-experience.css; source blob e004f41d70c2a3243204922e6ea5674ac8296d70.
+- Active block: fixed .nu-entry-window, horizontally translated .nu-scene-baseline, visible leader .nu-ring-square-b; cycle 3.6s, easing cubic-bezier(.22,.72,.24,1).
+- B keyframes retain opacity:1 at every authored stop; stage translates 0 → 12.5% → 25%, while B's local left changes 50% → 37.5% → 25% → 50% to hand off at the cycle boundary.
+- A remains parked at local left:50%; no independent animation. No later 009–012 override appears after the active 008-R1 block.
+- Current source commit: 86ddd4227c5bc64de1a54ea9e72e7b6fc049955d.
+- GitHub Pages workflow run 51309208439: build, deploy and report-build-status jobs all completed successfully.
+- NOT VERIFIED: live page retrieval and real-browser visual checks (desktop/mobile, multiple cycles). Actions success is not visual acceptance.
+- Scope for future edits: change only the B path keyframes or stage tracking keyframes as required; preserve fixed frame, B visibility, cycle continuity, two existing squares, markup and runtime.
