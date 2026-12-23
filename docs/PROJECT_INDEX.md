@@ -356,6 +356,7 @@ Camera, Lighting and Audio each receive virtual allocations from all four render
 - The only visible text is the single action “Enter World”. Activating it removes the gate and reveals the existing black-void first-person stage.
 - Historical launcher styling was inspected as a visual reference; old repository code was not copied. The new markup, styles and lifecycle hook were authored independently.
 - Canonical contract: docs/architecture/NU-SPEC-010-entry-window-and-box-calibration-loader.md.
+- Change Record: docs/CHANGE-RECORD-NU-SPEC-010-ENTRY-GATE-RELAY.md.
 - Manual acceptance: docs/NU-TEST-005-entry-window-and-box-loader.md. Browser and deployment verification remain pending.
 - Reusable editor/tool: https://github.com/mobinabinshun-beep/N.U_G_S_Tools/tree/main/tools/animation-lab/
 
