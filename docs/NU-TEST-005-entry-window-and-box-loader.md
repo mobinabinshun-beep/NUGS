@@ -364,3 +364,15 @@ Implementation commit: `f4660cf8a5492b22c007600e96ed3429bab8f20d`. Visual accept
 - [ ] Observe at least five complete cycles on desktop/mobile and verify deployed GitHub Pages output.
 
 Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pending.
+
+
+## Terminology and test gate — NUGS-ANIM-STEP-STOP-004
+
+- Step = one leap/قدم between consecutive route anchors.
+- Stop = a short hold/مکث after landing at the anchor; landing is the contact event, not the pause itself.
+- Keep the route strictly A(right)→B(midpoint)→C(left), leader square A then follower square B; no visible reverse travel.
+- [ ] Observe each Step followed by a distinct Stop at the landing anchor.
+- [ ] Confirm the current 7.2s CSS cycle and keyframes retain the intended pause windows; no pause becomes an unintended permanent hold.
+- [ ] Observe at least five complete cycles on desktop and mobile in a real browser.
+- [ ] Verify the deployed GitHub Pages page matches the main-branch CSS.
+- Status: source readback completed; deployment and real-browser checks NOT VERIFIED. Do not close acceptance checkboxes without observation.
