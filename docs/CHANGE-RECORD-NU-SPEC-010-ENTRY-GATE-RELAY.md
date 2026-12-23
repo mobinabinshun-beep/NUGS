@@ -393,3 +393,13 @@
 - **Preserved:** horizontal baseline, pseudo-element circle and diameter/chord, 91px ring, 2px outline/chord, cyan glow, 2.4s linear leftward travel, angle phases, Entry Gate frame and runtime/calibration lifecycle.
 - **CSS commit:** `fd40be92bc7fc95b0d31c2612f8099c9a6b9c5db`.
 - **Verification boundary:** source change recorded; Pages deployment and browser appearance remain NOT VERIFIED. The lower marker's overlap with the baseline at the tangent/contact pose requires visual owner review.
+
+
+## Owner correction — align square outer edges to ring intersections without crossing baseline (2026-12-23)
+
+- **Reason:** centering an 8×8px square exactly on the ring circumference would extend its lower edge 4px below the baseline at the tangent/contact pose. That conflicts with the earlier no-crossing requirement.
+- **Geometry:** ring radius 45.5px; square half-size 4px; square centers inset 4px, so offsets are ±41.5px. The outward square edges reach the two exact diameter/circumference intersections at ±45.5px.
+- **Behavior:** at the lower tangent pose, the lower square edge touches but does not cross the baseline.
+- **Exact change:** only `.nu-ring-square-a/b` custom-property offsets in `src/runtime/nu-scene-experience.css`; no HTML, runtime, calibration or loader lifecycle changes.
+- **CSS commit:** `b7ca106216b94999d3770bc659ae0fee837165d7`.
+- **Status:** source recorded; Pages deployment and browser visual acceptance remain NOT VERIFIED.
