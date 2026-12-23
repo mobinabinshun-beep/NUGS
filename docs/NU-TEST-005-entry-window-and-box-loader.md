@@ -116,3 +116,11 @@
 - Replaced the 7px filled glowing dot with a 13px outlined ring (2px stroke, transparent center, no shadow).
 - Kept the baseline and the ring's leftward travel. Ring opacity is constant throughout the travel.
 - Box relay and calibration logic intentionally untouched. Browser/deployment verification pending.
+
+
+## Owner iteration — ring size
+
+- [ ] Verify the ring renders at 130px diameter (10× the previous 13px) on desktop and mobile.
+- [ ] Confirm the 2px outline, transparent center, vertical offset and continuous leftward motion remain intact.
+- [ ] Confirm no fading trail reappears.
+- Source change only; deployed browser verification is pending.
