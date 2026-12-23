@@ -7,6 +7,7 @@
 - Replaced the previous active NU-SPEC-010 styling, removing the ground line, gradient, glow and ground-shadow treatment.
 - Preserved the reusable editor in the private Tools repository at `tools/animation-lab/index.html`; no public lab page is retained in NUGS.
 - Source integration and Change Record are committed. GitHub Pages and real-browser visual acceptance remain pending.
+- GitHub Actions `N.U Native Core` run [#51216033973](https://github.com/mobinabinshun-beep/NUGS/actions/runs/51216033973) passed on Entry Gate source commit `a777d70dc258dc6230a89f948c4911366ae2d18b`: JavaScript syntax check, celestial XML validation, native core tests and release build. This does not validate CSS motion or browser appearance.
 
 **Document ID:** NU-STATUS-001  
 **Last updated:** 2026-12-23  
