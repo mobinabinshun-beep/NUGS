@@ -358,3 +358,18 @@
 - Source read-back: two carton nodes confirmed; old ring/square CSS absent; retired preview file absent.
 - Workflow result: HTML commit's N.U Native Core workflow succeeded; no workflow run associated with CSS commit.
 - Public Pages deployment/browser appearance remains **NOT VERIFIED**.
+
+
+
+## Owner correction — two squares on opposite sides of the moving ring diameter (2026-12-23)
+
+- Replaced the active carton markup in the existing Entry Gate with one moving ring containing exactly two square markers.
+- The squares sit on opposite sides of the ring center along its diameter (±11.375px), not on the circumference.
+- The ring, diameter and both squares share one parent transform and one 2.4s linear travel animation. The loop is continuous right-to-left.
+- Minimum square-to-baseline clearance is 30.125px; no square can cross the baseline.
+- Retained the existing Entry Gate wrapper/window, runtime scripts and calibration/entry lifecycle. No parallel page or runtime was added.
+- The baseline remains as the motion reference; no ground plane, platform or ground shadow was added.
+- HTML commit: `41294b2990dc4f377e7e650a550902d2cd067763`.
+- CSS commit: `651ec7074487da2d5b452141e79451d38655f0c1`.
+- Read-back: one `.nu-moving-ring`, two `.nu-ring-square` spans, zero `.nu-carton` nodes; carton CSS/keyframes absent.
+- Pages build/deployment workflow was triggered by the CSS commit; verify its final status and public page before claiming deployment or visual success.
