@@ -241,3 +241,15 @@
 - [ ] Ring and markers travel right-to-left in phase over 2.4s; midpoint pose remains −90deg.
 - [ ] No wrapper-based `.nu-moving-ring` element is present; no ground plane, platform or shadow is introduced.
 - [ ] Verify desktop/mobile rendering in a real browser; source read-back alone is not visual acceptance.
+
+
+## Owner visual correction — markers at circle/diameter intersections (2026-12-23)
+
+- [ ] The center of square A is at local diameter offset −45.5px from ring center.
+- [ ] The center of square B is at local diameter offset +45.5px from ring center.
+- [ ] Each square center coincides with the intersection of the rotating diameter and the 91px ring circumference.
+- [ ] The baseline line, pseudo-element circle/chord, cyan glow, 2.4s timing and angle phases are unchanged.
+- [ ] Markers are direct children of `.nu-scene-baseline`; no `.nu-moving-ring` wrapper exists.
+- [ ] Check the lower marker at the baseline-contact pose; record whether it visually overlays the baseline. Do not claim no-crossing acceptance until browser inspection confirms the owner's intended contact behavior.
+- [ ] Inspect at least five complete cycles on desktop and mobile; source read-back alone is not visual acceptance.
+- Source CSS commit: `fd40be92bc7fc95b0d31c2612f8099c9a6b9c5db`.
