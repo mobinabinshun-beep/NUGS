@@ -882,3 +882,11 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - The recovered checkpoint uses the actual Entry Window as the visible frame, an extended tracking baseline, and compensating local square positions for B tracking. It is the last source checkpoint in STATUS with an explicit integrated motion contract.
 - No three-marker implementation is claimed complete in this recovery commit. Correct marker geometry must use the visible Entry Window's zone boundaries and must not use the 1px baseline as the containing block.
 - Browser/mobile acceptance and Pages deployment are still pending. Source restoration is not visual acceptance.
+
+
+## Lessons and user-state restoration — NUGS-ANIM-LESSONS-014 (2026-12-23)
+
+- Corrected my previous recovery mistake: the older baseline checkpoint was not the user's last accepted state.
+- Restored `src/runtime/nu-scene-experience.css` and `index.html` exactly from pre-recovery commit `5bf6dd3fe75ee53c1f14f59712ac80fa81103547`.
+- See `docs/NUGS-ANIM-LESSONS-014-fa.md` for the required staged learning sequence, exact recovery rule, animation coordinate model, and safeguards against repeating this mistake.
+- No new animation behavior was invented in this restoration. Browser visual acceptance remains pending.
