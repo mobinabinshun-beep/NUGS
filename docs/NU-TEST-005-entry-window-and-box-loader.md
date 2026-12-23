@@ -575,3 +575,10 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - [ ] در viewport موبایل پنج چرخه و سه‌زون بررسی شود.
 - [ ] Console/Network و خروجی منتشرشدهٔ Pages تأیید شود.
 - وضعیت: source-level integration ثبت شد؛ پذیرش بصری/انتشار هنوز تأیید نشده است.
+
+
+## NUGS-ANIM-TRACK-008-R6 — بازیابی مربع‌های ناپدیدشده
+- علت قطعی از CSS: `.nu-scene-baseline` با `position:relative` و ارتفاع 1px، containing block مربع‌های absolute شده بود؛ `top:calc(50% - 40px)` مربع‌ها را بیرون از ریل و پشت overflow:hidden قاب قرار می‌داد.
+- اصلاح: ارتفاع ریل به 80px رسید؛ خط 1px با linear-gradient در y=39..40 رسم می‌شود؛ مربع‌ها 40×40px و top=20px هستند. در اوج، مربع B به top=-34px می‌رود و همچنان در قاب 220px باقی می‌ماند.
+- مسیر سه‌زون افقی R5 حفظ شد؛ A/B/C و چرخه 3.6s دست‌نخورده‌اند. HTML ساختاری تغییر نکرد؛ فقط cache key به r6 ارتقا یافت.
+- پذیرش مرورگر واقعی و انتشار Pages هنوز باید جداگانه بررسی شوند.
