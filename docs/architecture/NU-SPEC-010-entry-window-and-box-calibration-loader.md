@@ -358,3 +358,12 @@ This correction supersedes the immediately preceding moving-ring implementation 
 - HTML restoration commit: `93d7ee2d348954b3f2c4b1d805514c60ec49d49c`.
 - The original ring/chord is again drawn by `.nu-scene-baseline::after`; square markers remain independent siblings animated in phase with it.
 - Source read-back and Pages/browser visual verification are separate; do not claim visual acceptance until inspected.
+
+
+## Owner correction — square centers on ring circumference intersections (2026-12-23)
+
+This is the newest active marker-placement correction and supersedes earlier ±11.375px offsets recorded above. Keep the existing `.nu-scene-baseline` horizontal line, its `::after` moving circle/chord, glow, baseline geometry, 2.4s leftward loop and phase angles unchanged. The two 8×8px square marker centers now sit at the two intersections of the rotating diameter and the ring circumference: local diameter offsets `-45.5px` and `+45.5px` (ring radius 45.5px). Both markers remain direct children of `.nu-scene-baseline` and use the same synchronized `nu-ring-square-travel` keyframes. Do not reintroduce `.nu-moving-ring` or change HTML/runtime/calibration.
+
+- Exact CSS change: only `.nu-ring-square-a/b` custom-property values changed from ±11.375px to ±45.5px.
+- CSS commit: `fd40be92bc7fc95b0d31c2612f8099c9a6b9c5db`.
+- Visual/browser and Pages verification remain pending; source read-back is not visual acceptance.
