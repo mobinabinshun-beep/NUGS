@@ -31,13 +31,18 @@
 
 ## Commit evidence
 
-- NUGS CSS: `ebb804b322805dd0a42b50ee1f0141bf9c94340d`
-- NUGS Entry Gate markup: `ebbf391648f43691b344a5e292a65494b67eb80d`
+- NUGS CSS initial integration: `ebb804b322805dd0a42b50ee1f0141bf9c94340d`
+- NUGS CSS final flap articulation: `a8d6b87f781829be9460222a25ee783c917982f6`
+- NUGS Entry Gate markup initial: `ebbf391648f43691b344a5e292a65494b67eb80d`
+- NUGS Entry Gate rear-flap markup: `a777d70dc258dc6230a89f948c4911366ae2d18b`
 - NUGS NU-SPEC-010: `731c7515ce75cd7f2aa8f26dc4f35aebb1cce247`
-- NUGS Project Index: `c91c97fc99edde6267671c866fbe74210f8fdf8e`
-- NUGS Status: `15285068ae87195454109945c26cffb23f86e3c1`
+- NUGS Project Index initial: `c91c97fc99edde6267671c866fbe74210f8fdf8e`
+- NUGS Project Index final: `8f4eeefba2fba0f846dab33a21968ca445d381a2`
+- NUGS Status initial: `15285068ae87195454109945c26cffb23f86e3c1`
+- NUGS Status final: `e7b4b7e6222d3a49107dd96358f4f7ac1d254426`
 - NUGS lab-only test deletion: `09c1db51fbf149e7c7497acea12eed7eb656562b`
-- Tools editor: `a395f608f27b85d7e4a736109488f6ec874f2956`
+- Tools editor initial: `a395f608f27b85d7e4a736109488f6ec874f2956`
+- Tools editor final geometry/flaps: `8dfe245267ae84369b1e0372f95a938b1fe56a18`
 - Tools guide: `370d7ce7eb378f87bc583240e9181fb7616a9538`
 - Tools Change Record: `13ab4389735f56c7210d5a15cf9978ccde5c9fb6`
 - Tools README: `ecaa9598a158facddc181ecd377676528426ca7a`
