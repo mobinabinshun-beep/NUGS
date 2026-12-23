@@ -218,6 +218,7 @@ html,body{background:#000!important;color:#000!important}
 @keyframes nu-box-tongue-final{0%,7%,34%,100%{transform:rotateX(90deg) translateZ(22px)}14%,28%{transform:rotateX(188deg) translateZ(22px)}}
 
 
+/* Implements NUGS-ANIM-MOTION-SPEC-001 v1.1.0 — iterative owner-review baseline. */
 /* NU-SPEC-010 ENTRY LIFECYCLE + MOTION FIX — 2026-12-23 */
 .nu-entry-gate{transition:opacity .6s ease,visibility .6s ease}
 .nu-entry-gate--closing{opacity:0;visibility:hidden;pointer-events:none}
@@ -230,7 +231,7 @@ html,body{background:#000!important;color:#000!important}
    requests reduced motion; the rest of the application keeps its own policy. */
 @media(prefers-reduced-motion:reduce){
  .nu-entry-gate--closing{transition:none}
- .nu-box{animation:nu-box-relay-final 14s linear infinite!important;opacity:1!important}
+ .nu-box{animation:nu-box-relay-final 14s linear infinite!important}
  .nu-box-main .nu-box-lid{animation:nu-box-lid-final 14s ease-in-out infinite!important}
  .nu-box-main .nu-box-rear-flap{animation:nu-box-rear-final 14s ease-in-out infinite!important}
  .nu-box-main .nu-box-left-tab{animation:nu-box-left-final 14s ease-in-out infinite!important}
