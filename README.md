@@ -40,3 +40,11 @@ The native crate currently provides world/entity storage, fixed-step clock, basi
 ## Current development status
 
 See [docs/STATUS.md](docs/STATUS.md). Do not claim a capability is complete unless its backend and tests are present and verified.
+
+
+## هویت و ارجاع پایدار مخزن — NU-REPO-LINK-001
+
+- شناسه مخزن: `NU-REPO-PROD-001`
+- رجیستر هویت، نقش، مسیر canonical و روابط بین‌مخزنی: [NU-REPO-LINK-001 در Documentation](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/REPOSITORY-DOCUMENTATION-ARCHIVE-LIBRARY-LINK-REGISTER-001-fa.md).
+- نسخهٔ مستقل نگهداری در Archive: [Registry mirror](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/blob/main/04-OPERATIONAL-EVIDENCE/REPOSITORY-LINK-REGISTER-001-fa.md).
+- این شناسه به نام/وجود فعلی مخزن وابسته نیست و پس از حذف یا تغییر نام، برای بازیابی اسناد و snapshotها حفظ می‌شود.
