@@ -206,3 +206,46 @@ html,body{background:#000!important;color:#000!important}
 
 /* Avoid reserving a filter-compositing layer for A; only position/opacity animate. */
 .nu-ring-square-a{will-change:transform,opacity}
+
+
+/* NUGS-ANIM-ZONE-TRACK-009 — corrected zone-centred, phase-locked track. */
+/* B sits behind A at rest; its upward jump reveals it without changing the stage. */
+.nu-ring-square-a{z-index:4!important;box-shadow:none!important;text-shadow:none!important;filter:none!important}
+.nu-ring-square-b{z-index:3!important;box-shadow:none!important;text-shadow:none!important;filter:none!important}
+.nu-ring-square-a::after,.nu-ring-square-b::after{ text-shadow:none!important;filter:none!important;box-shadow:none!important }
+/* Remove any filter/shadow compositor work from A and B. */
+.nu-ring-square-a,.nu-ring-square-b{will-change:transform,opacity}
+.nu-ring-square-a{animation-name:nu-square-a-track-carry!important;animation-duration:4.8s!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important}
+.nu-ring-square-b{animation-duration:4.8s!important;animation-timing-function:cubic-bezier(.22,.72,.24,1)!important;animation-iteration-count:infinite!important}
+@keyframes nu-square-a-track-carry{
+  0%,18%{transform:translate3d(-50%,0,0);opacity:1;filter:none}
+  28%{transform:translate3d(calc(-50% + 24px),0,0);opacity:1;filter:none}
+  40%{transform:translate3d(calc(-50% + 70px),0,0);opacity:.65;filter:none}
+  42%,100%{transform:translate3d(calc(-50% + 112px),0,0);opacity:0;filter:none}
+}
+/* One 4.8s master clock: A/B/C begin at the exact centres of zones A/B/C.
+   Negative phase offsets are 4.0s, 2.4s and 0.8s respectively. */
+.nu-zone-point{left:0!important;top:50%!important;transform:translate3d(-50%,-50%,0)!important;animation-name:nu-zone-point-synced-track!important;animation-duration:4.8s!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important;will-change:left,opacity,background-color!important;box-shadow:none!important}
+.nu-zone-point-a{animation-delay:-4s!important}
+.nu-zone-point-b{animation-delay:-2.4s!important}
+.nu-zone-point-c{animation-delay:-.8s!important}
+@keyframes nu-zone-point-synced-track{
+  0%{left:0%;opacity:1;background-color:#7dff35}
+  33.333%{left:33.333%;opacity:1;background-color:#7dff35}
+  33.334%{background-color:#ff173b}
+  66.666%{left:66.666%;opacity:1;background-color:#ff173b}
+  66.667%{background-color:#25f5e4}
+  99.2%{left:100%;opacity:1;background-color:#25f5e4}
+  100%{left:100%;opacity:0;background-color:#25f5e4}
+}
+@media(max-width:480px){
+  @keyframes nu-square-a-track-carry{
+    0%,18%{transform:translate3d(-50%,0,0);opacity:1;filter:none}
+    28%{transform:translate3d(calc(-50% + 16px),0,0);opacity:1;filter:none}
+    40%{transform:translate3d(calc(-50% + 42px),0,0);opacity:.65;filter:none}
+    42%,100%{transform:translate3d(calc(-50% + 68px),0,0);opacity:0;filter:none}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .nu-zone-point{animation-duration:9.6s!important}
+}
