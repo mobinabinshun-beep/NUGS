@@ -474,3 +474,15 @@
 - Diameter remains removed; baseline, two existing 40×40px solid monochrome squares, Entry Gate markup/lifecycle, and all unrelated systems are preserved. No new objects, JS, or parallel page.
 - Source: `src/runtime/nu-scene-experience.css`; commit: `f4660cf8a5492b22c007600e96ed3429bab8f20d`.
 - Verification boundary: source update recorded; deployed browser motion and continuous loop still require real visual acceptance.
+
+
+## NUGS-ANIM-STEP-BY-STEP-004 — strictly right-to-left relay (2026-12-23)
+
+- Corrects the route-direction error in revision 1.7.0. There is NO visible left-to-right travel and no return from C to point A.
+- To avoid ambiguity: **points** are point A (right entrance), point B (baseline midpoint), point C (left exit). **Squares** are square A (leader) and square B (follower).
+- Sequence: square A travels point A→B and lands; square B then travels point A→B and lands; square A travels point B→C and lands; square B travels point B→C and lands.
+- After both have completed the route, square A jumps out beyond the left edge and fades; square B follows out beyond the left edge and fades. Both reappear at the right entrance while hidden/offscreen and begin the next right-to-left cycle. The only wrap is invisible offscreen repositioning, never a visible reverse movement.
+- Every visible horizontal movement has decreasing X (right→left). A leap has an apex at `top:calc(50% - 94px)`; landing aligns the 40px square bottom to the fixed baseline at `top:calc(50% - 40px)`.
+- CSS cycle 7.2s; the two existing squares, fixed baseline, size/color, Entry Gate markup/lifecycle and unrelated systems remain. Diameter stays removed.
+- Source: `src/runtime/nu-scene-experience.css`; commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`.
+- Real-browser and deployed-page verification remain pending.
