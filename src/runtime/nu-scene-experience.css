@@ -138,3 +138,28 @@ html,body{background:#000!important;color:#000!important}
 .nu-scene-baseline::before{content:"";position:absolute;left:-100vw;top:0;width:300vw;height:1px;background:#aeb8bf;box-shadow:0 0 5px #aeb8bf66}
 @media(max-width:480px){.nu-entry-window{width:calc(100vw - 32px);height:200px;border-radius:14px}}
 @media(prefers-reduced-motion:reduce){.nu-scene-baseline{animation:none}}
+
+
+/* NUGS-ANIM-TRACK-013 — static, pinned A/B/C baseline coordinates.
+   Right-to-left order: A (right third), B (center intersection), C (left third).
+   No marker traversal, phase offsets, piston motion, or square objects. */
+.nu-ring-square-a,.nu-ring-square-b{display:none!important;animation:none!important}
+.nu-scene-baseline::before,.nu-scene-baseline::after{content:none!important;display:none!important;animation:none!important}
+.nu-zone-point{
+  position:absolute!important;
+  z-index:6!important;
+  top:50%!important;
+  width:9px!important;
+  height:9px!important;
+  border-radius:50%!important;
+  transform:translate3d(-50%,-50%,0)!important;
+  opacity:1!important;
+  animation:none!important;
+  transition:none!important;
+  will-change:auto!important;
+  box-shadow:0 0 5px currentColor,0 0 12px currentColor!important;
+}
+.nu-zone-point-a{left:83.333333%!important;background:#25f5e4!important;color:#25f5e4!important}
+.nu-zone-point-b{left:50%!important;background:#ff173b!important;color:#ff173b!important}
+.nu-zone-point-c{left:16.666667%!important;background:#25f5e4!important;color:#25f5e4!important}
+/* B is pinned to the baseline at x=50%, exactly under the viewport's red axis. */
