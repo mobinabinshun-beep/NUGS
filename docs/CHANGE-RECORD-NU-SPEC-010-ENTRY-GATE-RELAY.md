@@ -58,3 +58,11 @@
 - The exact files must be read back from main.
 - GitHub Actions/Pages deployment and real browser rendering, multiple loop handoffs, mobile, reduced-motion and the strict two-box/zero-ground visual constraints are not yet verified by this record.
 - Do not mark the animation accepted or production-ready until those checks are performed.
+
+## Rebuild — NU-SPEC-010 relay choreography (2026-12-23)
+
+- Replaced the earlier phase curve with an alternating parent/child relay aligned to the authoritative choreography. The prior review pass was not accepted because the handoff timing and continuity were inadequate.
+- CSS commit: `8ffa8a5aee4684f2aebfe4e322da320133bee9ed`.
+- The two reusable boxes alternate roles at a half-cycle offset. Parent opens and exits right/fades; child is staged inside/behind it, rises, arcs left, returns to center and grows. The center/full-size pose is loop-boundary compatible.
+- Monochrome cardboard, three-quarter front/side view, attached articulated flaps, stationary camera, and no floor/platform/shadow/glow/gradient/particles remain mandatory.
+- Automated native-core CI does not validate CSS animation. Real deployed desktop/mobile browser acceptance remains pending; no acceptance claim is made.
