@@ -669,3 +669,8 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 ## Active motion definition — NUGS-ANIM-STEP-BY-STEP-003
 
 The active path is A (right) → B (middle) → C (left) → A, with all three legs animated. Square A starts first; square B follows the same complete route one landing later. The previous 4.8s midpoint-only/occlusion choreography is superseded because it interrupted route traversal. CSS source commit: `f4660cf8a5492b22c007600e96ed3429bab8f20d`. Browser verification pending.
+
+
+## Active motion — NUGS-ANIM-STEP-BY-STEP-004
+
+Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A→B, square A B→C(left), square B B→C. Then square A exits/fades beyond left; square B follows; both reappear invisibly at right. No visible left-to-right movement and no C→A return. Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Browser/deployment verification pending.
