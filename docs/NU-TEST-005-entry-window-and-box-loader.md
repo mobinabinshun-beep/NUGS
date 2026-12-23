@@ -124,3 +124,10 @@
 - [ ] Confirm the 2px outline, transparent center, vertical offset and continuous leftward motion remain intact.
 - [ ] Confirm no fading trail reappears.
 - Source change only; deployed browser verification is pending.
+
+
+## Owner iteration — ring travels above baseline
+
+- [ ] Verify the 130px ring moves entirely above the baseline on desktop and mobile.
+- [ ] Confirm the ring's lower edge aligns with the baseline center and no trail appears.
+- Source read-back required; deployed browser verification remains pending.
