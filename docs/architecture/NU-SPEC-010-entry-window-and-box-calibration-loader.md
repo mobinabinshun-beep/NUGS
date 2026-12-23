@@ -243,3 +243,34 @@ The animation is independently authored for NUGS. Do not copy source code, marku
 - **Commits:** HTML `b7a3ba473a6b719d157878c89f4852fc6104cda0`; CSS `717c206824a0d375675eadf65e91788425b89d6d`.
 - **Preserved:** ring diameter, travel path, rotation, baseline, loader window, calibration/runtime and Entry Gate behavior. No loading-completion or Enter World behavior was changed.
 - **Verification:** source commits only; deployed browser appearance remains pending owner review.
+
+
+## 8. Production relay implementation — owner iteration 2026-12-23
+
+### Exact production markup
+
+File: `index.html`, inside `.nu-entry-window`:
+
+```html
+<div class="nu-scene-baseline" aria-hidden="true">
+  <div class="nu-carton nu-carton-a"><div class="nu-carton-shell"><i class="nu-carton-front"></i><i class="nu-carton-side"></i><i class="nu-carton-top"></i><i class="nu-carton-lid"></i><i class="nu-carton-rear-flap"></i><i class="nu-carton-side-flap"></i><i class="nu-carton-front-tongue"></i></div></div>
+  <div class="nu-carton nu-carton-b"><div class="nu-carton-shell"><i class="nu-carton-front"></i><i class="nu-carton-side"></i><i class="nu-carton-top"></i><i class="nu-carton-lid"></i><i class="nu-carton-rear-flap"></i><i class="nu-carton-side-flap"></i><i class="nu-carton-front-tongue"></i></div></div>
+</div>
+```
+
+### CSS ownership and motion parameters
+
+- File: `src/runtime/nu-scene-experience.css`; the production relay block begins at `NU-SPEC-010 — production two-carton relay`.
+- Stage: `width:min(320px,82vw)`, `height:156px`, `perspective:850px`; transparent stage, no baseline or ground artwork.
+- Carton: 64×56px; front face 48×40px; side face 17×46px; top 49×17px; three-quarter shell rotation `rotateY(-27deg) rotateX(-4deg)`.
+- Exactly two reusable DOM carton nodes. The second uses a -6s phase offset in a 12s relay; no nodes are generated at runtime.
+- Relay keyframe checkpoints: 0–16% primary center; 22–43% outgoing parent travels right and fades; 50–61% child springs upward; 70–80% child arcs left; 91–100% child returns to center and scales to primary size.
+- Lid and three attached flaps use four dedicated keyframes; open at 12–49%, closed while the child is small, then open again at 92–100%.
+- Solid monochrome carton faces only; no glow, gradients, particles, floor line, ground plane, platform, or ground shadow.
+
+### Correction isolation
+
+- Changed: Entry Gate inner markup in `index.html`; CSS from the previous temporary baseline/ring/square block to end-of-file in `src/runtime/nu-scene-experience.css`.
+- Protected: Entry Gate outer wrapper and window framing; all calibration, Resource Manager, Engine Hub, readiness and world-entry JavaScript; all world/engine styles above the replaced loader block.
+- Future motion corrections must name the exact carton selector or keyframe interval. Preserve every unlisted selector, HTML node, runtime script, calibration parameter and lifecycle rule.
+- Verification boundary: source read-back and structural checks only until a real browser observes the public Pages deployment.
