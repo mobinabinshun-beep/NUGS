@@ -257,6 +257,8 @@
 
 ## Owner correction — perimeter contact without baseline crossing (2026-12-23)
 
+This section supersedes the immediately preceding checklist that placed square centers at ±45.5px; the current accepted source geometry is defined below.
+
 - [ ] Ring radius remains 45.5px; square size remains 8×8px.
 - [ ] Square centers are inset 4px from the circumference intersections: local offsets −41.5px and +41.5px.
 - [ ] Each square's outward edge reaches the exact diameter/circumference intersection at ±45.5px.
