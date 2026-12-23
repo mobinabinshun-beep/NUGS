@@ -123,8 +123,9 @@ html,body{background:#000!important;color:#000!important}
 .nu-entry-window{width:min(440px,calc(100vw - 40px));min-height:220px;display:grid;place-items:center;padding:28px;border:1px solid rgba(140,222,245,.28);border-radius:18px;background:linear-gradient(145deg,rgba(18,39,55,.94),rgba(7,17,28,.96));box-shadow:0 18px 58px #000b,0 0 34px rgba(89,207,255,.07);backdrop-filter:blur(12px)}
 
 /* NUGS-ANIM-MOTION-SPEC-001 v1.4.0 / NUGS-ANIM-GRAVITY-003.
-   Neutral vocabulary: Danesh NU-ANIM-MOTION-NEUTRAL-001.
-   Preserved pre-change checkpoint: Archive NUGS-ANIM-BASELINE-001.
+   Project specification: https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-ANIMATION-LOADER-MOTION-SPEC-001-fa.md
+   Neutral protocol NU-ANIM-MOTION-NEUTRAL-001: https://github.com/mobinabinshun-beep/Danesh-NU-Library-Repository-NUGS/blob/main/domains/neutral-animation-motion-protocol-fa.md
+   Preserved checkpoint NUGS-ANIM-BASELINE-001: https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/tree/main/03-PROJECT-ARCHIVES/NUGS/2026/NUGS-ANIMATION-STEP-BASELINE-20261223-9ec5a4ac
    Diameter path and marker keyframes are retained; only circle artwork and marker shading are removed. */
 .nu-entry-window{position:relative}
 .nu-scene-baseline{width:min(240px,72vw);height:1px;background:#aeb8bf;opacity:1;transform:translateY(26px);position:relative}
