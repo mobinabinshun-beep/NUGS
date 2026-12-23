@@ -303,119 +303,16 @@ html,body{background:#000!important;color:#000!important}
 }
 
 
-/* NUGS-ANIM-STEP-STOP-008 — active first-stage horizontal tracking (restored).
-   Keep the entry frame fixed. Extend and track the stage under active square B.
-   B remains visible throughout the leap, landing and hold; the loop boundary
-   rebases B/C and starts the next pass without fading the leading square. */
-.nu-entry-window{animation:none!important;overflow:hidden}
-.nu-scene-baseline{
-  width:min(480px,144vw)!important;
-  transform:translateY(26px)!important;
-  animation:nu-stage-track-square-b 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
-}
-.nu-ring-square-a{
-  z-index:2!important;
-  left:50%;top:calc(50% - 40px);opacity:1;
-  transform:translate(-50%,0);
-  animation:none!important;
-}
-.nu-ring-square-b{
-  z-index:3!important;
-  animation:nu-square-b-tracked-b-to-c 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
-}
-@keyframes nu-stage-track-square-b{
-  0%,12%{translate:0 0}
-  30%{translate:12.5% 0}
-  48%,99%{translate:25% 0}
-  100%{translate:0 0}
-}
-@keyframes nu-square-b-tracked-b-to-c{
-  0%,12%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
-  30%{left:37.5%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
-  48%,99%{left:25%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
-  100%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
-}
-
-
-/* NUGS-ANIM-ZONE-TRACK-009 — fixed central display zone / tracked B.
-   B is the screen-space anchor at the center of the fixed window.
-   The long baseline and parked A move beneath the fixed zone; A/C remain
-   outside the visible core. The fixed edge veil progressively dims anything
-   approaching the display-zone boundary without hiding the tracked B at center. */
+/* NUGS-ANIM-TRACK-008-R2 + NUGS-ANIM-ZONE-TRACK-012.
+   Integrated directly into the FIRST tracking stage (not layered after it).
+   Equal thirds across the visible entry window, ordered right-to-left:
+   A = right/fixed parked square; B = center/display + active tracking anchor;
+   C = left/appearance zone.
+   Active square B jumps vertically and lands on the baseline at zone B.
+   The baseline stage follows B while B counter-moves locally to stay centered.
+   Fixed square A counter-moves locally to stay in zone A, then fades with the
+   baseline around B's apex. Keep the existing two spans and runtime. */
 .nu-entry-window{
-  position:relative!important;
-  overflow:hidden!important;
-  animation:none!important;
-}
-.nu-entry-window::after{
-  content:"";
-  position:absolute;
-  z-index:8;
-  inset:1px;
-  pointer-events:none;
-  background:linear-gradient(
-    90deg,
-    rgba(0,0,0,1) 0%,
-    rgba(0,0,0,.98) 15%,
-    rgba(0,0,0,.7) 25%,
-    rgba(0,0,0,0) 35%,
-    rgba(0,0,0,0) 65%,
-    rgba(0,0,0,.7) 75%,
-    rgba(0,0,0,.98) 85%,
-    rgba(0,0,0,1) 100%
-  );
-}
-.nu-scene-baseline{
-  width:min(720px,190vw)!important;
-  height:1px!important;
-  position:relative!important;
-  transform:translateY(26px)!important;
-  animation:nu-zone-stage-track-b 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
-}
-.nu-ring-square-a{
-  z-index:2!important;
-  left:50%!important;
-  top:calc(50% - 40px)!important;
-  opacity:1;
-  transform:translate(-50%,0);
-  animation:none!important;
-}
-.nu-ring-square-b{
-  z-index:3!important;
-  animation:nu-zone-square-b-track 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
-}
-@keyframes nu-zone-stage-track-b{
-  0%,12%{translate:0 0}
-  30%{translate:8.3333% 0}
-  100%{translate:16.6667% 0}
-}
-@keyframes nu-zone-square-b-track{
-  0%,12%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
-  30%{left:41.6667%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
-  100%{left:33.3333%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
-}
-@media(max-width:600px){
-  .nu-entry-window::after{
-    background:linear-gradient(90deg,rgba(0,0,0,1) 0%,rgba(0,0,0,.96) 18%,rgba(0,0,0,.58) 29%,rgba(0,0,0,0) 39%,rgba(0,0,0,0) 61%,rgba(0,0,0,.58) 71%,rgba(0,0,0,.96) 82%,rgba(0,0,0,1) 100%);
-  }
-}
-
-
-/* NUGS-ANIM-ZONE-TRACK-011 — equal thirds, A/B/C zone contract.
-   Viewport zones are equal horizontal thirds, ordered right-to-left:
-   A (right / fade), B (center / display + tracking), C (left / appearance).
-   Square A is fixed in zone A. Active square B jumps vertically and lands
-   on the baseline at the center of zone B. The stage follows B horizontally;
-   B's local X counter-motion keeps its screen-space landing anchor at zone B.
-   Fade the actual A square and baseline together around B's jump apex.
-   Preserve the two existing spans, Entry Gate markup and runtime. */
-.nu-entry-window{
-  --nu-zone-a-width:33.333333%;
-  --nu-zone-b-width:33.333333%;
-  --nu-zone-c-width:33.333333%;
-  --nu-zone-a-center:83.333333%;
-  --nu-zone-b-center:50%;
-  --nu-zone-c-center:16.666667%;
   position:relative!important;
   overflow:hidden!important;
   animation:none!important;
@@ -427,46 +324,62 @@ html,body{background:#000!important;color:#000!important}
   position:relative!important;
   transform:translateY(26px)!important;
   background:#aeb8bf!important;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%)!important;
-  mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%)!important;
-  animation:nu-zone-011-stage-follow 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%)!important;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%)!important;
+  animation:nu-track-008-r2-stage 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
 }
 .nu-ring-square-a{
   z-index:2!important;
-  left:67.54386%!important;
+  left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3)!important;
   top:calc(50% - 40px)!important;
+  opacity:1!important;
   transform:translate(-50%,0) scale(1)!important;
-  animation:nu-zone-011-square-a-fixed-fade 3.6s linear infinite!important;
+  animation:nu-track-008-r2-square-a 3.6s linear infinite!important;
 }
 .nu-ring-square-b{
   z-index:3!important;
-  animation:nu-zone-011-square-b-jump-track 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
+  animation:nu-track-008-r2-square-b 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
 }
-@keyframes nu-zone-011-stage-follow{
+@keyframes nu-track-008-r2-stage{
   0%,12%{translate:0 0;opacity:1}
-  30%{translate:8.333333% 0;opacity:.28}
-  48%,70%{translate:16.666667% 0;opacity:.55}
-  88%{translate:8.333333% 0;opacity:.82}
+  30%{translate:8.333333% 0;opacity:0}
+  48%,70%{translate:16.666667% 0;opacity:1}
+  88%{translate:8.333333% 0;opacity:1}
   100%{translate:0 0;opacity:1}
 }
-@keyframes nu-zone-011-square-a-fixed-fade{
-  0%,12%{left:67.54386%;opacity:1}
-  22%{left:62.28070%;opacity:.55}
-  30%,70%{left:50.87719%;opacity:0}
-  88%{left:56.14035%;opacity:0}
-  96%{left:63.15789%;opacity:.65}
-  100%{left:67.54386%;opacity:1}
+@keyframes nu-track-008-r2-square-a{
+  0%,12%{
+    left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3);
+    opacity:1;
+  }
+  22%{
+    left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3 - 5%);
+    opacity:.55;
+  }
+  30%,70%{
+    left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3 - 16.666667%);
+    opacity:0;
+  }
+  88%{
+    left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3 - 8.333333%);
+    opacity:0;
+  }
+  96%{
+    left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3 - 2%);
+    opacity:.65;
+  }
+  100%{
+    left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3);
+    opacity:1;
+  }
 }
-@keyframes nu-zone-011-square-b-jump-track{
-  0%{left:50%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.92)}
-  8%{left:50%;top:calc(50% - 40px);opacity:.85;transform:translate(-50%,0) scale(1)}
-  12%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+@keyframes nu-track-008-r2-square-b{
+  0%,12%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
   30%{left:41.666667%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
   48%,70%{left:33.333333%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
-  82%{left:37.5%;top:calc(50% - 68px);opacity:.55;transform:translate(-50%,0) scale(.96)}
-  92%,100%{left:50%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.92)}
+  82%{left:37.5%;top:calc(50% - 68px);opacity:1;transform:translate(-50%,0) scale(.96)}
+  92%,100%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
 }
 @media(max-width:600px){
-  .nu-entry-window{--nu-zone-a-width:33.333333%;--nu-zone-b-width:33.333333%;--nu-zone-c-width:33.333333%}
   .nu-scene-baseline{width:min(720px,190vw)!important}
 }
