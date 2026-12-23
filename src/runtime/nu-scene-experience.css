@@ -125,4 +125,4 @@ html,body{background:#000!important;color:#000!important}
 /* NU-SPEC-010 — Entry Gate scene calibration baseline.
    Temporary single-line stage marker; no box, ground plane, platform, or shadow. */
 .nu-entry-window{position:relative}
-.nu-scene-baseline{width:min(240px,72vw);height:1px;background:#aeb8bf;opacity:1;transform:translateY(14px)}
+.nu-scene-baseline{width:min(240px,72vw);height:1px;background:#aeb8bf;opacity:1;transform:translateY(26px)}
