@@ -419,3 +419,13 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - [ ] Initial 3.6s duration and 94px apex are preserved.
 - [ ] Verify desktop/mobile in a real browser and confirm deployed Pages output.
 - Status: source and documentation change recorded; visual acceptance/deployment pending.
+
+
+## NUGS-ANIM-STEP-STOP-010 — repeat after C stop
+- [ ] Exactly one B→C leap occurs per pass; no second leap in that pass.
+- [ ] Square B lands at C and visibly pauses.
+- [ ] Square B resets to B only while fully transparent, then starts the next pass.
+- [ ] Stage tracking returns with the hidden reset; background frame remains fixed.
+- [ ] 3.6s cycle and 94px apex remain unchanged.
+- [ ] Verify repeated passes on desktop/mobile in a real browser and confirm Pages output.
+- Status: source/docs recorded; visual acceptance and deployment pending.
