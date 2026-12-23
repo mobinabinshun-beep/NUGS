@@ -439,3 +439,13 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - [ ] سن با B همگام باشد و قاب پس‌زمینه ثابت بماند.
 - [ ] چند چرخه در desktop/mobile و reduced-motion در مرورگر واقعی بررسی شود.
 - Status: source/docs/library entry recorded; visual acceptance and Pages deployment pending.
+
+
+## NUGS-ANIM-STEP-STOP-012 — stationary A / B arc / restart at landing
+- [ ] A در C ثابت بماند و هیچ جابه‌جایی نداشته باشد.
+- [ ] A در طول پرش B محو شود و در اوج قوس B کاملاً نامرئی باشد.
+- [ ] B از B به C در یک قوس پیوسته حرکت کند.
+- [ ] فرود B در C مرز شروع چرخهٔ بعدی باشد؛ مکث یا برگشت جداگانه دیده نشود.
+- [ ] خط مبنا ثابت بماند.
+- [ ] چند چرخه در desktop/mobile و reduced-motion در مرورگر واقعی بررسی شود.
+- Status: source/docs updated and read-back pending; visual acceptance and Pages deployment pending.
