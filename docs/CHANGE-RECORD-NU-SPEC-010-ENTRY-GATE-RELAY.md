@@ -344,3 +344,17 @@
 - **CSS delta:** removed `.nu-scene-baseline::after`, `.nu-ring-square*`, `nu-baseline-ring` and `nu-ring-square-travel`; added carton faces, articulated flap keyframes and `nu-carton-relay` (12s, second box phase -6s).
 - **Protected:** outer gate/window framing; all runtime/calibration scripts, readiness and entry lifecycle; all CSS preceding the former baseline section.
 - **Not claimed:** visual acceptance or successful Pages deployment until the deployed page is opened in a real browser.
+
+
+## Commit and verification ledger — 2026-12-23
+
+- Production Entry Gate HTML: `af45fbbc634930d2dcf5574c56ae773e4154c010`.
+- Production loader CSS: `006c6309bdb15a824c0305548af29f510751703a`.
+- Architecture specification with exact HTML/CSS and protected-scope contract: `edf1046d61974b919794c7ace33eaa9bd73dd544`.
+- Test record: `4733d8b7fbae11dced4346fe323f71047a78cda1`.
+- This Change Record update: `a501bddb81134c405cd192044aeddd1047279d6e`.
+- Animation Lab canonical entry repair in Tools: `2e679435c3f17132c1a0fca5d899c055ffc42b05`.
+- NUGS isolated preview retirement record: `b40a55a451d1ba0960f8618630a30bee1336de58`; page deletion: `33174a106f1208e8739436ba06b7db588b4595f1`.
+- Source read-back: two carton nodes confirmed; old ring/square CSS absent; retired preview file absent.
+- Workflow result: HTML commit's N.U Native Core workflow succeeded; no workflow run associated with CSS commit.
+- Public Pages deployment/browser appearance remains **NOT VERIFIED**.
