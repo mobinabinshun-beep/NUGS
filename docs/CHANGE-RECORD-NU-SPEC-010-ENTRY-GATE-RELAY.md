@@ -289,3 +289,14 @@
 - The owner identified the desired contact location as the midpoint of the lower baseline (`x=50%`).
 - The current ring's lower tangent touches the baseline while the ring translates; the current full diameter rotates through the ring center. This does **not** yet create a finite angled diameter-end joint or a clipped/angled termination at the baseline midpoint.
 - Before changing geometry, establish whether the midpoint is a **fixed pivot/contact** for rotation in place, or a **crossing point** that the translating rolling ring passes through. The endpoint/cut angle and contact behavior must then be encoded as reusable parameters and documented with exact source code.
+
+
+## Owner geometry iteration — diameter midpoint pass-through contact
+
+- **Owner decision:** the diameter endpoint reaches the baseline midpoint only as the moving ring passes through the center; no fixed pivot is intended.
+- **File/selector:** `src/runtime/nu-scene-experience.css`, `@keyframes nu-baseline-ring`.
+- **Change:** phase-aligned the diameter rotation while retaining the same total `-211.6deg` rolling turn: `15.8deg` at 0%, `-90deg` at 50%, `-195.8deg` at 100%. The 50% pose places the diameter vertically so its lower circumference endpoint touches the baseline midpoint as the ring center crosses `left:50%`.
+- **Geometry model:** point contact at one instant; no fixed hinge, no persistent connector and no additional scene element. The chord remains clipped naturally by the circular boundary.
+- **Preserved:** 130px ring, 2px outline/chord, neon turquoise/glow, baseline, 2.4s linear travel, loader window, calibration/runtime, markup and Entry Gate behavior.
+- **CSS commit:** `c480fe5fd6b1a59df8a1f900e53af1c9e6615d71`.
+- **Verification:** source change committed; real-browser/Pages appearance not yet verified.
