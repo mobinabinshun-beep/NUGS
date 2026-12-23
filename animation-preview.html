@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>NUGS — Animation Motion Preview</title>
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000}
+body{font-family:system-ui,sans-serif;color:#eee}
+.preview{position:relative;width:100%;height:100%;min-height:320px;background:#000;overflow:hidden}
+.motion-field{position:absolute;inset:0;display:grid;place-items:center;perspective:1000px;transform-style:preserve-3d}
+.relay{position:absolute;left:50%;top:50%;width:clamp(64px,12vw,92px);height:clamp(64px,12vw,92px);background:#a4a4a4;border:1px solid #e0e0e0;transform-style:preserve-3d;will-change:transform,opacity;animation:relay-cycle 12s linear infinite}
+.relay--large{background:#777;z-index:2;animation-delay:0s}
+.relay--small{background:#aaa;z-index:1;animation-delay:-6s}
+@keyframes relay-cycle{
+  0%,12%{opacity:1;z-index:2;transform:translate3d(-50%,-50%,0) scale(1)}
+  20%{opacity:1;z-index:2;transform:translate3d(calc(-50% + 28px),calc(-50% + 2px),0) scale(.98)}
+  28%{opacity:.72;z-index:2;transform:translate3d(calc(-50% + 104px),calc(-50% + 3px),0) scale(.9)}
+  35%,39%{opacity:0;z-index:0;transform:translate3d(calc(-50% + 220px),calc(-50% + 8px),0) scale(.72)}
+  40%,44%{opacity:1;z-index:1;transform:translate3d(-50%,calc(-50% + 24px),-70px) scale(.42)}
+  52%{opacity:1;z-index:1;transform:translate3d(calc(-50% + 8px),calc(-50% - 58px),-42px) scale(.5)}
+  62%{opacity:1;z-index:1;transform:translate3d(calc(-50% - 44px),calc(-50% - 84px),-8px) scale(.64)}
+  72%{opacity:1;z-index:2;transform:translate3d(calc(-50% - 76px),calc(-50% - 40px),32px) scale(.78)}
+  84%{opacity:1;z-index:2;transform:translate3d(calc(-50% - 40px),-50%,68px) scale(.9)}
+  100%{opacity:1;z-index:2;transform:translate3d(-50%,-50%,90px) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){.relay{animation-duration:12s}}
+</style>
+</head>
+<body>
+<main class="preview" aria-label="NUGS isolated two-square motion preview">
+  <div class="motion-field">
+    <div class="relay relay--large" aria-hidden="true"></div>
+    <div class="relay relay--small" aria-hidden="true"></div>
+  </div>
+</main>
+</body>
+</html>
