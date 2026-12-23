@@ -163,3 +163,11 @@
 - **Preserved:** baseline position (+26px), line dimensions/color, Entry Gate framing, markup and calibration/runtime behavior.
 - **CSS commit:** `181505b63171b985447e3915dc04f5cd30db8ceb`.
 - **Status:** source committed; public deployment and actual browser appearance remain unverified.
+
+## Iteration 7 — reverse signal, elevated circle and trail (2026-12-23)
+
+- **File:** `src/runtime/nu-scene-experience.css`.
+- **Change:** reversed the moving point to travel right-to-left; changed it to a 7px circular marker positioned 8px above the baseline and added a short fading trail behind it.
+- **Preserved:** baseline position, dimensions/color, Entry Gate framing, markup and calibration/runtime behavior.
+- **CSS commit:** `2a66511d565897d88871a86d8751e61a27931449`.
+- **Status:** source committed; public deployment and actual browser appearance remain unverified.
