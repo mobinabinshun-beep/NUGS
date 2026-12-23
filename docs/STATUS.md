@@ -571,3 +571,10 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Retained exactly two markup instances, the monochrome three-quarter cardboard construction, fixed camera and zero-floor/effects constraints. No JavaScript animation loop, new renderer or generated nodes were added.
 - Source commit: `8ffa8a5aee4684f2aebfe4e322da320133bee9ed`.
 - This is a source-level correction, not visual acceptance. Desktop/mobile deployed-browser testing across five handoffs remains pending; do not mark NU-TEST-005 accepted yet.
+
+### Carton construction correction (2026-12-23)
+
+- Corrected the carton net geometry so the lid spans the top opening, the rear flap hinges from the rear edge, and both side tabs and the front tongue are attached along their respective box edges.
+- The closed flaps lie over the top opening; their opening poses articulate away from the opening as connected cardboard panels. No decorative effects or ground elements were introduced.
+- CSS source commit: `bca09d97c698f280c822ccce0959664bb3e4c2d3`.
+- Browser inspection is still required; this source correction is not a visual pass.
