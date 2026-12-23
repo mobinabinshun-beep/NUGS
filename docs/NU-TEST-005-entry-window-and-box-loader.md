@@ -625,3 +625,16 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - [ ] مرورگر واقعی desktop/mobile و پنج چرخه.
 - [ ] GitHub Pages deployment.
 - نتیجه: سورس ثبت شد؛ تأیید بصری pending.
+
+
+## NUGS-ANIM-TRACK-008-R11 — بازآزمایی هندسهٔ قاب
+- [x] قاب تنها containing block است؛ ابعاد border-box صریح 440×220px و padding صفر.
+- [x] baseline wrapper صفراندازه/static؛ pseudo line و مربع‌ها نسبت به قاب مختصات می‌گیرند.
+- [x] خط در y=136px؛ مربع 40px در حالت فرود top=96px و لبهٔ پایین آن y=136px است.
+- [x] اوج B برابر 54px (top=42px)، B در x=50% و opacity=1 در تمام چرخه.
+- [x] A در x=83.333% و fade هم‌زمان با اوج B؛ C یک‌سوم چپ رزرو.
+- [x] دو span موجود، HTML/runtime حفظ؛ cache key r11.
+- [ ] اجرای پنج چرخه در مرورگر desktop و بررسی عدم پرش/ناپدیدشدن.
+- [ ] اجرای پنج چرخه در مرورگر mobile و بررسی clipping.
+- [ ] Console/Network و GitHub Pages deployment تأیید شود.
+- نتیجه: هندسهٔ سورس بازنویسی شد؛ تأیید بصری تا تست واقعی pending.
