@@ -136,5 +136,11 @@ html,body{background:#000!important;color:#000!important}
 .nu-scene-baseline::before{content:"";position:absolute;left:-100vw;top:0;width:300vw;height:1px;background:#aeb8bf;box-shadow:0 0 5px #aeb8bf66}
 .nu-ring-square{position:absolute;z-index:3;top:calc(50% - 40px);left:50%;width:40px;height:40px;box-sizing:border-box;background:#e5e5e5;border:0;box-shadow:none;pointer-events:none;transform:translate(-50%,0)}
 .nu-ring-square-a{z-index:3;left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0)}
-.nu-ring-square-b{z-index:4;left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0)}
-@media(max-width:480px){.nu-entry-window{width:calc(100vw - 32px);height:200px;border-radius:14px}.nu-ring-square{width:34px;height:34px}}
+.nu-ring-square-b{z-index:4;left:83.333333%;top:calc(50% - 40px);opacity:0;transform:translate3d(-50%,0,0);will-change:left,opacity;animation:nu-square-b-horizontal-bed-track 4.8s linear infinite}
+@keyframes nu-square-b-horizontal-bed-track{
+  0%,5%{left:83.333333%;opacity:0}
+  13%{opacity:1}
+  82%{left:16.666667%;opacity:1}
+  94%,100%{left:16.666667%;opacity:0}
+}
+@media(max-width:480px){.nu-entry-window{width:calc(100vw - 32px);height:200px;border-radius:14px}.nu-ring-square{width:34px;height:34px}}\n@media(prefers-reduced-motion:reduce){.nu-ring-square-b{animation:none;left:50%;opacity:1}}
