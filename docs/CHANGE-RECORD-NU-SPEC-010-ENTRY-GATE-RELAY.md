@@ -613,3 +613,12 @@
 - **Scope:** two existing squares, HTML, runtime and Entry Gate lifecycle preserved.
 - **CSS commit:** 41a0ce96601063985f7bfaa25ca00e936d283e3e.
 - **Verification:** browser visual acceptance pending.
+
+
+## NUGS-ANIM-ZONE-TRACK-011 — equal A/B/C zones and two-square choreography
+- Replaced the prior 010 tail block with a single authoritative zone contract: equal horizontal thirds, ordered right-to-left A (fade), B (center display/tracking), C (appearance).
+- Restored explicit roles: square A is fixed in screen-space zone A; square B is the active jumper and lands on the baseline at the center of zone B.
+- Stage translation and local X compensation keep B at the zone-B tracking anchor; A receives matching counter-motion so its screen-space position remains in zone A.
+- Square A and baseline opacity fade progressively around B's jump apex; the frame itself receives no dark veil. Baseline end-mask remains element-level.
+- Preserved exactly two existing square spans, HTML, Entry Gate lifecycle and runtime.
+- CSS commit: 94df769fa1a3a37595b89cfaa2241ac463913622. Browser visual acceptance remains pending.
