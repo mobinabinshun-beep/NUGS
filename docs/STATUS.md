@@ -1,11 +1,12 @@
 # N.U / NUGS — Implementation Status
 
-## Latest work record (2026-12-23) — Animation Lab
+## Latest work record (2026-12-23) — Entry Gate relay integration
 
-- Added `animation-lab.html`, a standalone HTML/CSS live editor with an isolated sandboxed preview, automatic refresh, manual update, and reset controls.
-- Added `docs/NU-TEST-004-animation-lab.md` and indexed the page in `docs/PROJECT_INDEX.md`.
-- The first-contact launcher, runtime files, and existing animation stylesheet were not modified. Edits inside the lab stay in the browser and do not write to GitHub.
-- GitHub Pages deployment and real-browser visual acceptance remain pending; owner review is required.
+- Replaced the two generic loader squares in the existing Entry Gate with two reusable three-quarter cardboard box assemblies and attached lid/flap geometry.
+- The CSS relay uses a half-cycle phase offset: one box is the source while the other is its emerging child; roles alternate without generating additional box nodes.
+- Replaced the previous active NU-SPEC-010 styling, removing the ground line, gradient, glow and ground-shadow treatment.
+- Preserved the reusable editor in the private Tools repository at `tools/animation-lab/index.html`; no public lab page is retained in NUGS.
+- Source integration and Change Record are committed. GitHub Pages and real-browser visual acceptance remain pending.
 
 **Document ID:** NU-STATUS-001  
 **Last updated:** 2026-12-23  
@@ -559,4 +560,4 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - The preview uses exactly two reusable box elements with phase-offset CSS animation; no growing chain or dynamically created boxes.
 - Replaced conflicting motion descriptions in `docs/architecture/NU-SPEC-010-entry-window-and-box-calibration-loader.md` with the current authoritative two-box choreography, three-quarter view, carton flaps, right-to-left handoff, and strict simplicity constraints.
 - Updated `docs/NU-TEST-005-entry-window-and-box-loader.md` with a focused owner-review procedure.
-- The launcher/runtime were not changed. The animation remains isolated in the existing Animation Lab. GitHub Pages deployment and visual owner acceptance are pending.
+- The launcher/runtime were not changed. The animation is integrated directly into the existing Entry Gate; the reusable editor is preserved in the private Tools repository. GitHub Pages deployment and visual owner acceptance are pending.
