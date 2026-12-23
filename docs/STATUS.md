@@ -674,3 +674,12 @@ The active path is A (right) → B (middle) → C (left) → A, with all three l
 ## Active motion — NUGS-ANIM-STEP-BY-STEP-004
 
 Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A→B, square A B→C(left), square B B→C. Then square A exits/fades beyond left; square B follows; both reappear invisibly at right. No visible left-to-right movement and no C→A return. Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Browser/deployment verification pending.
+## Current terminology and verification — NUGS-ANIM-STEP-STOP-004 (2026-12-23)
+
+- Correct behavior name: **Step–Stop / قدم–مکث**. Step = قدم/پرش از یک نقطه به نقطهٔ بعد؛ Stop = مکث کوتاه در نقطهٔ فرود. فرود و مکث دو مفهوم جدا هستند.
+- Stable historical ID remains `NUGS-ANIM-STEP-BY-STEP-004`; the corrected semantic alias is `NUGS-ANIM-STEP-STOP-004`. The handoff filename is intentionally unchanged for continuity.
+- The current CSS route remains strictly A(right)→B(midpoint)→C(left), with A leading B; both exit/fade left and re-enter hidden from the right. No route/keyframe values were changed in the terminology correction.
+- CSS comment-only commit: `4067129021776ee85c0de989a049767777a80e5a`.
+- Deployment check: no push workflow run was returned for animation commit `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2` or current documentation head. The GitHub Pages URL could not be fetched in this session. Deployment is UNVERIFIED.
+- Real-browser animation test was not executable in the available session; desktop/mobile five-cycle acceptance remains OPEN. No visual success is claimed.
+
