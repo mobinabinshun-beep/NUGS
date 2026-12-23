@@ -225,3 +225,42 @@ html,body{background:#000!important;color:#000!important}
   66.6667%{left:0%;top:calc(50% - 40px);transform:translate(-50%,0) scale(1);opacity:1}
   83.3333%{left:50%;top:calc(50% - 94px);transform:translate(-50%,0) scale(1.04);opacity:1}
 }
+
+
+/* NUGS-ANIM-STEP-BY-STEP-004 — strictly right-to-left route with offscreen wrap.
+   A=right entrance, B=baseline midpoint, C=left exit. No visible left-to-right travel.
+   Sequence: A square A→B; B square A→B; A square B→C; B square B→C;
+   A exits left and fades; B exits left and fades; both re-enter hidden from the right.
+   B's start delay is one step, not a delay on a reversed/return path. */
+.nu-scene-baseline::after{display:none!important;content:none!important}
+.nu-ring-square{
+  top:calc(50% - 40px);
+  left:100%;
+  transform:translate(-50%,0);
+  animation-duration:7.2s;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+  animation-fill-mode:both;
+}
+.nu-ring-square-a{z-index:3;animation-name:nu-step-a-oneway;animation-delay:0s}
+.nu-ring-square-b{z-index:2;animation-name:nu-step-b-oneway;animation-delay:0s}
+@keyframes nu-step-a-oneway{
+  0%{left:100%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  8.3333%{left:75%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+  16.6667%,33.3333%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  41.6667%{left:25%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+  50%,66.6667%{left:0%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  75%{left:-12%;top:calc(50% - 94px);opacity:.35;transform:translate(-50%,0) scale(.9)}
+  83.3333%,99.5%{left:-24%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
+  100%{left:100%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
+}
+@keyframes nu-step-b-oneway{
+  0%,16.6667%{left:100%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  25%{left:75%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+  33.3333%,50%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  58.3333%{left:25%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+  66.6667%,83.3333%{left:0%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  91.6667%{left:-12%;top:calc(50% - 94px);opacity:.35;transform:translate(-50%,0) scale(.9)}
+  99.5%{left:-24%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
+  100%{left:100%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
+}
