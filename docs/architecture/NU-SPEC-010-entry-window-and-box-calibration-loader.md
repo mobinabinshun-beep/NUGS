@@ -348,3 +348,13 @@ This section supersedes the later two-carton implementation sections above for t
   100%{left:0;transform:translate(-50%,-50%) rotate(-241.11deg)}
 }
 ```
+
+
+## Owner correction — restore original baseline/ring composition (2026-12-23)
+
+This correction supersedes the immediately preceding moving-ring implementation details above. Restore the established `.nu-scene-baseline` line and its `::after` circle/chord animation exactly; the two `.nu-ring-square` spans are direct children of the baseline and use the synchronized `nu-ring-square-travel` keyframes. Do not wrap the circle and squares in a new `.nu-moving-ring` element. Preserve the 91px ring, 2px outline/chord, cyan glow, baseline position/width, 2.4s leftward motion and square offsets ±11.375px. Runtime, Entry Gate frame and calibration logic remain untouched.
+
+- CSS restoration commit: `73f6b2addea55dfc3f55570c1c608855bc3ef29e`.
+- HTML restoration commit: `93d7ee2d348954b3f2c4b1d805514c60ec49d49c`.
+- The original ring/chord is again drawn by `.nu-scene-baseline::after`; square markers remain independent siblings animated in phase with it.
+- Source read-back and Pages/browser visual verification are separate; do not claim visual acceptance until inspected.
