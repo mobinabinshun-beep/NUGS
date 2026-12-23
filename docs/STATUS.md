@@ -1,3 +1,11 @@
+## Current work record (2026-12-23) — fivefold walking-marker enlargement
+
+- Work ID: `NUGS-ANIM-GRAVITY-002`; both square markers are now 40×40px (5× the previous 8×8px).
+- The ring-contact/outward anchor remains at ±45.5px. To preserve that contact point and guarantee no baseline crossing, marker centers move inward to ±25.5px (40px square half-size = 20px; 45.5 − 20 = 25.5).
+- The inverse-angle counter-rotation, fixed downward weighted edge, baseline, 91px ring, 2px cyan outline/chord, glow and 2.4s cycle are unchanged.
+- CSS commit: `9ec5a4ac87eb9a0d6527afdacfd5fd9018f6db91`.
+- Source geometry is recorded; deployed browser visual acceptance remains NOT VERIFIED.
+
 # N.U / NUGS — Implementation Status
 
 ## Current work record (2026-12-23) — gravity-stabilized walking markers
