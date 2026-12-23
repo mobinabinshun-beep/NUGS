@@ -180,3 +180,11 @@
 - **Change:** disabled the fading trail; changed the moving filled dot into a 13px outlined ring with 2px stroke, transparent center, constant opacity and no glow; retained the ring's existing 2.4s leftward travel.
 - **Untouched:** horizontal baseline, loader window, calibration/runtime, box animation and all unrelated styles.
 - **Commit:** CSS commit recorded in GitHub history; deployment and rendered appearance remain pending owner review.
+
+
+## Owner iteration — increase calibration ring 10× (2026-12-23)
+
+- **File:** `src/runtime/nu-scene-experience.css`.
+- **Change:** increased `.nu-scene-baseline::after` ring diameter from 13px to 130px (10×). Kept the 2px outline, transparent fill, 8px vertical offset, constant opacity, leftward travel and 2.4s duration.
+- **Preserved:** disabled fading trail, baseline geometry, loader window, calibration/runtime behavior and unrelated styles.
+- **Verification:** source read-back required; deployed rendering and desktop/mobile appearance remain unverified.
