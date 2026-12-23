@@ -48,3 +48,8 @@
 - The previous CSS review pass was not visually accepted and is superseded by source commit `8ffa8a5aee4684f2aebfe4e322da320133bee9ed`.
 - Rebuilt the two-box alternating relay: parent flap opening and rightward exit/fade; one occluded child emerging upward, following a leftward arc, landing at center and growing to become the next parent.
 - Keep every acceptance item unchecked until the deployed Entry Gate has been observed through at least five complete handoffs on desktop and mobile. Source integration is not visual acceptance.
+
+### Source geometry refinement
+
+- Added a full-width lid, rear-edge flap, side tabs and front tongue with explicit hinge origins and closed/open transforms. The test checklist remains intentionally unchecked until desktop/mobile visual verification.
+- CSS commit: `bca09d97c698f280c822ccce0959664bb3e4c2d3`.
