@@ -1,7 +1,7 @@
 # NUGS-ANIM-ZONE-TRACK-001 — زون‌بندی تمام‌صفحه و ترکینگ دو مربع
 
 - شناسه: NUGS-ANIM-ZONE-TRACK-001
-- وضعیت: پیاده‌سازی روی شاخه؛ پذیرش بصری مرورگر در انتظار
+- وضعیت: در main ادغام شد؛ پذیرش بصری مرورگر در انتظار
 - تاریخ: 2026-12-23
 - دامنه: Entry Gate، کادر تمام viewport، دو مربع
 - فایل‌ها: index.html، src/runtime/nu-scene-experience.css، src/runtime/nu-scene-experience.js
@@ -219,7 +219,12 @@ Browser acceptance (هنوز انجام‌نشده):
 هر سه فایل را با هم restore کن؛ CSS به‌تنهایی کافی نیست.
 
 ### بازیابی وضعیت پس از این تغییر
-از snapshot پس از Merge در پوشهٔ NUGS-ANIM-ZONE-TRACKING-POST-... استفاده کن. فایل‌های کامل HTML/CSS/JS و manifest در آن snapshot خواهند بود.
+از snapshot دقیق زیر استفاده کن:
+03-PROJECT-ARCHIVES/NUGS/2026/NUGS-ANIM-ZONE-TRACKING-POST-20261223-539368df/
+
+- Merge commit: 539368df072ae62f3cd47131a614f090a42e736d
+- PR: https://github.com/mobinabinshun-beep/NUGS/pull/15
+- این snapshot شامل HTML/CSS/JS کامل، همین مستند و راهنمای بازیابی است.
 
 ### قاعدهٔ محافظت
 قبل از هر تغییر آینده، یک snapshot جدید از سه فایل فعال بگیر؛ بعد از تغییر، سورس را دوباره بخوان، blobها را ثبت کن، مستند را با کد واقعی تطبیق بده و سپس browser acceptance را جداگانه ثبت کن.
