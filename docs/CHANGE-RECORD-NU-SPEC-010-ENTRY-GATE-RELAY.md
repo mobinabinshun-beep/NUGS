@@ -48,6 +48,10 @@
 - Tools Change Record: `13ab4389735f56c7210d5a15cf9978ccde5c9fb6`
 - Tools README: `ecaa9598a158facddc181ecd377676528426ca7a`
 
+## Verification evidence
+
+- GitHub Actions `N.U Native Core` run [#51216033973](https://github.com/mobinabinshun-beep/NUGS/actions/runs/51216033973) passed on source commit `a777d70dc258dc6230a89f948c4911366ae2d18b`: JavaScript syntax, celestial XML validation, native core tests and release build.
+
 ## Verification boundary
 
 - Source commits were accepted by GitHub.
