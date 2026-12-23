@@ -2,6 +2,14 @@
 
 ## Current work record (2026-12-23) — Entry Gate moving ring with perimeter markers
 
+### Geometry follow-up — perimeter markers with no baseline crossing (2026-12-23)
+
+- The two 8×8px markers are anchored to the ring perimeter by their outward edges at ±45.5px; their centers are inset to ±41.5px so the lower marker touches but does not cross the baseline at the tangent pose.
+- CSS-only correction: `b7ca106216b94999d3770bc659ae0fee837165d7`.
+- This supersedes the immediately preceding ±45.5px center-offset note. The circle, diameter/chord, glow, baseline and 2.4s animation remain unchanged.
+- Real-browser rendering and Pages deployment are still NOT VERIFIED.
+
+
 - Current Entry Gate composition is the original horizontal baseline plus the animated pseudo-element ring/circle and diameter chord; no `.nu-moving-ring` wrapper is used.
 - Exactly two 8×8px square markers remain direct children of `.nu-scene-baseline`; their centers are placed at the two diameter/circumference intersections (±45.5px for the 91px ring).
 - The marker-placement change touched only `src/runtime/nu-scene-experience.css`; HTML, Entry Gate frame, runtime, calibration and readiness logic were not changed in this iteration.
