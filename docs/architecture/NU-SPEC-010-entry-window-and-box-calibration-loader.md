@@ -168,7 +168,7 @@ The animation is independently authored for NUGS. Do not copy source code, marku
 .nu-scene-baseline{width:min(240px,72vw);height:1px;background:#aeb8bf;opacity:1;transform:translateY(26px)}
 .nu-scene-baseline{position:relative}
 .nu-scene-baseline::before{display:none!important}
-.nu-scene-baseline::after{content:"";position:absolute;top:calc(50% - 65px);left:100%;width:130px;height:130px;box-sizing:border-box;border:2px solid #25f5e4;border-radius:50%;background:linear-gradient(0deg,transparent calc(50% - 1px),#25f5e4 50%,transparent calc(50% + 1px));filter:drop-shadow(0 0 3px #25f5e4) drop-shadow(0 0 9px #00d9ff);transform:translate(-50%,-50%) rotate(0deg);animation:nu-baseline-ring 2.4s linear infinite}
+.nu-scene-baseline::after{content:"";position:absolute;top:calc(50% - 45.5px);left:100%;width:91px;height:91px;box-sizing:border-box;border:2px solid #25f5e4;border-radius:50%;background:linear-gradient(0deg,transparent calc(50% - 1px),#25f5e4 50%,transparent calc(50% + 1px));filter:drop-shadow(0 0 3px #25f5e4) drop-shadow(0 0 9px #00d9ff);transform:translate(-50%,-50%) rotate(0deg);animation:nu-baseline-ring 2.4s linear infinite}
 @keyframes nu-baseline-ring{0%{left:100%;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(15.8deg)}50%{left:50%;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(-90deg)}100%{left:0;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(-195.8deg)}}
 ```
 
@@ -210,3 +210,24 @@ The animation is independently authored for NUGS. Do not copy source code, marku
 - **Preserved:** ring 130px, outline/diameter 2px, neon colors and glow, baseline 1px / max 240px / 72vw / +26px, leftward 2.4s linear loop, Entry Window, calibration/runtime and Entry Gate behavior.
 - **CSS source commit:** `c480fe5fd6b1a59df8a1f900e53af1c9e6615d71`.
 - **Verification boundary:** GitHub source and document read-back are required; deployed browser appearance remains unverified.
+
+
+## Owner iteration — ring diameter reduced by 30%, midpoint contact retained (2026-12-23)
+
+- **Request:** reduce the moving ring by 30% without changing its rolling/contact mechanism or moving the baseline midpoint contact.
+- **File/selector:** `src/runtime/nu-scene-experience.css`, `.nu-scene-baseline::after` and `@keyframes nu-baseline-ring`.
+- **Geometry:** diameter changes from 130px to 91px (exactly 70%); radius changes from 65px to 45.5px. The ring remains tangent to the baseline using `top:calc(50% - 45.5px)`. The baseline itself and the crossing coordinate `left:50%` are unchanged.
+- **Mechanics:** preserve the 240px nominal travel and 2.4s linear duration. Recalculate the rolling turn for the smaller radius: `240px / 45.5px = 5.2747rad ≈ 302deg`. Keep the contact pose at 50% exactly `-90deg`; phase-align the endpoints to `61deg` at 0% and `-241deg` at 100%. Thus the diameter's lower endpoint touches the same baseline midpoint only at the midpoint crossing; no fixed pivot is introduced.
+- **Current reusable CSS snapshot (authoritative; supersedes the earlier 130px snapshot):**
+
+```css
+.nu-scene-baseline{width:min(240px,72vw);height:1px;background:#aeb8bf;opacity:1;transform:translateY(26px);position:relative}
+.nu-scene-baseline::before{display:none!important}
+.nu-scene-baseline::after{content:"";position:absolute;top:calc(50% - 45.5px);left:100%;width:91px;height:91px;box-sizing:border-box;border:2px solid #25f5e4;border-radius:50%;background:linear-gradient(0deg,transparent calc(50% - 1px),#25f5e4 50%,transparent calc(50% + 1px));filter:drop-shadow(0 0 3px #25f5e4) drop-shadow(0 0 9px #00d9ff);transform:translate(-50%,-50%) rotate(0deg);animation:nu-baseline-ring 2.4s linear infinite}
+@keyframes nu-baseline-ring{0%{left:100%;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(61deg)}50%{left:50%;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(-90deg)}100%{left:0;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(-241deg)}}
+```
+
+- **Preserved:** baseline width/height/position, midpoint contact coordinate, ring outline/chord thickness (2px), neon colors/glow, leftward direction, 2.4s duration, linear easing, markup, loader window, calibration/runtime and Entry Gate behavior.
+- **Untouched:** all unrelated scene, loader, runtime and page styles; no markup or JavaScript changes.
+- **CSS commit:** `4abc5055166d8ac49e594343520ee16374399c2e`.
+- **Verification boundary:** GitHub source and documentation read-back are required; deployed Pages/browser rendering has not been verified by this source-only change.
