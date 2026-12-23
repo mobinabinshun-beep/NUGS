@@ -122,18 +122,16 @@ html,body{background:#000!important;color:#000!important}
 .nu-entry-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;padding:20px;background:#000;opacity:1}
 .nu-entry-window{width:min(440px,calc(100vw - 40px));min-height:220px;display:grid;place-items:center;padding:28px;border:1px solid rgba(140,222,245,.28);border-radius:18px;background:linear-gradient(145deg,rgba(18,39,55,.94),rgba(7,17,28,.96));box-shadow:0 18px 58px #000b,0 0 34px rgba(89,207,255,.07);backdrop-filter:blur(12px)}
 
-/* NU-SPEC-010 — moving ring with two markers on opposite ends of its diameter. */
 .nu-entry-window{position:relative}
-.nu-scene-baseline{position:relative;width:min(240px,72vw);height:1px;background:#aeb8bf;opacity:1;transform:translateY(26px);overflow:visible}
+.nu-scene-baseline{width:min(240px,72vw);height:1px;background:#aeb8bf;opacity:1;transform:translateY(26px);position:relative}
 .nu-scene-baseline::before{display:none!important}
-.nu-moving-ring{position:absolute;top:calc(50% - 45.5px);left:100%;width:91px;height:91px;box-sizing:border-box;border:2px solid #25f5e4;border-radius:50%;filter:drop-shadow(0 0 3px #25f5e4) drop-shadow(0 0 9px #00d9ff);transform:translate(-50%,-50%) rotate(61.11deg);animation:nu-moving-ring-travel 2.4s linear infinite;will-change:left,transform}
-.nu-moving-ring::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;transform:translateY(-50%);background:#25f5e4}
-.nu-ring-square{position:absolute;top:50%;width:8px;height:8px;box-sizing:border-box;background:#25f5e4;transform:translate(-50%,-50%);z-index:1}
-.nu-ring-square-a{left:calc(50% - 11.375px)}
-.nu-ring-square-b{left:calc(50% + 11.375px)}
-@keyframes nu-moving-ring-travel{
-  0%{left:100%;opacity:1;transform:translate(-50%,-50%) rotate(61.11deg)}
-  50%{left:50%;opacity:1;transform:translate(-50%,-50%) rotate(-90deg)}
-  100%{left:0;opacity:1;transform:translate(-50%,-50%) rotate(-241.11deg)}
+.nu-scene-baseline::after{content:"";position:absolute;top:calc(50% - 45.5px);left:100%;width:91px;height:91px;box-sizing:border-box;border:2px solid #25f5e4;border-radius:50%;background:linear-gradient(0deg,transparent calc(50% - 1px),#25f5e4 50%,transparent calc(50% + 1px));filter:drop-shadow(0 0 3px #25f5e4) drop-shadow(0 0 9px #00d9ff);transform:translate(-50%,-50%) rotate(0deg);animation:nu-baseline-ring 2.4s linear infinite}
+@keyframes nu-baseline-ring{0%{left:100%;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(61.11deg)}50%{left:50%;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(-90deg)}100%{left:0;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(-241.11deg)}}
+.nu-ring-square{position:absolute;z-index:2;top:calc(50% - 45.5px);left:100%;width:8px;height:8px;box-sizing:border-box;background:#25f5e4;border:1px solid #25f5e4;box-shadow:none;pointer-events:none;animation:nu-ring-square-travel 2.4s linear infinite}
+.nu-ring-square-a{--diameter-offset:-11.375px}
+.nu-ring-square-b{--diameter-offset:11.375px}
+@keyframes nu-ring-square-travel{
+  0%{left:100%;transform:translate(-50%,-50%) rotate(61.11deg) translateX(var(--diameter-offset))}
+  50%{left:50%;transform:translate(-50%,-50%) rotate(-90deg) translateX(var(--diameter-offset))}
+  100%{left:0;transform:translate(-50%,-50%) rotate(-241.11deg) translateX(var(--diameter-offset))}
 }
-@media(prefers-reduced-motion:reduce){.nu-moving-ring{animation:none!important;left:50%;transform:translate(-50%,-50%) rotate(-90deg)}}
