@@ -85,3 +85,13 @@ The animation is independently authored for NUGS. Do not copy source code, marku
 - Removed box-specific reduced-motion rules that had frozen the relay. The owner explicitly requires the loader animation to remain active under reduced-motion settings.
 - Source commits: HTML `e0fa7246ba729758d7ab8f8580f76b2b81ad4aba`; CSS `024d64f8f220790916d6f13096edb14cf6603d44`.
 - Browser/Pages acceptance remains pending.
+
+
+## 9. Restore the original calibration loader window (2026-12-23)
+
+- **Observed defect:** the Entry Gate card/window had been flattened to a full-viewport transparent container, removing the previously defined framed calibration window.
+- **Restored source:** the original .nu-entry-window presentation from the pre-relay NU-SPEC-010 implementation: 440px responsive maximum width, 220px minimum height, 28px padding, thin cyan-tinted border, 18px radius, dark blue translucent background, restrained shadow and backdrop blur.
+- **Gate spacing:** restored the 20px outer padding. The current close/readiness transition and Entry Gate lifecycle remain intact.
+- **Changed file:** src/runtime/nu-scene-experience.css; commit 8626ac1d63597dad53dfe7c220631a5e855c643c.
+- **Intentionally untouched:** both box elements, all box face/flap geometry, all relay keyframes and timing, reduced-motion behavior, calibration/runtime code, readiness gating, and the later Enter World action.
+- **Review status:** source correction committed; deployed browser appearance still requires owner review. This restoration does not advance to the post-loader entry phase.
