@@ -450,3 +450,15 @@
 - **Preserved:** exactly two 40×40px solid-color squares, ±25.5px diameter offsets, inverse-angle upright orientation, fixed horizontal baseline, no ring circumference, no added platform/shadow/particles/gradient, existing Entry Gate markup and runtime. No JavaScript or parallel page added.
 - **Interpretation boundary:** this is a stylized kinematic spring (phase lag + connector extension/recoil), not a physical mass/spring simulation. Tune only spring amplitude, lag and recoil timing in this block; leave the baseline geometry, colors, marker dimensions, camera, lifecycle and unrelated systems untouched.
 - **Verification:** source change recorded. Real-browser motion, no-crossing, continuous loop and GitHub Pages deployment are NOT VERIFIED yet.
+
+
+## Current work record — alternating square leap / dive handoff (2026-12-23)
+
+- Work ID: `NUGS-ANIM-ALTERNATING-DIVE-002`; supersedes the spring-connector choreography `NUGS-ANIM-SPRING-001` for the active loader.
+- Owner sequence: A initiates and lands first; B waits, leaps/dive-passes behind A, becomes fully occluded at overlap and lands; A then follows B; B follows A. Repeat continuously.
+- Removed the visible diameter/connector completely with `.nu-scene-baseline::after{display:none!important;content:none!important}`. The thin fixed baseline remains as the landing reference.
+- Exactly two existing 40×40px solid cyan squares remain. No ring, connector, third object, new markup, JavaScript or alternate page.
+- A and B use separate CSS keyframes with explicit overlap, stacking order, scale/opacity occlusion, jump apex (top offset 94px) and landing position (left 50%; bottom edge aligned to baseline). Choreography cycle: 4.8s; A leads the first handoff and roles alternate.
+- Source: `src/runtime/nu-scene-experience.css`; commit: `c25f410c0816cd0f884422011462f3bc5048fa5b`.
+- Preserved: Entry Gate markup/lifecycle, window dimensions and style, baseline geometry, square color/size, runtime, camera and unrelated systems.
+- Verification: source integrated. GitHub Pages deployment and real-browser desktop/mobile review are pending; do not mark visual acceptance until the squares are observed through multiple complete A→B→A handoffs.
