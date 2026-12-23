@@ -462,3 +462,15 @@
 - Source: `src/runtime/nu-scene-experience.css`; commit: `c25f410c0816cd0f884422011462f3bc5048fa5b`.
 - Preserved: Entry Gate markup/lifecycle, window dimensions and style, baseline geometry, square color/size, runtime, camera and unrelated systems.
 - Verification: source integrated. GitHub Pages deployment and real-browser desktop/mobile review are pending; do not mark visual acceptance until the squares are observed through multiple complete A→B→A handoffs.
+
+
+## NUGS-ANIM-STEP-BY-STEP-003 — full-route step-by-step gait (2026-12-23)
+
+- Corrects and supersedes the stationary/midpoint-reset choreography in `NUGS-ANIM-ALTERNATING-DIVE-002`. The requirement changes gait only; it must never truncate the existing A→B→C route.
+- Route anchors on the existing baseline: A = right end (`left:100%`), B = midpoint (`left:50%`), C = left end (`left:0%`).
+- Square A traverses A→B→C→A in a continuous 3.6s cycle. Square B follows the identical route one landing later (`animation-delay:1.2s`). Both continue moving; B is never parked at the midpoint after A lands.
+- Every leg is a leap: landing at the anchor aligns the square's lower edge with the existing baseline; the arc reaches `top:calc(50% - 94px)` at its apex and returns to `top:calc(50% - 40px)` at landing.
+- The C→A return is also animated, not an instantaneous reset. This preserves the cyclic route and avoids a visible teleport.
+- Diameter remains removed; baseline, two existing 40×40px solid monochrome squares, Entry Gate markup/lifecycle, and all unrelated systems are preserved. No new objects, JS, or parallel page.
+- Source: `src/runtime/nu-scene-experience.css`; commit: `f4660cf8a5492b22c007600e96ed3429bab8f20d`.
+- Verification boundary: source update recorded; deployed browser motion and continuous loop still require real visual acceptance.
