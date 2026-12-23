@@ -639,3 +639,12 @@
 - Repository `.github/workflows` currently contains only `native-core.yml`; no Pages workflow is present there. No push workflow run was returned for the CSS or current HEAD commits.
 - **Not verified:** live Pages deployment, browser console/network, and actual visual output. The live page was inaccessible from this session and no real browser was available. Do not mark the blank-page root cause as resolved until browser evidence confirms it.
 - CSS commit: `1412939c757c645b74139f0550212ace76831104`; HTML commit: `ea9b8a9456c205b2a47dcdbc1d890b1bd994fd8f`.
+
+
+## NUGS-ANIM-TRACK-008-R4 — restore documented first-stage tracking
+- Restored the exact first-stage contract documented in HANDOFF TRACK-008-R1; removed the later three-zone R2/R3 choreography from the active CSS block.
+- Fixed frame; 480px/144vw moving baseline; 3.6s cubic-bezier loop. Baseline translation 0→12.5%→25%; B local left 50%→37.5%→25%, keeping B at the same screen-space anchor.
+- B jumps to a 94px apex, lands at C and holds through 99%; B opacity remains 1 at all keyframes. A remains parked at local 50% with no independent animation.
+- Preserved both existing square spans, HTML structure and runtime. Added stylesheet cache key `track008-r4`.
+- CSS commit: `0c048a285762563c6b907219dbf0740438222929`; HTML commit: `99643bbb528a029f99bbc336c0d823a15aa3b01d`.
+- Real-browser visual acceptance and Pages deployment remain pending; no visual success is claimed.
