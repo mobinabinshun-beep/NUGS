@@ -303,98 +303,71 @@ html,body{background:#000!important;color:#000!important}
 }
 
 
-/* NUGS-ANIM-TRACK-008-R8 + ZONE-TRACK-012-R2 — rebuilt geometry.
-   Critical invariant: .nu-scene-baseline stays position:static AND has no transform/translate/filter.
-   A transformed/translated ancestor becomes the containing block for absolute square descendants,
-   even when position:static. Therefore stage travel is implemented with grid-item margin-left only.
-   .nu-entry-window is the sole containing block for both square spans. */
+/* NUGS-ANIM-TRACK-008-R9 — restore proven R1 geometry; zone fades layered without changing containing-block math.
+   Keep the 1px baseline as the positioning context: square top=-39.5px places its bottom on the baseline at y=26px.
+   Do not replace this with a static/104px grid item; that geometry displaced the squares. */
 .nu-entry-window{
-  --nu-zone-a-width:33.333333%;
-  --nu-zone-b-width:33.333333%;
-  --nu-zone-c-width:33.333333%;
-  --nu-zone-a-center:83.333333%;
-  --nu-zone-b-center:50%;
-  --nu-zone-c-center:16.666667%;
   position:relative!important;
   overflow:hidden!important;
   animation:none!important;
+  translate:none!important;
 }
 .nu-entry-window::after{content:none!important;display:none!important}
 .nu-scene-baseline{
-  width:min(720px,190vw)!important;
-  height:104px!important;
-  position:static!important;
-  justify-self:start!important;
-  align-self:center!important;
-  margin-left:calc((100% - min(720px,190vw))/2)!important;
-  transform:none!important;
-  translate:none!important;
-  rotate:none!important;
-  scale:none!important;
-  filter:none!important;
-  contain:none!important;
-  will-change:auto!important;
-  background:linear-gradient(to bottom,
-    transparent 0,
-    transparent 77px,
-    #aeb8bf 77px,
-    #aeb8bf 78px,
-    transparent 78px,
-    transparent 100%)!important;
+  position:relative!important;
+  display:block!important;
+  width:min(480px,144vw)!important;
+  height:1px!important;
+  margin:0 auto!important;
+  background:#aeb8bf!important;
   opacity:1;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%)!important;
-  mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%)!important;
-  animation:nu-track-008-r8-stage 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
+  transform:translateY(26px)!important;
+  translate:none!important;
+  animation:nu-stage-track-r9 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
 }
 .nu-scene-baseline::before,.nu-scene-baseline::after{display:none!important;content:none!important}
 .nu-ring-square{
   position:absolute!important;
   width:40px!important;
   height:40px!important;
-  top:calc(50% - 14px);
+  top:calc(50% - 40px)!important;
   transform:translate(-50%,0);
-  opacity:1;
-  box-shadow:none!important;
   border:0!important;
+  box-shadow:none!important;
   background:#25f5e4!important;
+  opacity:1;
   animation-duration:3.6s;
   animation-iteration-count:infinite;
   animation-fill-mode:both;
 }
 .nu-ring-square-a{
   z-index:2!important;
-  left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3)!important;
-  top:calc(50% - 14px)!important;
-  opacity:1!important;
-  transform:translate(-50%,0) scale(1)!important;
-  animation:nu-track-008-r8-square-a 3.6s linear infinite!important;
+  left:50%!important;
+  top:calc(50% - 40px)!important;
+  transform:translate(-50%,0)!important;
+  animation:nu-square-a-zone-r9 3.6s linear infinite!important;
 }
 .nu-ring-square-b{
   z-index:3!important;
-  animation:nu-track-008-r8-square-b 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
+  animation:nu-square-b-track-r9 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
 }
-@keyframes nu-track-008-r8-stage{
-  0%,12%{margin-left:calc((100% - min(720px,190vw))/2);opacity:1}
-  30%{margin-left:calc((100% - min(720px,190vw))/2 + 8.333333%);opacity:0}
-  48%,70%{margin-left:calc((100% - min(720px,190vw))/2 + 16.666667%);opacity:1}
-  88%{margin-left:calc((100% - min(720px,190vw))/2 + 8.333333%);opacity:1}
-  100%{margin-left:calc((100% - min(720px,190vw))/2);opacity:1}
+@keyframes nu-stage-track-r9{
+  0%,12%{translate:0 0;opacity:1}
+  30%{translate:12.5% 0;opacity:.35}
+  48%,99%{translate:25% 0;opacity:1}
+  100%{translate:0 0;opacity:1}
 }
-@keyframes nu-track-008-r8-square-a{
-  0%,12%{left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3);opacity:1}
-  22%{left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3 - 5%);opacity:.55}
-  30%,70%{left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3 - 16.666667%);opacity:0}
-  88%{left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3 - 8.333333%);opacity:0}
-  96%{left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3 - 2%);opacity:.65}
-  100%{left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3);opacity:1}
+@keyframes nu-square-a-zone-r9{
+  0%,12%{left:50%;opacity:1}
+  22%{left:50%;opacity:.55}
+  30%,70%{left:50%;opacity:0}
+  88%{left:50%;opacity:0}
+  96%{left:50%;opacity:.65}
+  100%{left:50%;opacity:1}
 }
-@keyframes nu-track-008-r8-square-b{
-  0%,12%{left:50%;top:calc(50% - 14px);opacity:1;transform:translate(-50%,0) scale(1)}
-  30%{left:41.666667%;top:calc(50% - 68px);opacity:1;transform:translate(-50%,0) scale(1.04)}
-  48%,70%{left:33.333333%;top:calc(50% - 14px);opacity:1;transform:translate(-50%,0) scale(1)}
-  82%{left:37.5%;top:calc(50% - 42px);opacity:1;transform:translate(-50%,0) scale(.96)}
-  92%,100%{left:50%;top:calc(50% - 14px);opacity:1;transform:translate(-50%,0) scale(1)}
-}
-@media(max-width:600px){
-  .nu-scene-baseline{width:min(720px,190vw)!important}
+@keyframes nu-square-b-track-r9{
+  0%,12%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  30%{left:37.5%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+  48%,99%{left:25%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  100%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
 }
