@@ -196,3 +196,12 @@
 - **Change:** changed ring vertical position from `top: calc(50% - 8px)` to `top: calc(50% - 65px)`. With a 130px diameter, its lower edge now aligns with the baseline center, keeping the ring above the line throughout its leftward travel.
 - **Preserved:** ring size/stroke/fill, constant opacity, 2.4s travel, removed fading trail, baseline, loader window and calibration/runtime behavior.
 - **Verification:** source read-back required; deployed browser rendering remains unverified.
+
+
+## Iteration 3 — diameter added to the moving circular ring (2026-12-23)
+
+- **Request:** draw a diameter across the existing circular ring.
+- **File/selector:** `src/runtime/nu-scene-experience.css`, `.nu-scene-baseline::after`.
+- **Change:** replaced the ring's transparent fill with a centered 2px horizontal line using a CSS linear gradient. The circle outline and its existing motion are unchanged.
+- **Intentionally untouched:** ring diameter (130px), border thickness, position, 2.4s animation, baseline, box animation, loader window, calibration/runtime and Entry Gate behavior.
+- **Verification:** source change committed; visual rendering on the deployed site remains to be checked.
