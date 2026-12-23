@@ -372,37 +372,34 @@ html,body{background:#000!important;color:#000!important}
 }
 
 
-/* NUGS-ANIM-STEP-STOP-011 — A fades at C; B follows B→C; landing rebases C as next B.
-   A completes its B→C leg and disappears as B begins its own B→C leap.
-   B holds at C, then is hidden while the tracking stage rebases C→B for a seamless repeat. */
+
+
+/* NUGS-ANIM-STEP-STOP-012 — A is stationary at C; B jumps B→C; restart on landing.
+   A does not travel: it fades in place and is fully gone at B's jump apex.
+   B completes one arc and lands at C; the 100% boundary immediately starts the next pass. */
 .nu-ring-square-a{
   z-index:2!important;
-  animation:nu-square-a-land-and-fade 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
+  animation:nu-square-a-stationary-fade 3.6s linear infinite!important;
 }
 .nu-ring-square-b{
   z-index:3!important;
-  animation:nu-square-b-follow-and-rebase 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
+  animation:nu-square-b-single-arc-restart 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
 }
 .nu-scene-baseline{
-  animation:nu-stage-track-and-rebase 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
+  animation:nu-stage-track-single-arc 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
 }
-@keyframes nu-square-a-land-and-fade{
-  0%,8%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
-  25%{left:37.5%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
-  42%{left:25%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
-  48%{left:25%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
-  99%,100%{left:50%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
+@keyframes nu-square-a-stationary-fade{
+  0%,38%{left:25%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  50%,99%{left:25%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(1)}
+  100%{left:25%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
 }
-@keyframes nu-square-b-follow-and-rebase{
-  0%,48%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
-  65%{left:37.5%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
-  82%,90%{left:25%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
-  96%,99%{left:1%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
-  100%{left:50%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
+@keyframes nu-square-b-single-arc-restart{
+  0%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  50%{left:37.5%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+  100%{left:25%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
 }
-@keyframes nu-stage-track-and-rebase{
-  0%,48%{translate:0 0}
-  65%{translate:12.5% 0}
-  82%,99%{translate:25% 0}
-  100%{translate:0 0}
+@keyframes nu-stage-track-single-arc{
+  0%{translate:0 0}
+  50%{translate:12.5% 0}
+  100%{translate:25% 0}
 }
