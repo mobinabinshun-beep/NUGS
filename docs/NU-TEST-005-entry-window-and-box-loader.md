@@ -490,3 +490,13 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - GitHub Pages build/deploy workflow for source commit 86ddd4227c5bc64de1a54ea9e72e7b6fc049955d: success (run 51309208439).
 - Public page retrieval through the available browser/search interface: unavailable.
 - Real-browser visual test: NOT RUN. All browser acceptance items remain unchecked.
+
+## NUGS-ANIM-ZONE-TRACK-009 — fixed central display zone
+- [ ] قاب در تمام چرخه ثابت بماند.
+- [ ] B در مرکز زون نمایشی ثابت بماند؛ قوس پرش و فرود حفظ شود.
+- [ ] خط بستر در عرض قاب ممتد باشد و انتهای آن داخل زون دیده نشود.
+- [ ] مربع A و خط بستر هنگام نزدیک‌شدن به حاشیه به‌تدریج محو شوند.
+- [ ] در مرز 99%→100%→0% پرش یا توقف بصری رخ ندهد.
+- [ ] پنج چرخه در desktop و viewport باریک/mobile بررسی شود.
+- [ ] اثر overlay روی قاب، متن/محتوای آینده و reduced-motion بررسی شود.
+- وضعیت: سورس ثبت شده؛ آزمون مرورگر واقعی و پذیرش دیداری هنوز انجام نشده است.
