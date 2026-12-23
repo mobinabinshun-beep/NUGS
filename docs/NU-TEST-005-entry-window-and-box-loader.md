@@ -335,3 +335,17 @@ This section supersedes the immediately preceding checklist that placed square c
   - [ ] Desktop and mobile viewport checks pass.
   - [ ] Deployed GitHub Pages output matches source.
 - **Verification boundary:** source read-back and Actions deployment status are separate from browser visual acceptance. Keep every visual checkbox open until observed in a real browser.
+
+
+## Acceptance update — full-route step-by-step gait (NUGS-ANIM-STEP-BY-STEP-003)
+
+- [ ] A moves A→B, lands, then continues B→C and C→A; it never freezes at B.
+- [ ] B starts at A, waits only until A's first landing at B, then follows A→B→C→A one landing behind.
+- [ ] At each route anchor the square's lower edge meets the fixed baseline; each leg has a visible leap apex.
+- [ ] C→A is an animated return, not a snap/teleport.
+- [ ] Both squares keep traversing the complete route over at least five cycles; neither remains parked.
+- [ ] Diameter absent; baseline and exactly two 40×40px monochrome squares retained.
+- [ ] No visible reset, flash, path truncation or frame discontinuity on desktop and mobile.
+- [ ] GitHub Pages deployment and actual browser output verified.
+
+Implementation commit: `f4660cf8a5492b22c007600e96ed3429bab8f20d`. Visual acceptance pending.
