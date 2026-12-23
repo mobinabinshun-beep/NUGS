@@ -823,3 +823,10 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - مربع A در زون A با counter-motion بستر ثابت می‌ماند؛ مربع B پرش عمودی قابل مشاهده دارد و در مرکز زون B Tracking می‌شود؛ C مرز چپ/ظهور مرحله بعد است.
 - HTML structure و runtime دست‌نخورده؛ فقط cache key stylesheet به track008-r5 تغییر کرده است.
 - Browser visual test و تأیید deployment تا مشاهده/گزارش واقعی PENDING هستند.
+
+
+## NUGS-ANIM-TRACK-008-R6 — بازیابی مربع‌های ناپدیدشده
+- علت قطعی از CSS: `.nu-scene-baseline` با `position:relative` و ارتفاع 1px، containing block مربع‌های absolute شده بود؛ `top:calc(50% - 40px)` مربع‌ها را بیرون از ریل و پشت overflow:hidden قاب قرار می‌داد.
+- اصلاح: ارتفاع ریل به 80px رسید؛ خط 1px با linear-gradient در y=39..40 رسم می‌شود؛ مربع‌ها 40×40px و top=20px هستند. در اوج، مربع B به top=-34px می‌رود و همچنان در قاب 220px باقی می‌ماند.
+- مسیر سه‌زون افقی R5 حفظ شد؛ A/B/C و چرخه 3.6s دست‌نخورده‌اند. HTML ساختاری تغییر نکرد؛ فقط cache key به r6 ارتقا یافت.
+- پذیرش مرورگر واقعی و انتشار Pages هنوز باید جداگانه بررسی شوند.
