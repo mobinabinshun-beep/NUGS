@@ -330,7 +330,7 @@ html,body{background:#000!important;color:#000!important}
 }
 .nu-ring-square-a{
   z-index:2!important;
-  left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3)!important;
+  left:calc(50% + clamp(0px, 33.333vw, 165.333px))!important;
   top:calc(50% - 40px)!important;
   opacity:1!important;
   transform:translate(-50%,0) scale(1)!important;
@@ -349,7 +349,7 @@ html,body{background:#000!important;color:#000!important}
 }
 @keyframes nu-track-008-r2-square-a{
   0%,12%{
-    left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3);
+    left:calc(50% + clamp(0px, 33.333vw, 165.333px));
     opacity:1;
   }
   22%{
@@ -369,7 +369,7 @@ html,body{background:#000!important;color:#000!important}
     opacity:.65;
   }
   100%{
-    left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3);
+    left:calc(50% + clamp(0px, 33.333vw, 165.333px));
     opacity:1;
   }
 }
