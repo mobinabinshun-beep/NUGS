@@ -530,3 +530,14 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - [ ] دقیقاً دو مربع، بدون حذف یا ساخت عنصر تازه.
 - [ ] حداقل پنج چرخه در desktop و mobile و مرز reset بررسی شود.
 - Source commit: 94df769fa1a3a37595b89cfaa2241ac463913622. Browser visual acceptance: PENDING.
+
+
+## NUGS-ANIM-TRACK-008-R2 + ZONE-TRACK-012 — integrated first tracking stage
+- [ ] مرحلهٔ اول Tracking در همان بلوک فعال اجرا شود، نه با override انتهایی جداگانه.
+- [ ] کادر به سه زون مساوی تقسیم شود: A راست، B وسط، C چپ.
+- [ ] مربع A در مختصات صفحه‌ای زون A ثابت بماند.
+- [ ] مربع B در زون B بالا بپرد و روی خط بستر در مرکز B فرود بیاید.
+- [ ] خط بستر B را دنبال کند و B در مرکز زون B قفل بماند.
+- [ ] A و خط بستر در اوج B محو شوند؛ قاب تاریک نشود.
+- [ ] هر دو مربع در چرخهٔ بعد حاضر باشند؛ پنج چرخه desktop/mobile بررسی شود.
+- Source commit: 769206918fb967c6c053a682b5039b03b0ef8233. Browser visual acceptance: PENDING.
