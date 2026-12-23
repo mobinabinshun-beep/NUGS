@@ -440,3 +440,13 @@
 - **Neutral protocol:** [NU-ANIM-MOTION-NEUTRAL-001](https://github.com/mobinabinshun-beep/Danesh-NU-Library-Repository-NUGS/blob/main/domains/neutral-animation-motion-protocol-fa.md); project specification: [v1.4.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-ANIMATION-LOADER-MOTION-SPEC-001-fa.md).
 - **CSS commit:** `78762dcd991a1f5304fcf97b74b0d7438f8ff69d`.
 - **Verification boundary:** source code is updated; real-browser appearance and Pages deployment are not yet verified.
+
+
+## Elastic trailing-step motion — NUGS-ANIM-SPRING-001 (2026-12-23)
+
+- **Coordinate contract:** horizontal travel is right-to-left. The left marker (class `.nu-ring-square-a`, offset `−25.5px`) is the leading marker and lands first on the fixed baseline. The right marker (class `.nu-ring-square-b`, offset `+25.5px`) is the trailing marker and follows it. These roles are derived from the declared travel direction and must not be asked again unless the owner changes direction.
+- **Spring model:** the diameter/chord is the elastic connector. As the leading left marker advances, the right marker lags; the connector stretches, then recoils while the trailing marker catches up. The sequence repeats on the shared 2.4s cycle.
+- **CSS implementation:** `src/runtime/nu-scene-experience.css`; only the connector scale animation and marker B's phase/position keyframes were added. Marker A keeps the existing travel keyframes. The connector stretches to 1.24× at 50%, then recoils to 1.06× at 72%; marker B trails at 64% at mid-cycle and catches to 57% at 72%, before both meet the shared end point.
+- **Preserved:** exactly two 40×40px solid-color squares, ±25.5px diameter offsets, inverse-angle upright orientation, fixed horizontal baseline, no ring circumference, no added platform/shadow/particles/gradient, existing Entry Gate markup and runtime. No JavaScript or parallel page added.
+- **Interpretation boundary:** this is a stylized kinematic spring (phase lag + connector extension/recoil), not a physical mass/spring simulation. Tune only spring amplitude, lag and recoil timing in this block; leave the baseline geometry, colors, marker dimensions, camera, lifecycle and unrelated systems untouched.
+- **Verification:** source change recorded. Real-browser motion, no-crossing, continuous loop and GitHub Pages deployment are NOT VERIFIED yet.
