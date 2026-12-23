@@ -550,3 +550,11 @@
 - **Reusable library pattern:** `NU-ANIM-TRACK-HANDOFF-001` in Danesh NU Library.
 - **Protected:** Entry Gate markup/lifecycle, fixed background frame, two-square count, 3.6s cycle and 94px apex.
 - **Verification:** GitHub source/docs read-back required; real-browser visual acceptance and Pages deployment remain unverified.
+
+
+## NUGS-ANIM-STEP-STOP-012 — stationary A / B arc / restart on landing
+- **Supersedes:** incorrect sequence recorded in 011.
+- **Correct behavior:** A remains fixed at C and fades in place. B moves from B to C on one jump arc. A is fully invisible when B reaches the arc apex. B lands at C and the cycle restarts immediately at that landing boundary.
+- **No extra behavior:** A does not travel; there is no separate hidden return or terminal hold.
+- **Tracking baseline:** fixed, preserving A's screen position.
+- **Verification:** GitHub read-back required; real-browser visual acceptance and Pages deployment remain unverified.
