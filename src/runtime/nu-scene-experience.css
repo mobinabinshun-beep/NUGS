@@ -355,14 +355,14 @@ html,body{background:#000!important;color:#000!important}
   pointer-events:none;
   background:linear-gradient(
     90deg,
-    rgba(0,0,0,.98) 0%,
-    rgba(0,0,0,.82) 13%,
-    rgba(0,0,0,.36) 24%,
-    rgba(0,0,0,0) 36%,
-    rgba(0,0,0,0) 64%,
-    rgba(0,0,0,.36) 76%,
-    rgba(0,0,0,.82) 87%,
-    rgba(0,0,0,.98) 100%
+    rgba(0,0,0,1) 0%,
+    rgba(0,0,0,.98) 15%,
+    rgba(0,0,0,.7) 25%,
+    rgba(0,0,0,0) 35%,
+    rgba(0,0,0,0) 65%,
+    rgba(0,0,0,.7) 75%,
+    rgba(0,0,0,.98) 85%,
+    rgba(0,0,0,1) 100%
   );
 }
 .nu-scene-baseline{
@@ -387,17 +387,15 @@ html,body{background:#000!important;color:#000!important}
 @keyframes nu-zone-stage-track-b{
   0%,12%{translate:0 0}
   30%{translate:8.3333% 0}
-  48%,99%{translate:16.6667% 0}
-  100%{translate:0 0}
+  100%{translate:16.6667% 0}
 }
 @keyframes nu-zone-square-b-track{
   0%,12%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
   30%{left:41.6667%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
-  48%,99%{left:33.3333%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
-  100%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  100%{left:33.3333%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
 }
 @media(max-width:600px){
   .nu-entry-window::after{
-    background:linear-gradient(90deg,rgba(0,0,0,.96) 0%,rgba(0,0,0,.68) 18%,rgba(0,0,0,0) 37%,rgba(0,0,0,0) 63%,rgba(0,0,0,.68) 82%,rgba(0,0,0,.96) 100%);
+    background:linear-gradient(90deg,rgba(0,0,0,1) 0%,rgba(0,0,0,.96) 18%,rgba(0,0,0,.58) 29%,rgba(0,0,0,0) 39%,rgba(0,0,0,0) 61%,rgba(0,0,0,.58) 71%,rgba(0,0,0,.96) 82%,rgba(0,0,0,1) 100%);
   }
 }
