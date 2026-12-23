@@ -108,3 +108,11 @@
 - Preserved the existing Entry Gate/window styles and all calibration/runtime scripts.
 - Commits: HTML `1425cf4ccc47709502d79e3a4da74f8fc7b5c8da`; CSS `19639256dba789ed8290033681566ca7ea5e9dc3`.
 - Live deployment and visual review remain pending.
+
+
+## Owner visual iteration — baseline indicator (2026-12-23)
+
+- Removed the fading trail pseudo-element.
+- Replaced the 7px filled glowing dot with a 13px outlined ring (2px stroke, transparent center, no shadow).
+- Kept the baseline and the ring's leftward travel. Ring opacity is constant throughout the travel.
+- Box relay and calibration logic intentionally untouched. Browser/deployment verification pending.
