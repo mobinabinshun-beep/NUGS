@@ -133,3 +133,10 @@ The animation is independently authored for NUGS. Do not copy source code, marku
 - Preserved its 2px stroke, transparent center, 8px vertical offset, constant opacity, leftward travel and 2.4s duration.
 - Fading trail remains disabled. Baseline, loader window and calibration/runtime behavior are unchanged.
 - CSS commit: recorded in the accompanying Change Record. Browser/deployment verification remains pending.
+
+
+## Owner visual iteration — move ring fully above baseline (2026-12-23)
+
+- Positioned the 130px ring with its bottom edge aligned to the baseline center (`top: calc(50% - 65px)`), so the ring travels entirely above the horizontal line rather than straddling it.
+- Preserved 130px diameter, 2px outline, transparent center, constant opacity, leftward travel and 2.4s duration. Fading trail remains disabled.
+- Baseline, loader window and calibration/runtime behavior are unchanged. Deployed browser verification remains pending.
