@@ -139,3 +139,11 @@
 - Restored the existing `.nu-entry-gate` and `.nu-entry-window` presentation rules unchanged in value, while keeping all box-specific CSS removed.
 - Correction commit: `6b5f8994ba959f2acf61954d4ca6e5dc2312db84`.
 - Verified from `main`: one baseline element; no box markup or box animation CSS; Entry Gate and Entry Window styles present. Public Pages rendering is not verified in this source-only check.
+
+## Iteration 4 — lower the scene baseline (2026-12-23)
+
+- **File:** `src/runtime/nu-scene-experience.css`.
+- **Change:** shifted `.nu-scene-baseline` down by 14px using `transform: translateY(14px)`.
+- **Preserved:** line width, thickness, color, Entry Gate/window framing, markup, calibration/runtime behavior and all entry lifecycle logic.
+- **Commit:** `e208f7726094468fb59dd0e476ce54aebe12d251`.
+- **Status:** source committed; public deployment and browser appearance remain unverified.
