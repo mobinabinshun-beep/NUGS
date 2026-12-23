@@ -534,3 +534,11 @@
 - Square B performs one B→C leap, lands at C, and remains there indefinitely; no subsequent jump cycle.
 - Stage tracking completes with the landing and holds its final translated position; the background frame remains fixed.
 - Preserves the 3.6s travel duration and 94px apex. Real-browser visual acceptance and Pages deployment remain unverified.
+
+
+## NUGS-ANIM-STEP-STOP-010 — repeat after the C stop
+- Supersedes the permanent terminal hold in 009: after the visible hold at C, the sequence starts again from B.
+- Exactly one B→C leap per pass; no second leap within a pass.
+- Square B lands and visibly holds at C, then resets to B only while fully transparent and begins the next pass.
+- Stage tracking follows the pass and resets with the hidden reposition; background frame remains fixed.
+- 3.6s cycle and 94px apex retained. Real-browser and deployed Pages acceptance remain unverified.
