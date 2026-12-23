@@ -1,3 +1,14 @@
+## Current work record — monochrome ringless step motion (2026-12-23)
+
+- Work ID: `NUGS-ANIM-GRAVITY-003`; canonical specification: [NUGS-ANIM-MOTION-SPEC-001 v1.4.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-ANIMATION-LOADER-MOTION-SPEC-001-fa.md).
+- Both markers are solid `#25f5e4`, 40×40px; all gradient/shading/border effects removed.
+- Circular circumference removed. The diameter/chord remains and follows the exact same left positions, angles, glow, and 2.4s linear cycle. Only the keyframe identifier was renamed to `nu-baseline-diameter-travel`.
+- Marker keyframes, ±25.5px offsets, counter-rotation and fixed baseline are unchanged.
+- Neutral protocol: [NU-ANIM-MOTION-NEUTRAL-001 in Danesh](https://github.com/mobinabinshun-beep/Danesh-NU-Library-Repository-NUGS/blob/main/domains/neutral-animation-motion-protocol-fa.md).
+- Pre-change exact source checkpoint: [NUGS-ANIM-BASELINE-001](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/blob/main/03-PROJECT-ARCHIVES/NUGS/2026/NUGS-ANIMATION-STEP-BASELINE-20261223-9ec5a4ac/CHECKPOINT-MANIFEST-fa.md).
+- CSS commit: `78762dcd991a1f5304fcf97b74b0d7438f8ff69d`.
+- Source-level state recorded; Pages deployment and real-browser visual acceptance remain NOT VERIFIED.
+
 ## Current work record (2026-12-23) — fivefold walking-marker enlargement
 
 - Work ID: `NUGS-ANIM-GRAVITY-002`; both square markers are now 40×40px (5× the previous 8×8px).
