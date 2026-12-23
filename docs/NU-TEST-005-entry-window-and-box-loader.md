@@ -6,6 +6,12 @@
 **Related spec:** NU-SPEC-010  
 **Test page:** https://mobinabinshun-beep.github.io/NUGS/
 
+## Automated source checks
+
+- [N.U Native Core run #51216033973](https://github.com/mobinabinshun-beep/NUGS/actions/runs/51216033973) — success on source commit `a777d70dc258dc6230a89f948c4911366ae2d18b`.
+- Passed steps: JavaScript runtime syntax, celestial preview XML validation, native core tests, release library build.
+- These checks do not execute the CSS animation or replace desktop/mobile browser visual acceptance.
+
 ## Test procedure
 
 1. Open the main NUGS root page; the animation is part of the actual Entry Gate, not a separate lab route.
