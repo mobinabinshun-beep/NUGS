@@ -697,3 +697,10 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - Square A is parked at midpoint B.
 - Trajectory, timing and scene/runtime structure are unchanged.
 - Browser visual acceptance and Pages deployment remain unverified.
+
+
+## Latest scene focus — NUGS-ANIM-STEP-STOP-007
+- Added horizontal frame-follow synchronized to active square B's existing 3.6s B→C animation.
+- Square B is kept near horizontal center by panning the entry-window frame; square A remains parked relative to the scene.
+- Square path, leap, landing, hold, hidden reset and cycle timing are unchanged.
+- Deployment and real-browser visual acceptance remain unverified.
