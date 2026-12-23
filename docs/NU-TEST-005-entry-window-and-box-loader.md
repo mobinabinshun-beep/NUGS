@@ -459,3 +459,34 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - [ ] Loop boundary rebases to the start without stopping tracking.
 - [ ] Verify desktop/mobile and multiple cycles in a real browser; confirm Pages deployment.
 - Status: CSS and docs recorded; real-browser acceptance and deployment pending.
+
+
+---
+
+# Current motion verification — NUGS-ANIM-TRACK-008-R1
+
+**Scope:** first-stage horizontal tracking in the real Entry Gate. This section supersedes the older box-relay checklist for the current active source; the historical box-relay tests above remain unchanged.
+
+## Source-derived expected behavior
+- Fixed frame: .nu-entry-window has no active animation.
+- Tracking stage: .nu-scene-baseline moves horizontally with a 3.6s infinite cycle.
+- Leading square: .nu-ring-square-b stays fully visible (opacity:1) through start, ascent, apex, landing, hold and loop handoff.
+- Square A: remains at its authored local midpoint position without an independent animation.
+- Loop handoff: stage translation and B's local horizontal position compensate at the 99%→100%→0% boundary.
+- No fade, permanent stop, reverse travel or extra marker is introduced.
+
+## Browser acceptance — keep unchecked until observed
+- [ ] Open the published NUGS root page in a real browser; confirm the current CSS is loaded.
+- [ ] Observe at least five complete 3.6s cycles on desktop.
+- [ ] Confirm the frame does not translate or resize during Tracking.
+- [ ] Confirm B remains visible at the apex, landing and hold; no opacity dip.
+- [ ] Confirm B remains at the intended tracked screen position across the loop boundary, with no snap.
+- [ ] Confirm Tracking repeats and does not terminate after the first pass.
+- [ ] Repeat on a narrow/mobile viewport.
+- [ ] Record browser/version, viewport, cycle count and visual evidence.
+
+## Verification record — 2026-12-23
+- Source and documentation read from main: completed.
+- GitHub Pages build/deploy workflow for source commit 86ddd4227c5bc64de1a54ea9e72e7b6fc049955d: success (run 51309208439).
+- Public page retrieval through the available browser/search interface: unavailable.
+- Real-browser visual test: NOT RUN. All browser acceptance items remain unchecked.
