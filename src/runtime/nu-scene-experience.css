@@ -399,3 +399,58 @@ html,body{background:#000!important;color:#000!important}
     background:linear-gradient(90deg,rgba(0,0,0,1) 0%,rgba(0,0,0,.96) 18%,rgba(0,0,0,.58) 29%,rgba(0,0,0,0) 39%,rgba(0,0,0,0) 61%,rgba(0,0,0,.58) 71%,rgba(0,0,0,.96) 82%,rgba(0,0,0,1) 100%);
   }
 }
+
+
+/* NUGS-ANIM-ZONE-TRACK-010 — element fades, active-square camera lock.
+   Keep the display frame untouched: fade the travelling objects themselves.
+   The stage counter-tracks the active B square so its screen-space center is
+   invariant through takeoff, landing and the invisible reset. */
+.nu-entry-window::after{
+  content:none!important;
+  display:none!important;
+}
+.nu-scene-baseline{
+  width:min(720px,190vw)!important;
+  height:1px!important;
+  position:relative!important;
+  transform:translateY(26px)!important;
+  background:#aeb8bf!important;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%)!important;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%)!important;
+  animation:nu-zone-stage-follow-active-b 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
+}
+.nu-ring-square-a{
+  z-index:2!important;
+  left:50%!important;
+  top:calc(50% - 40px)!important;
+  transform:translate(-50%,0) scale(1)!important;
+  animation:nu-zone-parked-square-fade 3.6s linear infinite!important;
+}
+.nu-ring-square-b{
+  z-index:3!important;
+  animation:nu-zone-active-square-follow 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
+}
+@keyframes nu-zone-stage-follow-active-b{
+  0%,12%{translate:0 0}
+  30%{translate:8.3333% 0}
+  48%,70%{translate:16.6667% 0}
+  100%{translate:0 0}
+}
+@keyframes nu-zone-active-square-follow{
+  0%{left:50%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.92)}
+  8%{left:50%;top:calc(50% - 40px);opacity:.8;transform:translate(-50%,0) scale(1)}
+  12%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  30%{left:41.6667%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+  48%,70%{left:33.3333%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  80%{left:37.5%;top:calc(50% - 68px);opacity:.65;transform:translate(-50%,0) scale(.96)}
+  90%{left:43.75%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.92)}
+  100%{left:50%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.92)}
+}
+@keyframes nu-zone-parked-square-fade{
+  0%,12%{opacity:1}
+  22%{opacity:.55}
+  30%,70%{opacity:0}
+  88%{opacity:0}
+  96%{opacity:.65}
+  100%{opacity:1}
+}
