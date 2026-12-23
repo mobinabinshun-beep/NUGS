@@ -2,7 +2,7 @@
 
 **Document ID:** NU-SPEC-010  
 **Version:** 1.1  
-**Status:** Integrated into the main Entry Gate; browser verification pending  
+**Status:** Entry lifecycle and box-motion source fixes integrated; browser verification pending  
 **Date:** 2026-12-23  
 **Related:** NU-SPEC-009, NU-ADR-004, NU-TEST-005
 
@@ -56,6 +56,8 @@ Define the restrained entry window and its continuous cardboard-box relay animat
 4. On explicit activation, remove the gate and reveal the existing black-void first-person stage.
 5. The gate does not add another camera, renderer, calibration manager, or engine.
 
+The `Enter World` control is hidden until both the browser `load` event and `nu:runtime-ready` have occurred. Activation closes and removes the gate. The box relay remains animated even when the operating system requests reduced motion; this is an explicit owner requirement for this loader, while unrelated application motion policies remain unchanged.
+
 ## 6. Provenance and re-engineering boundary
 
 The animation is independently authored for NUGS. Do not copy source code, markup, styles, or branches from historical repositories. Existing project documentation is the source of truth for constraints and integration boundaries.
@@ -74,3 +76,12 @@ The animation is independently authored for NUGS. Do not copy source code, marku
 - [ ] Verify the loop across multiple handoffs without a visible reset.
 
 **Current implementation status:** integrated directly into the main Entry Gate under the owner's explicit instruction. Real-browser and deployed Pages verification remain pending.
+
+
+## 8. Entry lifecycle and motion defect correction (2026-12-23)
+
+- Removed the preview-only marker and added the documented readiness-gated `Enter World` control.
+- The gate now becomes dismissible only after browser load and runtime readiness, and is removed after explicit activation.
+- Removed box-specific reduced-motion rules that had frozen the relay. The owner explicitly requires the loader animation to remain active under reduced-motion settings.
+- Source commits: HTML `e0fa7246ba729758d7ab8f8580f76b2b81ad4aba`; CSS `024d64f8f220790916d6f13096edb14cf6603d44`.
+- Browser/Pages acceptance remains pending.
