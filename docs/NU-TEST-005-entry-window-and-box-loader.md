@@ -449,3 +449,13 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - [ ] خط مبنا ثابت بماند.
 - [ ] چند چرخه در desktop/mobile و reduced-motion در مرورگر واقعی بررسی شود.
 - Status: source/docs updated and read-back pending; visual acceptance and Pages deployment pending.
+
+
+## NUGS-ANIM-TRACK-008-R1 — restored first-stage tracking
+- [ ] Stage/baseline tracks horizontally under square B for the full loop.
+- [ ] Entry frame remains fixed.
+- [ ] Leading square B remains fully visible during ascent, apex, landing and hold.
+- [ ] No opacity fade is applied to the leading square.
+- [ ] Loop boundary rebases to the start without stopping tracking.
+- [ ] Verify desktop/mobile and multiple cycles in a real browser; confirm Pages deployment.
+- Status: CSS and docs recorded; real-browser acceptance and deployment pending.
