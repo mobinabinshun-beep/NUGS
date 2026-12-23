@@ -66,3 +66,9 @@
 - The two reusable boxes alternate roles at a half-cycle offset. Parent opens and exits right/fades; child is staged inside/behind it, rises, arcs left, returns to center and grows. The center/full-size pose is loop-boundary compatible.
 - Monochrome cardboard, three-quarter front/side view, attached articulated flaps, stationary camera, and no floor/platform/shadow/glow/gradient/particles remain mandatory.
 - Automated native-core CI does not validate CSS animation. Real deployed desktop/mobile browser acceptance remains pending; no acceptance claim is made.
+
+### Carton flap hinge correction
+
+- Corrected the lid/rear flap/side tab/tongue geometry and hinge transforms so the carton panels cover the top opening when closed and articulate as attached flaps when opened.
+- CSS commit: `bca09d97c698f280c822ccce0959664bb3e4c2d3`.
+- Acceptance remains pending real deployed browser observation.
