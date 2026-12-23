@@ -119,136 +119,267 @@ html,body{background:#000!important;color:#000!important}
 #nu-scene-experience .nu-runtime-hud{display:none!important;visibility:hidden!important;opacity:0!important}
 
 
-
-/* NUGS ENTRY WINDOW — bounded frame and fixed A/B/C zones. */
 .nu-entry-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;padding:20px;background:#000;opacity:1}
-.nu-entry-gate::after{content:"";position:absolute;z-index:5;top:0;bottom:0;left:50%;width:2px;pointer-events:none;background:#ff173b;box-shadow:0 0 5px #ff173b,0 0 12px #ff173b,0 0 24px #ff002f}
-.nu-entry-window{position:relative;z-index:2;isolation:isolate;width:min(440px,calc(100vw - 40px));height:220px;box-sizing:border-box;overflow:hidden;padding:0;border:1px solid rgba(140,222,245,.34);border-radius:18px;background:linear-gradient(145deg,rgba(18,39,55,.94),rgba(7,17,28,.96));box-shadow:0 18px 58px #000b,0 0 34px rgba(89,207,255,.07);backdrop-filter:blur(12px)}
-.nu-entry-zone-lines{position:absolute;inset:0;z-index:1;pointer-events:none}
-.nu-zone-boundary{position:absolute;top:0;bottom:0;width:1px;background:#25f5e4;box-shadow:0 0 4px #25f5e4,0 0 10px #00d9ff,0 0 18px #00d9ff88}
-.nu-zone-boundary-a{left:33.333333%}
-.nu-zone-boundary-c{left:66.666667%}
-.nu-zone-label{position:absolute;top:12px;transform:translateX(-50%);font:700 11px/1 ui-monospace,monospace;letter-spacing:.18em;color:#8efcf4;text-shadow:0 0 8px #00d9ff}
-.nu-zone-label-a{left:83.333333%}
-.nu-zone-label-b{left:50%;color:#ff627a;text-shadow:0 0 8px #ff173b}
-.nu-zone-label-c{left:16.666667%}
-.nu-scene-baseline{position:absolute;z-index:2;left:0;top:calc(50% + 26px);width:100%;height:2px;transform:none;background:#aeb8bf;box-shadow:0 0 5px #aeb8bf88;pointer-events:none}
-.nu-scene-baseline::before,.nu-scene-baseline::after{content:"";position:absolute;top:50%;width:7px;height:7px;border-radius:50%;background:#e5e5e5;box-shadow:0 0 7px #e5e5e5aa;transform:translate(-50%,-50%);pointer-events:none}
-.nu-scene-baseline::before{left:16.666667%;animation:nu-point-c-approach 4.8s linear infinite}
-.nu-scene-baseline::after{left:50%;animation:nu-point-b-recede 4.8s linear infinite}
-.nu-ring-square{position:absolute;z-index:3;top:calc(50% - 14px);left:50%;width:40px;height:40px;box-sizing:border-box;background:#e5e5e5;border:0;box-shadow:none;pointer-events:none;transform:translate(-50%,0)}
-.nu-ring-square-a{z-index:3;left:50%;top:calc(50% - 14px);opacity:1;transform:translate(-50%,0);will-change:transform,opacity,filter;animation:nu-square-a-depart-right 4.8s linear infinite}
-.nu-ring-square-b{z-index:4;left:50%;top:calc(50% - 14px);opacity:1;transform:translate3d(-50%,0,0);will-change:transform;animation:nu-square-b-jump-to-c 4.8s cubic-bezier(.22,.72,.24,1) infinite}
-@keyframes nu-square-b-jump-to-c{
-  0%,12%{transform:translate3d(-50%,0,0)}
-  30%{transform:translate3d(-50%,-38px,0)}
-  43%{transform:translate3d(-50%,-76px,0)}
-  57%{transform:translate3d(-50%,-68px,0)}
-  76%{transform:translate3d(-50%,0,0)}
-  100%{transform:translate3d(-50%,0,0)}
+.nu-entry-window{width:min(440px,calc(100vw - 40px));min-height:220px;display:grid;place-items:center;padding:28px;border:1px solid rgba(140,222,245,.28);border-radius:18px;background:linear-gradient(145deg,rgba(18,39,55,.94),rgba(7,17,28,.96));box-shadow:0 18px 58px #000b,0 0 34px rgba(89,207,255,.07);backdrop-filter:blur(12px)}
+
+/* NUGS-ANIM-MOTION-SPEC-001 v1.4.0 / NUGS-ANIM-GRAVITY-003.
+   Project specification: https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-ANIMATION-LOADER-MOTION-SPEC-001-fa.md
+   Neutral protocol NU-ANIM-MOTION-NEUTRAL-001: https://github.com/mobinabinshun-beep/Danesh-NU-Library-Repository-NUGS/blob/main/domains/neutral-animation-motion-protocol-fa.md
+   Preserved checkpoint NUGS-ANIM-BASELINE-001: https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/tree/main/03-PROJECT-ARCHIVES/NUGS/2026/NUGS-ANIMATION-STEP-BASELINE-20261223-9ec5a4ac
+   Diameter path and marker keyframes are retained; only circle artwork and marker shading are removed. */
+.nu-entry-window{position:relative}
+.nu-scene-baseline{width:min(240px,72vw);height:1px;background:#aeb8bf;opacity:1;transform:translateY(26px);position:relative}
+.nu-scene-baseline::before{display:none!important}
+.nu-scene-baseline::after{content:"";position:absolute;top:calc(50% - 45.5px);left:100%;width:91px;height:91px;box-sizing:border-box;border:0;border-radius:0;background:linear-gradient(0deg,transparent calc(50% - 1px),#25f5e4 50%,transparent calc(50% + 1px));filter:drop-shadow(0 0 3px #25f5e4) drop-shadow(0 0 9px #00d9ff);transform:translate(-50%,-50%) rotate(0deg);animation:nu-baseline-diameter-travel 2.4s linear infinite}
+@keyframes nu-baseline-diameter-travel{0%{left:100%;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(61.11deg)}50%{left:50%;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(-90deg)}100%{left:0;opacity:1;scale:1;transform:translate(-50%,-50%) rotate(-241.11deg)}}
+.nu-ring-square{position:absolute;z-index:2;top:calc(50% - 45.5px);left:100%;width:40px;height:40px;box-sizing:border-box;background:#25f5e4;border:0;box-shadow:none;pointer-events:none;animation:nu-ring-square-travel 2.4s linear infinite}
+.nu-ring-square-a{--diameter-offset:-25.5px}
+.nu-ring-square-b{--diameter-offset:25.5px}
+@keyframes nu-ring-square-travel{
+  0%{left:100%;transform:translate(-50%,-50%) rotate(61.11deg) translateX(var(--diameter-offset)) rotate(-61.11deg)}
+  50%{left:50%;transform:translate(-50%,-50%) rotate(-90deg) translateX(var(--diameter-offset)) rotate(90deg)}
+  100%{left:0;transform:translate(-50%,-50%) rotate(-241.11deg) translateX(var(--diameter-offset)) rotate(241.11deg)}
 }
-@keyframes nu-square-a-depart-right{
-  0%,18%{transform:translate3d(-50%,0,0);opacity:1;filter:none}
-  28%{transform:translate3d(calc(-50% + 24px),0,0);opacity:1;filter:brightness(1.7) drop-shadow(0 0 8px #e5e5e5)}
-  40%{transform:translate3d(calc(-50% + 70px),0,0);opacity:.65;filter:brightness(1.9) drop-shadow(0 0 12px #e5e5e5)}
-  42%{transform:translate3d(calc(-50% + 112px),0,0);opacity:0;filter:brightness(2.2) drop-shadow(0 0 16px #e5e5e5)}
-  100%{transform:translate3d(calc(-50% + 112px),0,0);opacity:0;filter:none}
+
+/* NUGS-ANIM-SPRING-001 — right-to-left walking-step handoff.
+   Negative/positive offsets identify opposite diameter sides, not permanent foot identities.
+   At each phase, the screen-left marker is leading and lands first; the screen-right marker trails.
+   The connector stretches during the lag and recoils as the trailing marker catches up.
+   Keep the shared 2.4s cycle, fixed baseline, marker size/color and counter-rotation. */
+.nu-scene-baseline::after{animation:nu-baseline-diameter-travel 2.4s linear infinite,nu-diameter-spring 2.4s linear infinite}
+.nu-ring-square-b{animation:nu-ring-square-trail 2.4s linear infinite}
+@keyframes nu-diameter-spring{
+  0%,100%{scale:1 1}
+  50%{scale:1.24 1}
+  72%{scale:1.06 1}
 }
-@keyframes nu-point-c-approach{0%,12%{left:16.666667%}76%,100%{left:50%}}
-@keyframes nu-point-b-recede{0%,12%{left:50%}76%,100%{left:83.333333%}}
-@media(max-width:480px){.nu-entry-window{width:calc(100vw - 32px);height:200px;border-radius:14px}.nu-ring-square{width:34px;height:34px;top:calc(50% - 8px)}.nu-ring-square-a{top:calc(50% - 8px)}.nu-ring-square-b{top:calc(50% - 8px)}@keyframes nu-square-b-jump-to-c{0%,12%{transform:translate3d(-50%,0,0)}30%{transform:translate3d(-50%,-30px,0)}43%{transform:translate3d(-50%,-60px,0)}57%{transform:translate3d(-50%,-54px,0)}76%,100%{transform:translate3d(-50%,0,0)}}@keyframes nu-square-a-depart-right{0%,18%{transform:translate3d(-50%,0,0);opacity:1;filter:none}28%{transform:translate3d(calc(-50% + 16px),0,0);opacity:1;filter:brightness(1.7) drop-shadow(0 0 8px #e5e5e5)}40%{transform:translate3d(calc(-50% + 42px),0,0);opacity:.65;filter:brightness(1.9) drop-shadow(0 0 12px #e5e5e5)}42%{transform:translate3d(calc(-50% + 68px),0,0);opacity:0;filter:brightness(2.2) drop-shadow(0 0 16px #e5e5e5)}100%{transform:translate3d(calc(-50% + 68px),0,0);opacity:0;filter:none}}}
-@media(prefers-reduced-motion:reduce){.nu-ring-square-a,.nu-ring-square-b,.nu-scene-baseline::before,.nu-scene-baseline::after{animation-duration:9.6s}}
+@keyframes nu-ring-square-trail{
+  0%{left:100%;transform:translate(-50%,-50%) rotate(61.11deg) translateX(var(--diameter-offset)) rotate(-61.11deg)}
+  50%{left:64%;transform:translate(-50%,-50%) rotate(-90deg) translateX(var(--diameter-offset)) rotate(90deg)}
+  72%{left:57%;transform:translate(-50%,-50%) rotate(-155deg) translateX(var(--diameter-offset)) rotate(155deg)}
+  100%{left:0;transform:translate(-50%,-50%) rotate(-241.11deg) translateX(var(--diameter-offset)) rotate(241.11deg)}
+}
 
 
-/* NUGS-ANIM-ZONE-TRACK-006 — zone-coded neon identity and three synchronized markers. */
-/* Keep square fill unchanged; identify A/B with restrained neon outlines and letter marks. */
-.nu-ring-square-a{border:2px solid #25f5e4;box-shadow:0 0 5px #25f5e4,0 0 11px #00d9ff88}
-.nu-ring-square-b{border:2px solid #ff173b;box-shadow:0 0 5px #ff173b,0 0 11px #ff173b88}
-.nu-ring-square-a::after,.nu-ring-square-b::after{position:absolute;inset:0;display:grid;place-items:center;font:800 21px/1 ui-monospace,monospace;pointer-events:none}
-.nu-ring-square-a::after{content:"A";color:#25f5e4;text-shadow:0 0 4px #25f5e4,0 0 9px #00d9ff}
-.nu-ring-square-b::after{content:"B";color:#ff173b;text-shadow:0 0 4px #ff173b,0 0 9px #ff173b}
-/* The previous two-marker approximation is disabled; three real markers are used. */
-.nu-scene-baseline::before,.nu-scene-baseline::after{content:none!important;animation:none!important}
-.nu-zone-point{position:absolute;z-index:3;top:50%;left:0;width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;will-change:left,opacity,background-color,box-shadow;animation:nu-zone-point-traverse 9.6s linear infinite}
-.nu-zone-point-a{animation-delay:-8s}
-.nu-zone-point-b{animation-delay:-4.8s}
-.nu-zone-point-c{animation-delay:-1.6s}
-@keyframes nu-zone-point-traverse{
-  0%{left:0;opacity:1;background:#7dff35;box-shadow:0 0 5px #7dff35,0 0 12px #7dff35}
-  33.333%{left:33.333333%;opacity:1;background:#7dff35;box-shadow:0 0 5px #7dff35,0 0 12px #7dff35}
-  33.334%{background:#ff173b;box-shadow:0 0 5px #ff173b,0 0 12px #ff173b}
-  66.666%{left:66.666667%;opacity:1;background:#ff173b;box-shadow:0 0 5px #ff173b,0 0 12px #ff173b}
-  66.667%{background:#25f5e4;box-shadow:0 0 5px #25f5e4,0 0 12px #00d9ff}
-  99.2%{left:100%;opacity:1;background:#25f5e4;box-shadow:0 0 5px #25f5e4,0 0 12px #00d9ff}
-  100%{left:100%;opacity:0;background:#25f5e4;box-shadow:none}
+/* NUGS-ANIM-ALTERNATING-DIVE-002 — two-square alternating leap and occluded landing.
+   The connector/diameter is removed. A leads the first step; B follows only after A lands.
+   Each trailing square dives into exact overlap, passes behind the landed square, then lands.
+   The lead role alternates A → B → A → B on a continuous 4.8s cycle. */
+.nu-scene-baseline::after{display:none!important;content:none!important}
+.nu-ring-square{top:calc(50% - 40px);left:100%;transform:translate(-50%,0);animation-duration:4.8s;animation-timing-function:cubic-bezier(.22,.72,.24,1);animation-iteration-count:infinite}
+.nu-ring-square-a{z-index:3;animation-name:nu-square-a-alternating-dive;animation-delay:0s}
+.nu-ring-square-b{z-index:2;animation-name:nu-square-b-alternating-dive;animation-delay:0s}
+@keyframes nu-square-a-alternating-dive{
+  0%,100%{left:100%;top:calc(50% - 40px);transform:translate(-50%,0) scale(1);opacity:1;z-index:3}
+  10%{left:76%;top:calc(50% - 94px);transform:translate(-50%,0) scale(1.04);opacity:1;z-index:3}
+  20%,24%{left:50%;top:calc(50% - 40px);transform:translate(-50%,0) scale(1);opacity:1;z-index:3}
+  25%{left:50%;top:calc(50% - 40px);transform:translate(-50%,0) scale(.08);opacity:0;z-index:1}
+  30%{left:100%;top:calc(50% - 40px);transform:translate(-50%,0) scale(.08);opacity:0;z-index:1}
+  40%{left:76%;top:calc(50% - 94px);transform:translate(-50%,0) scale(1.04);opacity:1;z-index:3}
+  50%,74%{left:50%;top:calc(50% - 40px);transform:translate(-50%,0) scale(1);opacity:1;z-index:3}
+  75%{left:50%;top:calc(50% - 40px);transform:translate(-50%,0) scale(.08);opacity:0;z-index:1}
+  80%{left:100%;top:calc(50% - 40px);transform:translate(-50%,0) scale(.08);opacity:0;z-index:1}
+  90%{left:76%;top:calc(50% - 94px);transform:translate(-50%,0) scale(1.04);opacity:1;z-index:3}
 }
-@media(prefers-reduced-motion:reduce){.nu-zone-point{animation-duration:19.2s}}
+@keyframes nu-square-b-alternating-dive{
+  0%,24%{left:100%;top:calc(50% - 40px);transform:translate(-50%,0) scale(1);opacity:1;z-index:2}
+  25%{left:76%;top:calc(50% - 94px);transform:translate(-50%,0) scale(1.04);opacity:1;z-index:4}
+  35%,49%{left:50%;top:calc(50% - 40px);transform:translate(-50%,0) scale(1);opacity:1;z-index:4}
+  50%{left:50%;top:calc(50% - 40px);transform:translate(-50%,0) scale(.08);opacity:0;z-index:1}
+  55%{left:100%;top:calc(50% - 40px);transform:translate(-50%,0) scale(.08);opacity:0;z-index:1}
+  65%{left:76%;top:calc(50% - 94px);transform:translate(-50%,0) scale(1.04);opacity:1;z-index:2}
+  75%,99%{left:50%;top:calc(50% - 40px);transform:translate(-50%,0) scale(1);opacity:1;z-index:2}
+}
 
 
-/* Remove the legacy animated brightness/drop-shadow from square A.
-   Its only glow is the static turquoise identity outline above. */
-@keyframes nu-square-a-depart-right{
-  0%,18%{transform:translate3d(-50%,0,0);opacity:1;filter:none}
-  28%{transform:translate3d(calc(-50% + 24px),0,0);opacity:1;filter:none}
-  40%{transform:translate3d(calc(-50% + 70px),0,0);opacity:.65;filter:none}
-  42%{transform:translate3d(calc(-50% + 112px),0,0);opacity:0;filter:none}
-  100%{transform:translate3d(calc(-50% + 112px),0,0);opacity:0;filter:none}
+/* NUGS-ANIM-STEP-BY-STEP-003 — preserve full A→B→C route; change only gait.
+   Path anchors: A=right edge (100%), B=midpoint (50%), C=left edge (0%).
+   Square A traverses A→B→C→A. Square B follows the identical route one landing later.
+   Each segment is a leap with a visible apex; no marker is parked at the midpoint.
+   The C→A return is also animated as a leap so the route remains continuous. */
+.nu-scene-baseline::after{display:none!important;content:none!important}
+.nu-ring-square{
+  top:calc(50% - 40px);
+  left:100%;
+  transform:translate(-50%,0);
+  animation-duration:3.6s;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+  animation-fill-mode:both;
 }
-@media(max-width:480px){
-  @keyframes nu-square-a-depart-right{
-    0%,18%{transform:translate3d(-50%,0,0);opacity:1;filter:none}
-    28%{transform:translate3d(calc(-50% + 16px),0,0);opacity:1;filter:none}
-    40%{transform:translate3d(calc(-50% + 42px),0,0);opacity:.65;filter:none}
-    42%{transform:translate3d(calc(-50% + 68px),0,0);opacity:0;filter:none}
-    100%{transform:translate3d(calc(-50% + 68px),0,0);opacity:0;filter:none}
+.nu-ring-square-a{z-index:3;animation-name:nu-step-a-route;animation-delay:0s}
+.nu-ring-square-b{z-index:2;animation-name:nu-step-b-route;animation-delay:1.2s}
+@keyframes nu-step-a-route{
+  0%,100%{left:100%;top:calc(50% - 40px);transform:translate(-50%,0) scale(1);opacity:1}
+  16.6667%{left:75%;top:calc(50% - 94px);transform:translate(-50%,0) scale(1.04);opacity:1}
+  33.3333%{left:50%;top:calc(50% - 40px);transform:translate(-50%,0) scale(1);opacity:1}
+  50%{left:25%;top:calc(50% - 94px);transform:translate(-50%,0) scale(1.04);opacity:1}
+  66.6667%{left:0%;top:calc(50% - 40px);transform:translate(-50%,0) scale(1);opacity:1}
+  83.3333%{left:50%;top:calc(50% - 94px);transform:translate(-50%,0) scale(1.04);opacity:1}
+}
+@keyframes nu-step-b-route{
+  0%,100%{left:100%;top:calc(50% - 40px);transform:translate(-50%,0) scale(1);opacity:1}
+  16.6667%{left:75%;top:calc(50% - 94px);transform:translate(-50%,0) scale(1.04);opacity:1}
+  33.3333%{left:50%;top:calc(50% - 40px);transform:translate(-50%,0) scale(1);opacity:1}
+  50%{left:25%;top:calc(50% - 94px);transform:translate(-50%,0) scale(1.04);opacity:1}
+  66.6667%{left:0%;top:calc(50% - 40px);transform:translate(-50%,0) scale(1);opacity:1}
+  83.3333%{left:50%;top:calc(50% - 94px);transform:translate(-50%,0) scale(1.04);opacity:1}
+}
+
+
+/* NUGS-ANIM-STEP-STOP-004 (legacy ID: NUGS-ANIM-STEP-BY-STEP-004) — strictly right-to-left route with offscreen wrap.
+   A=right entrance, B=baseline midpoint, C=left exit. No visible left-to-right travel.
+   Sequence: A square A→B; B square A→B; A square B→C; B square B→C;
+   A exits left and fades; B exits left and fades; both re-enter hidden from the right.
+   Each Step is followed by a Stop (hold) at the landing anchor; no reverse/return path. */
+.nu-scene-baseline::after{display:none!important;content:none!important}
+.nu-ring-square{
+  top:calc(50% - 40px);
+  left:100%;
+  transform:translate(-50%,0);
+  animation-duration:7.2s;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+  animation-fill-mode:both;
+}
+.nu-ring-square-a{z-index:3;animation-name:nu-step-a-oneway;animation-delay:0s}
+.nu-ring-square-b{z-index:2;animation-name:nu-step-b-oneway;animation-delay:0s}
+@keyframes nu-step-a-oneway{
+  0%{left:100%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  8.3333%{left:75%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+  16.6667%,33.3333%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  41.6667%{left:25%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+  50%,66.6667%{left:0%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  75%{left:-12%;top:calc(50% - 94px);opacity:.35;transform:translate(-50%,0) scale(.9)}
+  83.3333%,99.5%{left:-24%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
+  100%{left:100%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
+}
+@keyframes nu-step-b-oneway{
+  0%,16.6667%{left:100%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  25%{left:75%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+  33.3333%,50%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  58.3333%{left:25%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+  66.6667%,83.3333%{left:0%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  91.6667%{left:-12%;top:calc(50% - 94px);opacity:.35;transform:translate(-50%,0) scale(.9)}
+  99.5%{left:-24%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
+  100%{left:100%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
+}
+
+
+/* NUGS-ANIM-STEP-STOP-005 — single-square B→C repeat; square B is parked at B.
+   Square A starts at midpoint B, leaps left to C, lands/holds, then resets invisibly to B.
+   The existing Entry Gate markup and the two-square count are preserved. */
+.nu-ring-square{animation:none!important}
+.nu-ring-square-a{z-index:3;left:50%;top:calc(50% - 40px);opacity:1;animation:nu-square-a-b-to-c-repeat 3.6s cubic-bezier(.22,.72,.24,1) infinite!important}
+.nu-ring-square-b{z-index:2;left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0);animation:none!important}
+@keyframes nu-square-a-b-to-c-repeat{
+  0%,12%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  30%{left:25%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+  48%,72%{left:0%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  82%{left:-12%;top:calc(50% - 94px);opacity:.35;transform:translate(-50%,0) scale(.9)}
+  88%,99%{left:-24%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
+  100%{left:50%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
+}
+
+
+/* NUGS-ANIM-STEP-STOP-006 — swap square roles only.
+   B performs the same B→C leap/landing/hold and hidden reset; A is parked at B.
+   Geometry, timing, trajectory and all scene/runtime structure remain unchanged. */
+.nu-ring-square-a{z-index:2;left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0);animation:none!important}
+.nu-ring-square-b{z-index:3;left:50%;top:calc(50% - 40px);opacity:1;animation:nu-square-a-b-to-c-repeat 3.6s cubic-bezier(.22,.72,.24,1) infinite!important}
+
+
+/* NUGS-ANIM-STEP-STOP-007 — horizontal camera follow on active square B.
+   Pan the entry-window frame right in sync with B's B→C travel so B stays
+   near the horizontal viewport center; choreography and 3.6s cycle stay intact. */
+.nu-entry-window{animation:nu-focus-square-b-horizontal 3.6s cubic-bezier(.22,.72,.24,1) infinite}
+@keyframes nu-focus-square-b-horizontal{
+  0%,12%{translate:0 0}
+  30%{translate:13.64% 0}
+  48%,72%{translate:27.27% 0}
+  82%{translate:33.64% 0}
+  88%,99%{translate:40.45% 0}
+  100%{translate:0 0}
+}
+
+
+/* NUGS-ANIM-TRACK-008-R2 + NUGS-ANIM-ZONE-TRACK-012.
+   Integrated directly into the FIRST tracking stage (not layered after it).
+   Equal thirds across the visible entry window, ordered right-to-left:
+   A = right/fixed parked square; B = center/display + active tracking anchor;
+   C = left/appearance zone.
+   Active square B jumps vertically and lands on the baseline at zone B.
+   The baseline stage follows B while B counter-moves locally to stay centered.
+   Fixed square A counter-moves locally to stay in zone A, then fades with the
+   baseline around B's apex. Keep the existing two spans and runtime. */
+.nu-entry-window{
+  position:relative!important;
+  overflow:hidden!important;
+  animation:none!important;
+}
+.nu-entry-window::after{content:none!important;display:none!important}
+.nu-scene-baseline{
+  width:min(720px,190vw)!important;
+  height:1px!important;
+  position:relative!important;
+  transform:translateY(26px)!important;
+  background:#aeb8bf!important;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%)!important;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%)!important;
+  animation:nu-track-008-r2-stage 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
+}
+.nu-ring-square-a{
+  z-index:2!important;
+  left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3)!important;
+  top:calc(50% - 40px)!important;
+  opacity:1!important;
+  transform:translate(-50%,0) scale(1)!important;
+  animation:nu-track-008-r2-square-a 3.6s linear infinite!important;
+}
+.nu-ring-square-b{
+  z-index:3!important;
+  animation:nu-track-008-r2-square-b 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
+}
+@keyframes nu-track-008-r2-stage{
+  0%,12%{translate:0 0;opacity:1}
+  30%{translate:8.333333% 0;opacity:0}
+  48%,70%{translate:16.666667% 0;opacity:1}
+  88%{translate:8.333333% 0;opacity:1}
+  100%{translate:0 0;opacity:1}
+}
+@keyframes nu-track-008-r2-square-a{
+  0%,12%{
+    left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3);
+    opacity:1;
+  }
+  22%{
+    left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3 - 5%);
+    opacity:.55;
+  }
+  30%,70%{
+    left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3 - 16.666667%);
+    opacity:0;
+  }
+  88%{
+    left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3 - 8.333333%);
+    opacity:0;
+  }
+  96%{
+    left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3 - 2%);
+    opacity:.65;
+  }
+  100%{
+    left:calc(50% + (min(440px, calc(100vw - 40px)) + 56px)/3);
+    opacity:1;
   }
 }
-
-/* Avoid reserving a filter-compositing layer for A; only position/opacity animate. */
-.nu-ring-square-a{will-change:transform,opacity}
-
-
-/* NUGS-ANIM-ZONE-TRACK-009 — corrected zone-centred, phase-locked track. */
-/* B sits behind A at rest; its upward jump reveals it without changing the stage. */
-.nu-ring-square-a{z-index:4!important;box-shadow:none!important;text-shadow:none!important;filter:none!important}
-.nu-ring-square-b{z-index:3!important;box-shadow:none!important;text-shadow:none!important;filter:none!important}
-.nu-ring-square-a::after,.nu-ring-square-b::after{ text-shadow:none!important;filter:none!important;box-shadow:none!important }
-/* Remove any filter/shadow compositor work from A and B. */
-.nu-ring-square-a,.nu-ring-square-b{will-change:transform,opacity}
-.nu-ring-square-a{animation-name:nu-square-a-track-carry!important;animation-duration:4.8s!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important}
-.nu-ring-square-b{animation-duration:4.8s!important;animation-timing-function:cubic-bezier(.22,.72,.24,1)!important;animation-iteration-count:infinite!important}
-@keyframes nu-square-a-track-carry{
-  0%,18%{transform:translate3d(-50%,0,0);opacity:1;filter:none}
-  28%{transform:translate3d(calc(-50% + 24px),0,0);opacity:1;filter:none}
-  40%{transform:translate3d(calc(-50% + 70px),0,0);opacity:.65;filter:none}
-  42%,100%{transform:translate3d(calc(-50% + 112px),0,0);opacity:0;filter:none}
+@keyframes nu-track-008-r2-square-b{
+  0%,12%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  30%{left:41.666667%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+  48%,70%{left:33.333333%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  82%{left:37.5%;top:calc(50% - 68px);opacity:1;transform:translate(-50%,0) scale(.96)}
+  92%,100%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
 }
-/* One 4.8s master clock: A/B/C begin at the exact centres of zones A/B/C.
-   Negative phase offsets are 4.0s, 2.4s and 0.8s respectively. */
-.nu-zone-point{left:0!important;top:50%!important;transform:translate3d(-50%,-50%,0)!important;animation-name:nu-zone-point-synced-track!important;animation-duration:4.8s!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important;will-change:left,opacity,background-color!important;box-shadow:none!important}
-.nu-zone-point-a{animation-delay:-4s!important}
-.nu-zone-point-b{animation-delay:-2.4s!important}
-.nu-zone-point-c{animation-delay:-.8s!important}
-@keyframes nu-zone-point-synced-track{
-  0%{left:0%;opacity:1;background-color:#7dff35}
-  33.333%{left:33.333%;opacity:1;background-color:#7dff35}
-  33.334%{background-color:#ff173b}
-  66.666%{left:66.666%;opacity:1;background-color:#ff173b}
-  66.667%{background-color:#25f5e4}
-  99.2%{left:100%;opacity:1;background-color:#25f5e4}
-  100%{left:100%;opacity:0;background-color:#25f5e4}
-}
-@media(max-width:480px){
-  @keyframes nu-square-a-track-carry{
-    0%,18%{transform:translate3d(-50%,0,0);opacity:1;filter:none}
-    28%{transform:translate3d(calc(-50% + 16px),0,0);opacity:1;filter:none}
-    40%{transform:translate3d(calc(-50% + 42px),0,0);opacity:.65;filter:none}
-    42%,100%{transform:translate3d(calc(-50% + 68px),0,0);opacity:0;filter:none}
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  .nu-zone-point{animation-duration:9.6s!important}
-  .nu-zone-point-a{animation-delay:-8s!important}
-  .nu-zone-point-b{animation-delay:-4.8s!important}
-  .nu-zone-point-c{animation-delay:-1.6s!important}
+@media(max-width:600px){
+  .nu-scene-baseline{width:min(720px,190vw)!important}
 }
