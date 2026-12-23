@@ -125,3 +125,11 @@ The animation is independently authored for NUGS. Do not copy source code, marku
 - **Changed:** `.nu-scene-baseline::before` is disabled; `.nu-scene-baseline::after` is now a 13px outlined ring with a 2px solid stroke, transparent center, and no glow/shadow. Its leftward travel remains continuous and fully opaque.
 - **Preserved:** the horizontal baseline, its position, Entry Gate window, calibration/runtime lifecycle, and all box markup, geometry, flap behavior and relay keyframes.
 - **Review:** source change only; wait for deployed-page visual inspection and owner feedback.
+
+
+## Owner visual iteration — calibration ring scale (2026-12-23)
+
+- Increased the outlined moving ring diameter tenfold, from 13px to 130px.
+- Preserved its 2px stroke, transparent center, 8px vertical offset, constant opacity, leftward travel and 2.4s duration.
+- Fading trail remains disabled. Baseline, loader window and calibration/runtime behavior are unchanged.
+- CSS commit: recorded in the accompanying Change Record. Browser/deployment verification remains pending.
