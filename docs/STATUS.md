@@ -764,3 +764,10 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - GitHub Pages workflow run 51309208439: build, deploy and report-build-status jobs all completed successfully.
 - NOT VERIFIED: live page retrieval and real-browser visual checks (desktop/mobile, multiple cycles). Actions success is not visual acceptance.
 - Scope for future edits: change only the B path keyframes or stage tracking keyframes as required; preserve fixed frame, B visibility, cycle continuity, two existing squares, markup and runtime.
+
+## وضعیت جاری — NUGS-ANIM-ZONE-TRACK-009
+- CSS انتهایی main اکنون زون مرکزی ثابت، بستر 720px، Tracking جبرانی B و لایهٔ محوشدن حاشیه‌ها را تعریف می‌کند.
+- B در مرکز زون باقی می‌ماند؛ عناصر ثابت/بستر که به لبه نزدیک می‌شوند زیر veil تدریجی محو می‌شوند.
+- A/C در سورس فعلی نقطه/محتوای مستقل DOM ندارند؛ مورد جدیدی برای آن‌ها جعل یا اضافه نشده است.
+- Commit سورس: 3368e7baf688908167eef95d0935fe518e17adb0.
+- وضعیت deploy و آزمون دیداری desktop/mobile باید جداگانه از Actions و مرورگر واقعی تأیید شود.
