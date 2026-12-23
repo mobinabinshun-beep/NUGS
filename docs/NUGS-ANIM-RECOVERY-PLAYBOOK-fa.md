@@ -23,3 +23,10 @@
 - Snapshot پیش از اصلاح: `03-PROJECT-ARCHIVES/NUGS/2026/VERTICAL-CENTER-LOCK-PRE-20261223/`
 - در این مرحله حلقهٔ RAF ترکینگ مربع حذف شده و حرکت عمودی مربع B فقط با CSS transform/opacity اجرا می‌شود. نوار بستر ثابت و ممتد است.
 - بازیابی باید HTML/CSS/JS را از یک snapshot واحد انجام دهد.
+
+
+## مرحلهٔ 004 — بازگرداندن حرکت راست‌به‌چپ جهان
+- مرجع: `docs/NUGS-ANIM-ZONE-TRACK-004-fa.md`
+- Snapshot پیش از اصلاح: `03-PROJECT-ARCHIVES/NUGS/2026/RIGHT-TO-LEFT-WORLD-PRE-20261223/`
+- حرکت افقی فقط متعلق به بافت نوار بستر/جهان است؛ مربع B فقط عمودی تلمبه می‌کند و مرکز X آن قفل است.
+- بازیابی HTML/CSS/مستندات از یک snapshot واحد انجام شود.
