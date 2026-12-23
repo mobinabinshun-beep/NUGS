@@ -248,4 +248,7 @@ html,body{background:#000!important;color:#000!important}
 }
 @media(prefers-reduced-motion:reduce){
   .nu-zone-point{animation-duration:9.6s!important}
+  .nu-zone-point-a{animation-delay:-8s!important}
+  .nu-zone-point-b{animation-delay:-4.8s!important}
+  .nu-zone-point-c{animation-delay:-1.6s!important}
 }
