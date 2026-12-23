@@ -280,3 +280,10 @@ html,body{background:#000!important;color:#000!important}
   88%,99%{left:-24%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
   100%{left:50%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
 }
+
+
+/* NUGS-ANIM-STEP-STOP-006 — swap square roles only.
+   B performs the same B→C leap/landing/hold and hidden reset; A is parked at B.
+   Geometry, timing, trajectory and all scene/runtime structure remain unchanged. */
+.nu-ring-square-a{z-index:2;left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0);animation:none!important}
+.nu-ring-square-b{z-index:3;left:50%;top:calc(50% - 40px);opacity:1;animation:nu-square-a-b-to-c-repeat 3.6s cubic-bezier(.22,.72,.24,1) infinite!important}
