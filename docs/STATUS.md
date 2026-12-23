@@ -862,3 +862,12 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - زون A راست، B مرکز، C چپ؛ مربع B در B ثابت افقی و 54px پرش عمودی دارد؛ A و خط در اوج B محو می‌شوند.
 - قاب بدون حرکت/تاریک‌سازی؛ دو مربع و HTML/runtime حفظ؛ cache key برابر track008-r10.
 - تست ساختاری پس از ثبت؛ مرورگر واقعی و Pages هنوز pending.
+
+
+## وضعیت فعال NUGS-ANIM-TRACK-008-R11
+- بلوک فعال R10 با بازسازی هندسهٔ ثابت R11 جایگزین شد؛ مرجع choreography، R1 است.
+- قاب مختصات صریح 440×220px (با عرض واکنش‌گرا)، border-box و padding صفر دارد؛ تنها containing block مربع‌ها و خط است.
+- baseline wrapper صفراندازه و static است؛ خط pseudo-element مستقل و مطلق نسبت به قاب است.
+- مربع A در 83.333% (زون راست) ثابت و هنگام اوج B محو می‌شود؛ مربع B در 50% (زون وسط) پرش 54px دارد و همیشه قابل مشاهده است؛ زون چپ C رزرو شده است.
+- قاب/خط/مربع‌ها بدون gradient، glow، particle، shadow یا overlay تیره؛ دو span و runtime حفظ شده‌اند. Cache key: track008-r11.
+- بازخوانی سورس و مستندات پس از ثبت لازم؛ تست مرورگر واقعی desktop/mobile و تأیید Pages همچنان pending تا اجرای واقعی.
