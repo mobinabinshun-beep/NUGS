@@ -562,3 +562,12 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Replaced conflicting motion descriptions in `docs/architecture/NU-SPEC-010-entry-window-and-box-calibration-loader.md` with the current authoritative two-box choreography, three-quarter view, carton flaps, right-to-left handoff, and strict simplicity constraints.
 - Updated `docs/NU-TEST-005-entry-window-and-box-loader.md` with a focused owner-review procedure.
 - The launcher/runtime were not changed. The animation is integrated directly into the existing Entry Gate; the reusable editor is preserved in the private Tools repository. GitHub Pages deployment and visual owner acceptance are pending.
+
+## NU-SPEC-010 choreography rebuild (2026-12-23)
+
+- Replaced the previous review animation timing because it did not satisfy the documented handoff: the outgoing parent and incoming child could both disappear at the handoff, the child path was discontinuous, and the box could visually reset.
+- Rebuilt the Entry Gate motion as a 14-second, two-instance alternating relay. One instance is the open parent while the other is the single small child; their roles exchange at the half-cycle.
+- The parent opens its lid and attached carton flaps, drifts out through the right edge and fades. The child is occluded behind the parent at emergence, rises, follows a curved leftward arc, returns to center and scales to full size. The full-size center pose is identical at the loop boundary.
+- Retained exactly two markup instances, the monochrome three-quarter cardboard construction, fixed camera and zero-floor/effects constraints. No JavaScript animation loop, new renderer or generated nodes were added.
+- Source commit: `8ffa8a5aee4684f2aebfe4e322da320133bee9ed`.
+- This is a source-level correction, not visual acceptance. Desktop/mobile deployed-browser testing across five handoffs remains pending; do not mark NU-TEST-005 accepted yet.
