@@ -808,3 +808,11 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - CSS commit: `1412939c757c645b74139f0550212ace76831104`; HTML commit: `ea9b8a9456c205b2a47dcdbc1d890b1bd994fd8f`.
 - فایل‌های JS/CSS متصل از HTML در `main` موجودند. در `.github/workflows` فقط `native-core.yml` دیده شد؛ workflow اختصاصی Pages وجود نداشت. اجرای push برای commitهای جدید پیدا نشد.
 - سایت زنده و console مرورگر از این نشست قابل مشاهده نبودند؛ پس ریشهٔ صفحهٔ کاملاً خالی و پذیرش دیداری هنوز **NOT VERIFIED** است.
+
+
+## وضعیت فعال — NUGS-ANIM-TRACK-008-R4 (2026-12-23)
+- مرجع اجرا مستقیماً از قرارداد مستند TRACK-008-R1 در HANDOFF بازیابی شد؛ سه‌زون و choreography متأخر R2/R3 دیگر در CSS فعال نیستند.
+- قاب ثابت؛ بستر 480px/144vw با Tracking؛ مربع B مسیر B→C با اوج 94px، فرود و مکث تا 99%؛ B در تمام چرخه opacity:1 و با جبران حرکت بستر در مرکز صفحه ثابت است.
+- مربع A روی 50% بستر پارک است؛ دو مربع موجود و runtime/HTML حفظ شده‌اند.
+- CSS commit: `0c048a285762563c6b907219dbf0740438222929`; HTML commit: `99643bbb528a029f99bbc336c0d823a15aa3b01d`.
+- Browser/Pages verification: PENDING؛ سورس بازخوانی می‌شود اما تأیید بصری ادعا نشده است.
