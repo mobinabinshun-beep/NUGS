@@ -604,3 +604,12 @@
 - **حاشیه:** گرادیان ثابت تقویت شد تا مربع A پیش از rebase از دید خارج شود؛ B در مرکز opacity:1 می‌ماند.
 - **CSS commit:** 1b8a169b98bccf3a6e06370bc81f6dc9184c5d1a.
 - **Verification:** هنوز نیازمند Pages build و مشاهدهٔ واقعی در مرورگر است.
+
+## NUGS-ANIM-ZONE-TRACK-010 — fade objects, not frame
+- **Correction:** removed the dark edge veil from `.nu-entry-window::after`; frame/background are no longer darkened by the zone mask.
+- **Element fade:** parked square A fades as active B rises; A returns during B's invisible reset. Active B holds after landing, then fades for its reset and reappears at the next cycle start.
+- **Tracking:** stage counter-translation follows B so its screen-space x-coordinate remains centered; local B path 50%→41.6667%→33.3333%, stage 0→8.3333%→16.6667%, then both rebase together.
+- **Baseline:** line ends fade using mask-image rather than an overlay on the frame.
+- **Scope:** two existing squares, HTML, runtime and Entry Gate lifecycle preserved.
+- **CSS commit:** 41a0ce96601063985f7bfaa25ca00e936d283e3e.
+- **Verification:** browser visual acceptance pending.
