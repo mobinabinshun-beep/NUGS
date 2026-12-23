@@ -127,5 +127,7 @@ html,body{background:#000!important;color:#000!important}
 .nu-entry-window{position:relative}
 .nu-scene-baseline{width:min(240px,72vw);height:1px;background:#aeb8bf;opacity:1;transform:translateY(26px)}
 .nu-scene-baseline{position:relative}
-.nu-scene-baseline::after{content:"";position:absolute;top:50%;left:0;width:5px;height:5px;border-radius:50%;background:#eef4f7;transform:translate(-50%,-50%);animation:nu-baseline-noise 2.4s linear infinite;box-shadow:0 0 1px 1px #eef4f755}
-@keyframes nu-baseline-noise{0%{left:0;opacity:.65;scale:.8}8%{opacity:1;scale:1.15}18%{opacity:.55;scale:.85}31%{opacity:1;scale:1.1}46%{opacity:.7;scale:.9}63%{opacity:1;scale:1.2}79%{opacity:.6;scale:.85}100%{left:100%;opacity:.9;scale:1}}
+.nu-scene-baseline::before{content:"";position:absolute;top:calc(50% - 8px);left:100%;width:30px;height:2px;background:linear-gradient(90deg,transparent,#eef4f7aa);transform:translateY(-50%);animation:nu-baseline-trail 2.4s linear infinite}
+.nu-scene-baseline::after{content:"";position:absolute;top:calc(50% - 8px);left:100%;width:7px;height:7px;border-radius:50%;background:#f5fbff;transform:translate(-50%,-50%);animation:nu-baseline-noise 2.4s linear infinite;box-shadow:0 0 2px 1px #eef4f788}
+@keyframes nu-baseline-noise{0%{left:100%;opacity:.8;scale:.9}12%{opacity:1;scale:1.15}28%{opacity:.65;scale:.9}45%{opacity:1;scale:1.1}63%{opacity:.7;scale:.9}82%{opacity:1;scale:1.18}100%{left:0;opacity:.9;scale:1}}
+@keyframes nu-baseline-trail{0%{left:100%;opacity:.7}100%{left:0;opacity:.7}}
