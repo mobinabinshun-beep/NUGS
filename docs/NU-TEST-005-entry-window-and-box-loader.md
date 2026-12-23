@@ -349,3 +349,18 @@ This section supersedes the immediately preceding checklist that placed square c
 - [ ] GitHub Pages deployment and actual browser output verified.
 
 Implementation commit: `f4660cf8a5492b22c007600e96ed3429bab8f20d`. Visual acceptance pending.
+
+
+## Acceptance update — NUGS-ANIM-STEP-BY-STEP-004 (one-way relay)
+
+- [ ] Distinguish point A/B/C from square A/B in labels and implementation notes.
+- [ ] Square A travels right point A→middle point B, then lands.
+- [ ] Only after that landing, square B travels right point A→middle point B, then lands.
+- [ ] Square A then travels middle point B→left point C; square B follows only after A lands.
+- [ ] Square A exits beyond the left edge and fades; square B follows and fades.
+- [ ] Both reappear at the right while hidden/offscreen; no visible left-to-right motion occurs.
+- [ ] All visible X movement is strictly decreasing; no C→A visible return.
+- [ ] Fixed baseline and exactly two existing monochrome squares remain; diameter absent.
+- [ ] Observe at least five complete cycles on desktop/mobile and verify deployed GitHub Pages output.
+
+Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pending.
