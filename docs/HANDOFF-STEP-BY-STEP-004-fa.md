@@ -132,3 +132,63 @@
 - مربع پیشرو در تمام مسیر و هنگام فرود/مکث دیده می‌ماند و محو نمی‌شود.
 - سن دوباره زیر مربع B حرکت می‌کند؛ قاب ثابت می‌ماند.
 - تست بصری مرورگر و بررسی خروجی Pages همچنان باز است.
+
+
+---
+
+## مرجع اجرایی جاری — NUGS-ANIM-TRACK-008-R1 (2026-12-23)
+
+> این بخش مرجع ادامهٔ کار است و تمام دستورهای رفتاری قدیمی‌تر Step–Stop / 009 تا 012 را برای CSS فعال کنار می‌زند. تاریخچهٔ قبلی حذف نشده است. فقط رفتار زیر مبنای اصلاحات بعدی است.
+
+### قرارداد رفتار فعال
+- قاب .nu-entry-window ثابت است؛ هیچ animation یا translate روی قاب اعمال نمی‌شود.
+- .nu-scene-baseline نقش بستر متحرک را دارد و زیر مربع فعال B افقی حرکت می‌کند.
+- مربع B رهبر متحرک است؛ در تمام مسیر، اوج، فرود و مکث opacity:1 می‌ماند.
+- مربع A در نقطهٔ میانی بستر ثابت است؛ انیمیشن مستقلی ندارد.
+- مدت چرخه 3.6s و easing برابر cubic-bezier(.22,.72,.24,1) است.
+- در مرز چرخه، جابه‌جایی بستر و تغییر موقعیت محلی B باید موقعیت افقی جهانی B را پیوسته نگه دارد؛ هیچ fade یا توقف دائمی برای B مجاز نیست.
+
+### کد فعالِ مرجع (تطبیق‌شده با انتهای CSS در main)
+```css
+.nu-entry-window{animation:none!important;overflow:hidden}
+.nu-scene-baseline{
+  width:min(480px,144vw)!important;
+  transform:translateY(26px)!important;
+  animation:nu-stage-track-square-b 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
+}
+.nu-ring-square-a{
+  z-index:2!important;
+  left:50%;top:calc(50% - 40px);opacity:1;
+  transform:translate(-50%,0);
+  animation:none!important;
+}
+.nu-ring-square-b{
+  z-index:3!important;
+  animation:nu-square-b-tracked-b-to-c 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
+}
+@keyframes nu-stage-track-square-b{
+  0%,12%{translate:0 0}
+  30%{translate:12.5% 0}
+  48%,99%{translate:25% 0}
+  100%{translate:0 0}
+}
+@keyframes nu-square-b-tracked-b-to-c{
+  0%,12%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  30%{left:37.5%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+  48%,99%{left:25%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  100%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+}
+```
+
+### مسیر اصلاح؛ فقط محدوده‌های مجاز
+1. برای تغییر مسیر/قوس B فقط @keyframes nu-square-b-tracked-b-to-c را اصلاح کن.
+2. برای تغییر سرعت یا دامنهٔ Tracking فقط @keyframes nu-stage-track-square-b و مدت/easing همان animation را اصلاح کن.
+3. برای ثابت‌ماندن قاب فقط .nu-entry-window را کنترل کن؛ آن را وارد حرکت نکن.
+4. قانون opacity:1 مربع B در تمام نقاط کلیدی و چرخهٔ بی‌وقفه باید حفظ شود.
+5. اندازه، رنگ، شمار مربع‌ها، markup، چرخهٔ عمر Entry Gate، runtime و بخش‌های نامرتبط بدون درخواست صریح تغییر نکنند.
+
+### وضعیت راستی‌آزمایی
+- CSS و اسناد در main از GitHub خوانده شده‌اند.
+- GitHub Pages build و deploy برای commit 86ddd4227c5bc64de1a54ea9e72e7b6fc049955d موفق است (run 51309208439).
+- دریافت صفحهٔ زنده از ابزار مرور این نشست ممکن نشد؛ آزمون مرورگر واقعی و پذیرش بصری اجرا نشده است.
+- بنابراین موفقیت انتشار در Actions تأیید است، اما نمایش و رفتار بصری سایت هنوز تأیید نشده است.
