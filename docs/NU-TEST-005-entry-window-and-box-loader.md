@@ -88,3 +88,13 @@
 - **Commit:** CSS 8626ac1d63597dad53dfe7c220631a5e855c643c.
 - **Preserved:** box markup and animation/keyframes, calibration process, runtime, readiness logic and Enter World lifecycle.
 - **Verification:** source commit only; deployment and rendered browser result are not yet verified. Owner visual review is pending.
+
+
+## Iteration 3 — hide and defer Enter World during animation review (2026-12-23)
+
+- Removed the Enter World button and its readiness/click handler from active index markup/script.
+- Removed its presentation CSS and gate-closing styles. The loader gate now remains visible throughout the animation review stage.
+- Browser load and runtime calibration continue independently; they no longer reveal a button.
+- Commits: HTML 7f80997d2ce6aa40b887abbfd1bdc2ac8fcf90f8; CSS eea16b684dbf1385093307952ab7c3b797e992ae.
+- This is a temporary phase boundary, not deletion of the future entry requirement. Re-add the readiness-gated control only after explicit owner approval of the two-box animation.
+- Deployment and real-browser verification are pending.
