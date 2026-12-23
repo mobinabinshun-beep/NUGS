@@ -614,3 +614,14 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - [ ] تست واقعی مرورگر desktop/mobile و پنج چرخه.
 - [ ] تأیید GitHub Pages deployment.
 - وضعیت: اصلاح سورس ثبت شد؛ تأیید بصری pending.
+
+
+## NUGS-ANIM-TRACK-008-R10
+- [x] baseline دیگر containing block مربع‌ها نیست؛ position:static و zero-size.
+- [x] خط با ::before و مربع‌ها هر سه نسبت به .nu-entry-window قرار می‌گیرند.
+- [x] B در مرکز B ثابت افقی و 54px پرش عمودی دارد؛ opacity همیشه 1.
+- [x] A در زون راست محو می‌شود؛ خط هم‌زمان fade دارد؛ زون C سمت چپ رزرو است.
+- [x] دو مربع و HTML/runtime بدون افزودن عنصر جدید حفظ شدند؛ cache key r10.
+- [ ] مرورگر واقعی desktop/mobile و پنج چرخه.
+- [ ] GitHub Pages deployment.
+- نتیجه: سورس ثبت شد؛ تأیید بصری pending.
