@@ -566,3 +566,17 @@
 - **Visibility:** Leading square B remains visible throughout the arc and at landing/hold; no fade-out.
 - **Loop:** Tracking remains active for the full 3.6s cycle and restarts at the cycle boundary.
 - **Verification:** Source/docs read-back required; real-browser visual acceptance and Pages deployment remain unverified.
+
+
+---
+
+## Documentation alignment — NUGS-ANIM-TRACK-008-R1 (2026-12-23)
+
+- **Purpose:** align the continuation handoff, status and test record with the actual active CSS on main; no animation code or markup changed in this documentation-only pass.
+- **Authoritative source:** src/runtime/nu-scene-experience.css, blob e004f41d70c2a3243204922e6ea5674ac8296d70, commit 86ddd4227c5bc64de1a54ea9e72e7b6fc049955d.
+- **Actual active selectors:** .nu-entry-window fixed; .nu-scene-baseline tracks horizontally; .nu-ring-square-b follows nu-square-b-tracked-b-to-c; .nu-ring-square-a remains parked.
+- **Actual parameters:** 3.6s infinite cycle; cubic-bezier(.22,.72,.24,1); stage translate 0/12.5%/25%; B left 50%/37.5%/25%/50%; apex calc(50% - 94px); landing calc(50% - 40px); B opacity remains 1 at every keyframe.
+- **Documentation changed:** HANDOFF-STEP-BY-STEP-004-fa.md adds an explicit current-authority section and exact active CSS; STATUS.md records source/deployment boundary; NU-TEST-005-entry-window-and-box-loader.md adds the current Tracking acceptance checklist; this Change Record records the complete source-to-test chain.
+- **Intentionally untouched:** CSS, HTML, Entry Gate lifecycle, runtime, geometry, square count/size/color, unrelated docs and historical entries.
+- **Deployment:** GitHub Pages workflow run 51309208439 on source commit 86ddd4227c5bc64de1a54ea9e72e7b6fc049955d completed successfully; build, deploy and report jobs all passed.
+- **Verification boundary:** live page retrieval failed in the available browser interface; no real-browser visual test was run. Browser acceptance remains open; no visual success is claimed.
