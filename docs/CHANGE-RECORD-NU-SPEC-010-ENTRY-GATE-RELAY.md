@@ -630,3 +630,12 @@
 - B jumps vertically and lands on the baseline at the center of zone B; stage counter-translation follows B. A counter-moves locally to remain fixed in zone A.
 - A and baseline fade at B's apex and return for the next cycle; no dark frame veil. Both existing square spans and runtime preserved.
 - CSS commit: 769206918fb967c6c053a682b5039b03b0ef8233. Browser visual acceptance pending.
+
+
+## NUGS-ANIM-TRACK-008-R3 — debug display and stylesheet compatibility
+- Added a version query to the active runtime stylesheet URL in `index.html` to bypass stale browser/CDN cache entries.
+- Replaced square A's `calc(... / 3)` position expression with a `clamp()` expression to avoid reliance on CSS division arithmetic support.
+- Confirmed all JS/CSS asset paths referenced by `index.html` exist on `main`.
+- Repository `.github/workflows` currently contains only `native-core.yml`; no Pages workflow is present there. No push workflow run was returned for the CSS or current HEAD commits.
+- **Not verified:** live Pages deployment, browser console/network, and actual visual output. The live page was inaccessible from this session and no real browser was available. Do not mark the blank-page root cause as resolved until browser evidence confirms it.
+- CSS commit: `1412939c757c645b74139f0550212ace76831104`; HTML commit: `ea9b8a9456c205b2a47dcdbc1d890b1bd994fd8f`.
