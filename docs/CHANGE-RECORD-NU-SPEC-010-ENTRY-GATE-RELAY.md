@@ -428,3 +428,15 @@
 - **Preserved:** exactly two markers, inverse-angle counter-rotation, weighted lower edge, fixed 1px baseline, 91px ring, 2px cyan outline/chord, glow, 2.4s cycle, HTML, Entry Gate frame and runtime/calibration lifecycle.
 - **CSS commit:** `9ec5a4ac87eb9a0d6527afdacfd5fd9018f6db91`.
 - **Verification boundary:** source implementation only; deployed browser appearance and Pages publication are not claimed until verified.
+
+
+## Change Record — NUGS-ANIM-GRAVITY-003 (2026-12-23)
+
+- **Request:** first preserve the current 40px two-marker source as a recovery point; then make the squares monochrome and remove the ring without changing movement.
+- **Preserved before edit:** [NUGS-ANIM-BASELINE-001](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/blob/main/03-PROJECT-ARCHIVES/NUGS/2026/NUGS-ANIMATION-STEP-BASELINE-20261223-9ec5a4ac/CHECKPOINT-MANIFEST-fa.md). Exact pre-change CSS snapshot captured from commit `9ec5a4ac87eb9a0d6527afdacfd5fd9018f6db91`; snapshot file and manifest stored in Archive.
+- **Changed:** `src/runtime/nu-scene-experience.css`. Removed circular border/radius from `.nu-scene-baseline::after`; retained the diameter line, drawing box, glow, positions, rotations and duration. Renamed keyframe `nu-baseline-ring` to `nu-baseline-diameter-travel` without changing any keyframe values.
+- **Markers:** changed only appearance to solid `#25f5e4`; 40×40px dimensions, offsets ±25.5px, positions, counter-rotation and 2.4s cycle retained.
+- **Intentionally untouched:** baseline, HTML structure, Entry Gate frame, runtime, readiness logic, square keyframes, geometric anchors and all unrelated styles.
+- **Neutral protocol:** [NU-ANIM-MOTION-NEUTRAL-001](https://github.com/mobinabinshun-beep/Danesh-NU-Library-Repository-NUGS/blob/main/domains/neutral-animation-motion-protocol-fa.md); project specification: [v1.4.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-ANIMATION-LOADER-MOTION-SPEC-001-fa.md).
+- **CSS commit:** `78762dcd991a1f5304fcf97b74b0d7438f8ff69d`.
+- **Verification boundary:** source code is updated; real-browser appearance and Pages deployment are not yet verified.
