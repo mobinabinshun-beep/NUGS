@@ -391,3 +391,12 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - [ ] Square B resets to B while invisible; no visible reverse travel.
 - [ ] Five cycles verified in deployed browser on desktop and mobile.
 - Status: source recorded; real-browser acceptance not yet verified.
+
+
+## NUGS-ANIM-STEP-STOP-007 — horizontal follow acceptance
+- [ ] Frame pans horizontally in sync with square B's B→C movement.
+- [ ] Square B remains near the horizontal viewport center during visible travel and hold.
+- [ ] Square A remains parked at route point B relative to the scene; no animation role changes.
+- [ ] Existing 3.6s timing, leap, landing, hold and invisible reset remain unchanged.
+- [ ] Check desktop/mobile and deployed GitHub Pages in a real browser.
+- Status: CSS and documentation recorded; visual acceptance/deployment not verified.
