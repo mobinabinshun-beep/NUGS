@@ -95,3 +95,14 @@ The animation is independently authored for NUGS. Do not copy source code, marku
 - **Changed file:** src/runtime/nu-scene-experience.css; commit 8626ac1d63597dad53dfe7c220631a5e855c643c.
 - **Intentionally untouched:** both box elements, all box face/flap geometry, all relay keyframes and timing, reduced-motion behavior, calibration/runtime code, readiness gating, and the later Enter World action.
 - **Review status:** source correction committed; deployed browser appearance still requires owner review. This restoration does not advance to the post-loader entry phase.
+
+
+## 10. Owner review phase boundary — defer Enter World (2026-12-23)
+
+- **Observed issue:** the readiness-gated Enter World control was being introduced before the owner had approved the two-box animation.
+- **Correction:** removed the button markup and its browser/runtime readiness reveal, focus, click-to-close and gate-removal handler from the active page. Removed the corresponding button and closing-transition CSS.
+- **Current phase:** retain the original calibration window and background runtime calibration; display only the two-box animation. The Entry Gate must remain present during this owner-review phase. Do not reveal or activate Enter World.
+- **Deferred, not discarded:** the prior readiness-gated entry lifecycle is intentionally postponed until explicit owner approval of the animation. Reintroduce it only in that later phase.
+- **Commits:** HTML 7f80997d2ce6aa40b887abbfd1bdc2ac8fcf90f8; CSS eea16b684dbf1385093307952ab7c3b797e992ae.
+- **Preserved:** loader-window design, calibration/runtime boot, box markup, geometry, animation keyframes/timing and reduced-motion relay behavior.
+- **Verification:** source change only; deployed browser appearance remains unverified.
