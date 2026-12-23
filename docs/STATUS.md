@@ -711,3 +711,10 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - The baseline/stage is extended and pans beneath square B so the line/frame edge does not run out during tracking.
 - Square B stays horizontally centered, leaps from B, lands and holds at C, then resets invisibly to B before the next leap.
 - Existing 3.6s cycle retained. Real-browser visual acceptance remains pending.
+
+
+## آخرین اصلاح Tracking — NUGS-ANIM-STEP-STOP-009
+- مربع B فقط یک پرش B→C انجام می‌دهد؛ پرش دوم و بازگشت نامرئی حذف شدند.
+- پس از فرود در C، مربع B در همان نقطه ثابت می‌ماند؛ سن نیز در موقعیت نهایی Tracking متوقف می‌شود.
+- انیمیشن یک‌باره با حفظ مدت ۳٫۶ ثانیه و ارتفاع اوج اجرا می‌شود.
+- سورس/مستندات بازخوانی می‌شوند؛ آزمون بصری مرورگر و وضعیت انتشار جداگانه بررسی می‌شوند.
