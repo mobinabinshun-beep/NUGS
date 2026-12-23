@@ -253,3 +253,14 @@
 - [ ] Check the lower marker at the baseline-contact pose; record whether it visually overlays the baseline. Do not claim no-crossing acceptance until browser inspection confirms the owner's intended contact behavior.
 - [ ] Inspect at least five complete cycles on desktop and mobile; source read-back alone is not visual acceptance.
 - Source CSS commit: `fd40be92bc7fc95b0d31c2612f8099c9a6b9c5db`.
+
+
+## Owner correction — perimeter contact without baseline crossing (2026-12-23)
+
+- [ ] Ring radius remains 45.5px; square size remains 8×8px.
+- [ ] Square centers are inset 4px from the circumference intersections: local offsets −41.5px and +41.5px.
+- [ ] Each square's outward edge reaches the exact diameter/circumference intersection at ±45.5px.
+- [ ] At the lower tangent pose, the lower square edge only touches the 1px baseline; no part of either square passes below it.
+- [ ] Baseline, pseudo-element ring/chord, glow, 2.4s timing and angle phases remain unchanged.
+- [ ] Inspect at least five complete cycles on desktop and mobile; confirm contact/touch behavior visually. Source read-back alone is not acceptance.
+- CSS commit: `b7ca106216b94999d3770bc659ae0fee837165d7`.
