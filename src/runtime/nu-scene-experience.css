@@ -218,3 +218,26 @@ html,body{background:#000!important;color:#000!important}
  .nu-box-main .nu-box-right-tab{transform:rotateY(76deg) rotateX(-72deg) translateZ(24px)!important}
  .nu-box-main .nu-box-tongue{transform:rotateX(94deg) translateZ(24px)!important}
 }
+
+
+/* NU-SPEC-010 carton flap geometry correction */
+.nu-box{width:64px;height:60px}
+.nu-box-side{left:64px;width:44px;transform:rotateY(90deg) translateZ(22px)}
+.nu-box-top{top:-44px;width:64px;height:44px;transform-origin:center bottom;transform:rotateX(90deg) translateZ(22px)}
+.nu-box-lid{top:-44px;width:64px;height:44px;transform-origin:center bottom;transform:rotateX(90deg) translateZ(22px)}
+.nu-box-rear-flap{top:-88px;width:64px;height:44px;transform-origin:center bottom;transform:rotateX(90deg) translateZ(-22px)}
+.nu-box-left-tab{left:-22px;top:-44px;width:22px;height:44px;transform-origin:right bottom;transform:rotateY(-90deg) rotateX(90deg) translateZ(22px)}
+.nu-box-right-tab{right:-22px;top:-44px;width:22px;height:44px;transform-origin:left bottom;transform:rotateY(90deg) rotateX(90deg) translateZ(22px)}
+.nu-box-tongue{top:-18px;width:64px;height:18px;transform-origin:center bottom;transform:rotateX(90deg) translateZ(22px)}
+@keyframes nu-box-lid-final{0%,7%,34%,100%{transform:rotateX(90deg) translateZ(22px)}11%,25%{transform:rotateX(-8deg) translateZ(22px)}}
+@keyframes nu-box-rear-final{0%,7%,34%,100%{transform:rotateX(90deg) translateZ(-22px)}11%,25%{transform:rotateX(188deg) translateZ(-22px)}}
+@keyframes nu-box-left-final{0%,7%,34%,100%{transform:rotateY(-90deg) rotateX(90deg) translateZ(22px)}11%,25%{transform:rotateY(-90deg) rotateX(8deg) translateZ(22px)}}
+@keyframes nu-box-right-final{0%,7%,34%,100%{transform:rotateY(90deg) rotateX(90deg) translateZ(22px)}11%,25%{transform:rotateY(90deg) rotateX(8deg) translateZ(22px)}}
+@keyframes nu-box-tongue-final{0%,7%,34%,100%{transform:rotateX(90deg) translateZ(22px)}14%,28%{transform:rotateX(188deg) translateZ(22px)}}
+@media(prefers-reduced-motion:reduce){
+ .nu-box-main .nu-box-lid{transform:rotateX(-8deg) translateZ(22px)!important}
+ .nu-box-main .nu-box-rear-flap{transform:rotateX(188deg) translateZ(-22px)!important}
+ .nu-box-main .nu-box-left-tab{transform:rotateY(-90deg) rotateX(8deg) translateZ(22px)!important}
+ .nu-box-main .nu-box-right-tab{transform:rotateY(90deg) rotateX(8deg) translateZ(22px)!important}
+ .nu-box-main .nu-box-tongue{transform:rotateX(188deg) translateZ(22px)!important}
+}
