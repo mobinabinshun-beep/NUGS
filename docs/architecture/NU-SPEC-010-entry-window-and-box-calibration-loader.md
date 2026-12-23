@@ -106,3 +106,14 @@ The animation is independently authored for NUGS. Do not copy source code, marku
 - **Commits:** HTML 7f80997d2ce6aa40b887abbfd1bdc2ac8fcf90f8; CSS eea16b684dbf1385093307952ab7c3b797e992ae.
 - **Preserved:** loader-window design, calibration/runtime boot, box markup, geometry, animation keyframes/timing and reduced-motion relay behavior.
 - **Verification:** source change only; deployed browser appearance remains unverified.
+
+
+## Iteration 3 — scene bounds and direction baseline (2026-12-23)
+
+- **Owner instruction:** remove animation elements and leave only one line inside the existing Enter World window as a temporary scene baseline. The next direction/scene instructions will come from the owner.
+- **HTML:** replaced the two `.nu-box` assemblies and `.nu-box-loader` wrapper with one empty `.nu-scene-baseline` element.
+- **CSS:** removed the entire obsolete box animation/face/flap/keyframe/reduced-motion block from this stylesheet. Added only a centered 1px horizontal neutral line, maximum width 240px (72vw responsive).
+- **Window preservation:** existing `.nu-entry-gate` and `.nu-entry-window` presentation remains in place. Calibration/runtime and Enter World lifecycle scripts were not changed.
+- **Intentionally absent:** boxes, ground line/plane, platform geometry, ground shadow, glow, gradient on the line, particles, and other scene objects.
+- **Commits:** index.html `1425cf4ccc47709502d79e3a4da74f8fc7b5c8da`; CSS `19639256dba789ed8290033681566ca7ea5e9dc3`.
+- **Acceptance:** source committed; deployed browser appearance not yet verified. This is a scene calibration placeholder, not a finished animation.
