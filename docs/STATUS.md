@@ -11,7 +11,7 @@
 
 
 - Current Entry Gate composition is the original horizontal baseline plus the animated pseudo-element ring/circle and diameter chord; no `.nu-moving-ring` wrapper is used.
-- Exactly two 8×8px square markers remain direct children of `.nu-scene-baseline`; their centers are placed at the two diameter/circumference intersections (±45.5px for the 91px ring).
+- Exactly two 8×8px square markers remain direct children of `.nu-scene-baseline`; their outward edges meet the two diameter/circumference intersections (±45.5px); centers are inset to ±41.5px to avoid baseline crossing.
 - The marker-placement change touched only `src/runtime/nu-scene-experience.css`; HTML, Entry Gate frame, runtime, calibration and readiness logic were not changed in this iteration.
 - CSS commit: `fd40be92bc7fc95b0d31c2612f8099c9a6b9c5db`.
 - Architecture, test and Change Record entries were updated in the existing files.
