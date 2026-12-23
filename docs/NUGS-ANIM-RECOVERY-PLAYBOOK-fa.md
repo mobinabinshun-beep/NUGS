@@ -8,7 +8,9 @@
   NUGS-ANIM-ZONE-TRACKING-BASE-001
   در آرشیو: 03-PROJECT-ARCHIVES/NUGS/2026/NUGS-ANIM-ZONE-TRACKING-BASE-20261223-STEPSTOP010/
 - پس از اعمال Zone/Monochrome:
-  snapshot کامل post-change در آرشیو، بعد از تثبیت commit نهایی ثبت می‌شود.
+  03-PROJECT-ARCHIVES/NUGS/2026/NUGS-ANIM-ZONE-TRACKING-POST-20261223-539368df/
+  Merge commit: 539368df072ae62f3cd47131a614f090a42e736d
+  PR: https://github.com/mobinabinshun-beep/NUGS/pull/15
 
 ## فایل‌های منبع فعال
 - index.html
