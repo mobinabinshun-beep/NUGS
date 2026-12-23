@@ -588,3 +588,12 @@
 - **Preserved:** both existing square spans, parent markup, stylesheet link, Entry Gate lifecycle, scripts, runtime and all rendered behavior.
 - **Reason:** keep source comments aligned with the actual active CSS and prevent the superseded box-relay label from misleading future edits.
 - **Verification:** source read-back follows this commit; Pages workflow status and live browser visual acceptance are checked separately.
+
+## NUGS-ANIM-ZONE-TRACK-009 — central display zone / fixed B tracking
+- **درخواست:** امتداد خط بستر در قاب؛ زون نمایشی با B در مرکز؛ محوشدن تدریجی مربع/خط نزدیک حاشیه؛ کنترل نمایش بر مبنای Tracking و شروع مجدد در فرود.
+- **تغییر:** فقط انتهای src/runtime/nu-scene-experience.css؛ بلوک authoritative جدید با شناسه NUGS-ANIM-ZONE-TRACK-009.
+- **هندسه:** بستر 720px؛ انتقال 0→8.3333%→16.6667%؛ مختصات محلی B از 50%→41.6667%→33.3333% و بازتنظیم در انتهای چرخه. حاصل جمع انتقال بستر و مختصات محلی B، مرکز صفحه را حفظ می‌کند.
+- **زون:** لایهٔ گرادیانی ثابت درون قاب، حاشیه‌ها را تدریجی تیره می‌کند؛ B در مرکز از veil اثر نمی‌گیرد. A و بخش‌های بستر با نزدیک‌شدن به مرز زون از دید خارج می‌شوند.
+- **محدوده:** دو span موجود، markup، runtime و Entry Gate lifecycle حفظ شدند. محتوای مستقل برای نقاط A/C در HTML فعلی وجود ندارد و ساخته نشد.
+- **Commit:** 3368e7baf688908167eef95d0935fe518e17adb0.
+- **Verification:** read-back سورس لازم است؛ deploy Pages و آزمون بصری واقعی هنوز تأیید نشده‌اند.
