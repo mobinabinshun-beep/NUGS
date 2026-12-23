@@ -367,3 +367,13 @@ This is the newest active marker-placement correction and supersedes earlier ±1
 - Exact CSS change: only `.nu-ring-square-a/b` custom-property values changed from ±11.375px to ±45.5px.
 - CSS commit: `fd40be92bc7fc95b0d31c2612f8099c9a6b9c5db`.
 - Visual/browser and Pages verification remain pending; source read-back is not visual acceptance.
+
+
+## Owner correction — perimeter-edge alignment with baseline clearance (2026-12-23)
+
+This newest correction supersedes the immediately preceding ±45.5px square-center placement. The 91px ring radius remains 45.5px and each square remains 8×8px. To satisfy both owner constraints—markers at the diameter/circumference intersections and no square crossing the horizontal baseline—the **outward edge** of each square is aligned with the corresponding circumference intersection; each square center is inset 4px toward the ring center. Therefore the local center offsets are `-41.5px` and `+41.5px`, with the 4px half-size bringing the outward edge to exactly ±45.5px. At the lower tangent/contact pose the square's lowest edge touches the 1px baseline but does not pass below it. Keep the existing baseline, pseudo-element ring/chord, glow, 2.4s travel, angle phases and synchronized keyframes unchanged.
+
+- Exact CSS delta: only the two `--diameter-offset` values changed to ±41.5px.
+- CSS commit: `b7ca106216b94999d3770bc659ae0fee837165d7`.
+- HTML, runtime, calibration and readiness code remain untouched.
+- Browser/Pages rendering remains NOT VERIFIED; owner visual review is still required.
