@@ -376,3 +376,10 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - [ ] Observe at least five complete cycles on desktop and mobile in a real browser.
 - [ ] Verify the deployed GitHub Pages page matches the main-branch CSS.
 - Status: source readback completed; deployment and real-browser checks NOT VERIFIED. Do not close acceptance checkboxes without observation.
+
+
+## Owner correction — single-square B→C repeat (NUGS-ANIM-STEP-STOP-005, 2026-12-23)
+- Only square A performs the repeated leap from route point B (midpoint) to C (left), lands, pauses, then resets invisibly to B.
+- Square B is parked at midpoint B; exactly two existing square elements are retained.
+- CSS-only override in `src/runtime/nu-scene-experience.css`; no HTML, JavaScript, runtime or Entry Gate lifecycle edits.
+- Acceptance remains open until five desktop/mobile cycles and deployed Pages output are observed in a real browser.
