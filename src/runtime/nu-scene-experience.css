@@ -374,8 +374,8 @@ html,body{background:#000!important;color:#000!important}
 
 
 
-/* NUGS-ANIM-STEP-STOP-012 — A is stationary at C; B jumps B→C; restart on landing.
-   A does not travel: it fades in place and is fully gone at B's jump apex.
+/* NUGS-ANIM-STEP-STOP-012 — A stays fixed at C; B jumps B→C; restart on landing.
+   A fades in place and is fully gone at B's jump apex. The baseline stays fixed.
    B completes one arc and lands at C; the 100% boundary immediately starts the next pass. */
 .nu-ring-square-a{
   z-index:2!important;
@@ -386,7 +386,8 @@ html,body{background:#000!important;color:#000!important}
   animation:nu-square-b-single-arc-restart 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
 }
 .nu-scene-baseline{
-  animation:nu-stage-track-single-arc 3.6s cubic-bezier(.22,.72,.24,1) infinite!important;
+  animation:none!important;
+  translate:0 0!important;
 }
 @keyframes nu-square-a-stationary-fade{
   0%,38%{left:25%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
@@ -397,9 +398,4 @@ html,body{background:#000!important;color:#000!important}
   0%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
   50%{left:37.5%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
   100%{left:25%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
-}
-@keyframes nu-stage-track-single-arc{
-  0%{translate:0 0}
-  50%{translate:12.5% 0}
-  100%{translate:25% 0}
 }
