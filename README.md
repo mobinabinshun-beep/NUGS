@@ -6,7 +6,7 @@
 **Default language:** English  
 **Product direction:** Offline-first local game runtime for personal computers.
 
-NUGS is the public development launcher and integration surface for N.U. The main GitHub Pages launcher hosts the current interactive gameplay prototype. A separate GPU-backed deep-space preview is available at [Cosmos Lab](https://mobinabinshun-beep.github.io/NUGS/cosmos.html). Neither page is the finished native desktop game/runtime.
+NUGS is the public development launcher and integration surface for N.U. The main launcher source contains the Entry Gate box relay and the existing black-void first-person stage; deployed Pages verification for the latest relay changes remains pending. A separate GPU-backed deep-space preview is available at [Cosmos Lab](https://mobinabinshun-beep.github.io/NUGS/cosmos.html). Neither page is the finished native desktop game/runtime.
 
 ## Start here (team handoff)
 
