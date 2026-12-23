@@ -848,3 +848,10 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - Tracking افقی stage با margin-left روی grid item (بدون transform) انجام می‌شود؛ B در زون B مرکز می‌ماند و پرش عمودی دارد؛ A و خط در اوج B محو می‌شوند؛ A/B/C سه‌یکم راست به چپ.
 - دو span، HTML، runtime و بخش‌های نامرتبط حفظ شده‌اند؛ cache key برابر track008-r8.
 - سورس و مستندات پس از commit بازخوانی می‌شوند. تست مرورگر واقعی و تأیید Pages هنوز PENDING است.
+
+
+## وضعیت فعال NUGS-ANIM-TRACK-008-R9
+- هندسهٔ اثبات‌شدهٔ R1 بازیابی شد؛ R8 grid/static ریل از حالت فعال خارج شد.
+- baseline یک‌پیکسلی position:relative و transform:translateY(26px) است؛ مربع‌های 40px با top=calc(50% - 40px) نسبت به baseline قرار می‌گیرند و روی خط می‌نشینند.
+- قاب ثابت؛ بستر 0→12.5%→25% حرکت دارد؛ B با left=50→37.5→25% مسیر را دنبال می‌کند و همیشه دیده می‌شود؛ A ثابت و در اوج B محو می‌شود.
+- Cache key track008-r9. مرورگر واقعی/Pages هنوز تأیید نشده.
