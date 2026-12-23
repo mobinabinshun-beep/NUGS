@@ -383,3 +383,11 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - Square B is parked at midpoint B; exactly two existing square elements are retained.
 - CSS-only override in `src/runtime/nu-scene-experience.css`; no HTML, JavaScript, runtime or Entry Gate lifecycle edits.
 - Acceptance remains open until five desktop/mobile cycles and deployed Pages output are observed in a real browser.
+
+
+## NUGS-ANIM-STEP-STOP-006 — swapped square roles
+- [ ] Square B leaps from midpoint B to C, lands and pauses.
+- [ ] Square A remains parked at midpoint B.
+- [ ] Square B resets to B while invisible; no visible reverse travel.
+- [ ] Five cycles verified in deployed browser on desktop and mobile.
+- Status: source recorded; real-browser acceptance not yet verified.
