@@ -287,3 +287,17 @@ html,body{background:#000!important;color:#000!important}
    Geometry, timing, trajectory and all scene/runtime structure remain unchanged. */
 .nu-ring-square-a{z-index:2;left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0);animation:none!important}
 .nu-ring-square-b{z-index:3;left:50%;top:calc(50% - 40px);opacity:1;animation:nu-square-a-b-to-c-repeat 3.6s cubic-bezier(.22,.72,.24,1) infinite!important}
+
+
+/* NUGS-ANIM-STEP-STOP-007 — horizontal camera follow on active square B.
+   Pan the entry-window frame right in sync with B's B→C travel so B stays
+   near the horizontal viewport center; choreography and 3.6s cycle stay intact. */
+.nu-entry-window{animation:nu-focus-square-b-horizontal 3.6s cubic-bezier(.22,.72,.24,1) infinite}
+@keyframes nu-focus-square-b-horizontal{
+  0%,12%{translate:0 0}
+  30%{translate:13.64% 0}
+  48%,72%{translate:27.27% 0}
+  82%{translate:33.64% 0}
+  88%,99%{translate:40.45% 0}
+  100%{translate:0 0}
+}
