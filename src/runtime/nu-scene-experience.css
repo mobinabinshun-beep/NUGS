@@ -203,3 +203,6 @@ html,body{background:#000!important;color:#000!important}
     100%{transform:translate3d(calc(-50% + 68px),0,0);opacity:0;filter:none}
   }
 }
+
+/* Avoid reserving a filter-compositing layer for A; only position/opacity animate. */
+.nu-ring-square-a{will-change:transform,opacity}
