@@ -279,3 +279,15 @@ This section supersedes the immediately preceding checklist that placed square c
 - Status: SOURCE CHANGE RECORDED; BROWSER VISUAL TEST / PAGES DEPLOYMENT NOT VERIFIED.
 
 
+
+
+## Fivefold marker enlargement — NUGS-ANIM-GRAVITY-002 (2026-12-23)
+
+- [ ] Exactly two square markers remain present; each is 40×40px (five times the previous 8×8px size).
+- [ ] The outward anchor/contact points remain at ±45.5px on the ring diameter.
+- [ ] Marker centers are inset to ±25.5px: ring radius 45.5px minus square half-size 20px.
+- [ ] Verify mathematically/geometrically that the maximum downward extent is 45.5px, so no square crosses the fixed baseline at any angular pose while remaining upright.
+- [ ] Confirm counter-rotation, lower weighted edge, fixed baseline, ring/chord, cyan glow and 2.4s cycle are unchanged.
+- [ ] Inspect at least five complete cycles on desktop and mobile in a real browser.
+- Source CSS commit: `9ec5a4ac87eb9a0d6527afdacfd5fd9018f6db91`.
+- Status: source read-back required; browser visual acceptance and Pages deployment are NOT VERIFIED until observed.
