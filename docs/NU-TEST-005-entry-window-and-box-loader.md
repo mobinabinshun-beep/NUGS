@@ -291,3 +291,19 @@ This section supersedes the immediately preceding checklist that placed square c
 - [ ] Inspect at least five complete cycles on desktop and mobile in a real browser.
 - Source CSS commit: `9ec5a4ac87eb9a0d6527afdacfd5fd9018f6db91`.
 - Status: source read-back required; browser visual acceptance and Pages deployment are NOT VERIFIED until observed.
+
+
+## Monochrome markers / ringless diameter — NUGS-ANIM-GRAVITY-003
+
+- [ ] Exactly two 40×40px squares; flat solid `#25f5e4`, with no gradient, shading, contrasting border or inset highlight.
+- [ ] Circular ring circumference is absent.
+- [ ] Rotating diameter/chord remains visible and traverses the same 100% → 50% → 0% horizontal positions.
+- [ ] Diameter angle sequence remains 61.11° → −90° → −241.11°; 2.4s linear infinite cycle and glow remain unchanged.
+- [ ] Both square keyframes retain the same positions, angle sequence, ±25.5px offsets and inverse-angle counter-rotation.
+- [ ] Baseline remains fixed; neither square crosses it.
+- [ ] Confirm Entry Gate HTML, lifecycle, runtime and unrelated CSS are unchanged.
+- [ ] Inspect at least five full cycles on desktop and mobile in the deployed browser.
+- Baseline checkpoint: [NUGS-ANIM-BASELINE-001](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/blob/main/03-PROJECT-ARCHIVES/NUGS/2026/NUGS-ANIMATION-STEP-BASELINE-20261223-9ec5a4ac/CHECKPOINT-MANIFEST-fa.md).
+- Neutral motion protocol: [NU-ANIM-MOTION-NEUTRAL-001](https://github.com/mobinabinshun-beep/Danesh-NU-Library-Repository-NUGS/blob/main/domains/neutral-animation-motion-protocol-fa.md).
+- CSS commit: `78762dcd991a1f5304fcf97b74b0d7438f8ff69d`.
+- Browser visual acceptance / Pages deployment: NOT VERIFIED.
