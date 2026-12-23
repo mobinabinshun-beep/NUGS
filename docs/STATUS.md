@@ -1,5 +1,15 @@
 # N.U / NUGS — Implementation Status
 
+## Current work record (2026-12-23) — gravity-stabilized walking markers
+
+- Work ID: `NUGS-ANIM-GRAVITY-001`; canonical motion specification: [NUGS-ANIM-MOTION-SPEC-001 v1.2.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-ANIMATION-LOADER-MOTION-SPEC-001-fa.md).
+- Both 8×8px step markers continue travelling on the rotating diameter with the ring, but each marker now counter-rotates by the inverse of the ring angle. Their position follows the rotating diameter while their square faces remain upright relative to fixed downward gravity.
+- The lower edge is visually weighted with a darker band/bottom border; the upper edge is lighter. The weighted edge always faces down toward the fixed baseline.
+- CSS-only implementation in `src/runtime/nu-scene-experience.css`; commit: `f03e3f85e4b6724c37c60774f83bf5ed70781cf1`.
+- The baseline, ring, rotating diameter, glow, marker count, marker size, offsets and 2.4s travel cycle were preserved.
+- Source-level change recorded; visual browser acceptance and Pages deployment remain NOT VERIFIED.
+
+
 ## Current work record (2026-12-23) — Entry Gate moving ring with perimeter markers
 
 ### Geometry follow-up — perimeter markers with no baseline crossing (2026-12-23)
