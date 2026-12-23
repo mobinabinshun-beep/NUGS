@@ -800,3 +800,11 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - B از خط بستر اوج می‌گیرد و در مرکز B روی خط فرود می‌آید؛ stage و A با جبران مختصات محلی، جایگاه صفحه‌ای موردنظر را حفظ می‌کنند.
 - A و خط بستر در حوالی اوج B محو می‌شوند؛ قاب بدون veil تیره است. دو مربع و runtime حفظ شده‌اند.
 - CSS commit: 769206918fb967c6c053a682b5039b03b0ef8233. پذیرش دیداری مرورگر: PENDING.
+
+
+## دیباگ آخرین نمایش — NUGS-ANIM-TRACK-008-R3 (2026-12-23)
+- لینک CSS فعال در `index.html` cache-bust شد: `?v=20261223-track008-r3`.
+- محاسبهٔ `left` مربع A که از تقسیم `/3` داخل `calc()` استفاده می‌کرد، با `clamp()` جایگزین شد تا وابستگی به پشتیبانی arithmetic تقسیم در CSS حذف شود.
+- CSS commit: `1412939c757c645b74139f0550212ace76831104`; HTML commit: `ea9b8a9456c205b2a47dcdbc1d890b1bd994fd8f`.
+- فایل‌های JS/CSS متصل از HTML در `main` موجودند. در `.github/workflows` فقط `native-core.yml` دیده شد؛ workflow اختصاصی Pages وجود نداشت. اجرای push برای commitهای جدید پیدا نشد.
+- سایت زنده و console مرورگر از این نشست قابل مشاهده نبودند؛ پس ریشهٔ صفحهٔ کاملاً خالی و پذیرش دیداری هنوز **NOT VERIFIED** است.
