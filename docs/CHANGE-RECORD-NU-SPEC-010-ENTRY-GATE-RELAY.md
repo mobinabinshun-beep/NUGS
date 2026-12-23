@@ -147,3 +147,11 @@
 - **Preserved:** line width, thickness, color, Entry Gate/window framing, markup, calibration/runtime behavior and all entry lifecycle logic.
 - **Commit:** `e208f7726094468fb59dd0e476ce54aebe12d251`.
 - **Status:** source committed; public deployment and browser appearance remain unverified.
+
+## Iteration 5 — lower the scene baseline further (2026-12-23)
+
+- **File:** `src/runtime/nu-scene-experience.css`.
+- **Change:** increased `.nu-scene-baseline` vertical offset from 14px to 26px (an additional 12px downward).
+- **Preserved:** line dimensions/color, Entry Gate framing, markup and calibration/runtime behavior.
+- **Commit:** `d6b4887a3b286cc12224b3e113a661e45b68b18f`.
+- **Status:** source committed; live deployment/browser appearance not verified.
