@@ -227,11 +227,11 @@ html,body{background:#000!important;color:#000!important}
 }
 
 
-/* NUGS-ANIM-STEP-BY-STEP-004 — strictly right-to-left route with offscreen wrap.
+/* NUGS-ANIM-STEP-STOP-004 (legacy ID: NUGS-ANIM-STEP-BY-STEP-004) — strictly right-to-left route with offscreen wrap.
    A=right entrance, B=baseline midpoint, C=left exit. No visible left-to-right travel.
    Sequence: A square A→B; B square A→B; A square B→C; B square B→C;
    A exits left and fades; B exits left and fades; both re-enter hidden from the right.
-   B's start delay is one step, not a delay on a reversed/return path. */
+   Each Step is followed by a Stop (hold) at the landing anchor; no reverse/return path. */
 .nu-scene-baseline::after{display:none!important;content:none!important}
 .nu-ring-square{
   top:calc(50% - 40px);
