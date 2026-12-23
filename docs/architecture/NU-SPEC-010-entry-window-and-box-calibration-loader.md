@@ -117,3 +117,11 @@ The animation is independently authored for NUGS. Do not copy source code, marku
 - **Intentionally absent:** boxes, ground line/plane, platform geometry, ground shadow, glow, gradient on the line, particles, and other scene objects.
 - **Commits:** index.html `1425cf4ccc47709502d79e3a4da74f8fc7b5c8da`; CSS `19639256dba789ed8290033681566ca7ea5e9dc3`.
 - **Acceptance:** source committed; deployed browser appearance not yet verified. This is a scene calibration placeholder, not a finished animation.
+
+
+## Owner visual iteration — baseline indicator (2026-12-23)
+
+- **Request:** remove the fading line trailing the moving circle; enlarge the circle slightly and render it as an outlined ring.
+- **Changed:** `.nu-scene-baseline::before` is disabled; `.nu-scene-baseline::after` is now a 13px outlined ring with a 2px solid stroke, transparent center, and no glow/shadow. Its leftward travel remains continuous and fully opaque.
+- **Preserved:** the horizontal baseline, its position, Entry Gate window, calibration/runtime lifecycle, and all box markup, geometry, flap behavior and relay keyframes.
+- **Review:** source change only; wait for deployed-page visual inspection and owner feedback.
