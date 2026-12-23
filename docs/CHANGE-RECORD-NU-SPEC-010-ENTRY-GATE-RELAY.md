@@ -486,3 +486,14 @@
 - CSS cycle 7.2s; the two existing squares, fixed baseline, size/color, Entry Gate markup/lifecycle and unrelated systems remain. Diameter stays removed.
 - Source: `src/runtime/nu-scene-experience.css`; commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`.
 - Real-browser and deployed-page verification remain pending.
+
+
+## Terminology correction — NUGS-ANIM-STEP-STOP-004 (2026-12-23)
+
+- Corrected the behavior name from “Step by Step” to **“Step–Stop / قدم–مکث”**.
+- Step = قدم/پرش between route anchors. Stop = مکث after landing. Landing/contact and pause/hold are separate events.
+- The legacy stable ID `NUGS-ANIM-STEP-BY-STEP-004` and the existing handoff path `docs/HANDOFF-STEP-BY-STEP-004-fa.md` are retained so existing references do not break. New semantic alias: `NUGS-ANIM-STEP-STOP-004`.
+- Only the CSS comment and handoff/documentation terminology changed; no keyframe, coordinate, timing, route, HTML or runtime behavior was changed.
+- CSS comment-only commit: `4067129021776ee85c0de989a049767777a80e5a`.
+- Deployment status: UNVERIFIED (no push workflow run returned for source commit; deployed URL inaccessible through current browser fetch).
+- Real browser animation test: NOT RUN; visual acceptance remains pending.
