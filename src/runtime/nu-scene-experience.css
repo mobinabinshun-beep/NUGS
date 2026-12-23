@@ -159,16 +159,7 @@ html,body{background:#000!important;color:#000!important}
 @keyframes nu-box-tongue-motion{0%,100%,28%,92%{transform:rotateX(0) translateZ(22px)}10%,20%{transform:rotateX(88deg) translateZ(22px)}}
 @keyframes nu-box-rear-motion{0%,100%,28%,92%{transform:rotateX(0) translateZ(-22px)}10%,20%{transform:rotateX(110deg) translateZ(-22px)}}
 @media(max-width:600px){.nu-box-loader{height:220px;transform:scale(.82)}}
-@media(prefers-reduced-motion:reduce){
-  .nu-box{animation:none!important;opacity:0!important}
-  .nu-box-main{opacity:1!important;transform:translate(-50%,-50%) scale(1) rotateY(-26deg) rotateX(-7deg)!important}
-  .nu-box-main .nu-box-flap{animation:none!important}
-  .nu-box-main .nu-box-lid{transform:rotateX(-108deg) translateZ(22px)!important}
-  .nu-box-main .nu-box-left-tab{transform:rotateY(-72deg) rotateX(-80deg) translateZ(22px)!important}
-  .nu-box-main .nu-box-right-tab{transform:rotateY(72deg) rotateX(-80deg) translateZ(22px)!important}
-  .nu-box-main .nu-box-tongue{transform:rotateX(88deg) translateZ(22px)!important}
-  .nu-box-main .nu-box-rear-flap{transform:rotateX(110deg) translateZ(-22px)!important}
-}
+
 
 
 /* NU-SPEC-010 FINAL RELAY REBUILD — alternating parent/child choreography */
@@ -208,16 +199,7 @@ html,body{background:#000!important;color:#000!important}
 @keyframes nu-box-right-final{0%,7%,34%,100%{transform:rotateY(0deg) rotateX(0deg) translateZ(24px)}11%,25%{transform:rotateY(76deg) rotateX(-72deg) translateZ(24px)}}
 @keyframes nu-box-tongue-final{0%,7%,34%,100%{transform:rotateX(0deg) translateZ(24px)}14%,28%{transform:rotateX(94deg) translateZ(24px)}}
 @media(max-width:600px){.nu-box-loader{height:250px;transform:scale(.78)}}
-@media(prefers-reduced-motion:reduce){
- .nu-box{animation:none!important;opacity:0!important}
- .nu-box-main{z-index:2!important;opacity:1!important;transform:translate(-50%,-50%) scale(1) rotateY(-24deg) rotateX(-6deg)!important}
- .nu-box-main .nu-box-flap{animation:none!important}
- .nu-box-main .nu-box-lid{transform:rotateX(-112deg) translateZ(24px)!important}
- .nu-box-main .nu-box-rear-flap{transform:rotateX(112deg) translateZ(-24px)!important}
- .nu-box-main .nu-box-left-tab{transform:rotateY(-76deg) rotateX(-72deg) translateZ(24px)!important}
- .nu-box-main .nu-box-right-tab{transform:rotateY(76deg) rotateX(-72deg) translateZ(24px)!important}
- .nu-box-main .nu-box-tongue{transform:rotateX(94deg) translateZ(24px)!important}
-}
+
 
 
 /* NU-SPEC-010 carton flap geometry correction */
@@ -234,10 +216,29 @@ html,body{background:#000!important;color:#000!important}
 @keyframes nu-box-left-final{0%,7%,34%,100%{transform:rotateY(-90deg) rotateX(90deg) translateZ(22px)}11%,25%{transform:rotateY(-90deg) rotateX(8deg) translateZ(22px)}}
 @keyframes nu-box-right-final{0%,7%,34%,100%{transform:rotateY(90deg) rotateX(90deg) translateZ(22px)}11%,25%{transform:rotateY(90deg) rotateX(8deg) translateZ(22px)}}
 @keyframes nu-box-tongue-final{0%,7%,34%,100%{transform:rotateX(90deg) translateZ(22px)}14%,28%{transform:rotateX(188deg) translateZ(22px)}}
+
+
+/* NU-SPEC-010 ENTRY LIFECYCLE + MOTION FIX — 2026-12-23 */
+.nu-entry-gate{transition:opacity .6s ease,visibility .6s ease}
+.nu-entry-gate--closing{opacity:0;visibility:hidden;pointer-events:none}
+.nu-enter-world{position:absolute;left:50%;bottom:clamp(28px,9vh,84px);transform:translateX(-50%);min-width:132px;padding:11px 20px;border:1px solid #a9a9a9;border-radius:0;background:#111;color:#ededed;font:600 12px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.nu-enter-world[hidden]{display:none}
+.nu-enter-world:focus-visible{outline:2px solid #ddd;outline-offset:5px}
+.nu-enter-world:disabled{cursor:default}
+@media(max-width:600px){.nu-enter-world{bottom:7vh;min-width:124px;padding:12px 16px}}
+/* The owner explicitly requires this loader to remain animated even when the OS
+   requests reduced motion; the rest of the application keeps its own policy. */
 @media(prefers-reduced-motion:reduce){
- .nu-box-main .nu-box-lid{transform:rotateX(-8deg) translateZ(22px)!important}
- .nu-box-main .nu-box-rear-flap{transform:rotateX(188deg) translateZ(-22px)!important}
- .nu-box-main .nu-box-left-tab{transform:rotateY(-90deg) rotateX(8deg) translateZ(22px)!important}
- .nu-box-main .nu-box-right-tab{transform:rotateY(90deg) rotateX(8deg) translateZ(22px)!important}
- .nu-box-main .nu-box-tongue{transform:rotateX(188deg) translateZ(22px)!important}
+ .nu-entry-gate--closing{transition:none}
+ .nu-box{animation:nu-box-relay-final 14s linear infinite!important;opacity:1!important}
+ .nu-box-main .nu-box-lid{animation:nu-box-lid-final 14s ease-in-out infinite!important}
+ .nu-box-main .nu-box-rear-flap{animation:nu-box-rear-final 14s ease-in-out infinite!important}
+ .nu-box-main .nu-box-left-tab{animation:nu-box-left-final 14s ease-in-out infinite!important}
+ .nu-box-main .nu-box-right-tab{animation:nu-box-right-final 14s ease-in-out infinite!important}
+ .nu-box-main .nu-box-tongue{animation:nu-box-tongue-final 14s ease-in-out infinite!important}
+ .nu-box-emerge .nu-box-lid{animation:nu-box-lid-final 14s ease-in-out -7s infinite!important}
+ .nu-box-emerge .nu-box-rear-flap{animation:nu-box-rear-final 14s ease-in-out -7s infinite!important}
+ .nu-box-emerge .nu-box-left-tab{animation:nu-box-left-final 14s ease-in-out -7s infinite!important}
+ .nu-box-emerge .nu-box-right-tab{animation:nu-box-right-final 14s ease-in-out -7s infinite!important}
+ .nu-box-emerge .nu-box-tongue{animation:nu-box-tongue-final 14s ease-in-out -7s infinite!important}
 }
