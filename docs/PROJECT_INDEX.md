@@ -11,7 +11,7 @@
 
 ## 1. Product definition
 
-NUGS is the browser-accessible development launcher and integration surface for N.U. The root Entry Gate now contains the continuous two-box cardboard relay; after the gate, the existing first-person black-void stage remains the destination. This is not a game page. The animation is source-integrated, while deployed browser acceptance is still pending.
+NUGS is the browser-accessible development launcher and integration surface for N.U. The root Entry Gate now contains the continuous two-box cardboard relay; after the gate, the existing first-person black-void stage remains the destination. This is not a game page. The animation is under iterative owner review; targeted CSS corrections are recorded against NUGS-ANIM-MOTION-SPEC-001 v1.1.0. Deployed browser acceptance remains pending.
 
 ## 2. Non-negotiable architecture decisions
 
