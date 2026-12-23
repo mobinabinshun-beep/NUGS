@@ -383,3 +383,13 @@
 - CSS restoration: `73f6b2addea55dfc3f55570c1c608855bc3ef29e`.
 - HTML restoration: `93d7ee2d348954b3f2c4b1d805514c60ec49d49c`.
 - Public Pages deployment and visual rendering are not yet verified.
+
+
+## Owner correction — square markers moved to ring perimeter (2026-12-23)
+
+- **Request:** place both squares at the intersections of the moving diameter and ring circumference.
+- **Files:** `src/runtime/nu-scene-experience.css`; no HTML or runtime changes.
+- **Exact delta:** `.nu-ring-square-a` offset changed from `-11.375px` to `-45.5px`; `.nu-ring-square-b` changed from `11.375px` to `45.5px`. The ring radius is 45.5px, so each square center now coincides with a diameter/circumference intersection.
+- **Preserved:** horizontal baseline, pseudo-element circle and diameter/chord, 91px ring, 2px outline/chord, cyan glow, 2.4s linear leftward travel, angle phases, Entry Gate frame and runtime/calibration lifecycle.
+- **CSS commit:** `fd40be92bc7fc95b0d31c2612f8099c9a6b9c5db`.
+- **Verification boundary:** source change recorded; Pages deployment and browser appearance remain NOT VERIFIED. The lower marker's overlap with the baseline at the tangent/contact pose requires visual owner review.
