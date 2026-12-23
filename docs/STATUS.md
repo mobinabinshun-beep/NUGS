@@ -664,3 +664,8 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - Source: `src/runtime/nu-scene-experience.css`; commit: `c25f410c0816cd0f884422011462f3bc5048fa5b`.
 - Preserved: Entry Gate markup/lifecycle, window dimensions and style, baseline geometry, square color/size, runtime, camera and unrelated systems.
 - Verification: source integrated. GitHub Pages deployment and real-browser desktop/mobile review are pending; do not mark visual acceptance until the squares are observed through multiple complete A→B→A handoffs.
+
+
+## Active motion definition — NUGS-ANIM-STEP-BY-STEP-003
+
+The active path is A (right) → B (middle) → C (left) → A, with all three legs animated. Square A starts first; square B follows the same complete route one landing later. The previous 4.8s midpoint-only/occlusion choreography is superseded because it interrupted route traversal. CSS source commit: `f4660cf8a5492b22c007600e96ed3429bab8f20d`. Browser verification pending.
