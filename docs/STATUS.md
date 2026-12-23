@@ -855,3 +855,10 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - baseline یک‌پیکسلی position:relative و transform:translateY(26px) است؛ مربع‌های 40px با top=calc(50% - 40px) نسبت به baseline قرار می‌گیرند و روی خط می‌نشینند.
 - قاب ثابت؛ بستر 0→12.5%→25% حرکت دارد؛ B با left=50→37.5→25% مسیر را دنبال می‌کند و همیشه دیده می‌شود؛ A ثابت و در اوج B محو می‌شود.
 - Cache key track008-r9. مرورگر واقعی/Pages هنوز تأیید نشده.
+
+
+## وضعیت فعال NUGS-ANIM-TRACK-008-R10
+- وابستگی مختصات مربع‌ها به baseline حذف شد: baseline wrapper استاتیک و صفراندازه است؛ خط pseudo-element و هر دو مربع مستقیماً نسبت به قاب ثابت position می‌گیرند.
+- زون A راست، B مرکز، C چپ؛ مربع B در B ثابت افقی و 54px پرش عمودی دارد؛ A و خط در اوج B محو می‌شوند.
+- قاب بدون حرکت/تاریک‌سازی؛ دو مربع و HTML/runtime حفظ؛ cache key برابر track008-r10.
+- تست ساختاری پس از ثبت؛ مرورگر واقعی و Pages هنوز pending.
