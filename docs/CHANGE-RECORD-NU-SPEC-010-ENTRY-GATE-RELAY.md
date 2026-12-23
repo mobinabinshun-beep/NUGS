@@ -416,3 +416,15 @@
 - **Cross-repository record:** [NU-REPO-LINK-001](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/REPOSITORY-DOCUMENTATION-ARCHIVE-LIBRARY-LINK-REGISTER-001-fa.md); archive mirror at [N.U-Game-Studio-Archive](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/blob/main/04-OPERATIONAL-EVIDENCE/REPOSITORY-LINK-REGISTER-001-fa.md).
 
 
+
+
+## Change Record — NUGS-ANIM-GRAVITY-002 (2026-12-23)
+
+- **Request:** enlarge both square step markers fivefold without changing their ring contact/anchor positions or allowing them to cross the fixed baseline.
+- **Changed:** `src/runtime/nu-scene-experience.css`, only `.nu-ring-square` dimensions and the two `--diameter-offset` values.
+- **Size:** 8×8px → 40×40px.
+- **Anchor-preserving geometry:** ring radius/outward anchor remains 45.5px. With a 20px half-size, centers are inset to ±25.5px (45.5 − 20 = 25.5px). Thus the outer edge stays on the same ±45.5px contact point; the marker center moves inward as the necessary geometric consequence of enlarging the square.
+- **No-crossing bound:** with upright counter-rotation, the maximum vertical projection of the square center is 25.5px and its half-height is 20px; total extent is at most 45.5px, matching the baseline tangent distance.
+- **Preserved:** exactly two markers, inverse-angle counter-rotation, weighted lower edge, fixed 1px baseline, 91px ring, 2px cyan outline/chord, glow, 2.4s cycle, HTML, Entry Gate frame and runtime/calibration lifecycle.
+- **CSS commit:** `9ec5a4ac87eb9a0d6527afdacfd5fd9018f6db91`.
+- **Verification boundary:** source implementation only; deployed browser appearance and Pages publication are not claimed until verified.
