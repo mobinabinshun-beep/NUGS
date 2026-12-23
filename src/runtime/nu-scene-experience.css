@@ -140,3 +140,22 @@ html,body{background:#000!important;color:#000!important}
   50%{left:50%;transform:translate(-50%,-50%) rotate(-90deg) translateX(var(--diameter-offset)) rotate(90deg)}
   100%{left:0;transform:translate(-50%,-50%) rotate(-241.11deg) translateX(var(--diameter-offset)) rotate(241.11deg)}
 }
+
+/* NUGS-ANIM-SPRING-001 — right-to-left walking-step handoff.
+   A (left / negative diameter offset) is the leading, landed marker.
+   B (right / positive diameter offset) is the trailing marker.
+   The connector stretches as B lags, then recoils as B catches A.
+   Keep the shared 2.4s cycle, fixed baseline, marker size/color and counter-rotation. */
+.nu-scene-baseline::after{animation:nu-baseline-diameter-travel 2.4s linear infinite,nu-diameter-spring 2.4s linear infinite}
+.nu-ring-square-b{animation:nu-ring-square-trail 2.4s linear infinite}
+@keyframes nu-diameter-spring{
+  0%,100%{scale:1 1}
+  50%{scale:1.24 1}
+  72%{scale:1.06 1}
+}
+@keyframes nu-ring-square-trail{
+  0%{left:100%;transform:translate(-50%,-50%) rotate(61.11deg) translateX(var(--diameter-offset)) rotate(-61.11deg)}
+  50%{left:64%;transform:translate(-50%,-50%) rotate(-90deg) translateX(var(--diameter-offset)) rotate(90deg)}
+  72%{left:57%;transform:translate(-50%,-50%) rotate(-155deg) translateX(var(--diameter-offset)) rotate(155deg)}
+  100%{left:0;transform:translate(-50%,-50%) rotate(-241.11deg) translateX(var(--diameter-offset)) rotate(241.11deg)}
+}
