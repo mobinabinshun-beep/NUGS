@@ -429,3 +429,13 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - [ ] 3.6s cycle and 94px apex remain unchanged.
 - [ ] Verify repeated passes on desktop/mobile in a real browser and confirm Pages output.
 - Status: source/docs recorded; visual acceptance and deployment pending.
+
+
+## NUGS-ANIM-STEP-STOP-011 — A fade / B tracked anchor handoff
+- [ ] مربع A پس از رسیدن به C کاملاً محو شود.
+- [ ] مربع B پس از محوشدن A از B به C بپرد.
+- [ ] مربع B در C فرود بیاید و مکث قابل مشاهده داشته باشد.
+- [ ] بازتنظیم C→B فقط با opacity صفر انجام شود؛ حرکت معکوس دیده نشود.
+- [ ] سن با B همگام باشد و قاب پس‌زمینه ثابت بماند.
+- [ ] چند چرخه در desktop/mobile و reduced-motion در مرورگر واقعی بررسی شود.
+- Status: source/docs/library entry recorded; visual acceptance and Pages deployment pending.
