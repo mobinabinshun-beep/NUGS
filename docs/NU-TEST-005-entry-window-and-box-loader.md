@@ -518,3 +518,15 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - [ ] چرخهٔ بعدی بدون پرش و با دو مربع آغاز شود.
 - [ ] desktop و mobile و حداقل پنج چرخه بررسی شوند.
 - Source commit: 41a0ce96601063985f7bfaa25ca00e936d283e3e. Browser acceptance pending.
+
+
+## NUGS-ANIM-ZONE-TRACK-011 — equal thirds and restored squares
+- [ ] کادر به سه زون هم‌اندازه تقسیم شده باشد: A راست، B وسط، C چپ.
+- [ ] مربع A در زون A از نظر مختصات صفحه‌ای ثابت بماند.
+- [ ] مربع متحرک B در زون B/مرکز نمایش بماند و Tracking بستر با آن همگام باشد.
+- [ ] B از خط بستر اوج بگیرد و در همان نقطهٔ مرکزی B روی خط فرود بیاید.
+- [ ] مربع A و خط بستر با نزدیک‌شدن B به اوج به‌تدریج محو شوند؛ قاب تاریک/پوشانده نشود.
+- [ ] زون C به‌عنوان ناحیهٔ ظهور در قرارداد مختصات حفظ شود.
+- [ ] دقیقاً دو مربع، بدون حذف یا ساخت عنصر تازه.
+- [ ] حداقل پنج چرخه در desktop و mobile و مرز reset بررسی شود.
+- Source commit: 94df769fa1a3a37595b89cfaa2241ac463913622. Browser visual acceptance: PENDING.
