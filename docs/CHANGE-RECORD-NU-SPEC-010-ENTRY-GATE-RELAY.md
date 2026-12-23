@@ -21,7 +21,7 @@
 - `docs/architecture/NU-SPEC-010-entry-window-and-box-calibration-loader.md`: updated integration and acceptance contract.
 - `docs/PROJECT_INDEX.md` and `docs/STATUS.md`: updated navigation and work record.
 - Removed `docs/NU-TEST-004-animation-lab.md`.
-- The documented root `animation-lab.html` did not exist on NUGS/main when read; no deletion of a missing file is claimed.
+- The root `animation-lab.html` had already been removed from NUGS/main by commit `9d46395d0423734adf61420d64f291035a1b9900`. Its exact editor source was recovered from NUGS/main commit `a15448fb7ed7839312275200e77d6dafc729309f` and moved into Tools; no old repository or branch was used.
 
 ### N.U_G_S_Tools
 
@@ -41,8 +41,12 @@
 - NUGS Status initial: `15285068ae87195454109945c26cffb23f86e3c1`
 - NUGS Status final: `e7b4b7e6222d3a49107dd96358f4f7ac1d254426`
 - NUGS lab-only test deletion: `09c1db51fbf149e7c7497acea12eed7eb656562b`
-- Tools editor initial: `a395f608f27b85d7e4a736109488f6ec874f2956`
+- Tools editor initial preservation: `a395f608f27b85d7e4a736109488f6ec874f2956`
 - Tools editor final geometry/flaps: `8dfe245267ae84369b1e0372f95a938b1fe56a18`
+- Tools editor migrated from NUGS main history with current starter: `<div id="nu-entry-gate" class="nu-entry-gate"><div class="nu-entry-window"><div class="nu-box-loader" aria-hidden="true">
+  <div class="nu-box nu-box-main"><div class="nu-box-face nu-box-front"></div><div class="nu-box-face nu-box-side"></div><div class="nu-box-face nu-box-top"></div><div class="nu-box-flap nu-box-lid"></div><div class="nu-box-flap nu-box-rear-flap"></div><div class="nu-box-flap nu-box-left-tab"></div><div class="nu-box-flap nu-box-right-tab"></div><div class="nu-box-flap nu-box-tongue"></div></div>
+  <div class="nu-box nu-box-emerge"><div class="nu-box-face nu-box-front"></div><div class="nu-box-face nu-box-side"></div><div class="nu-box-face nu-box-top"></div><div class="nu-box-flap nu-box-lid"></div><div class="nu-box-flap nu-box-rear-flap"></div><div class="nu-box-flap nu-box-left-tab"></div><div class="nu-box-flap nu-box-right-tab"></div><div class="nu-box-flap nu-box-tongue"></div></div>
+</div></div></div>`
 - Tools guide: `370d7ce7eb378f87bc583240e9181fb7616a9538`
 - Tools Change Record: `13ab4389735f56c7210d5a15cf9978ccde5c9fb6`
 - Tools README: `ecaa9598a158facddc181ecd377676528426ca7a`
