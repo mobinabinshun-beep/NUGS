@@ -816,3 +816,10 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - مربع A روی 50% بستر پارک است؛ دو مربع موجود و runtime/HTML حفظ شده‌اند.
 - CSS commit: `0c048a285762563c6b907219dbf0740438222929`; HTML commit: `99643bbb528a029f99bbc336c0d823a15aa3b01d`.
 - Browser/Pages verification: PENDING؛ سورس بازخوانی می‌شود اما تأیید بصری ادعا نشده است.
+
+
+## وضعیت جاری NUGS-ANIM-TRACK-008-R5 + ZONE-TRACK-013
+- سورس فعال: بازیابی حرکت واقعی مربع B با رفع !importantهای مسدودکنندهٔ left/top؛ سه زون مساوی A راست، B مرکز، C چپ در همان بلوک authoritative ادغام شدند.
+- مربع A در زون A با counter-motion بستر ثابت می‌ماند؛ مربع B پرش عمودی قابل مشاهده دارد و در مرکز زون B Tracking می‌شود؛ C مرز چپ/ظهور مرحله بعد است.
+- HTML structure و runtime دست‌نخورده؛ فقط cache key stylesheet به track008-r5 تغییر کرده است.
+- Browser visual test و تأیید deployment تا مشاهده/گزارش واقعی PENDING هستند.
