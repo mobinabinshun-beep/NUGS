@@ -62,3 +62,12 @@
 - Removed the box-specific reduced-motion overrides that froze all movement. The loader relay remains animated with the OS reduced-motion preference enabled, as explicitly requested.
 - Source commits: HTML `e0fa7246ba729758d7ab8f8580f76b2b81ad4aba`; CSS `024d64f8f220790916d6f13096edb14cf6603d44`.
 - Keep acceptance unchecked until actual desktop/mobile browser testing confirms the gate lifecycle and motion.
+
+
+## Iteration 1 — restore outgoing fade under reduced-motion preference (2026-12-23)
+
+- **Observed defect:** `.nu-box{...;opacity:1!important}` inside `@media(prefers-reduced-motion:reduce)` overrode the relay's opacity keyframes, so the outgoing parent could not fade.
+- **Changed:** removed only `opacity:1!important` from that rule. The animation declaration remains, so the owner-required loader motion still runs with reduced-motion enabled.
+- **Intentionally untouched:** `@keyframes nu-box-relay-final`, all lid/rear/side/tongue keyframes, box dimensions and transforms, two-box HTML, Entry Gate readiness/close behavior, black-void scene, camera and runtime.
+- **Source:** `src/runtime/nu-scene-experience.css` (commit listed in Change Record).
+- **Checks:** source read-back and Actions/Pages status to be recorded after commit. This does not mark visual acceptance.
