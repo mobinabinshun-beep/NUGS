@@ -207,3 +207,14 @@
 - Ground/baseline/platform/shadow visuals are absent from the replacement loader block.
 - Protected: Entry Gate frame, calibration scripts and parameters, runtime initialization, readiness and world-entry logic.
 - Source/browser verification status: pending post-commit read-back and public browser observation. Do not mark visual acceptance until the live page is inspected.
+
+
+## Source verification — production carton relay (2026-12-23)
+
+- Read-back on `main`: `index.html` contains exactly two `.nu-carton` nodes; both contain the seven carton face/flap elements.
+- Read-back on `src/runtime/nu-scene-experience.css`: carton relay and flap keyframes exist; the former ring, square-marker selectors and their keyframes are absent.
+- Entry Gate markup remains inside the existing `.nu-entry-window`; runtime and calibration scripts were not edited.
+- NUGS root `animation-preview.html` is absent; its historical Change Record remains.
+- GitHub Actions: workflow `N.U Native Core` for HTML commit `af45fbbc634930d2dcf5574c56ae773e4154c010` completed with conclusion `success`. No workflow run was returned for CSS commit `006c6309bdb15a824c0305548af29f510751703a`.
+- Public Pages URL could not be inspected with the available browser endpoint. Deployment and visual rendering are **NOT VERIFIED**; no visual acceptance is claimed.
+- Next real test: open the published NUGS page, verify at least five complete relay cycles on desktop and mobile, and check that no baseline, floor, platform or ground shadow appears.
