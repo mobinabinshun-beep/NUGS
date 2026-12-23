@@ -69,5 +69,13 @@
 - **Observed defect:** `.nu-box{...;opacity:1!important}` inside `@media(prefers-reduced-motion:reduce)` overrode the relay's opacity keyframes, so the outgoing parent could not fade.
 - **Changed:** removed only `opacity:1!important` from that rule. The animation declaration remains, so the owner-required loader motion still runs with reduced-motion enabled.
 - **Intentionally untouched:** `@keyframes nu-box-relay-final`, all lid/rear/side/tongue keyframes, box dimensions and transforms, two-box HTML, Entry Gate readiness/close behavior, black-void scene, camera and runtime.
-- **Source:** `src/runtime/nu-scene-experience.css` (commit listed in Change Record).
+- **Source:** `src/runtime/nu-scene-experience.css`; commit `0809369428ed1d31163a3d126613e46949e6573f`.
 - **Checks:** source read-back and Actions/Pages status to be recorded after commit. This does not mark visual acceptance.
+
+
+## Deployment check boundary — 2026-12-23
+
+- Source read-back from `main`: passed.
+- GitHub Actions run for CSS correction commit: none returned; no automated pass claimed.
+- Public GitHub Pages retrieval: unavailable during this pass; deployment and rendered appearance remain unverified.
+- Keep all visual acceptance checkboxes open until a real browser confirms at least five handoffs on desktop and mobile, including reduced-motion fade.
