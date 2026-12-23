@@ -558,3 +558,11 @@
 - **No extra behavior:** A does not travel; there is no separate hidden return or terminal hold.
 - **Tracking baseline:** fixed, preserving A's screen position.
 - **Verification:** GitHub read-back required; real-browser visual acceptance and Pages deployment remain unverified.
+
+
+## NUGS-ANIM-TRACK-008-R1 — restore first-stage tracking
+- **Correction:** Later CSS overrides 009–012 were removed from the active stylesheet.
+- **Active behavior:** Restore stage tracking from step 008; fixed entry frame; moving baseline under square B.
+- **Visibility:** Leading square B remains visible throughout the arc and at landing/hold; no fade-out.
+- **Loop:** Tracking remains active for the full 3.6s cycle and restarts at the cycle boundary.
+- **Verification:** Source/docs read-back required; real-browser visual acceptance and Pages deployment remain unverified.
