@@ -72,3 +72,12 @@
 - Corrected the lid/rear flap/side tab/tongue geometry and hinge transforms so the carton panels cover the top opening when closed and articulate as attached flaps when opened.
 - CSS commit: `bca09d97c698f280c822ccce0959664bb3e4c2d3`.
 - Acceptance remains pending real deployed browser observation.
+
+
+## Entry lifecycle and no-motion defect correction (2026-12-23)
+
+- Defect found: the production markup had no `Enter World` control or readiness-gated close handler, so the Entry Gate could not be dismissed according to NU-SPEC-010.
+- Defect found: three box-specific reduced-motion media blocks explicitly forced `animation:none!important` and static transforms. These blocks were removed; the requested box relay now runs even when the OS reduced-motion preference is enabled. Other application reduced-motion rules remain untouched.
+- Added a sole `Enter World` button revealed only after both browser load and `nu:runtime-ready`; clicking fades and removes the gate.
+- Commits: HTML `e0fa7246ba729758d7ab8f8580f76b2b81ad4aba`; CSS `024d64f8f220790916d6f13096edb14cf6603d44`.
+- Source changes are not visual acceptance. Verify normal/reduced-motion, runtime readiness, button activation, desktop/mobile and five animation cycles in a real deployed browser.
