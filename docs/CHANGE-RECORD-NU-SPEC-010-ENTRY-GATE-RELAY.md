@@ -205,3 +205,13 @@
 - **Change:** replaced the ring's transparent fill with a centered 2px horizontal line using a CSS linear gradient. The circle outline and its existing motion are unchanged.
 - **Intentionally untouched:** ring diameter (130px), border thickness, position, 2.4s animation, baseline, box animation, loader window, calibration/runtime and Entry Gate behavior.
 - **Verification:** source change committed; visual rendering on the deployed site remains to be checked.
+
+
+## Owner iteration — neon rolling-ring diameter (2026-12-23)
+
+- **Request:** make the circle's diameter visibly neon turquoise and rotate it together with the circle as the ring rolls along the baseline.
+- **File/selector:** `src/runtime/nu-scene-experience.css`, `.nu-scene-baseline::after` and `@keyframes nu-baseline-ring`.
+- **Change:** changed the ring outline and horizontal diameter to bright neon turquoise (`#25f5e4`), added restrained cyan neon drop-shadows, and animated the diameter's rotation from `0deg` to `-211.6deg` during the existing 2.4s right-to-left travel. The angle corresponds to the 240px travel over a 65px radius (rolling motion).
+- **Preserved:** 130px ring diameter, 2px outline/diameter, ring's position above the baseline, baseline dimensions/position, 2.4s loop duration, loader window, calibration/runtime and Entry Gate behavior.
+- **CSS commit:** `98131d9ed2dd3179b7ac4912252b06bc9ed55ba0`.
+- **Verification boundary:** source read-back is required; public Pages deployment and actual browser appearance are not yet verified.
