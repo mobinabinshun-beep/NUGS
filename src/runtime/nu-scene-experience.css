@@ -183,3 +183,46 @@ html,body{background:#000!important;color:#000!important}
   88%,99%{left:1%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
   100%{left:50%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
 }
+
+
+/* NUGS-ANIM-ZONE-TRACK-001
+   The Entry Gate viewport is the coordinate frame. The former inner card is
+   deliberately promoted to a full-viewport stage; no nested-window clipping. */
+.nu-entry-gate{
+  padding:0!important;
+  place-items:stretch!important;
+}
+.nu-entry-window{
+  position:absolute!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100vh!important;
+  height:100dvh!important;
+  min-height:0!important;
+  display:block!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  overflow:hidden!important;
+}
+.nu-scene-baseline{
+  position:absolute!important;
+  left:0!important;
+  top:50%!important;
+  width:100vw!important;
+  height:1px!important;
+  transform:translateY(26px)!important;
+}
+/* Both objects are flat, identical, single-colour forms: no gradient,
+   outline, bevel, shadow, or zone-dependent recolouring. */
+.nu-ring-square{
+  background:#e5e5e5!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+/* Zone membership is data-driven by the shared viewport classifier.
+   These attributes are intentionally non-decorative in this phase. */
+.nu-ring-square[data-zone]{--nu-object-zone-tracked:1}
