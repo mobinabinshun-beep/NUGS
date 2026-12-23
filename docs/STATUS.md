@@ -506,14 +506,12 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - GitHub Pages deployment, browser visual acceptance, mobile/touch, keyboard and reduced-motion checks remain pending.
 
 
-## Temporary loader-only visual review (2026-12-23)
+## Entry Gate relay integration (2026-12-23)
 
-- Root page now holds the entry window open and runs the two-box CSS animation continuously from first paint.
-- Removed the visible Enter World action and readiness-based auto-dismiss temporarily so the owner can inspect only the loop.
-- Runtime continues booting behind the overlay; no extra engine was added.
-- This is a temporary review state, not the final entry experience. Restore readiness-gated entry only after owner approves the animation.
-- Deployment and actual browser visual acceptance remain pending.
-
+- Owner explicitly approved direct integration; no additional animation approval gate remains.
+- The root Entry Gate owns the animation. The two-box relay is implemented in the existing shared stylesheet and existing markup location.
+- The standalone public lab page is not part of NUGS. The reusable editor is preserved in the private Tools repository.
+- Runtime and camera architecture remain unchanged. Real browser, mobile and deployed Pages verification remain pending.
 
 ## Loader motion correction (2026-12-23)
 
@@ -557,7 +555,7 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 
 ## Box relay review implementation (2026-12-23)
 
-- Revised the existing `animation-lab.html` starter preview to the owner-defined continuous carton relay.
+- Integrated the owner-defined continuous carton relay directly into the existing `index.html` Entry Gate; the reusable editor is maintained in the private Tools repository.
 - The preview uses exactly two reusable box elements with phase-offset CSS animation; no growing chain or dynamically created boxes.
 - Replaced conflicting motion descriptions in `docs/architecture/NU-SPEC-010-entry-window-and-box-calibration-loader.md` with the current authoritative two-box choreography, three-quarter view, carton flaps, right-to-left handoff, and strict simplicity constraints.
 - Updated `docs/NU-TEST-005-entry-window-and-box-loader.md` with a focused owner-review procedure.
