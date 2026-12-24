@@ -395,3 +395,20 @@ html,body{background:#000!important;color:#000!important}
   background:#7dff00!important;
   box-shadow:0 0 5px #7dff00,0 0 12px #7dff00,0 0 24px #7dff00!important;
 }
+
+/* NUGS-ZONE-SEPARATORS-003 — restore the two original zone-divider lines.
+   These are independent of the neon A/C reference guides and the red B axis. */
+.nu-entry-zone-lines::before,
+.nu-entry-zone-lines::after{
+  content:""!important;
+  position:absolute!important;
+  top:0!important;
+  bottom:0!important;
+  width:1px!important;
+  display:block!important;
+  pointer-events:none!important;
+  background:rgba(174,196,210,.48)!important;
+  box-shadow:0 0 3px rgba(174,196,210,.22)!important;
+}
+.nu-entry-zone-lines::before{left:33.333333%!important}
+.nu-entry-zone-lines::after{left:66.666667%!important}
