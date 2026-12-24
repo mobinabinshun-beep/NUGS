@@ -262,6 +262,75 @@ html,body{background:#000!important;color:#000!important}
 .nu-zone-point-b{left:50%!important;background:#ff173b!important;color:#ff173b!important}
 .nu-zone-point-c{left:16.666667%!important;background:#25f5e4!important;color:#25f5e4!important}
 
-/* NUGS-ANIM-TRACK-014 — both squares restored as static objects; ABC pins preserved. */
-.nu-ring-square-a,.nu-ring-square-b{display:block!important;position:absolute!important;z-index:5!important;top:calc(50% - 14px)!important;left:50%!important;width:40px!important;height:40px!important;box-sizing:border-box!important;background:#e5e5e5!important;border:0!important;box-shadow:none!important;opacity:1!important;transform:translate3d(-50%,0,0)!important;animation:none!important;transition:none!important;will-change:auto!important;filter:none!important;pointer-events:none!important}
-.nu-zone-point{z-index:7!important}
+/* NUGS-ANIM-STEP-STOP-004 — canonical one-way A→B→C relay.
+   Restores the owner-authorized 7.2s Step–Stop cycle from the motion specification.
+   The two existing squares remain the only moving subjects; baseline, frame,
+   HTML, runtime and fixed A/B/C reference points are preserved. */
+.nu-ring-square-a,.nu-ring-square-b{
+  display:block!important;
+  position:absolute!important;
+  width:40px!important;
+  height:40px!important;
+  box-sizing:border-box!important;
+  background:#e5e5e5!important;
+  border:0!important;
+  box-shadow:none!important;
+  opacity:1;
+  left:100%;
+  top:calc(50% - 40px);
+  transform:translate(-50%,0);
+  pointer-events:none!important;
+  will-change:left,top,transform,opacity;
+  animation-duration:7.2s!important;
+  animation-timing-function:linear!important;
+  animation-iteration-count:infinite!important;
+  animation-fill-mode:both!important;
+}
+.nu-ring-square-a{z-index:5!important;animation-name:nu-step-a-oneway!important;animation-delay:0s!important}
+.nu-ring-square-b{z-index:4!important;animation-name:nu-step-b-oneway!important;animation-delay:0s!important}
+@keyframes nu-step-a-oneway{
+  0%{left:100%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  8.3333%{left:75%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+  16.6667%,33.3333%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  41.6667%{left:25%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+  50%,66.6667%{left:0%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  75%{left:-12%;top:calc(50% - 94px);opacity:.35;transform:translate(-50%,0) scale(.9)}
+  83.3333%,99.5%{left:-24%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
+  100%{left:100%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
+}
+@keyframes nu-step-b-oneway{
+  0%,16.6667%{left:100%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  25%{left:75%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+  33.3333%,50%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  58.3333%{left:25%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+  66.6667%,83.3333%{left:0%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0) scale(1)}
+  91.6667%{left:-12%;top:calc(50% - 94px);opacity:.35;transform:translate(-50%,0) scale(.9)}
+  99.5%{left:-24%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
+  100%{left:100%;top:calc(50% - 40px);opacity:0;transform:translate(-50%,0) scale(.8)}
+}
+@media(max-width:480px){
+  .nu-ring-square-a,.nu-ring-square-b{width:34px!important;height:34px!important}
+  @keyframes nu-step-a-oneway{
+    0%{left:100%;top:calc(50% - 34px);opacity:1;transform:translate(-50%,0) scale(1)}
+    8.3333%{left:75%;top:calc(50% - 82px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+    16.6667%,33.3333%{left:50%;top:calc(50% - 34px);opacity:1;transform:translate(-50%,0) scale(1)}
+    41.6667%{left:25%;top:calc(50% - 82px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+    50%,66.6667%{left:0%;top:calc(50% - 34px);opacity:1;transform:translate(-50%,0) scale(1)}
+    75%{left:-12%;top:calc(50% - 82px);opacity:.35;transform:translate(-50%,0) scale(.9)}
+    83.3333%,99.5%{left:-24%;top:calc(50% - 34px);opacity:0;transform:translate(-50%,0) scale(.8)}
+    100%{left:100%;top:calc(50% - 34px);opacity:0;transform:translate(-50%,0) scale(.8)}
+  }
+  @keyframes nu-step-b-oneway{
+    0%,16.6667%{left:100%;top:calc(50% - 34px);opacity:1;transform:translate(-50%,0) scale(1)}
+    25%{left:75%;top:calc(50% - 82px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+    33.3333%,50%{left:50%;top:calc(50% - 34px);opacity:1;transform:translate(-50%,0) scale(1)}
+    58.3333%{left:25%;top:calc(50% - 82px);opacity:1;transform:translate(-50%,0) scale(1.04)}
+    66.6667%,83.3333%{left:0%;top:calc(50% - 34px);opacity:1;transform:translate(-50%,0) scale(1)}
+    91.6667%{left:-12%;top:calc(50% - 82px);opacity:.35;transform:translate(-50%,0) scale(.9)}
+    99.5%{left:-24%;top:calc(50% - 34px);opacity:0;transform:translate(-50%,0) scale(.8)}
+    100%{left:100%;top:calc(50% - 34px);opacity:0;transform:translate(-50%,0) scale(.8)}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .nu-ring-square-a,.nu-ring-square-b{animation-duration:14.4s!important}
+}
