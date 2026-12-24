@@ -935,3 +935,10 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - The Documentation repository's motion specification contains historical revision 1.9.0 (Step–Stop A→B→C, 7.2s). The newer 2026-12-24 owner-defined `NUGS-BOX-LOOP-MASTER-001` is the current behavior authority where the sequences conflict.
 - The final CSS zone-tracking block is not the newer Master alternating behind-to-front handoff. The older Step–Stop block in the same CSS file is overridden and must not be reactivated by assumption.
 - Ground contact meaning is independently fixed by `NUGS-GROUND-BASELINE-001` v1.0.0: square support edge meets the fixed baseline. Geometry and visual acceptance remain pending.
+
+
+## Entry Gate geometry source calculation — NUGS-ENTRY-DEBUG-005
+
+- Corrected the earlier containing-block interpretation: the square spans are positioned relative to their direct parent `.nu-scene-baseline` (height 2px), not the Entry Window.
+- Effective desktop placement `top:calc(50% - 40px)` gives −39px; a 40px square's bottom edge lands at +1px, the baseline center. Mobile `top:calc(50% - 34px)` gives −33px; a 34px square also ends at +1px.
+- Source geometry therefore aligns the support edge to the baseline center in both CSS size modes. Browser visual acceptance and Pages deployment remain NOT VERIFIED.
