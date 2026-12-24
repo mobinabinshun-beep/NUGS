@@ -385,3 +385,11 @@ The two square elements are persistent scene content. A request to animate the b
 - Specification, limitations and owner acceptance steps: `docs/NUGS-VISUAL-STUDIO-001-fa.md`.
 - This is an isolated tool page; it does not alter the Entry Gate, scene objects, guide lines, baseline, or runtime.
 - Browser and mobile acceptance remains pending.
+
+
+## NUGS-VISUAL-STUDIO-002 — مسیر چندنقطه‌ای
+
+- کارگاه مستقل `studio/index.html` از مسیر تک‌قطعه‌ای به مسیر چندایستگاهی و مدار بسته ارتقا یافت.
+- هر شکل مسیر مستقل دارد؛ خروجی SVG/HTML مسیر را به‌صورت حرکت چندنقطه‌ای صادر می‌کند.
+- راهنمای نسخه و آزمون پذیرش: `docs/NUGS-VISUAL-STUDIO-001-fa.md`.
+- صحنهٔ اصلی N.U.G.S تغییری نکرده است.
