@@ -1050,3 +1050,13 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - GitHub source files were written in separate commits; post-write fetch verification is the next required check.
 - Browser visual acceptance, mobile/desktop inspection, and GitHub Pages deployment are not claimed until actually observed.
 - No changes were made to the entry window's outer position or size.
+
+
+## NUGS-UNIFIED-STUDIO-002 — ادغام دو ابزار و ناوبری (2026-12-24)
+- `/studio/` اکنون میزکار canonical است و کد Workbench را اجرا می‌کند؛ `/studio/workbench.html` به `/studio/` هدایت می‌شود.
+- کشوهای باریک سلسله‌مراتبی راست، بوم بزرگ و کنترل‌های قبلی Workbench حفظ شده‌اند.
+- دو مود انتخاب/تغییر شیء و حرکت دوربین، ژست دو انگشتی pan/zoom/rotate، zoom +/-/1:1 و پد ۹ نقطه‌ای چرخش 2D اضافه شد.
+- نسخهٔ قدیمی صفحهٔ نقاشی: `docs/archive/NUGS-STUDIO-INDEX-ORIGINAL-2026-12-24.html`؛ snapshot سرد Workbench: `docs/source/NUGS-UNIFIED-WORKBENCH-COLD-001.html`.
+- سند جزئیات و آزمون پذیرش: `docs/NUGS-UNIFIED-STUDIO-002-fa.md`.
+- نسخهٔ اتوماسیون نهایی عمداً تا تکمیل قابلیت‌ها و آزمون پذیرش ساخته نمی‌شود؛ فایل سرد فعلی صرفاً snapshot مطالعه است.
+- آزمون واقعی مرورگر/لمس و پذیرش مالک هنوز انجام نشده است.
