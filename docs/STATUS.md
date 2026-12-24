@@ -928,3 +928,10 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - Audit found layered historical CSS overrides. The final `NUGS-ANIM-ZONES-003` rules currently override earlier square-animation declarations: A exits/fades in one 7.2s iteration; B follows an alternate-direction 7.2s path. This effective behavior is not yet equivalent to the canonical alternating two-square handoff in `NUGS-BOX-LOOP-MASTER-001-fa.md`.
 - No square keyframes, guide positions, baseline geometry, HTML structure or runtime code were changed in this audit.
 - Gate 1 geometry/contact acceptance is still open; do not infer correct motion from source declarations alone. GitHub Pages deployment and real-browser visual acceptance are NOT VERIFIED.
+
+
+## Motion authority reconciliation — NUGS-ENTRY-DEBUG-005
+
+- The Documentation repository's motion specification contains historical revision 1.9.0 (Step–Stop A→B→C, 7.2s). The newer 2026-12-24 owner-defined `NUGS-BOX-LOOP-MASTER-001` is the current behavior authority where the sequences conflict.
+- The final CSS zone-tracking block is not the newer Master alternating behind-to-front handoff. The older Step–Stop block in the same CSS file is overridden and must not be reactivated by assumption.
+- Ground contact meaning is independently fixed by `NUGS-GROUND-BASELINE-001` v1.0.0: square support edge meets the fixed baseline. Geometry and visual acceptance remain pending.
