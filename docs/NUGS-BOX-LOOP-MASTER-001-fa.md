@@ -129,3 +129,15 @@
 
 ---
 **قاعدهٔ شروع مجدد:** هر زمان مسیر کار مبهم شد، هیچ کدی را تغییر نده. ابتدا Gate 0 و گزارش پایان آخرین نشست را بخوان، سپس فقط یک قدم بعدی را انتخاب کن.
+
+
+## Spatial lock — NUGS-SPATIAL-LOCK-001
+
+**Status: LOCKED until an explicit owner instruction changes it.**
+
+- The existing entry frame, baseline, two square elements, and their current animation definitions are protected scene content.
+- Do not move, resize, hide, remove, replace, recolor, or otherwise restyle existing scene objects or their spatial anchors without an explicit owner instruction.
+- A, B, and C retain their already-defined horizontal reference coordinates: A = 83.333333%, B = 50%, C = 16.666667%.
+- The A and C vertical guide lines now match the existing B guide line's red appearance and align with those established A/C coordinates.
+- This lock is a change-control rule; it does not pause or rewrite the existing square animation.
+- Only the specific element named in a future owner instruction may be changed. All unrelated geometry and objects remain untouched.
