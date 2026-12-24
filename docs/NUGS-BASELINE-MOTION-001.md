@@ -30,3 +30,10 @@ Move the existing baseline line horizontally from left to right. Keep the line i
 - **Correction:** Explicitly preserve `.nu-ring-square-a` and `.nu-ring-square-b` with `display:block` and `visibility:visible`.
 - **Prevention rule:** When the owner requests a change to one named element, do not hide, remove, replace, or restyle unrelated elements. Keep the patch restricted to the requested selector and verify neighboring elements remain present.
 - **Verification status:** CSS source updated; live browser visual check pending.
+
+
+## Visibility correction — REGRESSION-002
+
+- **Cause:** The moving baseline had `overflow:hidden`, while both square elements are positioned above the 2px baseline and are its children. The baseline clipped the squares.
+- **Correction:** Set the baseline container to `overflow:visible`; retain the animated background on the baseline and preserve both square elements and their defined positions.
+- **Acceptance:** Both squares must be visible above the baseline; the baseline continues moving left-to-right.
