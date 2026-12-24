@@ -368,18 +368,30 @@ html,body{background:#000!important;color:#000!important}
 
 
 /* NUGS-SPATIAL-LOCK-001 — preserve the existing stage geometry and scene objects.
-   A/B/C guides follow the already-defined point coordinates; square animation is untouched. */
+   A/B/C guides follow the established coordinates; square animation is untouched. */
 .nu-entry-window{position:relative!important}
-.nu-entry-zone-lines{position:absolute!important;inset:0!important;pointer-events:none!important}
+.nu-entry-zone-lines{
+  position:absolute!important;
+  inset:0!important;
+  z-index:3!important;
+  pointer-events:none!important;
+}
 .nu-entry-zone-lines .nu-zone-boundary{
   position:absolute!important;
+  z-index:1!important;
   top:0!important;
   bottom:0!important;
   width:2px!important;
   display:block!important;
-  background:#ff173b!important;
-  box-shadow:0 0 5px #ff173b,0 0 12px #ff173b,0 0 24px #ff002f!important;
   opacity:1!important;
 }
-.nu-entry-zone-lines .nu-zone-boundary-a{left:83.333333%!important}
-.nu-entry-zone-lines .nu-zone-boundary-c{left:16.666667%!important}
+.nu-entry-zone-lines .nu-zone-boundary-a{
+  left:83.333333%!important;
+  background:#19f5e5!important;
+  box-shadow:0 0 5px #19f5e5,0 0 12px #00d9ff,0 0 24px #00d9ff!important;
+}
+.nu-entry-zone-lines .nu-zone-boundary-c{
+  left:16.666667%!important;
+  background:#7dff00!important;
+  box-shadow:0 0 5px #7dff00,0 0 12px #7dff00,0 0 24px #7dff00!important;
+}
