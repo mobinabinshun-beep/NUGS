@@ -417,3 +417,11 @@ The two square elements are persistent scene content. A request to animate the b
 - ورود: `studio/workbench.html` (پیوند از `studio/index.html`).
 - شامل ابزارهای پایهٔ نقاشی، لایه‌ها، تایم‌لاین و کلیدفریم، مسیر حرکتی چندنقطه‌ای، نمونه‌های آماده، حجم ایزومتریک، ریگ 2D ابتدایی، ورود BVH و خروجی JSON/SVG/HTML.
 - جزئیات، محدودیت‌های فنی و آزمون پذیرش: `docs/NUGS-VISUAL-STUDIO-001-fa.md`.
+
+
+## NUGS-WORKBENCH-002 — نمونهٔ مرجع A/B/C و fade
+- کارگاه پیشرفته در `studio/workbench.html` نمونهٔ NUGS را با مختصات مرجع، خط‌های ثابت فیروزه‌ای/سبز و مربع‌های متحرک قرمز/فیروزه‌ای بازسازی می‌کند.
+- مربع A بعد از عبور از مرز فیروزه‌ای محو می‌شود و در ابتدای چرخهٔ بعدی به مرکز بازمی‌گردد.
+- خروجی SVG و HTML شامل انیمیشن keyframeهای حرکت و opacity است.
+- SVG خام صاحب پروژه برای بازبینی و بازنویسی آینده در `docs/references/NUGS-ABC-ANIMATION-REFERENCE-001.svg` محفوظ است.
+- کتابخانهٔ نمونه‌ها و محدودیت‌های 3D/موشن‌کپچر در `docs/NUGS-VISUAL-STUDIO-001-fa.md` مستند شده‌اند.
