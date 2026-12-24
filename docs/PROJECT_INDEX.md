@@ -11,7 +11,7 @@
 
 ## 1. Product definition
 
-NUGS is the browser-accessible development launcher and integration surface for N.U. The root Entry Gate now contains the continuous two-box cardboard relay; after the gate, the existing first-person black-void stage remains the destination. This is not a game page. The animation is under iterative owner review; targeted CSS corrections are recorded against NUGS-ANIM-MOTION-SPEC-001 v1.1.0. Deployed browser acceptance remains pending.
+NUGS is the browser-accessible development launcher and integration surface for N.U. The root Entry Gate is governed by the owner-approved two-box continuous handoff contract in docs/NUGS-BOX-LOOP-MASTER-001-fa.md. The two boxes take turns jumping from behind to the front; the leading box remains parked until the next box takes over. Baseline/ground layers are distinct, and points/guide lines are temporary calibration aids that must be hidden in the final presentation. The current source implementation must be reported separately from this target behavior; do not assume the loop is already active. Browser/mobile visual acceptance remains pending.
 
 ## 2. Non-negotiable architecture decisions
 
@@ -41,6 +41,7 @@ NUGS is the browser-accessible development launcher and integration surface for 
 - `native/`: dependency-free Rust native foundation.
 - `tests/`: browser and native tests.
 - `docs/PROJECT_INDEX.md`: this handoff index.
+- docs/NUGS-BOX-LOOP-MASTER-001-fa.md: authoritative two-box loop behavior, temporary-guide policy, staged continuation gates, and session handoff template.
 - `docs/architecture/nu-offline-native-architecture-fa.md`: offline/native architecture decision record.
 - `docs/architecture/NU-SPEC-002-blank-surface-and-lighting.md`: canonical blank first-contact contract and lighting-engine specification (JS + native Rust).
 - `docs/STATUS.md`: implementation truth table and next steps.
