@@ -942,3 +942,13 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - Corrected the earlier containing-block interpretation: the square spans are positioned relative to their direct parent `.nu-scene-baseline` (height 2px), not the Entry Window.
 - Effective desktop placement `top:calc(50% - 40px)` gives −39px; a 40px square's bottom edge lands at +1px, the baseline center. Mobile `top:calc(50% - 34px)` gives −33px; a 34px square also ends at +1px.
 - Source geometry therefore aligns the support edge to the baseline center in both CSS size modes. Browser visual acceptance and Pages deployment remain NOT VERIFIED.
+
+
+## NUGS-VISUAL-STUDIO-001 — کارگاه تصویری
+
+- ابزار مستقل در `studio/index.html` اضافه شد؛ زبان رابط فارسی و کنترل‌ها تصویری/درشت هستند.
+- ابزارها: نقاشی آزاد، مربع، دایره، خط، انتخاب و جابه‌جایی، رنگ‌ها، ثبت شروع/پایان، پیش‌نمایش حرکت، خروجی SVG و HTML و کپی کد.
+- اصلاح پیش‌نمایش: حرکت از مختصات شروع به مختصات پایان؛ خروجی SVG نیز با همان جهت انتقال ساخته می‌شود.
+- مستند آزمون و محدودیت‌ها: `docs/NUGS-VISUAL-STUDIO-001-fa.md`.
+- این صفحه مستقل است و صحنهٔ اصلی را تغییر نمی‌دهد.
+- تست مرورگر واقعی و پذیرش مالک هنوز انجام نشده است.
