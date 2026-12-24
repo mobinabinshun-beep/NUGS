@@ -515,16 +515,59 @@ html,body{background:#000!important;color:#000!important}
 }
 
 
-/* NUGS-TWO-SQUARES-ONLY-001 — owner-approved SVG motion reference.
-   The entry window contains only the two animated outlined squares.
-   No guide, divider, baseline, point, label, or other line is rendered inside it. */
-.nu-entry-window{
-  background:#080e19!important;
+/* NUGS-ANIM-REFERENCE-TRANSFER-001 — transfer the owner's hand-drawn motion logic
+   onto the existing A/B squares. Keep the original window, guides, baseline and points. */
+.nu-entry-window{background:linear-gradient(145deg,rgba(18,39,55,.94),rgba(7,17,28,.96))!important}
+.nu-ring-square-a{
+  display:block!important;visibility:visible!important;z-index:5!important;
+  left:66.666667%!important;top:calc(50% - 40px)!important;
+  transform:translate(-50%,0)!important;
+  border:2px solid #2583ff!important;
+  box-shadow:0 0 6px #2583ff,0 0 14px #1675ff!important;
+  opacity:1!important;will-change:left,opacity!important;
+  animation:nu-a-blue-right-fade-001 3s linear infinite!important;
+  animation-direction:normal!important;animation-fill-mode:both!important;
 }
-.nu-entry-window>.nu-two-square-animation{
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  background:#080e19!important;
-  overflow:hidden!important;
+@keyframes nu-a-blue-right-fade-001{
+  0%{left:66.666667%;opacity:1}
+  13.55%{left:66.53%;opacity:1}
+  25%{left:79.13%;opacity:1}
+  38.2%{left:88.48%;opacity:.94}
+  54%{left:97.42%;opacity:.68}
+  69%{left:105.83%;opacity:.28}
+  100%{left:113.96%;opacity:0}
+}
+.nu-ring-square-b{
+  display:block!important;visibility:visible!important;z-index:4!important;
+  left:50%!important;top:calc(50% - 40px)!important;
+  transform:translate(-50%,0)!important;
+  border:2px solid #ff173b!important;
+  box-shadow:0 0 6px #ff173b,0 0 14px #ff173b88!important;
+  opacity:1!important;will-change:transform!important;
+  animation:nu-b-red-vertical-jump-001 3s linear infinite!important;
+  animation-direction:normal!important;animation-fill-mode:both!important;
+}
+@keyframes nu-b-red-vertical-jump-001{
+  0%{transform:translate3d(-50%,0,0)}
+  13.55%{transform:translate3d(-50%,-29.8px,0)}
+  24.7%{transform:translate3d(-50%,-54.3px,0)}
+  32.2%{transform:translate3d(-50%,-70.8px,0)}
+  50%{transform:translate3d(-50%,-45.8px,0)}
+  80%{transform:translate3d(-50%,-18.6px,0)}
+  98%{transform:translate3d(-50%,-1.1px,0)}
+  100%{transform:translate3d(-50%,0,0)}
+}
+@media(max-width:480px){
+  .nu-ring-square-a{top:calc(50% - 34px)!important}
+  .nu-ring-square-b{top:calc(50% - 34px)!important}
+  @keyframes nu-b-red-vertical-jump-001{
+    0%{transform:translate3d(-50%,0,0)}
+    13.55%{transform:translate3d(-50%,-27.1px,0)}
+    24.7%{transform:translate3d(-50%,-48.7px,0)}
+    32.2%{transform:translate3d(-50%,-64.3px,0)}
+    50%{transform:translate3d(-50%,-41.3px,0)}
+    80%{transform:translate3d(-50%,-16.7px,0)}
+    98%{transform:translate3d(-50%,-1px,0)}
+    100%{transform:translate3d(-50%,0,0)}
+  }
 }
