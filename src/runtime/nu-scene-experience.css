@@ -513,3 +513,18 @@ html,body{background:#000!important;color:#000!important}
     100%{left:0%;top:calc(50% - 34px);opacity:0;border-color:#7dff00}
   }
 }
+
+
+/* NUGS-TWO-SQUARES-ONLY-001 — owner-approved SVG motion reference.
+   The entry window contains only the two animated outlined squares.
+   No guide, divider, baseline, point, label, or other line is rendered inside it. */
+.nu-entry-window{
+  background:#080e19!important;
+}
+.nu-entry-window>.nu-two-square-animation{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  background:#080e19!important;
+  overflow:hidden!important;
+}
