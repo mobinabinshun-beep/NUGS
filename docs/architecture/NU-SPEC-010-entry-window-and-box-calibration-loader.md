@@ -377,3 +377,4 @@ This newest correction supersedes the immediately preceding ±45.5px square-cent
 - CSS commit: `b7ca106216b94999d3770bc659ae0fee837165d7`.
 - HTML, runtime, calibration and readiness code remain untouched.
 - Browser/Pages rendering remains NOT VERIFIED; owner visual review is still required.
+\n\n## Status reconciliation — 2026-12-24\n\nThis specification preserves the historical cardboard-carton relay contract and its owner iterations. It must not be read as a description of the currently active loader source. The current main source is the static square/A-B-C baseline documented in [NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md](../NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md). Historical carton, ring and Tracking snapshots remain provenance only unless the owner explicitly reactivates them.\n
