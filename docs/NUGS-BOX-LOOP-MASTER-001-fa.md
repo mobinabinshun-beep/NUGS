@@ -151,12 +151,14 @@
 - **No other geometry, scene objects, square animation, or baseline behavior is changed.
 
 
-## Owner-directed motion update — NUGS-ANIM-OWNER-CHANGE-001
+## Owner-directed motion correction — NUGS-ANIM-OWNER-CHANGE-002
 
-- Square A is pinned at reference point B (50% of the existing entry-window width).
-- Square B starts from its existing right-side post, jumps to reference point C (16.666667%), lands on the existing baseline and remains there.
-- The jump uses the existing 7.2-second motion timing and established desktop/mobile jump heights.
-- The entry frame, baseline, A/B/C reference points, guide lines, zone dividers, HTML and runtime are unchanged.
-- Implementation: `src/runtime/nu-scene-experience.css`, appended owner-scoped override block.
-- Source commit: `626c754f4efc1ccca0ad63b9afbcdc464c879462`.
-- Browser visual acceptance and deployed Pages verification remain pending owner review.
+- **Owner's exact correction:** «مربع B از نقطه B به C از پشت مربع A نمیپره»؛ رفتار لازم این است که مربع B از نقطهٔ B به C و از پشت مربع A عبور کند.
+- مربع A در نقطهٔ B (50%) ثابت و در لایهٔ جلو است.
+- مربع B دقیقاً از نقطهٔ B (50%) آغاز می‌کند؛ در شروع زیر مربع A قرار دارد، سپس با یک قوس به نقطهٔ C (16.666667%) می‌پرد و همان‌جا می‌ماند.
+- اصلاح خطای قبلی: شروع اشتباه B از 100% حذف شد؛ مختصات شروع به 50% و ترتیب لایه‌ها به A جلو (z-index:5) و B عقب (z-index:4) اصلاح شد.
+- زمان 7.2s و ارتفاع قوس قبلی desktop/mobile حفظ شده‌اند؛ نقطهٔ میانی افقی مسیر 33.333333% است.
+- قاب، بستر، نقاط مرجع، راهنماها، جداکننده‌ها، HTML و runtime تغییر نکرده‌اند.
+- CSS: `src/runtime/nu-scene-experience.css`؛ بلوک مالک قبلی با اصلاحیهٔ 002 جایگزین شد.
+- علت خطا و قاعدهٔ پیشگیری: مبدأ حرکت باید از دستور مالک (B) استخراج شود، نه از «موقعیت فعلی» کد قبلی؛ شروع، پایان و ترتیب جلو/عقب باید پیش از نوشتن keyframe تطبیق داده شوند.
+- تست مرورگر واقعی و پذیرش دیداری/Pages پس از این اصلاح هنوز انجام نشده‌اند.
