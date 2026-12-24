@@ -372,3 +372,7 @@ Camera, Lighting and Audio each receive virtual allocations from all four render
 - Implementation: `src/runtime/nu-scene-experience.css`.
 - The baseline geometry and A/B/C points remain fixed; square elements and entry markup are unchanged.
 - Browser visual acceptance remains pending.
+
+## Regression prevention — REGRESSION-001
+
+The two square elements are persistent scene content. A request to animate the baseline line does not authorize hiding, removing, replacing, or modifying either square. Keep changes scoped to the named target and verify unrelated scene elements remain visible.
