@@ -638,3 +638,4 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - [ ] اجرای پنج چرخه در مرورگر mobile و بررسی clipping.
 - [ ] Console/Network و GitHub Pages deployment تأیید شود.
 - نتیجه: هندسهٔ سورس بازنویسی شد؛ تأیید بصری تا تست واقعی pending.
+\n\n## Status reconciliation — 2026-12-24\n\nThis file contains acceptance history for multiple loader generations. Its earlier carton-relay checklist is not proof that the carton animation is active in current main. Use [NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md](NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md) to identify the active TRACK-014 source baseline and the next browser/geometry acceptance gate. Do not mark historical checklist items complete based only on source history.\n
