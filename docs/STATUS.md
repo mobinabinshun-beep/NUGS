@@ -920,3 +920,11 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - CSS: C در 16.666667% سبز، B در 50% قرمز، A در 83.333333% آبی؛ خطوط داخلی پنجره مستقل و بدون تغییر.
 - cache key: `20261224-zone-colors-004`.
 - تست مرورگر واقعی و پذیرش دیداری هنوز انجام نشده است.
+
+
+## Entry Gate source audit — NUGS-ENTRY-DEBUG-005 (2026-12-24)
+
+- Refreshed the Entry Gate stylesheet cache key in `index.html` from `20261224-zone-colors-004` to `20261224-entry-debug-005`; commit: `4b67fc7374b088b6377ab2adc6c2a46f18ab80c4`.
+- Audit found layered historical CSS overrides. The final `NUGS-ANIM-ZONES-003` rules currently override earlier square-animation declarations: A exits/fades in one 7.2s iteration; B follows an alternate-direction 7.2s path. This effective behavior is not yet equivalent to the canonical alternating two-square handoff in `NUGS-BOX-LOOP-MASTER-001-fa.md`.
+- No square keyframes, guide positions, baseline geometry, HTML structure or runtime code were changed in this audit.
+- Gate 1 geometry/contact acceptance is still open; do not infer correct motion from source declarations alone. GitHub Pages deployment and real-browser visual acceptance are NOT VERIFIED.
