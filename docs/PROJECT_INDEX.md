@@ -466,3 +466,13 @@ The two square elements are persistent scene content. A request to animate the b
 - GitHub source files were written in separate commits; post-write fetch verification is the next required check.
 - Browser visual acceptance, mobile/desktop inspection, and GitHub Pages deployment are not claimed until actually observed.
 - No changes were made to the entry window's outer position or size.
+
+
+## NUGS-UNIFIED-STUDIO-002 — میزکار واحد رسمی
+- ورودی واحد: `studio/index.html`؛ URL رسمی: https://mobinabinshun-beep.github.io/NUGS/studio/ .
+- URL قدیمی `studio/workbench.html` اکنون به میزکار واحد هدایت می‌شود؛ دو میزکار جداگانه وجود ندارد.
+- دو مود ناوبری، ژست دو انگشتی pan/zoom/rotate، زوم و کنترل ۹ نقطه‌ای چرخش اضافه شده‌اند.
+- آرشیو صفحهٔ نقاشی قبلی: `docs/archive/NUGS-STUDIO-INDEX-ORIGINAL-2026-12-24.html`.
+- کد سرد Workbench: `docs/source/NUGS-UNIFIED-WORKBENCH-COLD-001.html`.
+- سند معماری/ارتباط فایل‌ها/محدودیت‌ها/آزمون‌ها: `docs/NUGS-UNIFIED-STUDIO-002-fa.md`.
+- کپی اتوماسیون نهایی مشروط به تکمیل ابزارها و آزمون پذیرش است و هنوز ساخته نشده.
