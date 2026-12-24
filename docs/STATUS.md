@@ -898,4 +898,4 @@ Strictly right-to-left relay: square A point A(right)â†’B(midpoint), square B Aâ
 - Existing desktop/mobile jump height and 7.2s timing are retained; frame, baseline, guides, dividers, HTML and runtime are unchanged.
 - CSS implementation commit: `626c754f4efc1ccca0ad63b9afbcdc464c879462`.
 - Behavior and owner instruction recorded in `docs/NUGS-BOX-LOOP-MASTER-001-fa.md`.
-- Source verification is pending post-update fetch; browser visual acceptance and Pages deployment are not verified.
+- Post-update GitHub fetch confirmed the CSS and documentation records; browser visual acceptance and Pages deployment are not verified.
