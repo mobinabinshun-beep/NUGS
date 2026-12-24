@@ -901,3 +901,14 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - CSS correction commit: `7db113f0d4f2b45590f47daac23acf4815a661bc`.
 - Owner's exact correction, prior error, cause and prevention rule are recorded in `docs/NUGS-BOX-LOOP-MASTER-001-fa.md`.
 - Browser visual acceptance and Pages deployment remain unverified.
+
+
+## وضعیت فعال زون‌ها — NUGS-ANIM-ZONES-003
+
+- A راست/آبی: مربع A به سمت راست حرکت می‌کند و محو می‌شود.
+- B میانی/قرمز: مربع B در مسیر Tracking حرکت می‌کند؛ انیمیشن رفت‌وبرگشت 7.2s و بی‌نهایت است.
+- C چپ/سبز: مربع B در حرکت برگشت از چپ به راست ظاهر می‌شود.
+- خطوط عمودی A/C در کل ارتفاع صفحه قرمز و هم‌هویت با محور B هستند؛ خطوط A/C و جداکننده‌های داخل پنجره مستقل و بدون تغییر باقی مانده‌اند.
+- stylesheet cache key در `index.html` به `20261224-anim-zones-003` تغییر یافت.
+- CSS commit: `ba46b24c67651ac798ea6dbb23184022e579786f`; HTML cache-bust commit: `2a18ed0b759adf1de420e3465c3042a415129b1d`.
+- تست مرورگر واقعی/Pages هنوز تأیید نشده است.
