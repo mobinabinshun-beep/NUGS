@@ -892,10 +892,12 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - No new animation behavior was invented in this restoration. Browser visual acceptance remains pending.
 \n\n## Entry Loader — consolidated state (2026-12-24)\n\n- Canonical synthesis: [NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md](NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md).\n- Active source is the static TRACK-014 baseline: fixed Entry Window, red center axis, equal A/B/C zones, fixed baseline, two co-located static squares, and three pinned points.\n- The historical NU-SPEC-010 cardboard-carton relay and intermediate ring/Tracking variants are not active in current HTML/CSS.\n- Source-level state is identified; desktop/mobile browser and deployed Pages visual acceptance remain pending.\n- Next engineering gate: resolve the square/baseline vertical geometry and the co-located A/B square roles before introducing the next motion phase.\n
 
-## Current Entry Gate motion — NUGS-ANIM-OWNER-CHANGE-001
+## Current Entry Gate motion — NUGS-ANIM-OWNER-CHANGE-002
 
-- Square A is fixed at point B (50%); square B makes a single jump from its existing right-side start to point C (16.666667%) and holds there.
-- Existing desktop/mobile jump height and 7.2s timing are retained; frame, baseline, guides, dividers, HTML and runtime are unchanged.
-- CSS implementation commit: `626c754f4efc1ccca0ad63b9afbcdc464c879462`.
-- Behavior and owner instruction recorded in `docs/NUGS-BOX-LOOP-MASTER-001-fa.md`.
-- Post-update GitHub fetch confirmed the CSS and documentation records; browser visual acceptance and Pages deployment are not verified.
+- Owner's required behavior: square A remains fixed at B (50%) in front; square B starts at B (50%), passes behind A, jumps left to C (16.666667%), and holds at C.
+- Previous incorrect start at 100% is superseded. Layer order: A z-index 5; B z-index 4.
+- The 7.2s duration and established desktop/mobile jump heights are retained; the intermediate horizontal point is 33.333333%.
+- Frame, baseline, reference points, guides, dividers, HTML and runtime are unchanged.
+- CSS correction commit: `7db113f0d4f2b45590f47daac23acf4815a661bc`.
+- Owner's exact correction, prior error, cause and prevention rule are recorded in `docs/NUGS-BOX-LOOP-MASTER-001-fa.md`.
+- Browser visual acceptance and Pages deployment remain unverified.
