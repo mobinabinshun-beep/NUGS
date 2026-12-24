@@ -192,3 +192,13 @@
 - **محدوده:** فقط خطوط مرجع تمام‌صفحه اصلاح شدند. خطوط نئونی و جداکننده‌های داخل پنجره مختصات و استایل مستقل خود را حفظ کردند.
 - **Cache:** کلید CSS به `20261224-zone-colors-004` تغییر کرد.
 - **معیار پذیرش:** دو خط سبز/آبی از بالا تا پایین viewport؛ یک محور قرمز مرکزی؛ بدون دو خط قرمز جانبی. تأیید مرورگر واقعی همچنان بر عهدهٔ مشاهدهٔ مالک است.
+
+
+## Gate 0 source audit — NUGS-ENTRY-DEBUG-005 (2026-12-24)
+
+- Source audit confirmed that `index.html` loads the existing Entry Gate CSS and retains the two square spans and three fixed reference points; no parallel loader/runtime is involved.
+- Before this correction, the stylesheet URL still used cache key `20261224-zone-colors-004`, although the CSS had advanced to later animation and layout overrides. The HTML cache key was advanced to `20261224-entry-debug-005` so clients request the current stylesheet.
+- The stylesheet contains accumulated historical and later override blocks (TRACK-013, STEP-STOP-004, BASELINE-MOTION-001, SPATIAL-LOCK-001 and ANIM-ZONES-003). The final ANIM-ZONES-003 square rules currently win in the cascade; earlier declarations remain historical/overridden and must not be mistaken for the effective behavior.
+- Current effective source behavior is not yet accepted as the canonical two-square handoff: A runs a one-iteration 7.2s exit/fade; B uses a 7.2s alternate-direction path. This is not the same as the master contract's alternating front/behind handoff.
+- Gate 1 remains open: desktop/mobile geometry and square-to-ground contact must be measured/accepted before changing the motion path. No new keyframes, guessed coordinates, runtime changes, or guide-line geometry changes are authorized by this audit.
+- Pages deployment and real-browser visual acceptance remain unverified.
