@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>کارگاه تصویری N.U.G.S</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#131b2b;--panel2:#1a263a;--line:#34445f;--ink:#f4f7ff;--muted:#a9b8ce;--cyan:#42e7ee;--green:#a4ff45;--red:#ff435e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1d3554 0,transparent 55%),var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:18px 20px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:clamp(22px,4vw,32px);margin:0}header p{color:var(--muted);margin:7px 0 0;font-size:14px}
+main{max-width:1180px;margin:auto;padding:10px 16px 30px}.panel{background:linear-gradient(145deg,#172238,#101827);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px;box-shadow:0 12px 35px #0005}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.step{background:var(--panel2);border-radius:14px;padding:12px;text-align:center;font-size:14px;color:var(--muted)}.step b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.tool,button,select{font:inherit;color:var(--ink);background:#263750;border:1px solid #48617e;border-radius:12px;padding:12px 15px;min-height:48px;cursor:pointer}.tool[aria-pressed=true]{background:#075e69;border-color:var(--cyan);box-shadow:0 0 0 2px #42e7ee22}.tool:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:2px}button.primary{background:#087b82;border-color:#42e7ee;font-weight:bold}button.good{background:#386b19;border-color:var(--green)}button.warn{background:#6e2838;border-color:#ff7184}.hint{color:var(--muted);font-size:14px;line-height:1.8;margin:10px 2px 0}
+.colors{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.color{width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;border:3px solid #ffffff44}.color[aria-pressed=true]{outline:3px solid white;outline-offset:3px}.stage-wrap{position:relative;background:#070b13;border:1px solid #40516b;border-radius:16px;overflow:hidden}.stage-wrap canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}.stage-caption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:9px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:8px;color:var(--muted);font-size:14px}.field input[type=range]{width:100%;accent-color:var(--cyan)}.big-readout{font-size:20px;color:var(--cyan);font-weight:bold}.output{width:100%;min-height:180px;background:#070b13;border:1px solid #3c526f;border-radius:12px;padding:12px;color:#c9f7f5;font:12px/1.6 monospace;direction:ltr;text-align:left;resize:vertical}.empty{color:var(--muted);padding:10px}.status{min-height:26px;color:var(--green);font-size:14px;margin-top:8px}.object-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.object-chip{font-size:13px;background:#202e44;border:1px solid #455b79;border-radius:10px;padding:7px 10px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.step{text-align:right}.toolbar button{flex:1 1 42%}header{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div><h1>🎨 کارگاه تصویری N.U.G.S</h1><p>بکش، جابه‌جا کن، حرکت را ببین و کدش را بگیر.</p></div><a href="../" style="color:#8cecf0">بازگشت به صحنهٔ اصلی ↗</a></header>
+<main>
+<section class="panel steps"><div class="step"><b>۱ ـ شکل بساز</b>یک ابزار را انتخاب کن و روی صفحه بکش.</div><div class="step"><b>۲ ـ حرکت بده</b>شکل را انتخاب کن، جای شروع و پایان را ثبت کن.</div><div class="step"><b>۳ ـ کد بگیر</b>پیش‌نمایش را ببین و فایل نقاشی را ذخیره کن.</div></section>
+<section class="panel">
+<div class="toolbar" id="tools">
+<button class="tool" data-tool="select" aria-pressed="true">👆 انتخاب و جابه‌جایی</button>
+<button class="tool" data-tool="pen" aria-pressed="false">✏️ نقاشی آزاد</button>
+<button class="tool" data-tool="square" aria-pressed="false">◼️ مربع</button>
+<button class="tool" data-tool="circle" aria-pressed="false">⚪ دایره</button>
+<button class="tool" data-tool="line" aria-pressed="false">➖ خط</button>
+<button id="undo">↶ برگشت</button><button id="clear" class="warn">پاک‌کردن صفحه</button>
+</div>
+<p class="hint">راهنما: برای کشیدن، انگشت یا ماوس را روی صفحه نگه دار و بکش. برای جابه‌جایی، «انتخاب» را بزن و شکل را بکش.</p>
+<div class="colors" id="colors" style="margin-top:13px"><span>رنگ:</span><button class="color" data-color="#42e7ee" style="background:#42e7ee" aria-label="فیروزه‌ای" aria-pressed="true"></button><button class="color" data-color="#ff435e" style="background:#ff435e" aria-label="قرمز" aria-pressed="false"></button><button class="color" data-color="#a4ff45" style="background:#a4ff45" aria-label="سبز" aria-pressed="false"></button><button class="color" data-color="#ffffff" style="background:#ffffff" aria-label="سفید" aria-pressed="false"></button><button class="color" data-color="#ffbd4a" style="background:#ffbd4a" aria-label="نارنجی" aria-pressed="false"></button></div>
+</section>
+<section class="panel">
+<div class="stage-wrap"><canvas id="stage" width="1000" height="560" aria-label="صفحهٔ نقاشی و طراحی حرکت"></canvas></div>
+<div class="stage-caption"><span>صفحهٔ طراحی — شکل‌ها را با انگشت یا ماوس بساز.</span><span id="selection">هنوز شکلی انتخاب نشده</span></div>
+<div class="object-row" id="objects" style="margin-top:12px"><span class="empty">شکل‌هایی که می‌سازی اینجا دیده می‌شوند.</span></div>
+</section>
+<section class="panel">
+<h2 style="margin:0 0 12px;font-size:20px">🎬 حرکت دادن شکل انتخاب‌شده</h2>
+<div class="toolbar">
+<button id="setStart">📍 اینجا شروع شود</button><button id="setEnd" class="good">🏁 اینجا تمام شود</button><button id="play" class="primary">▶️ نمایش حرکت</button><button id="stop">⏸ توقف</button>
+</div>
+<p class="hint">۱) یک شکل را انتخاب کن. ۲) در جای اولش بگذار و «شروع» را بزن. ۳) شکل را به جای دلخواه بکش و «پایان» را بزن. ۴) نمایش حرکت را بزن.</p>
+<div class="grid" style="margin-top:12px">
+<label class="field">سرعت حرکت <span class="big-readout" id="speedLabel">۲ ثانیه</span><input id="speed" type="range" min="1" max="8" value="2" step="1"></label>
+<div class="field">وضعیت حرکت <span id="motionStatus" class="big-readout">هنوز حرکتی ثبت نشده</span><span class="hint">هر شکل می‌تواند یک مسیر سادهٔ شروع تا پایان داشته باشد.</span></div>
+</div>
+</section>
+<section class="panel">
+<h2 style="margin:0 0 12px;font-size:20px">📦 گرفتن نقاشی و کد</h2>
+<div class="toolbar"><button id="exportSvg" class="primary">⬇️ گرفتن نقاشی (SVG)</button><button id="exportHtml">⬇️ گرفتن انیمیشن (HTML)</button><button id="showCode">دیدن کد</button><button id="copyCode">کپی کد</button></div>
+<textarea id="code" class="output" spellcheck="false" placeholder="وقتی «دیدن کد» را بزنی، کد نقاشی اینجا می‌آید." aria-label="کد خروجی"></textarea>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+</section>
+</main>
+<script>
+(()=>{
+const canvas=document.getElementById('stage'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+let items=[],selected=null,tool='select',color='#42e7ee',drawing=null,drag=null,playing=false,raf=0,playStart=0,playDuration=2000,codeText='';
+const W=1000,H=560;
+function say(t){$('status').textContent=t}
+function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+function bounds(o){if(o.type==='pen'||o.type==='line'){const xs=o.points.map(p=>p.x),ys=o.points.map(p=>p.y);return{x:Math.min(...xs)-12,y:Math.min(...ys)-12,w:Math.max(24,Math.max(...xs)-Math.min(...xs)+24),h:Math.max(24,Math.max(...ys)-Math.min(...ys)+24)}}return{x:o.x-o.w/2,y:o.y-o.h/2,w:o.w,h:o.h}}
+function hit(p,o){const b=bounds(o);return p.x>=b.x-8&&p.x<=b.x+b.w+8&&p.y>=b.y-8&&p.y<=b.y+b.h+8}
+function drawItem(o,offset={x:0,y:0}){ctx.save();ctx.translate(offset.x,offset.y);ctx.strokeStyle=o.color;ctx.fillStyle=o.color;ctx.lineWidth=o.width||7;ctx.lineCap='round';ctx.lineJoin='round';if(o.type==='square'){ctx.strokeRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h)}else if(o.type==='circle'){ctx.beginPath();ctx.ellipse(o.x,o.y,o.w/2,o.h/2,0,0,Math.PI*2);ctx.stroke()}else if(o.type==='line'){ctx.beginPath();ctx.moveTo(o.points[0].x,o.points[0].y);ctx.lineTo(o.points[1].x,o.points[1].y);ctx.stroke()}else{ctx.beginPath();o.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke()}ctx.restore()}
+function render(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#080e19';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#18273a';ctx.lineWidth=1;for(let x=0;x<=W;x+=50){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<=H;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+items.forEach(o=>{let off={x:0,y:0};if(playing&&o.motion){const t=Math.min(1,(performance.now()-playStart)/playDuration),ease=t*t*(3-2*t);off={x:(o.motion.end.x-o.motion.start.x)*ease,y:(o.motion.end.y-o.motion.start.y)*ease}}drawItem(o,off)});
+if(selected){const b=bounds(selected);ctx.save();ctx.setLineDash([9,7]);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(b.x-7,b.y-7,b.w+14,b.h+14);ctx.restore()}
+}
+function list(){const box=$('objects');box.innerHTML='';if(!items.length){box.innerHTML='<span class="empty">شکلی وجود ندارد.</span>';return}items.forEach((o,i)=>{const b=document.createElement('button');b.className='object-chip';b.textContent=(o===selected?'● ':'')+({square:'مربع',circle:'دایره',line:'خط',pen:'نقاشی'}[o.type])+' '+(i+1);b.onclick=()=>choose(o);box.append(b)})}
+function choose(o){selected=o;$('selection').textContent='شکل '+(items.indexOf(o)+1)+' انتخاب شد';$('motionStatus').textContent=o.motion?'شروع و پایان ثبت شده':'هنوز حرکتی ثبت نشده';list();render()}
+$('tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));say('ابزار انتخاب شد: '+b.textContent)});
+$('colors').addEventListener('click',e=>{const b=e.target.closest('[data-color]');if(!b)return;color=b.dataset.color;document.querySelectorAll('[data-color]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+canvas.addEventListener('pointerdown',e=>{if(playing)stop();const p=point(e);canvas.setPointerCapture(e.pointerId);if(tool==='select'){const o=[...items].reverse().find(x=>hit(p,x));if(o){choose(o);drag={o,last:p}}else{selected=null;list();render()}return}
+if(tool==='pen'){drawing={type:'pen',color,width:7,points:[p]};return}
+if(tool==='square'||tool==='circle'){drawing={type:tool,color,width:7,x:p.x,y:p.y,w:1,h:1};return}
+if(tool==='line'){drawing={type:'line',color,width:7,points:[p,p]};return}});
+canvas.addEventListener('pointermove',e=>{const p=point(e);if(drag){const dx=p.x-drag.last.x,dy=p.y-drag.last.y;const o=drag.o;if(o.type==='pen'||o.type==='line')o.points.forEach(q=>{q.x+=dx;q.y+=dy});else{o.x+=dx;o.y+=dy}drag.last=p;render();return}if(!drawing)return;if(drawing.type==='pen')drawing.points.push(p);else if(drawing.type==='line')drawing.points[1]=p;else{drawing.w=Math.max(2,Math.abs(p.x-drawing.x)*2);drawing.h=Math.max(2,Math.abs(p.y-drawing.y)*2);drawing.x=(p.x+drawing.x)/2;drawing.y=(p.y+drawing.y)/2}render();drawItem(drawing)});
+function finish(){if(drag){drag=null;return}if(!drawing)return;const d=drawing;drawing=null;if(d.type==='pen'&&d.points.length<2)return;if(d.type==='square'||d.type==='circle'){d.w=Math.max(12,d.w);d.h=Math.max(12,d.h)}items.push(d);choose(d);say('شکل ساخته شد.');render()}
+canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);
+$('undo').onclick=()=>{if(items.length){const o=items.pop();if(o===selected)selected=null;list();render();say('آخرین شکل برداشته شد.')}};
+$('clear').onclick=()=>{if(!confirm('همهٔ شکل‌ها پاک شوند؟'))return;items=[];selected=null;list();render();say('صفحه پاک شد.')};
+$('setStart').onclick=()=>{if(!selected)return say('اول یک شکل را انتخاب کن.');selected.motion=selected.motion||{};selected.motion.start={x:selected.x||bounds(selected).x+bounds(selected).w/2,y:selected.y||bounds(selected).y+bounds(selected).h/2};$('motionStatus').textContent='جای شروع ثبت شد';say('جای شروع ثبت شد. حالا شکل را به جای پایان ببر.')};
+$('setEnd').onclick=()=>{if(!selected)return say('اول یک شکل را انتخاب کن.');if(!selected.motion||!selected.motion.start)return say('اول جای شروع را ثبت کن.');selected.motion.end={x:selected.x||bounds(selected).x+bounds(selected).w/2,y:selected.y||bounds(selected).y+bounds(selected).h/2};$('motionStatus').textContent='شروع و پایان آماده است';say('جای پایان ثبت شد. حالا نمایش حرکت را بزن.')};
+$('speed').oninput=e=>{$('speedLabel').textContent=e.target.value+' ثانیه';playDuration=Number(e.target.value)*1000};
+function stop(){playing=false;if(raf)cancelAnimationFrame(raf);raf=0;render();$('motionStatus').textContent=selected&&selected.motion?'حرکت آمادهٔ نمایش':'متوقف شد'}
+function play(){if(!selected||!selected.motion||!selected.motion.start||!selected.motion.end)return say('برای این شکل، اول شروع و پایان را ثبت کن.');playing=true;playStart=performance.now();playDuration=Number($('speed').value)*1000;const tick=()=>{if(!playing)return;render();if(performance.now()-playStart>=playDuration){playing=false;render();$('motionStatus').textContent='حرکت تمام شد';return}raf=requestAnimationFrame(tick)};tick();$('motionStatus').textContent='در حال حرکت…'}
+$('play').onclick=play;$('stop').onclick=stop;
+function shapeSvg(o){const common='fill="none" stroke="'+o.color+'" stroke-width="'+(o.width||7)+'" stroke-linecap="round" stroke-linejoin="round"';let s='';if(o.type==='square')s='<rect x="'+(o.x-o.w/2)+'" y="'+(o.y-o.h/2)+'" width="'+o.w+'" height="'+o.h+'" '+common+'/>';if(o.type==='circle')s='<ellipse cx="'+o.x+'" cy="'+o.y+'" rx="'+o.w/2+'" ry="'+o.h/2+'" '+common+'/>';if(o.type==='line')s='<line x1="'+o.points[0].x+'" y1="'+o.points[0].y+'" x2="'+o.points[1].x+'" y2="'+o.points[1].y+'" '+common+'/>';if(o.type==='pen')s='<polyline points="'+o.points.map(p=>p.x+','+p.y).join(' ')+'" '+common+'/>';if(o.motion&&o.motion.start&&o.motion.end){const dx=o.motion.end.x-o.motion.start.x,dy=o.motion.end.y-o.motion.start.y;s='<g><animateTransform attributeName="transform" type="translate" from="0 0" to="'+dx+' '+dy+'" dur="'+($('speed').value)+'s" repeatCount="indefinite" />'+s+'</g>'}return s}
+function svgCode(){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" style="background:#080e19">'+items.map(shapeSvg).join('')+'</svg>'}
+function htmlCode(){return '<!doctype html><html lang="fa"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نقاشی متحرک من</title><body style="margin:0;background:#080e19;display:grid;place-items:center;min-height:100vh"><div style="width:min(100vw,1000px)">'+svgCode()+'</div></body></html>'}
+function download(name,data,type){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('exportSvg').onclick=()=>{download('nugs-drawing.svg',svgCode(),'image/svg+xml');say('فایل نقاشی آماده شد.')};
+$('exportHtml').onclick=()=>{download('nugs-animation.html',htmlCode(),'text/html');say('فایل انیمیشن آماده شد.')};
+$('showCode').onclick=()=>{$('code').value=htmlCode();codeText=$('code').value;say('کد آماده است. می‌توانی آن را کپی کنی یا فایل بگیری.')};
+$('copyCode').onclick=async()=>{if(!$('code').value)$('code').value=htmlCode();try{await navigator.clipboard.writeText($('code').value);say('کد کپی شد.')}catch(e){$('code').focus();$('code').select();say('کد انتخاب شد؛ گزینهٔ کپی دستگاهت را بزن.')}};
+render();list();
+})();
+</script>
+</body></html>
