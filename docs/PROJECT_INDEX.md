@@ -376,3 +376,12 @@ Camera, Lighting and Audio each receive virtual allocations from all four render
 ## Regression prevention — REGRESSION-001
 
 The two square elements are persistent scene content. A request to animate the baseline line does not authorize hiding, removing, replacing, or modifying either square. Keep changes scoped to the named target and verify unrelated scene elements remain visible.
+
+
+## Visual drawing and animation workshop — NUGS-VISUAL-STUDIO-001
+
+- Beginner-oriented visual workshop: `studio/index.html`.
+- Persian-first, touch-friendly tools: freehand, square, circle, line, select/move, color choices, simple start/end motion, SVG/HTML export.
+- Specification, limitations and owner acceptance steps: `docs/NUGS-VISUAL-STUDIO-001-fa.md`.
+- This is an isolated tool page; it does not alter the Entry Gate, scene objects, guide lines, baseline, or runtime.
+- Browser and mobile acceptance remains pending.
