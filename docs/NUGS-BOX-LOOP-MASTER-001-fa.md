@@ -210,3 +210,12 @@
 - The current CSS still contains an earlier STEP-STOP-004 implementation block, but its final ANIM-ZONES-003 override is the effective square animation. Neither that old block nor the effective zone-tracking block is proof that the newer Master relay has been implemented.
 - Ground contact semantics remain governed independently by NUGS-GROUND-BASELINE-001 v1.0.0: the support edge meets the fixed ground baseline; the baseline is not moved to compensate for an object offset.
 - Implementation remains gated by Gate 1 geometry/contact measurements and owner review; no trajectory or timing was inferred from the superseded revision.
+
+
+### Gate 1 source-level contact calculation — NUGS-ENTRY-DEBUG-005
+
+- The two square spans are direct children of `.nu-scene-baseline`, whose height is 2px. Their percentage `top` values resolve against that 2px containing block.
+- Desktop: 40px square with `top:calc(50% - 40px)` → top offset −39px and support edge +1px from baseline top.
+- Mobile: 34px square with `top:calc(50% - 34px)` → top offset −33px and support edge +1px from baseline top.
+- Both source formulas align the support edge with the geometric center of the 2px ground baseline. The previously recorded 6px/9px offset claim was based on the wrong containing block and is superseded.
+- This closes only the source-math subcheck. Browser measurement, the full baseline/ground layer inventory, and visual acceptance remain open; do not mark Gate 1 fully accepted.
