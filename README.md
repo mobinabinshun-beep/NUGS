@@ -6,7 +6,7 @@
 **Default language:** English  
 **Product direction:** Offline-first local game runtime for personal computers.
 
-NUGS is the public development launcher and integration surface for N.U. The current Entry Gate source contains a fixed entry window, two coincident static square elements, and three pinned A/B/C markers; the square-loader motion is not yet active, and deployed browser visual acceptance remains pending. The unified current-state and continuation record is [NUGS Entry Loader — Unified State](docs/NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md). A separate GPU-backed deep-space preview is available at [Cosmos Lab](https://mobinabinshun-beep.github.io/NUGS/cosmos.html). Neither page is the finished native desktop game/runtime.
+NUGS is the public development launcher and integration surface for N.U. The current Entry Gate source contains a fixed entry window, two coincident static square elements, and three pinned A/B/C markers; the square-loader motion is not yet active, and deployed browser visual acceptance remains pending. The unified current-state and continuation record is [NUGS Entry Loader — Unified State](docs/NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md). The ground-contact meaning of the baseline is owned by [NUGS-GROUND-BASELINE-001 in Documentation](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-GROUND-BASELINE-001-fa.md); NUGS records implementation geometry and verification only. A separate GPU-backed deep-space preview is available at [Cosmos Lab](https://mobinabinshun-beep.github.io/NUGS/cosmos.html). Neither page is the finished native desktop game/runtime.
 
 ## Start here (team handoff)
 
