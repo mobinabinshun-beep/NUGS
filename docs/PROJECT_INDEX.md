@@ -410,3 +410,10 @@ The two square elements are persistent scene content. A request to animate the b
 - رفتار محوشدن تدریجی مربع A پس از عبور از مرز فیروزه‌ای و بازظهور در مرکز چرخهٔ بعدی به preview و SVG/HTML اضافه شد.
 - قرارداد دقیق رنگ‌ها و اجزای SVG مالک، آزمون پذیرش و مرز قابلیت‌های واقعی در docs/NUGS-VISUAL-STUDIO-001-fa.md ثبت شده است.
 - این نسخه پایهٔ گسترش است؛ هنوز نرم‌افزار هم‌سطح Krita/After Effects/Blender یا سامانهٔ ضبط واقعی موشن‌کپچر نیست.
+
+
+## NUGS-WORKBENCH-001 — کارگاه یکپارچهٔ تولید
+
+- ورود: `studio/workbench.html` (پیوند از `studio/index.html`).
+- شامل ابزارهای پایهٔ نقاشی، لایه‌ها، تایم‌لاین و کلیدفریم، مسیر حرکتی چندنقطه‌ای، نمونه‌های آماده، حجم ایزومتریک، ریگ 2D ابتدایی، ورود BVH و خروجی JSON/SVG/HTML.
+- جزئیات، محدودیت‌های فنی و آزمون پذیرش: `docs/NUGS-VISUAL-STUDIO-001-fa.md`.
