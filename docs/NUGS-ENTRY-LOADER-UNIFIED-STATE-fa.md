@@ -324,3 +324,12 @@
 - [TRACK-007](./NUGS-ANIM-ZONE-TRACK-007-fa.md)
 - [TRACK-008/009](./NUGS-ANIM-ZONE-TRACK-008-fa.md)
 - [Repository workflow policy](./NU-POLICY-001-main-only-no-clones.md)
+
+
+## Owner zone semantics — NUGS-ANIM-ZONES-003
+
+- تعریف مالک: A=زون راست/آبی/حرکت به راست و محوشدن؛ B=زون میانی/قرمز/Tracking و Follow؛ C=زون چپ/سبز/ظاهرشدن از چپ به راست.
+- خطوط A/C تمام‌صفحه قرمز و هم‌سبک محور B هستند؛ خطوط A/C داخل پنجره و جداکننده‌های پنجره دستگاه مختصات و استایل مستقل دارند.
+- پیاده‌سازی CSS فعلی: A به راست محو می‌شود؛ B در مسیر قرمز رفت‌وبرگشت پیوسته دارد و در برگشت از چپ به راست وارد C سبز می‌شود.
+- Cache key فایل CSS در index.html برای اعمال نسخهٔ جدید به‌روزرسانی شد.
+- Browser visual acceptance remains pending.
