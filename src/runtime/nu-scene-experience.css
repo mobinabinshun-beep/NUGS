@@ -415,24 +415,25 @@ html,body{background:#000!important;color:#000!important}
 
 
 /* NUGS-ANIM-ZONES-003 — owner-defined A/B/C zone behavior and visible continuous motion. */
-/* Full-viewport A/C reference lines match the red B axis.
-   These gate-level lines are independent of the guides inside the entry window. */
+/* Full-viewport zone guides: C is green, A is blue.
+   The centered red B axis remains separate; window guides remain independent. */
 .nu-entry-gate::before{
   content:"";
   position:absolute;
   z-index:5;
-  top:0;
-  bottom:0;
-  left:16.666667%;
-  width:2px;
+  inset:0;
   pointer-events:none;
-  background:#ff173b;
-  box-shadow:
-    0 0 5px #ff173b,0 0 12px #ff173b,0 0 24px #ff002f,
-    66.666667vw 0 0 0 #ff173b,
-    66.666667vw 0 5px #ff173b,
-    66.666667vw 0 12px #ff173b,
-    66.666667vw 0 24px #ff002f;
+  background:
+    linear-gradient(to right,
+      transparent calc(16.666667% - 1px),
+      #7dff00 calc(16.666667% - 1px),
+      #7dff00 calc(16.666667% + 1px),
+      transparent calc(16.666667% + 1px)),
+    linear-gradient(to right,
+      transparent calc(83.333333% - 1px),
+      #2583ff calc(83.333333% - 1px),
+      #2583ff calc(83.333333% + 1px),
+      transparent calc(83.333333% + 1px));
 }
 .nu-entry-gate::after{
   content:"";
