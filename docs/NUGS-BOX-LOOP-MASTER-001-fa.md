@@ -141,3 +141,11 @@
 - The A and C vertical guide lines now match the existing B guide line's red appearance and align with those established A/C coordinates.
 - This lock is a change-control rule; it does not pause or rewrite the existing square animation.
 - Only the specific element named in a future owner instruction may be changed. All unrelated geometry and objects remain untouched.
+
+## Zone-divider restoration — NUGS-ZONE-SEPARATORS-003
+
+- **Regression:** The original two zone-separation lines at one-third and two-thirds of the entry frame were lost when A/C neon guide coordinates were reassigned to the existing A/C reference anchors.
+- **Correction:** Restore both original vertical zone dividers at 33.333333% and 66.666667% as independent visual separators.
+- **Keep:** A neon turquoise guide at 83.333333%, B red center axis at 50%, and C neon phosphor-green guide at 16.666667%.
+- **Protection:** Do not replace zone dividers with A/C guides or vice versa. These are separate visual elements with separate purposes.
+- **No other geometry, scene objects, square animation, or baseline behavior is changed.
