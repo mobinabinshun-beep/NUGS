@@ -334,3 +334,28 @@ html,body{background:#000!important;color:#000!important}
 @media(prefers-reduced-motion:reduce){
   .nu-ring-square-a,.nu-ring-square-b{animation-duration:14.4s!important}
 }
+
+/* NUGS-BASELINE-MOTION-001 — move the existing baseline pattern left-to-right. */
+.nu-scene-baseline{
+  overflow:hidden!important;
+  background-color:transparent!important;
+  background-image:repeating-linear-gradient(
+    90deg,
+    #aeb8bf 0 70px,
+    #dce5e9 70px 74px,
+    #aeb8bf 74px 144px
+  )!important;
+  background-size:288px 2px!important;
+  background-position:0 0!important;
+  animation:nu-baseline-flow-right 4s linear infinite!important;
+}
+@keyframes nu-baseline-flow-right{
+  from{background-position:0 0}
+  to{background-position:144px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .nu-scene-baseline{
+    animation:none!important;
+    background-position:0 0!important;
+  }
+}
