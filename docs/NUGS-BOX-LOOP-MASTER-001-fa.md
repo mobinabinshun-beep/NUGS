@@ -149,3 +149,14 @@
 - **Keep:** A neon turquoise guide at 83.333333%, B red center axis at 50%, and C neon phosphor-green guide at 16.666667%.
 - **Protection:** Do not replace zone dividers with A/C guides or vice versa. These are separate visual elements with separate purposes.
 - **No other geometry, scene objects, square animation, or baseline behavior is changed.
+
+
+## Owner-directed motion update — NUGS-ANIM-OWNER-CHANGE-001
+
+- Square A is pinned at reference point B (50% of the existing entry-window width).
+- Square B starts from its existing right-side post, jumps to reference point C (16.666667%), lands on the existing baseline and remains there.
+- The jump uses the existing 7.2-second motion timing and established desktop/mobile jump heights.
+- The entry frame, baseline, A/B/C reference points, guide lines, zone dividers, HTML and runtime are unchanged.
+- Implementation: `src/runtime/nu-scene-experience.css`, appended owner-scoped override block.
+- Source commit: `626c754f4efc1ccca0ad63b9afbcdc464c879462`.
+- Browser visual acceptance and deployed Pages verification remain pending owner review.
