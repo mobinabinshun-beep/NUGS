@@ -57,7 +57,7 @@
 | Entry Gate | پوشش تمام‌صفحهٔ مشکی که پنجرهٔ ورود را در خود دارد |
 | Entry Window | قاب محدود و مرکزی داخل Entry Gate؛ مرجع هندسهٔ صحنه |
 | بستر فعلی | کل صحنه و سامانهٔ بصری داخل پنجره؛ نه صرفاً خط |
-| خط بستر | خط افقی ثابت داخل پنجره |
+| خط بستر زمین | خط افقی ثابت داخل پنجره که مرجع سطح زمین و تماس کف اشیا است |
 | محور قرمز | خط عمودی مرکزی در تمام ارتفاع viewport |
 | زون A | یک‌سوم راست پنجره؛ مرکز آن x=83.333333% |
 | زون B | یک‌سوم میانی پنجره؛ مرکز آن x=50% |
@@ -69,9 +69,18 @@
 | پذیرش سورس | تطبیق ساختار/کد با قرارداد؛ به‌تنهایی اثبات نمایش صحیح نیست |
 | پذیرش بصری | مشاهدهٔ واقعی در مرورگر و بررسی چرخه‌ها، اندازه‌ها و رفتار در desktop/mobile |
 
-**اصلاح واژگانی مهم:** «بستر» و «خط بستر» مترادف نیستند. خط بستر در نسخهٔ فعلی ثابت است و نباید صرفاً به‌خاطر حرکت یک مربع، متحرک تلقی شود.
+**اصلاح واژگانی مهم:** «بستر» و «خط بستر» مترادف نیستند. خط بستر در نسخهٔ فعلی ثابت است و نباید صرفاً به‌خاطر حرکت یک مربع، متحرک تلقی شود. معنای هندسی و مرجع تماس زمین در سند مستقل [NUGS-GROUND-BASELINE-001](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-GROUND-BASELINE-001-fa.md) تعریف شده است.
 
 ---
+
+## 3.1. قرارداد تماس با زمین — مرجع بین‌مخزنی
+
+خط بستر فقط یک خط راهنما یا محل قرارگیری مرکز مربع نیست؛ این خط مرجع زمین است و مربع/جعبه در حالت اتکا باید از لبهٔ پایینی/سطح اتکای خود با آن تماس داشته باشد. رابطهٔ تماس به‌صورت `support-edge-y = ground-baseline-y` تعریف می‌شود؛ مرکز شیء روی خط قرار نمی‌گیرد. خط ثابت می‌ماند و برای جبران جای‌گذاری نادرست شیء جابه‌جا نمی‌شود. این تعریف در مخزن Documentation مالک معنایی دارد و NUGS فقط پیاده‌سازی و اندازه‌گیری سورس را ثبت می‌کند.
+
+- مرجع معنایی: [NUGS-GROUND-BASELINE-001](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-GROUND-BASELINE-001-fa.md).
+- مرجع حرکت: [NUGS-ANIM-MOTION-SPEC-001](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-ANIMATION-LOADER-MOTION-SPEC-001-fa.md).
+- مرجع پیاده‌سازی: `src/runtime/nu-scene-experience.css` و mount موجود در `index.html`.
+- این قرارداد به‌تنهایی مجوز افزودن کف سه‌بعدی، سکو، سایه یا حرکت جدید نیست.
 
 ## 4. تاریخچهٔ طراحی و اینکه کدام بخش‌ها فعال نیستند
 
@@ -300,6 +309,9 @@
 ---
 
 ## 12. منابع مرجع
+
+- [NUGS-GROUND-BASELINE-001 — قرارداد خط بستر زمین و تماس اشیا](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-GROUND-BASELINE-001-fa.md)
+- [NUGS-ANIM-MOTION-SPEC-001 — مرجع حرکت canonical](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-ANIMATION-LOADER-MOTION-SPEC-001-fa.md)
 
 - [NU-SPEC-010](./architecture/NU-SPEC-010-entry-window-and-box-calibration-loader.md)
 - [NU-TEST-005](./NU-TEST-005-entry-window-and-box-loader.md)
