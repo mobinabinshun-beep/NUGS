@@ -219,3 +219,37 @@
 - Mobile: 34px square with `top:calc(50% - 34px)` → top offset −33px and support edge +1px from baseline top.
 - Both source formulas align the support edge with the geometric center of the 2px ground baseline. The previously recorded 6px/9px offset claim was based on the wrong containing block and is superseded.
 - This closes only the source-math subcheck. Browser measurement, the full baseline/ground layer inventory, and visual acceptance remain open; do not mark Gate 1 fully accepted.
+
+
+## Owner-approved two-square-only animation — NUGS-TWO-SQUARES-ONLY-001 (2026-12-24)
+
+### Owner instruction and intent
+- Owner supplied an SVG animation reference and clarified: «هدف فقط انیمیشن دو مربع است بدون هیچ خطی داخل همون پنجره واقع در صفحه».
+- The entry window is to show only two animated outlined squares. No guide lines, zone dividers, baseline, points, labels, or other line elements are to appear inside that window.
+- Use the project's visual color identities from the supplied reference: red square `#ff435e`; neon turquoise square `#42e7ee`.
+- Both animations use the supplied SVG motion paths, 3-second duration, linear motion, and indefinite repetition. Preserve the supplied path coordinates and square geometry.
+
+### Before this change
+- `index.html` placed guide lines, A/B/C labels, the animated baseline, two HTML square spans, and three point markers inside `.nu-entry-window`.
+- CSS included multiple historical/overriding square-animation implementations and independent window guide/divider rules.
+- The effective display did not match the owner's new two-square-only reference.
+
+### Implementation
+- Replaced only the contents of the existing `.nu-entry-window` with one inline SVG containing the two animated outlined squares.
+- Red square: supplied vertical multi-point `animateMotion` path; stroke `#ff435e`.
+- Turquoise square: supplied horizontal multi-point `animateMotion` path; stroke `#42e7ee`.
+- Removed the window's former guide/label/baseline/point markup from the active entry-window content. No other visual lines are drawn inside the window.
+- Kept the existing outer entry window, its placement, dimensions, border, surrounding page, runtime scripts, and other page systems.
+- CSS makes the SVG fill the existing window and sets its interior background to `#080e19`.
+- HTML stylesheet cache key: `20261224-two-squares-001`.
+
+### Reusable source and history
+- Canonical SVG source: `docs/references/NUGS-TWO-SQUARES-ONLY-001.svg`.
+- Active implementation: inline SVG in `index.html`; sizing/background in `src/runtime/nu-scene-experience.css`.
+- Reference SVG is retained as source material for review, reuse, and future rewriting; do not overwrite it when iterating.
+- Owner's intent, pre-change structure, implementation scope, and verification state are recorded here.
+
+### Verification
+- GitHub source files were written in separate commits; post-write fetch verification is the next required check.
+- Browser visual acceptance, mobile/desktop inspection, and GitHub Pages deployment are not claimed until actually observed.
+- No changes were made to the entry window's outer position or size.
