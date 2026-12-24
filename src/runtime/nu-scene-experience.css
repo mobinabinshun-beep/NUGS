@@ -414,46 +414,101 @@ html,body{background:#000!important;color:#000!important}
 .nu-entry-zone-lines::after{left:66.666667%!important}
 
 
-/* NUGS-ANIM-OWNER-CHANGE-002 — A stays at B; B jumps B→C behind A. */
-/* A owns the front layer at reference point B and remains fixed. */
+/* NUGS-ANIM-ZONES-003 — owner-defined A/B/C zone behavior and visible continuous motion. */
+/* Full-viewport A/C reference lines match the red B axis.
+   These gate-level lines are independent of the guides inside the entry window. */
+.nu-entry-gate::before{
+  content:"";
+  position:absolute;
+  z-index:5;
+  top:0;
+  bottom:0;
+  left:16.666667%;
+  width:2px;
+  pointer-events:none;
+  background:#ff173b;
+  box-shadow:
+    0 0 5px #ff173b,0 0 12px #ff173b,0 0 24px #ff002f,
+    66.666667vw 0 0 0 #ff173b,
+    66.666667vw 0 5px #ff173b,
+    66.666667vw 0 12px #ff173b,
+    66.666667vw 0 24px #ff002f;
+}
+.nu-entry-gate::after{
+  content:"";
+  position:absolute;
+  z-index:5;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:2px;
+  pointer-events:none;
+  background:#ff173b;
+  box-shadow:0 0 5px #ff173b,0 0 12px #ff173b,0 0 24px #ff002f;
+}
+/* Window-level A/C guides and its zone dividers intentionally retain
+   their own independent coordinates and styles. */
+
+/* A — blue right zone: move right and fade away. */
 .nu-ring-square-a{
   display:block!important;
   z-index:5!important;
-  left:50%!important;
+  left:66.666667%!important;
   top:calc(50% - 40px)!important;
   transform:translate(-50%,0)!important;
+  border:2px solid #2583ff!important;
+  box-shadow:0 0 6px #2583ff,0 0 14px #1675ff!important;
   opacity:1!important;
-  animation:none!important;
+  animation:nu-zone-a-blue-exit-003 7.2s linear 1 forwards!important;
 }
-/* B starts exactly at reference point B, underneath A, then jumps left
-   to C and stays there. Only square positions/layer order are changed. */
+@keyframes nu-zone-a-blue-exit-003{
+  0%{left:66.666667%;opacity:1;filter:brightness(1.2) drop-shadow(0 0 8px #2583ff)}
+  55%{left:83.333333%;opacity:.72;filter:brightness(1.5) drop-shadow(0 0 12px #2583ff)}
+  100%{left:100%;opacity:0;filter:none}
+}
+/* B — red tracking zone. The square travels through B, exits through C,
+   then returns left-to-right; the alternate loop keeps it visibly moving. */
 .nu-ring-square-b{
   display:block!important;
   z-index:4!important;
   left:50%!important;
   top:calc(50% - 40px)!important;
   transform:translate(-50%,0)!important;
+  border:2px solid #ff173b;
+  box-shadow:0 0 6px #ff173b,0 0 14px #ff173b88;
   opacity:1!important;
-  animation-name:nu-square-b-jump-b-to-c-behind-a-002!important;
+  animation-name:nu-zone-b-track-and-c-enter-003!important;
   animation-duration:7.2s!important;
-  animation-timing-function:cubic-bezier(.22,.72,.24,1)!important;
+  animation-timing-function:linear!important;
   animation-delay:0s!important;
-  animation-iteration-count:1!important;
-  animation-fill-mode:forwards!important;
+  animation-iteration-count:infinite!important;
+  animation-direction:alternate!important;
+  animation-fill-mode:both!important;
 }
-@keyframes nu-square-b-jump-b-to-c-behind-a-002{
-  0%{left:50%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0)}
-  38%{left:33.333333%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0)}
-  72%{left:16.666667%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0)}
-  100%{left:16.666667%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0)}
+@keyframes nu-zone-b-track-and-c-enter-003{
+  0%{left:50%;top:calc(50% - 40px);opacity:1;border-color:#ff173b}
+  18%{left:66.666667%;top:calc(50% - 40px);opacity:1;border-color:#ff173b}
+  38%{left:50%;top:calc(50% - 94px);opacity:1;border-color:#ff173b}
+  55%{left:33.333333%;top:calc(50% - 40px);opacity:1;border-color:#ff173b}
+  72%{left:16.666667%;top:calc(50% - 40px);opacity:1;border-color:#7dff00}
+  82%{left:0%;top:calc(50% - 40px);opacity:0;border-color:#7dff00}
+  100%{left:0%;top:calc(50% - 40px);opacity:0;border-color:#7dff00}
 }
 @media(max-width:480px){
   .nu-ring-square-a{top:calc(50% - 34px)!important}
   .nu-ring-square-b{top:calc(50% - 34px)!important}
-  @keyframes nu-square-b-jump-b-to-c-behind-a-002{
-    0%{left:50%;top:calc(50% - 34px);opacity:1;transform:translate(-50%,0)}
-    38%{left:33.333333%;top:calc(50% - 82px);opacity:1;transform:translate(-50%,0)}
-    72%{left:16.666667%;top:calc(50% - 34px);opacity:1;transform:translate(-50%,0)}
-    100%{left:16.666667%;top:calc(50% - 34px);opacity:1;transform:translate(-50%,0)}
+  @keyframes nu-zone-a-blue-exit-003{
+    0%{left:66.666667%;opacity:1;filter:brightness(1.2) drop-shadow(0 0 8px #2583ff)}
+    55%{left:83.333333%;opacity:.72;filter:brightness(1.5) drop-shadow(0 0 12px #2583ff)}
+    100%{left:100%;opacity:0;filter:none}
+  }
+  @keyframes nu-zone-b-track-and-c-enter-003{
+    0%{left:50%;top:calc(50% - 34px);opacity:1;border-color:#ff173b}
+    18%{left:66.666667%;top:calc(50% - 34px);opacity:1;border-color:#ff173b}
+    38%{left:50%;top:calc(50% - 82px);opacity:1;border-color:#ff173b}
+    55%{left:33.333333%;top:calc(50% - 34px);opacity:1;border-color:#ff173b}
+    72%{left:16.666667%;top:calc(50% - 34px);opacity:1;border-color:#7dff00}
+    82%{left:0%;top:calc(50% - 34px);opacity:0;border-color:#7dff00}
+    100%{left:0%;top:calc(50% - 34px);opacity:0;border-color:#7dff00}
   }
 }
