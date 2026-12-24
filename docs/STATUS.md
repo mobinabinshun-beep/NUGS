@@ -912,3 +912,11 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - stylesheet cache key در `index.html` به `20261224-anim-zones-003` تغییر یافت.
 - CSS commit: `ba46b24c67651ac798ea6dbb23184022e579786f`; HTML cache-bust commit: `2a18ed0b759adf1de420e3465c3042a415129b1d`.
 - تست مرورگر واقعی/Pages هنوز تأیید نشده است.
+
+
+## اصلاح رنگ خطوط تمام‌صفحه — NUGS-ZONE-COLORS-004
+
+- دستور مالک: خط C سبز و خط A آبی باید تمام ارتفاع viewport را بپوشانند؛ خطوط قرمز جانبی اضافه اشتباه‌اند.
+- CSS: C در 16.666667% سبز، B در 50% قرمز، A در 83.333333% آبی؛ خطوط داخلی پنجره مستقل و بدون تغییر.
+- cache key: `20261224-zone-colors-004`.
+- تست مرورگر واقعی و پذیرش دیداری هنوز انجام نشده است.
