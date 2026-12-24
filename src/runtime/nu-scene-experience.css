@@ -371,8 +371,7 @@ html,body{background:#000!important;color:#000!important}
    A/B/C guides follow the already-defined point coordinates; square animation is untouched. */
 .nu-entry-window{position:relative!important}
 .nu-entry-zone-lines{position:absolute!important;inset:0!important;pointer-events:none!important}
-.nu-entry-zone-lines .nu-zone-boundary,
-.nu-entry-zone-lines .nu-zone-center-axis{
+.nu-entry-zone-lines .nu-zone-boundary{
   position:absolute!important;
   top:0!important;
   bottom:0!important;
@@ -383,5 +382,4 @@ html,body{background:#000!important;color:#000!important}
   opacity:1!important;
 }
 .nu-entry-zone-lines .nu-zone-boundary-a{left:83.333333%!important}
-.nu-entry-zone-lines .nu-zone-center-axis{left:50%!important}
 .nu-entry-zone-lines .nu-zone-boundary-c{left:16.666667%!important}
