@@ -412,3 +412,47 @@ html,body{background:#000!important;color:#000!important}
 }
 .nu-entry-zone-lines::before{left:33.333333%!important}
 .nu-entry-zone-lines::after{left:66.666667%!important}
+
+
+/* NUGS-ANIM-OWNER-CHANGE-001 — pin square A at B; move square B to C. */
+/* Square A is fixed on the centre B reference point. */
+.nu-ring-square-a{
+  display:block!important;
+  left:50%!important;
+  top:calc(50% - 40px)!important;
+  transform:translate(-50%,0)!important;
+  opacity:1!important;
+  animation:none!important;
+}
+/* Square B makes one forward jump from its current right-side post to C,
+   then remains parked at C. The existing frame, baseline and guide points
+   remain unchanged. */
+.nu-ring-square-b{
+  display:block!important;
+  left:100%!important;
+  top:calc(50% - 40px)!important;
+  transform:translate(-50%,0)!important;
+  opacity:1!important;
+  animation-name:nu-square-b-jump-to-c-owner-001!important;
+  animation-duration:7.2s!important;
+  animation-timing-function:cubic-bezier(.22,.72,.24,1)!important;
+  animation-delay:0s!important;
+  animation-iteration-count:1!important;
+  animation-fill-mode:forwards!important;
+}
+@keyframes nu-square-b-jump-to-c-owner-001{
+  0%{left:100%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0)}
+  38%{left:58.333333%;top:calc(50% - 94px);opacity:1;transform:translate(-50%,0)}
+  72%{left:16.666667%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0)}
+  100%{left:16.666667%;top:calc(50% - 40px);opacity:1;transform:translate(-50%,0)}
+}
+@media(max-width:480px){
+  .nu-ring-square-a{top:calc(50% - 34px)!important}
+  .nu-ring-square-b{top:calc(50% - 34px)!important}
+  @keyframes nu-square-b-jump-to-c-owner-001{
+    0%{left:100%;top:calc(50% - 34px);opacity:1;transform:translate(-50%,0)}
+    38%{left:58.333333%;top:calc(50% - 82px);opacity:1;transform:translate(-50%,0)}
+    72%{left:16.666667%;top:calc(50% - 34px);opacity:1;transform:translate(-50%,0)}
+    100%{left:16.666667%;top:calc(50% - 34px);opacity:1;transform:translate(-50%,0)}
+  }
+}
