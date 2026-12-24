@@ -639,3 +639,22 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - [ ] Console/Network و GitHub Pages deployment تأیید شود.
 - نتیجه: هندسهٔ سورس بازنویسی شد؛ تأیید بصری تا تست واقعی pending.
 \n\n## Status reconciliation — 2026-12-24\n\nThis file contains acceptance history for multiple loader generations. Its earlier carton-relay checklist is not proof that the carton animation is active in current main. Use [NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md](NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md) to identify the active TRACK-014 source baseline and the next browser/geometry acceptance gate. Do not mark historical checklist items complete based only on source history.\n
+
+## NUGS-ANIM-STEP-STOP-004 — source integration candidate (2026-12-24)
+
+**Authority:** Documentation NUGS-ANIM-MOTION-SPEC-001 revision 1.9.0, §18; ground-contact semantics: NUGS-GROUND-BASELINE-001 revision 1.0.0.
+
+- [x] Reuse exactly the two existing .nu-ring-square-a / .nu-ring-square-b spans; no new markup, runtime, or parallel page.
+- [x] Restore the strict right-to-left A(right)→B(midpoint)→C(left) relay, with A leading and B following one landing later.
+- [x] Preserve the 7.2s cycle, landing holds, left exit/fade, and invisible right-side re-entry.
+- [x] Keep the diameter/ring absent and the ground baseline fixed.
+- [x] Landing geometry uses the baseline wrapper as the squares' containing block: 40px desktop / 34px mobile; each resting square's lower edge meets the 2px baseline. The baseline itself is not moved to compensate.
+- [x] Keep monochrome square styling and existing Entry Gate/runtime/zone/point markup.
+- [x] Update the stylesheet cache key in index.html.
+- [x] Read back both changed source files from the PR branch and verify both keyframes, the 7.2s cycle, two existing square spans, cache key, and removal of the final static-animation override.
+- [ ] Verify at least five complete A/B handoffs in a real desktop browser.
+- [ ] Verify at least five complete A/B handoffs in a narrow/mobile browser, including clipping and baseline contact.
+- [ ] Inspect browser console/network and confirm the deployed Pages stylesheet is the updated cache-busted asset.
+- [ ] Owner visual acceptance.
+
+**Status:** Source-level integration candidate only. No browser, Pages deployment, or visual acceptance is claimed. PR: https://github.com/mobinabinshun-beep/NUGS/pull/35.
