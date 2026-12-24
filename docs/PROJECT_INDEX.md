@@ -425,3 +425,10 @@ The two square elements are persistent scene content. A request to animate the b
 - خروجی SVG و HTML شامل انیمیشن keyframeهای حرکت و opacity است.
 - SVG خام صاحب پروژه برای بازبینی و بازنویسی آینده در `docs/references/NUGS-ABC-ANIMATION-REFERENCE-001.svg` محفوظ است.
 - کتابخانهٔ نمونه‌ها و محدودیت‌های 3D/موشن‌کپچر در `docs/NUGS-VISUAL-STUDIO-001-fa.md` مستند شده‌اند.
+
+
+## N.U Game Studio — میزکار واحد بازی‌سازی
+- تصمیم محصول: یک میزکار، یک صحنه و یک بوم عملیاتی؛ ابزارها در کشوهای سلسله‌مراتبی سمت راست. ساخت میزکار جداگانه ممنوع است.
+- فایل محیط یکپارچه: `studio/workbench.html`.
+- سند محصول و معماری کامل: `docs/NUGS-GAME-STUDIO-001-fa.md`.
+- در این مرحله shell واحد، بوم بزرگ و کشوهای ابزار در `studio/workbench.html` اعمال شده‌اند؛ قابلیت‌های حرفه‌ای 3D، پارچه، موشن‌کپچر زنده، نگاشت صوتی، اقتصاد بازی و installerها در نقشهٔ توسعه‌اند و هنوز کامل پیاده‌سازی نشده‌اند.
