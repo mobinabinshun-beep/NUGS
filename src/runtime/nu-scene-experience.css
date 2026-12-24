@@ -359,3 +359,9 @@ html,body{background:#000!important;color:#000!important}
     background-position:0 0!important;
   }
 }
+
+/* NUGS-REGRESSION-FIX-001 — preserve the two owner-defined square elements. */
+.nu-ring-square-a,.nu-ring-square-b{
+  display:block!important;
+  visibility:visible!important;
+}
