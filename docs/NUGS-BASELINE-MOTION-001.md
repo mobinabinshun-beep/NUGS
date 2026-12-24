@@ -22,3 +22,11 @@ Move the existing baseline line horizontally from left to right. Keep the line i
 ## Verification
 - Source update and post-update fetch: to be recorded with the commit.
 - Browser visual acceptance: pending owner review.
+
+## Regression record — REGRESSION-001
+
+- **Mistake:** The two square elements were not preserved visibly while changing the baseline motion.
+- **Owner instruction:** The owner did not request removing or hiding the squares.
+- **Correction:** Explicitly preserve `.nu-ring-square-a` and `.nu-ring-square-b` with `display:block` and `visibility:visible`.
+- **Prevention rule:** When the owner requests a change to one named element, do not hide, remove, replace, or restyle unrelated elements. Keep the patch restricted to the requested selector and verify neighboring elements remain present.
+- **Verification status:** CSS source updated; live browser visual check pending.
