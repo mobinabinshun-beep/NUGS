@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" style="background:#080e19">
+  <g transform="translate(499.32249322493226 235.25123823206923)" opacity="1">
+    <animateMotion path="M 0 0 L 0 -75.88339823811862 L 2.71002710027102 -138.2161896480018 L 1.3550135501355385 -180.22307081553177 L 0 -116.53521872282505 L 1.3550135501354816 -47.427123898824135 L 0 -2.710121365647069 L 0 0" dur="3s" begin="0s" calcMode="linear" repeatCount="indefinite" fill="freeze"/>
+    <rect x="-34.55284552845529" y="-38.619229460471104" width="69.10569105691059" height="77.23845892094221" fill="none" stroke="#ff435e" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(500 235)" opacity="1">
+    <animateMotion path="M 0 0 L -1.3550135501354816 0 L 124.66124661246613 0 L 218.15718157181573 -2.710121365647069 L 307.58807588075877 -2.710121365647069 L 391.5989159891599 -4.065182048470604 L 472.89972899729 -6.7753034141177295 L 0 0" dur="3s" begin="0s" calcMode="linear" repeatCount="indefinite" fill="freeze"/>
+    <rect x="-33" y="-37.5" width="66" height="75" fill="none" stroke="#42e7ee" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
