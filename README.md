@@ -6,11 +6,11 @@
 **Default language:** English  
 **Product direction:** Offline-first local game runtime for personal computers.
 
-NUGS is the public development launcher and integration surface for N.U. The main launcher source contains the Entry Gate moving ring, rotating diameter and two gravity-stabilized walking-step markers alongside the existing black-void first-person stage; deployed Pages and browser verification for the latest marker correction remain pending. A separate GPU-backed deep-space preview is available at [Cosmos Lab](https://mobinabinshun-beep.github.io/NUGS/cosmos.html). Neither page is the finished native desktop game/runtime.
+NUGS is the public development launcher and integration surface for N.U. The current Entry Gate source contains a fixed entry window, two coincident static square elements, and three pinned A/B/C markers; the square-loader motion is not yet active, and deployed browser visual acceptance remains pending. The unified current-state and continuation record is [NUGS Entry Loader — Unified State](docs/NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md). A separate GPU-backed deep-space preview is available at [Cosmos Lab](https://mobinabinshun-beep.github.io/NUGS/cosmos.html). Neither page is the finished native desktop game/runtime.
 
 ## Start here (team handoff)
 
-1. Read [Project Index](docs/PROJECT_INDEX.md).
+1. Read [Project Index](docs/PROJECT_INDEX.md).\n2. For the current Entry Loader state and motion-history reconciliation, read [NUGS Entry Loader — Unified State](docs/NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md).
 2. Read [Implementation Status](docs/STATUS.md).
 3. Read [Offline-first Architecture Decision](docs/architecture/NU-ADR-001-offline-native-first.md).
 4. Read [Native Core README](native/README.md).\n5. Try [N.U Cosmos Lab](https://mobinabinshun-beep.github.io/NUGS/cosmos.html) and read [NU-TEST-002](docs/NU-TEST-002-cosmos-preview.md).
