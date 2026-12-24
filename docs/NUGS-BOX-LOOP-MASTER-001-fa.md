@@ -202,3 +202,11 @@
 - Current effective source behavior is not yet accepted as the canonical two-square handoff: A runs a one-iteration 7.2s exit/fade; B uses a 7.2s alternate-direction path. This is not the same as the master contract's alternating front/behind handoff.
 - Gate 1 remains open: desktop/mobile geometry and square-to-ground contact must be measured/accepted before changing the motion path. No new keyframes, guessed coordinates, runtime changes, or guide-line geometry changes are authorized by this audit.
 - Pages deployment and real-browser visual acceptance remain unverified.
+
+
+### Cross-repository motion-spec reconciliation — NUGS-ENTRY-DEBUG-005
+
+- The linked Documentation motion specification currently contains revision 1.9.0 (Step–Stop, right-to-left A→B→C route, 7.2s). That revision predates this Master contract's 2026-12-24 owner-defined behind-to-front alternating handoff and is historical wherever its sequence conflicts with this newer Master.
+- The current CSS still contains an earlier STEP-STOP-004 implementation block, but its final ANIM-ZONES-003 override is the effective square animation. Neither that old block nor the effective zone-tracking block is proof that the newer Master relay has been implemented.
+- Ground contact semantics remain governed independently by NUGS-GROUND-BASELINE-001 v1.0.0: the support edge meets the fixed ground baseline; the baseline is not moved to compensate for an object offset.
+- Implementation remains gated by Gate 1 geometry/contact measurements and owner review; no trajectory or timing was inferred from the superseded revision.
