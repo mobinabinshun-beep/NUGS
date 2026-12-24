@@ -364,3 +364,11 @@ Camera, Lighting and Audio each receive virtual allocations from all four render
 
 - The two-box relay is integrated in the real root Entry Gate; no separate public lab page is used. The reusable Animation Lab editor is preserved in the private Tools repository at `tools/animation-lab/index.html`.
 \n\n## Entry Loader — authoritative state reconciliation (2026-12-24)\n\n- Unified current-state record: [NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md](NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md).\n- Current source state is TRACK-014: two static, co-located square elements and fixed A/B/C points; no square animation is active.\n- Earlier carton-relay, moving-ring, Tracking and moving-marker implementations remain historical unless explicitly reactivated by a new owner instruction.\n- The first continuation task is to verify square-to-baseline geometry in desktop/mobile before adding motion.\n
+
+## Entry baseline motion — BASELINE-MOTION-001
+
+- The existing entry baseline line has a continuous left-to-right visual flow.
+- Canonical motion record: `docs/NUGS-BASELINE-MOTION-001.md`.
+- Implementation: `src/runtime/nu-scene-experience.css`.
+- The baseline geometry and A/B/C points remain fixed; square elements and entry markup are unchanged.
+- Browser visual acceptance remains pending.
