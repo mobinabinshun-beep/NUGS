@@ -117,3 +117,12 @@ N.U Game Studio محیط واحدی برای طراحی، نقاشی، ساخت 
 - پروژهٔ `.nugs` نسخه 2 با camera/frame/layers/keyframes/BVH، ورود فایل، drag/drop و autosave محلی.
 - خروجی‌های افزوده: PNG/JPG/WebP، animated SVG، GIF، MP4/WebM، XML، CSS، JavaScript و HTML.
 - جزئیات و مرزهای صادقانهٔ قابلیت: `docs/NUGS-STUDIO-UX-EXPORT-002-fa.md`.
+
+
+## NUGS-3D-DRAW-ANIMATION-001 — گسترش میزکار چندبعدی
+- دوربین فضایی سبک با محورهای X/Y/Z و نماهای پایه؛ Z لایه و مرتب‌سازی عمق.
+- سلسله‌مراتب parent-child و خطوط اتصال دیداری بین لایه‌ها.
+- حالت‌های قلم Normal، Soft/Fading، Highlighter و Blur؛ پالت پایه، استخراج تصویر و شخصی.
+- کشوی شناور راست‌به‌چپ و بوم تمام‌عرض؛ انتخاب زبان fa/en/nl با ترجمهٔ اولیه.
+- این مرحله موتور کامل مش سه‌بعدی، sculpt، rig/skin، IK یا collision نیست؛ این قابلیت‌ها در backlog هستند.
+- مشخصات و تست‌ها: `docs/NUGS-3D-DRAW-ANIMATION-001-fa.md`.
