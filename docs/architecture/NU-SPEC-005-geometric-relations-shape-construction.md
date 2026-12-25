@@ -219,7 +219,13 @@ Adapter باید axis/handedness، units، transforms، vertex order، face wind
 - [ ] Maya/DCC adapter has round-trip evidence before claiming interoperability.
 - [ ] User-facing labels distinguish available, preview, proposed and unsupported operations.
 
-## 12. Sources
+## 12. وضعیت پیاده‌سازی فعلی
+
+در `src/spatial/nu-spatial-core.js` اولین برش اجرایی اضافه شده است: `orientation2D`، `angleBetween2D`، `classifyLineRelation2D`، `intersectSegments2D`، `polygonSignedArea`، `buildPolygon` و `validatePolygon`. این APIها فعلاً 2D هستند؛ relationهای سه‌بعدی، triangulation، snapping، constraint solver، extrusion و adapterهای MAYA هنوز پیاده‌سازی نشده‌اند.
+
+صفحهٔ آزمون مرورگری: `tests/spatial/geometry-relations.html`. این صفحه 15 آزمون پذیرش را اجرا می‌کند؛ تا اجرای واقعی در مرورگر، وضعیت نتایج باید PENDING گزارش شود.
+
+## 13. Sources
 
 - OpenStax geometry: https://openstax.org/books/contemporary-mathematics/pages/10-1-points-lines-and-planes
 - Orientation predicate reference: https://www.cse.iitd.ac.in/~ssen/geomschool/kerber.pdf
