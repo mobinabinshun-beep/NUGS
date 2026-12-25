@@ -221,9 +221,9 @@ Adapter باید axis/handedness، units، transforms، vertex order، face wind
 
 ## 12. وضعیت پیاده‌سازی فعلی
 
-در `src/spatial/nu-spatial-core.js` اولین برش اجرایی اضافه شده است: `orientation2D`، `angleBetween2D`، `classifyLineRelation2D`، `intersectSegments2D`، `polygonSignedArea`، `buildPolygon` و `validatePolygon`. این APIها فعلاً 2D هستند؛ relationهای سه‌بعدی، triangulation، snapping، constraint solver، extrusion و adapterهای MAYA هنوز پیاده‌سازی نشده‌اند.
+در `src/spatial/nu-spatial-core.js` (نسخهٔ 1.2.0) اولین برش اجرایی اضافه شده است: `orientation2D`، `angleBetween2D`، `classifyLineRelation2D`، `intersectSegments2D`، `polygonSignedArea`، `buildPolygon` و `validatePolygon`. این APIها فعلاً 2D هستند؛ relationهای سه‌بعدی، triangulation، snapping، constraint solver، extrusion و adapterهای MAYA هنوز پیاده‌سازی نشده‌اند.
 
-صفحهٔ آزمون مرورگری: `tests/spatial/geometry-relations.html`. این صفحه 15 آزمون پذیرش را اجرا می‌کند؛ تا اجرای واقعی در مرورگر، وضعیت نتایج باید PENDING گزارش شود.
+صفحهٔ آزمون مرورگری: `tests/spatial/geometry-relations.html`. این صفحه 16 آزمون پذیرش را تعریف می‌کند؛ تا اجرای واقعی در مرورگر، وضعیت نتایج باید PENDING گزارش شود.
 
 ## 13. Sources
 
