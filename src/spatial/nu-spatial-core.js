@@ -2,7 +2,7 @@
    Geometry is stored in local coordinates; renderers are adapters, not owners of data. */
 (function(global){
 'use strict';
-const VERSION='1.0.0';
+const VERSION='1.1.0';
 const clone=v=>JSON.parse(JSON.stringify(v));
 const cubeVertices=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
 const cubeEdges=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
@@ -31,7 +31,7 @@ function createPrimitive(kind,a,b){
  const delta=b.map((v,i)=>v-a[i]),length=Math.hypot(...delta);
  if(length<=1e-12)throw new RangeError('Two distinct points are required to define a line, ray, or segment');
  const direction=delta.map(v=>v/length);
- return {schema:'NUGeometryPrimitive/1',engineVersion:VERSION,kind,label:kind==='line'?'خط راست':kind==='ray'?'نیم‌خط':'پاره‌خط',coordinateSystem:'right-handed-local-XYZ',unit:'scene-unit',origin:a.slice(),through:b.slice(),direction,length,domain:kind==='line'?[-Infinity,Infinity]:kind==='ray'?[0,Infinity]:[0,length]};
+ return {schema:'NUGeometryPrimitive/1',engineVersion:VERSION,kind,label:kind==='line'?'خط راست':kind==='ray'?'نیم‌خط':'پاره‌خط',coordinateSystem:'right-handed-local-XYZ',unit:'scene-unit',origin:a.slice(),through:b.slice(),direction,length,domain:kind==='line'?['-infinity','+infinity']:kind==='ray'?[0,'+infinity']:[0,length]};
 }
 function pointAt(primitive,t){if(!primitive||!Number.isFinite(t))throw new TypeError('A primitive and finite parameter are required');if(primitive.kind==='ray'&&t<0||primitive.kind==='segment'&&(t<0||t>primitive.length))throw new RangeError('Parameter is outside the primitive domain');return primitive.origin.map((v,i)=>v+primitive.direction[i]*t)}
 function validatePrimitive(p){
