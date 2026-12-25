@@ -22,8 +22,8 @@ The same model supports the three one-dimensional primitives:
 
 | Primitive | Parameter domain | Meaning |
 |---|---|---|
-| `line` | `(-Infinity, +Infinity)` | Infinite in both directions |
-| `ray` | `[0, +Infinity)` | Starts at A and passes through B |
+| `line` | `(-∞, +∞)` | Infinite in both directions |
+| `ray` | `[0, +∞)` | Starts at A and passes through B |
 | `segment` | `[0, distance(A,B)]` | Finite part from A to B |
 
 If A and B coincide (within the engine's (10^{-12}) scene-unit degeneracy threshold), no unique direction exists and creation is rejected.
@@ -35,7 +35,7 @@ If A and B coincide (within the engine's (10^{-12}) scene-unit degeneracy thresh
 - `origin`, `through`: input XYZ points
 - `direction`: normalized XYZ direction vector
 - `length`: Euclidean distance between input points
-- `domain`: parameter interval for the primitive
+- `domain`: JSON-safe parameter interval; infinite bounds use the strings `-infinity` and `+infinity`
 - `coordinateSystem`: right-handed local XYZ
 - `unit`: scene-unit
 
