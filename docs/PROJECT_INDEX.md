@@ -514,3 +514,11 @@ The two square elements are persistent scene content. A request to animate the b
 ### Verification boundary
 - پس از commit، فایل‌های تغییرکرده باید دوباره از GitHub خوانده و تطبیق داده شوند.
 - آزمون دیداری مرورگر، موبایل/دسکتاپ و انتشار Pages جداگانه‌اند و تا مشاهدهٔ واقعی تأییدشده محسوب نمی‌شوند.
+
+
+## NUGS-SPATIAL-UNIVERSE-001 — Studio spatial foundation
+- Owner direction: one scale-independent Studio from point and geometry through topology, atom, atmosphere, planet, galaxy and universe.
+- Canonical specification and verification boundary: `docs/NUGS-SPATIAL-UNIVERSE-001-fa.md`.
+- Shared spatial data core: `src/spatial/nu-spatial-core.js` (`NUSpatialEntity/1`, local right-handed XYZ, mesh and hierarchy validators).
+- Integrated creation tools live in the existing single workspace: `studio/index.html`; no second Studio/workbench was created.
+- Current rendering is schematic Canvas 2D. Full GPU 3D, physical simulation and real-world scale conversion remain pending.
