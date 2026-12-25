@@ -88,7 +88,7 @@ function pointOnSegment2D(p,a,b,tolerance){
  const scale=Math.max(Math.abs(ab[0]),Math.abs(ab[1]),Math.abs(ap[0]),Math.abs(ap[1]));
  const eps=toleranceEpsilon(tolerance,scale*scale);
  if(Math.abs(cross2(ab,ap))>eps)return false;
- const coordEps=Math.sqrt(eps);
+ const coordEps=toleranceEpsilon(tolerance,scale);
  return p[0]>=Math.min(a[0],b[0])-coordEps&&p[0]<=Math.max(a[0],b[0])+coordEps&&p[1]>=Math.min(a[1],b[1])-coordEps&&p[1]<=Math.max(a[1],b[1])+coordEps;
 }
 function intersectSegments2D(a0,a1,b0,b1,tolerance){
@@ -102,7 +102,7 @@ function intersectSegments2D(a0,a1,b0,b1,tolerance){
  if(o1==='COLLINEAR'&&o2==='COLLINEAR'&&o3==='COLLINEAR'&&o4==='COLLINEAR'){
   const axis=Math.abs(a1[0]-a0[0])>=Math.abs(a1[1]-a0[1])?0:1;
   const amin=Math.min(a0[axis],a1[axis]),amax=Math.max(a0[axis],a1[axis]),bmin=Math.min(b0[axis],b1[axis]),bmax=Math.max(b0[axis],b1[axis]);
-  const lo=Math.max(amin,bmin),hi=Math.min(amax,bmax),coordEps=Math.sqrt(eps);
+  const lo=Math.max(amin,bmin),hi=Math.min(amax,bmax),coordEps=toleranceEpsilon(tolerance,Math.max(da,db));
   if(hi<lo-coordEps)return {kind:'NONE'};
   const at=x=>{const t=(x-a0[axis])/(a1[axis]-a0[axis]);return [a0[0]+t*(a1[0]-a0[0]),a0[1]+t*(a1[1]-a0[1])]};
   if(hi-lo<=coordEps){const point=at((lo+hi)/2);return {kind:'POINT',point,parameters:{a:(point[axis]-a0[axis])/(a1[axis]-a0[axis]),b:(point[axis]-b0[axis])/(b1[axis]-b0[axis])}}}
@@ -116,7 +116,7 @@ function intersectSegments2D(a0,a1,b0,b1,tolerance){
  }
  const hits=[];
  [[a0,0,0],[a1,1,0],[b0,0,1],[b1,1,1]].forEach(([p])=>{
-  if(pointOnSegment2D(p,a0,a1,tolerance)&&pointOnSegment2D(p,b0,b1,tolerance)&&!hits.some(q=>distance2(p,q)<=Math.sqrt(eps)))hits.push(p);
+  if(pointOnSegment2D(p,a0,a1,tolerance)&&pointOnSegment2D(p,b0,b1,tolerance)&&!hits.some(q=>distance2(p,q)<=toleranceEpsilon(tolerance,Math.max(da,db))))hits.push(p);
  });
  if(hits.length)return {kind:'POINT',point:hits[0].slice()};
  return {kind:'NONE'};
@@ -138,7 +138,7 @@ function validatePolygon(polygon,tolerance){
   const hit=intersectSegments2D(vertices[i],vertices[(i+1)%n],vertices[j],vertices[(j+1)%n],tolerance);
   if(hit.kind!=='NONE')errors.push('self-intersection:'+i+':'+j);
  }
- const signedArea=polygonSignedArea(vertices),scale=Math.max(...vertices.flat().map(Math.abs),1),areaEps=toleranceEpsilon(tolerance,scale*scale);
+ const signedArea=polygonSignedArea(vertices),xs=vertices.map(p=>p[0]),ys=vertices.map(p=>p[1]),scale=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys),1),areaEps=toleranceEpsilon(tolerance,scale*scale);
  if(Math.abs(signedArea)<=areaEps)errors.push('near-zero-area');
  const turns=vertices.map((p,i)=>orientation2D(p,vertices[(i+1)%n],vertices[(i+2)%n],tolerance).orientation).filter(x=>x!=='COLLINEAR');
  const convex=turns.length>0&&turns.every(x=>x===turns[0]);
@@ -148,7 +148,7 @@ function buildPolygon(vertices,options){
  if(!Array.isArray(vertices))throw new TypeError('buildPolygon expects an ordered vertex array');
  const points=vertices.map(p=>{if(!point2(p))throw new TypeError('Polygon vertices must be finite XY points');return p.slice()});
  const tolerance=options?.tolerance;
- if(points.length>3&&options?.stripClosingDuplicate!==false&&distance2(points[0],points[points.length-1])<=toleranceEpsilon(tolerance,1))points.pop();
+ if(points.length>2&&options?.stripClosingDuplicate!==false&&distance2(points[0],points[points.length-1])<=toleranceEpsilon(tolerance,1))points.pop();
  const polygon={schema:'NUGeometryPolygon/1',dimension:2,coordinateSpace:options?.coordinateSpace||'local',unit:options?.unit||'scene-unit',vertices:points,closure:'CLOSED'};
  const validation=validatePolygon(polygon,tolerance);
  polygon.validation=validation;
