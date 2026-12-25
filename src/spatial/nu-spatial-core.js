@@ -22,6 +22,27 @@ function create(kind){
  }
  return g;
 }
+
+function point3(p){return Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)}
+function distance(a,b){if(!point3(a)||!point3(b))throw new TypeError('Expected two finite XYZ points');return Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])}
+function createPrimitive(kind,a,b){
+ if(!['line','ray','segment'].includes(kind))throw new Error('Primitive kind must be line, ray, or segment');
+ if(!point3(a)||!point3(b))throw new TypeError('Primitive endpoints must be finite XYZ points');
+ const delta=b.map((v,i)=>v-a[i]),length=Math.hypot(...delta);
+ if(length<=1e-12)throw new RangeError('Two distinct points are required to define a line, ray, or segment');
+ const direction=delta.map(v=>v/length);
+ return {schema:'NUGeometryPrimitive/1',engineVersion:VERSION,kind,label:kind==='line'?'خط راست':kind==='ray'?'نیم‌خط':'پاره‌خط',coordinateSystem:'right-handed-local-XYZ',unit:'scene-unit',origin:a.slice(),through:b.slice(),direction,length,domain:kind==='line'?[-Infinity,Infinity]:kind==='ray'?[0,Infinity]:[0,length]};
+}
+function pointAt(primitive,t){if(!primitive||!Number.isFinite(t))throw new TypeError('A primitive and finite parameter are required');if(primitive.kind==='ray'&&t<0||primitive.kind==='segment'&&(t<0||t>primitive.length))throw new RangeError('Parameter is outside the primitive domain');return primitive.origin.map((v,i)=>v+primitive.direction[i]*t)}
+function validatePrimitive(p){
+ const errors=[];
+ if(!p||p.schema!=='NUGeometryPrimitive/1')errors.push('schema');
+ if(!['line','ray','segment'].includes(p?.kind))errors.push('kind');
+ if(!point3(p?.origin)||!point3(p?.through)||!point3(p?.direction))errors.push('coordinates');
+ if(!Number.isFinite(p?.length)||p.length<=1e-12)errors.push('length');
+ if(point3(p?.direction)&&Math.abs(Math.hypot(...p.direction)-1)>1e-9)errors.push('direction-not-unit');
+ return {valid:errors.length===0,errors};
+}
 function validate(g){
  const errors=[],n=(g.vertices||[]).length;
  (g.edges||[]).forEach((e,i)=>{if(e.length!==2||e.some(v=>!Number.isInteger(v)||v<0||v>=n))errors.push('edge:'+i)});
@@ -35,5 +56,5 @@ function validateHierarchy(nodes){
  return{valid:errors.length===0,nodeCount:nodes.length,errors};
 }
 function serialize(entity){return JSON.stringify({schema:'NUSpatialDocument/1',engineVersion:VERSION,entity:clone(entity)},null,2)}
-global.NUSpatialCore=Object.freeze({version:VERSION,create,validate,validateHierarchy,serialize});
+global.NUSpatialCore=Object.freeze({version:VERSION,create,validate,validateHierarchy,serialize,distance,createPrimitive,pointAt,validatePrimitive});
 })(window);
