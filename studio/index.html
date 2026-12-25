@@ -202,7 +202,7 @@ const drawerToggle=document.createElement('button');drawerToggle.id='nugsDrawerT
 drawerToggle.onclick=()=>{document.body.classList.toggle('nugs-drawer-open');drawerToggle.setAttribute('aria-expanded',document.body.classList.contains('nugs-drawer-open')?'true':'false')};document.body.append(drawerToggle);
 const drawerBackdrop=document.createElement('button');drawerBackdrop.id='nugsDrawerBackdrop';drawerBackdrop.type='button';drawerBackdrop.setAttribute('aria-label','بستن کشوی ابزارها');drawerBackdrop.onclick=()=>document.body.classList.remove('nugs-drawer-open');document.body.append(drawerBackdrop);
 const categoryRail=document.createElement('nav');categoryRail.id='nugsCategoryRail';categoryRail.setAttribute('aria-label','دسته‌بندی ابزارها');
-const drawerSections=[...drawer.querySelectorAll(':scope > details')];
+let drawerSections=[...drawer.querySelectorAll(':scope > details')];
 drawerSections.forEach((section,index)=>{const title=section.querySelector(':scope > summary')?.textContent.trim()||'ابزارها';const btn=document.createElement('button');btn.type='button';btn.className='drawer-category';btn.textContent=title;btn.title=title;btn.onclick=()=>{drawerSections.forEach(x=>x.classList.remove('active-section'));drawerSections[index].classList.add('active-section');drawerSections[index].open=true;document.body.classList.add('nugs-drawer-open');drawerToggle.setAttribute('aria-expanded','true');};categoryRail.append(btn)});
 document.body.append(categoryRail);
 if(drawerSections.length){drawerSections.forEach(x=>{x.open=false;x.classList.remove('active-section')});drawerSections[0].classList.add('active-section');drawerSections[0].open=true}
@@ -319,6 +319,12 @@ const drop=$('projectDrop');
 drop.addEventListener('drop',async e=>{let f=e.dataTransfer.files?.[0];if(!f)return;try{applyProject(JSON.parse(await f.text()))}catch(err){msg('این فایل، پروژهٔ NUGS معتبر نیست')}});
 document.addEventListener('dragover',e=>{if(e.dataTransfer?.types?.includes('Files'))e.preventDefault()});
 document.addEventListener('drop',e=>{if(e.target.closest('#projectDrop'))return;if(e.dataTransfer?.files?.length){e.preventDefault();let f=e.dataTransfer.files[0];if(/\.nugs$|\.json$/i.test(f.name))f.text().then(t=>{try{applyProject(JSON.parse(t))}catch(err){msg('فایل پروژه معتبر نیست')}})}});
+/* Include late-added specialist panels in the same category rail. */
+drawerSections=[...drawer.querySelectorAll(':scope > details')];
+categoryRail.replaceChildren();
+drawerSections.forEach((section,index)=>{const title=section.querySelector(':scope > summary')?.textContent.trim()||'ابزارها';const btn=document.createElement('button');btn.type='button';btn.className='drawer-category';btn.textContent=title;btn.title=title;btn.onclick=()=>{drawerSections.forEach(x=>x.classList.remove('active-section'));section.classList.add('active-section');section.open=true;document.body.classList.add('nugs-drawer-open');drawerToggle.setAttribute('aria-expanded','true')};categoryRail.append(btn)});
+drawerSections.forEach(x=>{x.open=false;x.classList.remove('active-section')});
+drawerSections[0]?.classList.add('active-section');if(drawerSections[0])drawerSections[0].open=true;
 $('toolSearch').addEventListener('input',e=>{
  const q=e.target.value.trim().toLocaleLowerCase();
  drawerSections.forEach((section,index)=>{
