@@ -528,7 +528,7 @@ The two square elements are persistent scene content. A request to animate the b
 - Canonical implementation remains `studio/index.html`; no second workspace was created.
 - Drawer: persistent 320px desktop panel, tool search, expandable groups, responsive full-width mobile layout; removed hover-only 56px collapse.
 - Canvas/animation: corrected shape placement, line direction, circle constraint, destination-out eraser, scaled camera pan, current-frame key editing and easing presets.
-- Project portability: `.nugs` v2 JSON package, `.nugs/.json` import, drag/drop, local autosave and restore.
+- Project portability: `.nugs` v2 JSON package, `.nugs/.json` import, drag/drop, local autosave, startup auto-restore and manual restore.
 - Exports: PNG/JPG/WebP, animated SVG, GIF, MP4/WebM according to MediaRecorder support, XML, CSS, JavaScript and HTML.
 - Canonical specification, limits and acceptance checklist: `docs/NUGS-STUDIO-UX-EXPORT-002-fa.md`.
 - V8 syntax and a two-frame GIF encoder smoke test passed; real browser/Pages and owner acceptance remain pending.
