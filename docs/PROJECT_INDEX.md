@@ -522,3 +522,13 @@ The two square elements are persistent scene content. A request to animate the b
 - Shared spatial data core: `src/spatial/nu-spatial-core.js` (`NUSpatialEntity/1`, local right-handed XYZ, mesh and hierarchy validators).
 - Integrated creation tools live in the existing single workspace: `studio/index.html`; no second Studio/workbench was created.
 - Current rendering is schematic Canvas 2D. Full GPU 3D, physical simulation and real-world scale conversion remain pending.
+
+
+## NUGS-STUDIO-UX-EXPORT-002 — Studio usability and portability
+- Canonical implementation remains `studio/index.html`; no second workspace was created.
+- Drawer: persistent 320px desktop panel, tool search, expandable groups, responsive full-width mobile layout; removed hover-only 56px collapse.
+- Canvas/animation: corrected shape placement, line direction, circle constraint, destination-out eraser, scaled camera pan, current-frame key editing and easing presets.
+- Project portability: `.nugs` v2 JSON package, `.nugs/.json` import, drag/drop, local autosave and restore.
+- Exports: PNG/JPG/WebP, animated SVG, GIF, MP4/WebM according to MediaRecorder support, XML, CSS, JavaScript and HTML.
+- Canonical specification, limits and acceptance checklist: `docs/NUGS-STUDIO-UX-EXPORT-002-fa.md`.
+- V8 syntax and a two-frame GIF encoder smoke test passed; real browser/Pages and owner acceptance remain pending.
