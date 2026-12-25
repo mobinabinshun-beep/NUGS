@@ -30,7 +30,7 @@ NUGS is the browser-accessible development launcher and integration surface for 
 
 - ورودی رسمی و یگانهٔ Studio: [N.U Game Studio](https://mobinabinshun-beep.github.io/NUGS/studio/)
 - سورس canonical رابط Studio: `studio/index.html`
-- پروندهٔ یکپارچهٔ محصول، معماری، مرزبندی مخازن، نقشهٔ فایل‌ها و مسیر تکمیل: [NUGS-INTEGRATED-STUDIO-ARCHITECTURE-001-fa.md](NUGS-INTEGRATED-STUDIO-ARCHITECTURE-001-fa.md)
+- پروندهٔ یکپارچهٔ محصول، معماری، مرزبندی مخازن، نقشهٔ فایل‌ها و مسیر تکمیل: [NUGS-INTEGRATED-STUDIO-ARCHITECTURE-001-fa.md](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-INTEGRATED-STUDIO-ARCHITECTURE-001-fa.md)
 - این پرونده، درگاه معماری محصول Studio است؛ اسناد تخصصی UX، Spatial، Geometry و Animation در مسیرهای canonical خود باقی می‌مانند و کپی نمی‌شوند.
 - آدرس قدیمی Workbench میزکار دوم محسوب نمی‌شود؛ قرارداد آن در [NUGS-UNIFIED-STUDIO-002-fa.md](NUGS-UNIFIED-STUDIO-002-fa.md) ثبت شده است.
 
