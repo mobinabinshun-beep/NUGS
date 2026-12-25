@@ -50,7 +50,9 @@ NUGS is the browser-accessible development launcher and integration surface for 
 - `tests/`: browser and native tests.
 - `docs/PROJECT_INDEX.md`: this handoff index.
 - `docs/architecture/NU-SPEC-004-geometric-line-primitives.md`: mathematical contract and Studio integration for point distance, infinite lines, rays, and segments.
-- `docs/architecture/NU-SPEC-005-geometric-relations-shape-construction.md`: proposed next-stage contract for 2D/3D line relations, intersections, polygon construction/validation, triangulation, MAYA operations, and acceptance tests; implementation not started.
+- `docs/architecture/NU-SPEC-005-geometric-relations-shape-construction.md`: staged contract for 2D/3D line relations, intersections, polygon construction/validation, triangulation, MAYA operations, and acceptance tests; first 2D kernel slice is partially implemented.
+- `tests/spatial/geometry-relations.html`: browser acceptance page for orientation, angles, 2D line relations, segment intersections, and polygon validation.
+- `src/spatial/nu-spatial-core.js`: shared spatial kernel; 2D relation/polygon APIs are additive to the existing 3D primitive foundation.
 - `tests/spatial/geometry-primitives.html`: browser-based acceptance checks for geometric line primitives.
 - docs/NUGS-BOX-LOOP-MASTER-001-fa.md: authoritative two-box loop behavior, temporary-guide policy, staged continuation gates, and session handoff template.
 - `docs/architecture/nu-offline-native-architecture-fa.md`: offline/native architecture decision record.
