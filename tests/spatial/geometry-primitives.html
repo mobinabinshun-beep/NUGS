@@ -13,7 +13,7 @@
  test('segment endpoint and length',()=>{const p=G.createPrimitive('segment',[0,0,0],[3,4,0]);return near(p.length,5)&&vec(G.pointAt(p,5),[3,4,0])});
  test('ray and segment domain enforcement',()=>{let a=false,b=false;try{G.pointAt(G.createPrimitive('ray',[0,0,0],[1,0,0]),-1)}catch(e){a=e instanceof RangeError}try{G.pointAt(G.createPrimitive('segment',[0,0,0],[1,0,0]),2)}catch(e){b=e instanceof RangeError}return a&&b});
  test('coincident endpoints rejected',()=>{try{G.createPrimitive('line',[1,1,1],[1,1,1]);return false}catch(e){return e instanceof RangeError}});
- test('serialized primitive retains domain',()=>{const p=G.createPrimitive('segment',[0,0,0],[0,2,0]),q=JSON.parse(JSON.stringify(p));return q.schema===p.schema&&q.kind===p.kind&&vec(q.direction,p.direction)&&near(q.length,2)});
- out.textContent=lines.join('\\n')+'\\n\\n'+lines.filter(x=>x.startsWith('PASS')).length+'/'+lines.length+' passed';
+ test('serialized primitive retains domain',()=>{const p=G.createPrimitive('segment',[0,0,0],[0,2,0]),q=JSON.parse(JSON.stringify(p));return q.schema===p.schema&&q.kind===p.kind&&q.domain[0]===0&&q.domain[1]===2&&vec(q.direction,p.direction)&&near(q.length,2)});
+ out.textContent=lines.join('\n')+'\n\n'+lines.filter(x=>x.startsWith('PASS')).length+'/'+lines.length+' passed';
 })();
 </script></body></html>
