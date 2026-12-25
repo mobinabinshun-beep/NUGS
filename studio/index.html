@@ -117,6 +117,35 @@ body.nugs-drawer-open #unifiedDrawer{transform:translateX(0)}
 #unifiedDrawer #tools{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 #unifiedDrawer .layer{min-height:38px}
 @media(max-width:850px){#unifiedDrawer{max-height:none!important;overflow:visible!important}#unifiedDrawer details>.drawer-content{display:flex!important}#unifiedDrawer .layers{max-height:280px!important}}
+
+/* NUGS focused drawer: a slim always-visible category rail, one panel at a time. */
+.layout{display:block!important;min-height:calc(100dvh - 100px)!important;margin:0!important;padding:0!important}
+.layout>.stage{width:100%!important;min-height:calc(100dvh - 100px)!important;gap:6px!important}
+#unifiedDrawer{position:fixed!important;z-index:60!important;top:58px!important;right:0!important;bottom:0!important;left:auto!important;width:min(390px,calc(100vw - 64px))!important;height:auto!important;max-height:none!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;gap:8px!important;padding:12px!important;background:#101b2c!important;border:1px solid #405878!important;border-right:0!important;border-radius:14px 0 0 14px!important;box-shadow:-18px 0 55px #0009!important;transform:translateX(110%)!important;transition:transform .24s ease!important}
+body.nugs-drawer-open #unifiedDrawer{transform:translateX(0)!important}
+#unifiedDrawer details{display:none!important;border:0!important;background:transparent!important;overflow:visible!important}
+#unifiedDrawer details.active-section{display:block!important}
+#unifiedDrawer details.active-section>.drawer-content{display:flex!important;visibility:visible!important;max-height:none!important;padding:10px 2px!important;border:0!important}
+#unifiedDrawer details>summary{display:none!important}
+#unifiedDrawer .workspace-brand{position:sticky!important;top:-12px!important;z-index:4!important;padding:10px 4px!important;background:#101b2c!important}
+#unifiedDrawer .workspace-brand b{font-size:14px!important}
+#unifiedDrawer .workspace-brand span{display:none!important}
+#toolSearch{width:100%!important;min-height:36px!important}
+#nugsDrawerToggle{display:grid!important;place-items:center!important;position:fixed!important;z-index:70!important;right:8px!important;top:64px!important;width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;border:1px solid #5b789a!important;border-radius:10px!important;background:#14243a!important;box-shadow:0 4px 18px #0008!important;font-size:21px!important}
+#nugsCategoryRail{position:fixed!important;z-index:50!important;right:8px!important;top:116px!important;bottom:12px!important;width:42px!important;display:flex!important;flex-direction:column!important;gap:5px!important;overflow-y:auto!important;overflow-x:hidden!important;padding:4px 0!important;scrollbar-width:thin!important}
+#nugsCategoryRail .drawer-category{width:42px!important;min-height:42px!important;max-height:42px!important;overflow:hidden!important;padding:4px!important;border-radius:9px!important;background:#14243a!important;border:1px solid #354b68!important;color:#c9d9ed!important;font-size:0!important;position:relative!important}
+#nugsCategoryRail .drawer-category:before{content:attr(title)!important;font-size:9px!important;writing-mode:vertical-rl!important;white-space:nowrap!important;max-height:32px!important;overflow:hidden!important}
+#nugsCategoryRail .drawer-category:focus,#nugsCategoryRail .drawer-category:hover{border-color:var(--cyan)!important;background:#1c3c55!important}
+#nugsCategoryRail .drawer-category[hidden]{display:none!important}
+#nugsDrawerBackdrop{display:none!important;position:fixed!important;inset:56px 0 0 0!important;z-index:55!important;border:0!important;border-radius:0!important;background:#02071199!important}
+body.nugs-drawer-open #nugsDrawerBackdrop{display:block!important}
+#unifiedDrawer .drawer-content .tools{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+#unifiedDrawer .drawer-content button{min-height:38px!important}
+#unifiedDrawer .layers{max-height:42vh!important;overflow:auto!important}
+#studioCommandBar{position:relative!important;top:auto!important;margin:6px 54px 6px 6px!important;max-height:76px!important;overflow:auto!important}
+header{padding-right:58px!important}
+@media(max-width:850px){#unifiedDrawer{top:50px!important;width:min(380px,calc(100vw - 58px))!important}#nugsDrawerToggle{top:56px!important}#nugsCategoryRail{top:106px!important;bottom:8px!important}.layout{padding:0!important}.layout>.stage{min-height:calc(100dvh - 70px)!important}}
+@media(max-width:480px){#unifiedDrawer .drawer-content .tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}#studioCommandBar{margin-right:54px!important;max-height:58px!important}#nugsCategoryRail{right:5px!important;width:38px!important}#nugsCategoryRail .drawer-category{width:38px!important;min-height:38px!important;max-height:38px!important}}
 </style></head><body>
 <header><strong>N.U Game Studio</strong><span class="pill">نسخهٔ تولیدی آزمایشی</span><button id="new">پروژهٔ نو</button><button id="undo">برگشت</button><button id="redo">دوباره</button><button id="play">▶ پخش</button><button id="stop">■ توقف</button><button id="save">ذخیرهٔ پروژه</button><button id="load">بازکردن پروژه</button><button id="svg">خروجی SVG</button><button id="htmlout">خروجی HTML</button><button id="help">راهنما</button><span style="color:var(--muted);margin-inline-start:auto;font-size:11px">یک میز کار · همه ابزارها در کشوهای سمت راست</span><input id="file" type="file" accept=".nugs,.json,application/json" hidden></header>
 <section id="studioCommandBar" aria-label="خروجی و مدیریت پروژه">
@@ -159,7 +188,7 @@ oldDrawers.forEach((a,i)=>packSections(a,i?'properties':'tools'));oldDrawers.for
 const priority=['لایه‌ها','ابزارهای طراحی','قلم و ظاهر','ویژگی‌های انتخاب‌شده','کتابخانهٔ نمونه‌ها'];
 const sections=[...drawer.querySelectorAll(':scope > details')];
 sections.sort((a,b)=>{const label=x=>x.querySelector(':scope > summary')?.textContent.trim()||'';const ai=priority.findIndex(x=>label(a).includes(x)),bi=priority.findIndex(x=>label(b).includes(x));return (ai<0?999:ai)-(bi<0?999:bi)});
-sections.forEach(section=>{section.open=true;drawer.append(section)});
+sections.forEach(section=>{section.open=false;drawer.append(section)});
 const advanced=document.createElement('details');advanced.innerHTML='<summary>مدل‌سازی، مجسمه‌سازی و مواد</summary><div class="drawer-content"><div class="workspace-hint">قفسهٔ یکپارچهٔ ابزارهای مدل‌سازی در برنامهٔ توسعه: حجم‌سازی و تراش، توپولوژی، UV، رنگ‌آمیزی سطح، قلم‌موهای حجمی، پارچه و لباس، مو و متریال. این بخش هنوز موتور واقعی مدل‌سازی سه‌بعدی ندارد.</div><label>نمایش مدل <select><option>نمایش سه‌بعدی — در حال توسعه</option><option>نمای روبه‌رو</option><option>نمای بالا</option><option>نمای جانبی</option></select></label><label>جهت دوربین <select><option>آزاد — در حال توسعه</option><option>بالا</option><option>پایین</option><option>چپ</option><option>راست</option></select></label></div>';drawer.append(advanced);
 const spatial=document.createElement('details');spatial.id='spatialWorkbench';spatial.innerHTML='<summary>هندسه، توپولوژی و مقیاس‌های جهان</summary><div class="drawer-content"><div class="workspace-hint">هستهٔ فضایی مشترک: دادهٔ XYZ و ساختار هندسی مستقل از مقیاس. پیش‌نمایش این مرحله شماتیک دوبعدی است؛ رندر حجمی/فیزیکی کامل هنوز موتور جداگانه می‌خواهد.</div><div class="tools spatial-tools"><button data-spatial="point">نقطه</button><button data-spatial="line">خط XYZ</button><button data-spatial="surface">سطح</button><button data-spatial="volume">حجم</button><button data-spatial="topology">توپولوژی مش</button><button data-spatial="atom">اتم</button><button data-spatial="atmosphere">اتمسفر</button><button data-spatial="universe">یونیورس</button></div><p class="small" id="spatialInfo">هر عنصر به‌صورت موجودیت داده‌ای با مختصات محلی XYZ ساخته می‌شود. توپولوژی دارای رأس/یال/وجه و اعتبارسنجی اتصال است؛ اتم، اتمسفر و یونیورس نیز دادهٔ سلسله‌مراتبی دارند.</p></div>';drawer.append(spatial);
 const animation=document.createElement('details');animation.innerHTML='<summary>حرکت، ریگ و موشن‌کپچر</summary><div class="drawer-content"><div class="workspace-hint">تایم‌لاین و کلیدفریم دوبعدی و ورود BVH در ابزار فعلی فعال است. ریگ سه‌بعدی، ضبط زندهٔ دوربین، رهگیری بدن/دست/چهره و انتقال حرکت به مدل هنوز پیاده‌سازی نشده‌اند.</div></div>';drawer.append(animation);
@@ -168,9 +197,16 @@ const exportBox=document.createElement('details');exportBox.innerHTML='<summary>
 const blueprint=document.createElement('details');blueprint.innerHTML='<summary>بلوپرینت، راهنما و کنترل دقت</summary><div class="drawer-content"><div class="workspace-hint">بلوپرینت سه‌پیکسلی آبی نئونی، راهنماهای هندسی، اسنپ، تثبیت خط، لرزش‌گیری قلم و کپچر موقعیت در نقشهٔ توسعهٔ میز کار ثبت شدند؛ هنوز همهٔ این کنترل‌ها به ابزارهای عملیاتی متصل نیستند.</div></div>';drawer.append(blueprint);
 const codeWorkbench=document.createElement('details');codeWorkbench.id='codeWorkbench';codeWorkbench.innerHTML='<summary>بازبینی و استخراج کد</summary><div class="drawer-content"><label>نوع کد <select id="codeKind"><option value="html">HTML کامل</option><option value="xml">XML پروژه</option><option value="css">CSS حرکت</option><option value="js">JavaScript صحنه</option><option value="svg">SVG</option></select></label><textarea id="codePreview" spellcheck="false" readonly placeholder="پیش‌نمایش کد تولیدشده"></textarea><div class="code-actions"><button id="refreshCode">به‌روزرسانی کد</button><button id="copyCode">کپی کد</button></div><p class="small">کدها از وضعیت جاری پروژه تولید می‌شوند؛ فایل‌های جداگانه نیز از نوار خروجی قابل دریافت‌اند.</p></div>';drawer.append(codeWorkbench);
 
-/* User-requested camera, layer hierarchy, brush and palette controls. */
-const drawerToggle=document.createElement('button');drawerToggle.id='nugsDrawerToggle';drawerToggle.textContent='☷ ابزارها';drawerToggle.onclick=()=>document.body.classList.toggle('nugs-drawer-open');document.body.append(drawerToggle);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('nugs-drawer-open')});
+/* Compact category rail + one focused slide-over drawer. */
+const drawerToggle=document.createElement('button');drawerToggle.id='nugsDrawerToggle';drawerToggle.type='button';drawerToggle.setAttribute('aria-label','باز کردن کشوی ابزارها');drawerToggle.textContent='☷';
+drawerToggle.onclick=()=>{document.body.classList.toggle('nugs-drawer-open');drawerToggle.setAttribute('aria-expanded',document.body.classList.contains('nugs-drawer-open')?'true':'false')};document.body.append(drawerToggle);
+const drawerBackdrop=document.createElement('button');drawerBackdrop.id='nugsDrawerBackdrop';drawerBackdrop.type='button';drawerBackdrop.setAttribute('aria-label','بستن کشوی ابزارها');drawerBackdrop.onclick=()=>document.body.classList.remove('nugs-drawer-open');document.body.append(drawerBackdrop);
+const categoryRail=document.createElement('nav');categoryRail.id='nugsCategoryRail';categoryRail.setAttribute('aria-label','دسته‌بندی ابزارها');
+const drawerSections=[...drawer.querySelectorAll(':scope > details')];
+drawerSections.forEach((section,index)=>{const title=section.querySelector(':scope > summary')?.textContent.trim()||'ابزارها';const btn=document.createElement('button');btn.type='button';btn.className='drawer-category';btn.textContent=title;btn.title=title;btn.onclick=()=>{drawerSections.forEach(x=>x.classList.remove('active-section'));drawerSections[index].classList.add('active-section');drawerSections[index].open=true;document.body.classList.add('nugs-drawer-open');drawerToggle.setAttribute('aria-expanded','true');};categoryRail.append(btn)});
+document.body.append(categoryRail);
+if(drawerSections.length){drawerSections.forEach(x=>{x.open=false;x.classList.remove('active-section')});drawerSections[0].classList.add('active-section');drawerSections[0].open=true}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.body.classList.remove('nugs-drawer-open');drawerToggle.setAttribute('aria-expanded','false')}});
 const cameraTools=document.createElement('details');cameraTools.id='advanced3dTools';cameraTools.open=true;cameraTools.innerHTML='<summary>دوربین و محورهای سه‌بعدی</summary><div class="drawer-content"><div class="row"><label>چرخش X <input id="camRX" type="range" min="-180" max="180" value="0"></label><label>چرخش Y <input id="camRY" type="range" min="-180" max="180" value="0"></label></div><div class="row"><label>چرخش Z <input id="camRZ" type="range" min="-180" max="180" value="0"></label><label>عمق دوربین Z <input id="camZ" type="range" min="-500" max="500" value="0"></label></div><div class="tools"><button data-view="front">روبرو</button><button data-view="back">پشت</button><button data-view="top">بالا</button><button data-view="bottom">پایین</button><button data-view="left">چپ</button><button data-view="right">راست</button><button data-view="iso">ایزومتریک</button></div><p class="small">نمایش فعلی، دوربین پرسپکتیو سبک روی بوم Canvas است؛ هنوز موتور مش سه‌بعدی، نورپردازی فیزیکی و ویرایش رأس‌ها نیست.</p></div>';drawer.append(cameraTools);
 function syncCameraUI(){if(!$('camRX'))return;$('camRX').value=Math.round(camera.rx*180/Math.PI);$('camRY').value=Math.round(camera.ry*180/Math.PI);$('camRZ').value=Math.round(camera.rz*180/Math.PI);$('camZ').value=camera.z}
 ['camRX','camRY','camRZ','camZ'].forEach(id=>{let el=()=>$(id);document.addEventListener('input',e=>{if(e.target.id!==id)return;let v=+e.target.value;if(id==='camRX')camera.rx=v*Math.PI/180;if(id==='camRY')camera.ry=v*Math.PI/180;if(id==='camRZ'){camera.rz=v*Math.PI/180;camera.rot=camera.rz}if(id==='camZ')camera.z=v;render()})});
@@ -285,17 +321,18 @@ document.addEventListener('dragover',e=>{if(e.dataTransfer?.types?.includes('Fil
 document.addEventListener('drop',e=>{if(e.target.closest('#projectDrop'))return;if(e.dataTransfer?.files?.length){e.preventDefault();let f=e.dataTransfer.files[0];if(/\.nugs$|\.json$/i.test(f.name))f.text().then(t=>{try{applyProject(JSON.parse(t))}catch(err){msg('فایل پروژه معتبر نیست')}})}});
 $('toolSearch').addEventListener('input',e=>{
  const q=e.target.value.trim().toLocaleLowerCase();
- drawer.querySelectorAll('details').forEach(section=>{
+ drawerSections.forEach((section,index)=>{
   let matches=0;
-  section.querySelectorAll('button,label,summary').forEach(el=>{
-   const hit=!q||el.textContent.toLocaleLowerCase().includes(q)||(el.getAttribute('aria-label')||'').toLocaleLowerCase().includes(q);
+  section.querySelectorAll('button,label,summary,input,select').forEach(el=>{
+   const hit=!q||el.textContent.toLocaleLowerCase().includes(q)||(el.getAttribute('aria-label')||'').toLocaleLowerCase().includes(q)||(el.getAttribute('placeholder')||'').toLocaleLowerCase().includes(q);
    if(el.tagName==='BUTTON')el.style.display=hit?'':'none';
    if(hit)matches++;
   });
-  section.style.display=!q||matches?'':'none';
-  if(q&&matches)section.open=true;
-  if(!q)section.open=true;
+  const visible=!q||matches>0;
+  const railBtn=categoryRail.children[index];if(railBtn)railBtn.hidden=!visible;
+  if(q&&visible){drawerSections.forEach(x=>x.classList.remove('active-section'));section.classList.add('active-section');section.open=true;document.body.classList.add('nugs-drawer-open')}
  });
+ if(!q){drawerSections.forEach(x=>x.querySelectorAll('button').forEach(btn=>btn.style.display=''));drawerSections.forEach(x=>x.classList.remove('active-section'));drawerSections[0]?.classList.add('active-section');}
 });
 function cleanFrame(f){let old={frame,grid:$('grid').checked,onion:$('onion').checked,sel};frame=f;$('grid').checked=false;$('onion').checked=false;sel=null;render();return()=>{frame=old.frame;$('grid').checked=old.grid;$('onion').checked=old.onion;sel=old.sel;render()}}
 function exportRaster(type,ext,quality){let restore=cleanFrame(frame);c.toBlob(blob=>{restore();if(blob)download('NUGS-frame.'+ext,blob,type);else msg('این قالب تصویر در مرورگر پشتیبانی نمی‌شود')},type,quality)}
