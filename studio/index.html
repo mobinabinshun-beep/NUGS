@@ -232,6 +232,7 @@ function updateCodePreview(){let k=$('codeKind').value,v=k==='html'?htmlOutFull(
 $('refreshCode').onclick=updateCodePreview;
 $('codeKind').onchange=updateCodePreview;
 $('copyCode').onclick=async()=>{let v=updateCodePreview();try{await navigator.clipboard.writeText(v);msg('کد کپی شد')}catch(e){$('codePreview').focus();$('codePreview').select();msg('کد انتخاب شد؛ برای کپی Ctrl+C بزن')}};
+try{let saved=localStorage.getItem(PROJECT_KEY);if(saved){applyProject(JSON.parse(saved));msg('پروژهٔ ذخیره‌شدهٔ محلی بازیابی شد')}}catch(e){$('autosaveStatus').textContent='ذخیرهٔ محلی قبلی قابل بازیابی نیست'}
 renderLayers();render();updateCodePreview();
 })();
 </script></body></html>
