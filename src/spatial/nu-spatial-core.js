@@ -2,7 +2,7 @@
    Geometry is stored in local coordinates; renderers are adapters, not owners of data. */
 (function(global){
 'use strict';
-const VERSION='1.1.0';
+const VERSION='1.2.0';
 const clone=v=>JSON.parse(JSON.stringify(v));
 const cubeVertices=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
 const cubeEdges=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
@@ -72,15 +72,16 @@ function classifyLineRelation2D(a0,a1,b0,b1,tolerance){
  const lu=Math.hypot(...u),lv=Math.hypot(...v);
  if(lu<=1e-15||lv<=1e-15)throw new RangeError('A line requires two distinct points');
  const den=cross2(u,v),eps=toleranceEpsilon(tolerance,lu*lv);
- const angle=angleBetween2D(u,v);
+ const vectorAngle=angleBetween2D(u,v),angleRadians=Math.min(vectorAngle.radians,Math.PI-vectorAngle.radians);
  if(Math.abs(den)<=eps){
   const offset=cross2([b0[0]-a0[0],b0[1]-a0[1]],u);
   const same=Math.abs(offset)<=toleranceEpsilon(tolerance,lu*Math.hypot(b0[0]-a0[0],b0[1]-a0[1]));
-  return {relation:same?'COINCIDENT':'PARALLEL',angleRadians:angle.radians,perpendicular:false,intersection:null};
+  return {relation:same?'COINCIDENT':'PARALLEL',angleRadians,perpendicular:false,intersection:null};
  }
  const delta=[b0[0]-a0[0],b0[1]-a0[1]],t=cross2(delta,v)/den;
  const point=[a0[0]+t*u[0],a0[1]+t*u[1]];
- return {relation:'INTERSECTING',angleRadians:angle.radians,perpendicular:Math.abs(dot2(u,v))<=toleranceEpsilon(tolerance,lu*lv),intersection:point,parameterA:t};
+ const parameterB=cross2(delta,u)/den;
+ return {relation:'INTERSECTING',angleRadians,perpendicular:Math.abs(dot2(u,v))<=toleranceEpsilon(tolerance,lu*lv),intersection:point,parameterA:t,parameterB};
 }
 function pointOnSegment2D(p,a,b,tolerance){
  if(!point2(p)||!point2(a)||!point2(b))return false;
