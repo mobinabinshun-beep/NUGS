@@ -108,6 +108,15 @@ body.nugs-drawer-open #unifiedDrawer{transform:translateX(0)}
  #unifiedDrawer .drawer-content{padding:8px!important}
 }
 
+/* Practical-accessibility correction: never collapse primary tools or layer controls out of sight. */
+#unifiedDrawer{scrollbar-gutter:stable;overscroll-behavior:contain}
+#unifiedDrawer details{flex:0 0 auto}
+#unifiedDrawer details>.drawer-content{display:flex!important;visibility:visible!important;max-height:none!important}
+#unifiedDrawer details>summary{position:sticky;top:0;z-index:2;background:#0d1828;border-bottom:1px solid #354b68}
+#unifiedDrawer .layers{max-height:360px!important;overflow:auto!important}
+#unifiedDrawer #tools{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#unifiedDrawer .layer{min-height:38px}
+@media(max-width:850px){#unifiedDrawer{max-height:none!important;overflow:visible!important}#unifiedDrawer details>.drawer-content{display:flex!important}#unifiedDrawer .layers{max-height:280px!important}}
 </style></head><body>
 <header><strong>N.U Game Studio</strong><span class="pill">نسخهٔ تولیدی آزمایشی</span><button id="new">پروژهٔ نو</button><button id="undo">برگشت</button><button id="redo">دوباره</button><button id="play">▶ پخش</button><button id="stop">■ توقف</button><button id="save">ذخیرهٔ پروژه</button><button id="load">بازکردن پروژه</button><button id="svg">خروجی SVG</button><button id="htmlout">خروجی HTML</button><button id="help">راهنما</button><span style="color:var(--muted);margin-inline-start:auto;font-size:11px">یک میز کار · همه ابزارها در کشوهای سمت راست</span><input id="file" type="file" accept=".nugs,.json,application/json" hidden></header>
 <section id="studioCommandBar" aria-label="خروجی و مدیریت پروژه">
@@ -145,7 +154,12 @@ c.addEventListener('wheel',e=>{e.preventDefault();let before=camPoint(e);camera.
 const layout=document.querySelector('.layout'),stage=document.querySelector('.stage'),oldDrawers=[...layout.querySelectorAll(':scope > aside')],drawer=document.createElement('aside');drawer.id='unifiedDrawer';
 const brand=document.createElement('div');brand.className='workspace-brand';brand.innerHTML='<b>N.U Game Studio</b><span>میزکار یکپارچه · جست‌وجو و دسترسی مستقیم</span><input id="toolSearch" type="search" placeholder="جست‌وجوی ابزار، بخش یا فرمان…" aria-label="جست‌وجوی ابزارها">';drawer.append(brand);
 function packSections(source,prefix){let current=null,content=null;[...source.childNodes].forEach(node=>{if(node.nodeType===1&&node.tagName==='H3'){current=document.createElement('details');content=document.createElement('div');content.className='drawer-content';let summary=document.createElement('summary');summary.textContent=node.textContent.trim();current.append(summary,content);drawer.append(current)}else if(current){if(node.nodeType===1&&node.tagName==='HR')return;content.append(node)}})}
-oldDrawers.forEach((a,i)=>packSections(a,i?'properties':'tools'));oldDrawers.forEach(a=>a.remove());layout.append(drawer);drawer.querySelector('details').open=true;
+oldDrawers.forEach((a,i)=>packSections(a,i?'properties':'tools'));oldDrawers.forEach(a=>a.remove());layout.append(drawer);
+/* Keep high-frequency controls and the complete layer stack at the top of the workspace. */
+const priority=['لایه‌ها','ابزارهای طراحی','قلم و ظاهر','ویژگی‌های انتخاب‌شده','کتابخانهٔ نمونه‌ها'];
+const sections=[...drawer.querySelectorAll(':scope > details')];
+sections.sort((a,b)=>{const label=x=>x.querySelector(':scope > summary')?.textContent.trim()||'';const ai=priority.findIndex(x=>label(a).includes(x)),bi=priority.findIndex(x=>label(b).includes(x));return (ai<0?999:ai)-(bi<0?999:bi)});
+sections.forEach(section=>{section.open=true;drawer.append(section)});
 const advanced=document.createElement('details');advanced.innerHTML='<summary>مدل‌سازی، مجسمه‌سازی و مواد</summary><div class="drawer-content"><div class="workspace-hint">قفسهٔ یکپارچهٔ ابزارهای مدل‌سازی در برنامهٔ توسعه: حجم‌سازی و تراش، توپولوژی، UV، رنگ‌آمیزی سطح، قلم‌موهای حجمی، پارچه و لباس، مو و متریال. این بخش هنوز موتور واقعی مدل‌سازی سه‌بعدی ندارد.</div><label>نمایش مدل <select><option>نمایش سه‌بعدی — در حال توسعه</option><option>نمای روبه‌رو</option><option>نمای بالا</option><option>نمای جانبی</option></select></label><label>جهت دوربین <select><option>آزاد — در حال توسعه</option><option>بالا</option><option>پایین</option><option>چپ</option><option>راست</option></select></label></div>';drawer.append(advanced);
 const spatial=document.createElement('details');spatial.id='spatialWorkbench';spatial.innerHTML='<summary>هندسه، توپولوژی و مقیاس‌های جهان</summary><div class="drawer-content"><div class="workspace-hint">هستهٔ فضایی مشترک: دادهٔ XYZ و ساختار هندسی مستقل از مقیاس. پیش‌نمایش این مرحله شماتیک دوبعدی است؛ رندر حجمی/فیزیکی کامل هنوز موتور جداگانه می‌خواهد.</div><div class="tools spatial-tools"><button data-spatial="point">نقطه</button><button data-spatial="line">خط XYZ</button><button data-spatial="surface">سطح</button><button data-spatial="volume">حجم</button><button data-spatial="topology">توپولوژی مش</button><button data-spatial="atom">اتم</button><button data-spatial="atmosphere">اتمسفر</button><button data-spatial="universe">یونیورس</button></div><p class="small" id="spatialInfo">هر عنصر به‌صورت موجودیت داده‌ای با مختصات محلی XYZ ساخته می‌شود. توپولوژی دارای رأس/یال/وجه و اعتبارسنجی اتصال است؛ اتم، اتمسفر و یونیورس نیز دادهٔ سلسله‌مراتبی دارند.</p></div>';drawer.append(spatial);
 const animation=document.createElement('details');animation.innerHTML='<summary>حرکت، ریگ و موشن‌کپچر</summary><div class="drawer-content"><div class="workspace-hint">تایم‌لاین و کلیدفریم دوبعدی و ورود BVH در ابزار فعلی فعال است. ریگ سه‌بعدی، ضبط زندهٔ دوربین، رهگیری بدن/دست/چهره و انتقال حرکت به مدل هنوز پیاده‌سازی نشده‌اند.</div></div>';drawer.append(animation);
@@ -280,7 +294,7 @@ $('toolSearch').addEventListener('input',e=>{
   });
   section.style.display=!q||matches?'':'none';
   if(q&&matches)section.open=true;
-  if(!q&&section.id!=='spatialWorkbench'&&section.id!=='')section.open=section===drawer.querySelector('details');
+  if(!q)section.open=true;
  });
 });
 function cleanFrame(f){let old={frame,grid:$('grid').checked,onion:$('onion').checked,sel};frame=f;$('grid').checked=false;$('onion').checked=false;sel=null;render();return()=>{frame=old.frame;$('grid').checked=old.grid;$('onion').checked=old.onion;sel=old.sel;render()}}
