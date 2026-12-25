@@ -10,7 +10,7 @@ NUGS is the public development launcher and integration surface for N.U. The cur
 
 ## Start here (team handoff)
 
-- **N.U Game Studio (product workbench):** [Integrated product architecture, repository boundaries, file map and implementation roadmap](05-PROJECT-SPECIFICATIONS/NUGS-INTEGRATED-STUDIO-ARCHITECTURE-001-fa.md). The single Studio entrypoint is `studio/index.html`; this dossier links canonical specialist repositories instead of copying their code or data.
+- **N.U Game Studio (product workbench):** [Integrated product architecture, repository boundaries, file map and implementation roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-INTEGRATED-STUDIO-ARCHITECTURE-001-fa.md). The single Studio entrypoint is `studio/index.html`; this dossier links canonical specialist repositories instead of copying their code or data.
 
 1. Read [Project Index](docs/PROJECT_INDEX.md).\n2. For the current Entry Loader state and motion-history reconciliation, read [NUGS Entry Loader — Unified State](docs/NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md).
 2. Read [Implementation Status](docs/STATUS.md).
