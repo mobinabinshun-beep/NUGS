@@ -49,6 +49,8 @@ NUGS is the browser-accessible development launcher and integration surface for 
 - `native/`: dependency-free Rust native foundation.
 - `tests/`: browser and native tests.
 - `docs/PROJECT_INDEX.md`: this handoff index.
+- `docs/architecture/NU-SPEC-004-geometric-line-primitives.md`: mathematical contract and Studio integration for point distance, infinite lines, rays, and segments.
+- `tests/spatial/geometry-primitives.html`: browser-based acceptance checks for geometric line primitives.
 - docs/NUGS-BOX-LOOP-MASTER-001-fa.md: authoritative two-box loop behavior, temporary-guide policy, staged continuation gates, and session handoff template.
 - `docs/architecture/nu-offline-native-architecture-fa.md`: offline/native architecture decision record.
 - `docs/architecture/NU-SPEC-002-blank-surface-and-lighting.md`: canonical blank first-contact contract and lighting-engine specification (JS + native Rust).
