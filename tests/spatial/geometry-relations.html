@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NUGS Spatial Relations Tests</title>
+<style>
+body{font:14px/1.5 system-ui,sans-serif;max-width:900px;margin:32px auto;padding:0 16px;background:#111827;color:#e5e7eb}
+h1{font-size:22px}#summary{padding:12px;border:1px solid #475569;border-radius:8px;margin:16px 0}
+.pass{color:#86efac}.fail{color:#fca5a5}li{margin:6px 0}code{color:#93c5fd}
+</style>
+</head>
+<body>
+<h1>NUGS Spatial Relations — Browser Acceptance Tests</h1>
+<p>Tests the deterministic 2D relation and polygon APIs exposed by <code>NUSpatialCore</code>.</p>
+<div id="summary">Running…</div>
+<ol id="results"></ol>
+<script src="../../src/spatial/nu-spatial-core.js"></script>
+<script>
+(function(){
+ const C=window.NUSpatialCore,results=[],out=document.getElementById('results');
+ function test(name,fn){try{if(fn()!==true)throw new Error('assertion returned false');results.push({name,ok:true})}catch(e){results.push({name,ok:false,error:e.message})}}
+ const near=(a,b,e=1e-8)=>Math.abs(a-b)<=e;
+ test('orientation detects LEFT',()=>C.orientation2D([0,0],[1,0],[0,1]).orientation==='LEFT');
+ test('orientation detects RIGHT',()=>C.orientation2D([0,0],[1,0],[0,-1]).orientation==='RIGHT');
+ test('orientation detects COLLINEAR',()=>C.orientation2D([0,0],[1,1],[2,2]).orientation==='COLLINEAR');
+ test('right angle is pi/2',()=>near(C.angleBetween2D([1,0],[0,1]).radians,Math.PI/2));
+ test('parallel distinct lines',()=>C.classifyLineRelation2D([0,0],[1,0],[0,2],[1,2]).relation==='PARALLEL');
+ test('coincident lines',()=>C.classifyLineRelation2D([0,0],[2,0],[3,0],[4,0]).relation==='COINCIDENT');
+ test('perpendicular lines report intersection and angle',()=>{const r=C.classifyLineRelation2D([0,0],[1,0],[0,0],[0,1]);return r.relation==='INTERSECTING'&&r.perpendicular&&near(r.angleRadians,Math.PI/2)});
+ test('proper segment crossing returns POINT',()=>{const r=C.intersectSegments2D([0,0],[2,2],[0,2],[2,0]);return r.kind==='POINT'&&near(r.point[0],1)&&near(r.point[1],1)});
+ test('endpoint touch returns POINT',()=>C.intersectSegments2D([0,0],[1,0],[1,0],[1,1]).kind==='POINT');
+ test('collinear overlap returns OVERLAP',()=>C.intersectSegments2D([0,0],[4,0],[2,0],[6,0]).kind==='OVERLAP');
+ test('separated collinear segments return NONE',()=>C.intersectSegments2D([0,0],[1,0],[2,0],[3,0]).kind==='NONE');
+ test('rectangle area and winding',()=>{const p=C.buildPolygon([[0,0],[4,0],[4,3],[0,3]]);return p.validation.valid&&near(p.validation.area,12)&&p.winding==='CCW'});
+ test('concave simple polygon is valid and non-convex',()=>{const p=C.buildPolygon([[0,0],[3,0],[3,3],[1.5,1],[0,3]]);return p.validation.valid&&!p.validation.convex});
+ test('bow-tie polygon is rejected',()=>!C.buildPolygon([[0,0],[2,2],[0,2],[2,0]]).validation.valid);
+ test('zero-length polygon edge is rejected',()=>!C.buildPolygon([[0,0],[2,0],[2,0],[0,2]]).validation.valid);
+ results.forEach(r=>{const li=document.createElement('li');li.className=r.ok?'pass':'fail';li.textContent=(r.ok?'PASS — ':'FAIL — ')+r.name+(r.error?' ('+r.error+')':'');out.appendChild(li)});
+ const passed=results.filter(r=>r.ok).length,failed=results.length-passed;
+ document.getElementById('summary').textContent=passed+'/'+results.length+' passed; '+failed+' failed.';
+ document.getElementById('summary').className=failed?'fail':'pass';
+})();
+</script>
+</body>
+</html>
