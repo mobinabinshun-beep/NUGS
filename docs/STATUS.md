@@ -1117,3 +1117,5 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - آزمون: نحو اسکریپت V8 موفق؛ encoder GIF با نمونهٔ دو فریمی GIF89a تولید کرد؛ درون‌یابی linear/ease-in بررسی شد.
 - مرز تأیید: مرورگر واقعی، Pages، آزمون موبایل/دسکتاپ و پذیرش مالک هنوز انجام نشده است.
 - سند مرجع: `docs/NUGS-STUDIO-UX-EXPORT-002-fa.md`.
+
+- تکمیل تکمیلی در همین شناسه: پروژهٔ autosave هنگام شروع بعدی Studio به‌طور خودکار بازیابی می‌شود تا render اولیه، ذخیرهٔ قبلی را بازنویسی نکند.
