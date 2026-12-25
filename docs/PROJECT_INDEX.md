@@ -26,7 +26,7 @@ NUGS is the browser-accessible development launcher and integration surface for 
 9. English is the default UI language. All user-visible strings must be keyed/localized; no hardcoded Persian in the default interface.
 10. Native runtime target platforms: Windows, Linux, macOS. XR native adapter target: OpenXR.
 
-## 3. N.U Game Studio — میزکار تولید یکپارچه
+## N.U Game Studio — میزکار تولید یکپارچه
 
 - ورودی رسمی و یگانهٔ Studio: [N.U Game Studio](https://mobinabinshun-beep.github.io/NUGS/studio/)
 - سورس canonical رابط Studio: `studio/index.html`
@@ -34,7 +34,7 @@ NUGS is the browser-accessible development launcher and integration surface for 
 - این پرونده، درگاه معماری محصول Studio است؛ اسناد تخصصی UX، Spatial، Geometry و Animation در مسیرهای canonical خود باقی می‌مانند و کپی نمی‌شوند.
 - آدرس قدیمی Workbench میزکار دوم محسوب نمی‌شود؛ قرارداد آن در [NUGS-UNIFIED-STUDIO-002-fa.md](NUGS-UNIFIED-STUDIO-002-fa.md) ثبت شده است.
 
-## 4. Repository map
+## 3. Repository map
 
 - `index.html`: first-contact launcher page / browser integration.
 - `src/core/nu-game-kernel.js`: platform-independent JavaScript prototype core.
