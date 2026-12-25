@@ -1108,3 +1108,12 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - نتیجه: هستهٔ داده و پیش‌نمایش شماتیک فعال در کد؛ رندر سه‌بعدی GPU و شبیه‌سازی‌های فیزیکی هنوز ساخته نشده‌اند.
 - بررسی: نحو JavaScript هسته و اسکریپت Studio موفق؛ اجرای مرورگر، تست موبایل/دسکتاپ و پذیرش مالک باز است.
 - سند مرجع: `docs/NUGS-SPATIAL-UNIVERSE-001-fa.md`.
+
+
+## NUGS-STUDIO-UX-EXPORT-002 — دسترسی، بوم، انیمیشن، پروژه و خروجی (2026-12-25)
+- تعریف مالک: کشوها و ابزارهای واضح و قابل جست‌وجو، بوم درست، انیمیشن دستی، استخراج کد، ذخیره/ورود مجدد پروژه و خروجی رسانه.
+- وضعیت قبل: کشوی 56px وابسته به hover، نبود جست‌وجو، خطای هندسهٔ شکل/خط، پاک‌کن نقاشی‌کننده با پس‌زمینه، انیمیشن خطی محدود، پروژهٔ JSON پایه و خروجی SVG/HTML محدود.
+- تغییر: کشوی ثابت 320px با search و گروه‌ها؛ اصلاح هندسهٔ Canvas، پاک‌کن compositing، gesture scaling، keyframe/easing؛ فرمت NUGS v2 با autosave/import/drop؛ خروجی PNG/JPG/WebP/GIF/MP4 یا WebM/animated SVG/XML/CSS/JS/HTML.
+- آزمون: نحو اسکریپت V8 موفق؛ encoder GIF با نمونهٔ دو فریمی GIF89a تولید کرد؛ درون‌یابی linear/ease-in بررسی شد.
+- مرز تأیید: مرورگر واقعی، Pages، آزمون موبایل/دسکتاپ و پذیرش مالک هنوز انجام نشده است.
+- سند مرجع: `docs/NUGS-STUDIO-UX-EXPORT-002-fa.md`.
