@@ -25,6 +25,7 @@ h1{font-size:22px}#summary{padding:12px;border:1px solid #475569;border-radius:8
  test('orientation detects RIGHT',()=>C.orientation2D([0,0],[1,0],[0,-1]).orientation==='RIGHT');
  test('orientation detects COLLINEAR',()=>C.orientation2D([0,0],[1,1],[2,2]).orientation==='COLLINEAR');
  test('right angle is pi/2',()=>near(C.angleBetween2D([1,0],[0,1]).radians,Math.PI/2));
+ test('line angle is acute even when endpoint direction is reversed',()=>near(C.classifyLineRelation2D([0,0],[1,0],[0,0],[-1,1]).angleRadians,Math.PI/4));
  test('parallel distinct lines',()=>C.classifyLineRelation2D([0,0],[1,0],[0,2],[1,2]).relation==='PARALLEL');
  test('coincident lines',()=>C.classifyLineRelation2D([0,0],[2,0],[3,0],[4,0]).relation==='COINCIDENT');
  test('perpendicular lines report intersection and angle',()=>{const r=C.classifyLineRelation2D([0,0],[1,0],[0,0],[0,1]);return r.relation==='INTERSECTING'&&r.perpendicular&&near(r.angleRadians,Math.PI/2)});
