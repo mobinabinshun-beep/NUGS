@@ -532,3 +532,13 @@ The two square elements are persistent scene content. A request to animate the b
 - Exports: PNG/JPG/WebP, animated SVG, GIF, MP4/WebM according to MediaRecorder support, XML, CSS, JavaScript and HTML.
 - Canonical specification, limits and acceptance checklist: `docs/NUGS-STUDIO-UX-EXPORT-002-fa.md`.
 - V8 syntax and a two-frame GIF encoder smoke test passed; real browser/Pages and owner acceptance remain pending.
+
+
+## NUGS-3D-DRAW-ANIMATION-001 — XYZ camera, linked layers, brushes and palettes
+- Studio source remains `studio/index.html`; spatial data model remains `src/spatial/nu-spatial-core.js`.
+- Added camera state `x/y/z`, `rx/ry/rz`, perspective projection, approximate inverse picking and front/back/top/bottom/left/right/isometric views.
+- Added layer Z sorting, spacing control, parent-child links, cycle prevention and dotted relationship connectors.
+- Added Normal/Soft/Highlighter/Blur brush modes; image-derived, base and user palettes; user palette persists locally.
+- Drawer is a right-side overlay with right-to-left motion; canvas expands to the workspace width. Added initial fa/en/nl language selector and section-level translation.
+- Full specification, tests and limitations: `docs/NUGS-3D-DRAW-ANIMATION-001-fa.md`.
+- V8 syntax check passed. Real browser interaction, full localization and the full mesh/sculpt/rig/physics engine remain pending.
