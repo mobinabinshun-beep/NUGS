@@ -177,7 +177,9 @@ const mime = {
 
 
     const sceneGroup = page.locator('#unifiedDrawer > details.drawer-domain').filter({ hasText: 'صحنه، لایه‌ها و ویرایش' });
-    await page.locator('#nugsDrawerToggle').click();
+    const drawerAlreadyOpen = await page.locator('body').evaluate((el) => el.classList.contains('nugs-drawer-open'));
+    if (!drawerAlreadyOpen) await page.locator('#nugsDrawerToggle').click();
+    assert.equal(await page.locator('body').evaluate((el) => el.classList.contains('nugs-drawer-open')), true, 'drawer is open before testing nested scene actions');
     await page.setViewportSize({ width: 1365, height: 640 });
     const drawerScroll = await page.locator('#unifiedDrawer').evaluate((el) => {
       el.scrollTop = el.scrollHeight;
@@ -200,14 +202,14 @@ const mime = {
       return { button: { x: r.x, y: r.y, width: r.width, height: r.height }, drawer: { x: d.x, y: d.y, width: d.width, height: d.height }, viewport: { width: innerWidth, height: innerHeight } };
     });
     assert.ok(addLayerGeometry.button.x >= addLayerGeometry.drawer.x && addLayerGeometry.button.y >= addLayerGeometry.drawer.y && addLayerGeometry.button.x + addLayerGeometry.button.width <= addLayerGeometry.drawer.x + addLayerGeometry.drawer.width && addLayerGeometry.button.y + addLayerGeometry.button.height <= addLayerGeometry.drawer.y + addLayerGeometry.drawer.height, 'Add layer control is inside the visible drawer viewport');
-    await page.locator('#addlayer').click({ force: true });
+    await page.locator('#addlayer').click();
     await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 2);
     await page.locator('#unifiedDrawer').evaluate((el) => { el.scrollTop = el.scrollHeight; });
     const selectedLayerCount = await page.locator('#layers .layer.sel').count();
     const duplicateButtonState = await page.locator('#duplayer').evaluate((el) => ({ disabled: el.disabled, handler: typeof el.onclick }));
     assert.equal(selectedLayerCount, 1, 'new layer is selected before duplication');
     assert.equal(duplicateButtonState.handler, 'function', 'duplicate control has a click handler');
-    await page.locator('#duplayer').click({ force: true });
+    await page.locator('#duplayer').click();
     await page.waitForTimeout(100);
     const afterDuplicateCount = await page.locator('#layers .layer').count();
     assert.equal(afterDuplicateCount, 3, 'duplicate control adds a second copy; state=' + JSON.stringify({ selectedLayerCount, duplicateButtonState, afterDuplicateCount }));
@@ -216,9 +218,9 @@ const mime = {
       el.scrollIntoView({ block: 'center', inline: 'nearest' });
       const r = el.getBoundingClientRect();
       const d = document.querySelector('#unifiedDrawer').getBoundingClientRect();
-      return { button: { top: r.top, bottom: r.bottom, left: r.left, right: r.right }, drawer: { top: d.top, bottom: d.bottom, left: d.left, right: d.right }, visible: getComputedStyle(el).visibility, display: getComputedStyle(el).display };
+      return { button: { top: r.top, bottom: r.bottom, left: r.left, right: r.right }, drawer: { top: d.top, bottom: d.bottom, left: d.left, right: d.right }, viewport: { width: innerWidth, height: innerHeight }, drawerOpen: document.body.classList.contains('nugs-drawer-open'), visible: getComputedStyle(el).visibility, display: getComputedStyle(el).display };
     });
-    assert.ok(lockGeometry.visible === 'visible' && lockGeometry.display !== 'none' && lockGeometry.button.top >= lockGeometry.drawer.top && lockGeometry.button.bottom <= lockGeometry.drawer.bottom && lockGeometry.button.left >= lockGeometry.drawer.left && lockGeometry.button.right <= lockGeometry.drawer.right, 'lock action remains reachable inside the nested drawer after layer selection changes: ' + JSON.stringify(lockGeometry));
+    assert.ok(lockGeometry.drawerOpen && lockGeometry.visible === 'visible' && lockGeometry.display !== 'none' && lockGeometry.drawer.top >= 0 && lockGeometry.drawer.bottom <= lockGeometry.viewport.height && lockGeometry.drawer.left >= 0 && lockGeometry.drawer.right <= lockGeometry.viewport.width && lockGeometry.button.top >= lockGeometry.drawer.top && lockGeometry.button.bottom <= lockGeometry.drawer.bottom && lockGeometry.button.left >= lockGeometry.drawer.left && lockGeometry.button.right <= lockGeometry.drawer.right && lockGeometry.button.top >= 0 && lockGeometry.button.bottom <= lockGeometry.viewport.height && lockGeometry.button.left >= 0 && lockGeometry.button.right <= lockGeometry.viewport.width, 'lock action remains reachable inside the open, on-screen nested drawer after layer selection changes: ' + JSON.stringify(lockGeometry));
     await page.locator('#lock').click();
     await page.locator('#lock').click();
     await page.locator('#visible').click();
