@@ -54,17 +54,15 @@
     if(t<3.72)return .70;
     if(t<3.90)return .70+(.85-.70)*ease((t-3.72)/.18);
     if(t<4.38)return .85;
-    if(t<4.56)return .85+(.1-.85)*ease((t-4.38)/.18);
+    if(t<4.56)return .85+(1-.85)*ease((t-4.38)/.18);
     return 1;
   }
   function draw(t){
-    const w=scene.w,h=scene.h,u=scene.unit,g=scene.ground;
-    if(!w||!h)return;
+    const w=scene.w,u=scene.unit,g=scene.ground;
+    if(!w||!scene.h)return;
     const center=w*.5,travel=u*3.35,phaseLength=5.8;
-    const cycle=t%(phaseLength*2),generation=Math.floor(cycle/phaseLength);
-    const phase=cycle%phaseLength;
+    const cycle=t%(phaseLength*2),phase=cycle%phaseLength;
     const open=ease((phase-.12)/.58);
-    const launch=ease((phase-.72)/.35);
     const move=smooth((phase-.88)/1.62);
     const camera=smooth((phase-1.0)/2.1);
     const jumpP=clamp((phase-.78)/1.72,0,1);
@@ -73,22 +71,20 @@
     const parentX=center+cameraShift;
     const childX=center-travel*move+cameraShift;
     const parentAlpha=1-ease((phase-2.55)/.65);
-    const childY=g-jumpY;
     const childSize=u*childScale(phase);
-    ctx.clearRect(0,0,w,h);
+    ctx.clearRect(0,0,w,scene.h);
     ctx.fillStyle="#aab7c0";ctx.fillRect(0,g,w,1.5);
     const spacing=u*1.8;
     const dashOffset=-((cameraShift*.72)%spacing);
     ctx.fillStyle="rgba(173,190,201,.34)";
     for(let x=-spacing-dashOffset;x<w+spacing;x+=spacing)ctx.fillRect(x,g+9,u*.48,1.5);
-    const parentIsA=generation===0;
     if(parentAlpha>.01)carton(parentX,g,u,open,parentAlpha);
     if(phase>.68){
       const childAlpha=ease((phase-.68)/.34);
-      carton(childX,childY,childSize,0,childAlpha);
+      carton(childX,g-jumpY,childSize,0,childAlpha);
     }
     if(reduced){
-      ctx.clearRect(0,0,w,h);ctx.fillStyle="#aab7c0";ctx.fillRect(0,g,w,1.5);
+      ctx.clearRect(0,0,w,scene.h);ctx.fillStyle="#aab7c0";ctx.fillRect(0,g,w,1.5);
       carton(center,g,u,0,1);
     }
   }
