@@ -1138,3 +1138,6 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - بازیابی، وضعیت دوربین، فریم، FPS، مدت، انتخاب لایه و BVH (در صورت وجود در فایل legacy) را از مسیر واحد اعمال می‌کند؛ history پس از import به‌صورت مستقل reset می‌شود.
 - Readback از `main` تأیید کرد مسیر قدیمی مستقیم به `items=d.items||[]` نمی‌نویسد و هر دو ورودی به تابع واحد متصل‌اند.
 - CI و Pages برای این SHA در زمان ثبت این یادداشت در صف اجرا بودند؛ نتیجهٔ نهایی در همین سابقه تکمیل می‌شود. آزمون واقعی مرورگر و round-trip هنوز انجام نشده است.
+
+- Test coverage added: `tests/studio-project-validation.test.js` exercises versioned NUGS restore, legacy JSON/BVH restore, duplicate-ID rejection, unsupported-version rejection, and the guarantee that invalid input does not partially mutate active state.
+- CI workflow now runs this test after Studio inline-script syntax validation. Triggered workflow run #543 (SHA `1ed29dcda6c3233a7123facc33d757f86f9e4f34`); status was queued at the time of this update. Pages run #1129 was also queued. Do not mark either successful until final conclusions are available.
