@@ -386,3 +386,13 @@ All geometry must be normalized to the measured scene/window and fixed ground ba
 ### Verification boundary
 
 This record is documentation and temporary calibration only. It does not claim source implementation, browser rendering, GitHub Pages deployment or owner visual acceptance. Every subsequent stage must record exact paths, blob SHAs, commit SHA, checks actually run, unverified items and the single next step.
+
+
+## Implementation checkpoint — Stage D3 source integration (2026-12-26)
+
+- The old Gate 1 DOM was replaced by a dedicated carton scene root in index.html. The old A/B/C guide and square elements are no longer mounted in the active entry window.
+- New isolated files: src/runtime/nu-box-loop.css and src/runtime/nu-box-loop.js. The new scene uses a fixed baseline sibling to the world layer; A/B share the scene's full coordinate space rather than using the 2px baseline as containing block.
+- The controller uses elapsed-time requestAnimationFrame; local world travel and camera translation are independent. B travels left in world space; camera follows; A moves right in screen space and fades.
+- Stage D3 intentionally stops before landing. The next stage adds landing, exactly three growth steps and the repeated handoff after review of this first slice.
+- Commits: 9b40b2d0005e942788dae99296df57801f9dc034 (CSS), 649353733d0bf144bc020f48a13d5e01b24396e0 (JS), dae4fed8f164b495215a409b40eb85ad7cf22be6 (HTML), fb0837e3204310ae524e2be2d9cfaff6c469d415 (staged-hold correction).
+- Source re-fetch confirmed the active mount, stylesheet and script references. Browser visual test, Pages deployment and owner acceptance remain unverified.
