@@ -81,6 +81,7 @@ jobs:
           NODE
           for file in /tmp/nugs-studio-inline-*.js; do node --check "$file"; done
 
+          node tests/studio-project-validation.test.js
       - name: Validate celestial preview XML
         run: |
           python - <<'PY'
