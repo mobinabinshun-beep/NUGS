@@ -133,6 +133,8 @@ const mime = {
     await sceneGroup.locator(':scope > summary').click();
     const editSection = sceneGroup.locator(':scope > .drawer-domain-content > details.drawer-subgroup').filter({ hasText: 'ویرایش شیء و کلیدفریم' });
     await editSection.locator(':scope > summary').click();
+    const propertiesSection = sceneGroup.locator(':scope > .drawer-domain-content > details').filter({ hasText: 'ویژگی‌های انتخاب‌شده' });
+    await propertiesSection.locator(':scope > summary').click();
     const animationGroupForKeys = page.locator('#unifiedDrawer > details.drawer-domain').filter({ hasText: 'انیمیشن و حرکت' });
     await animationGroupForKeys.evaluate((el) => { el.open = true; });
     const frameSettingsForKeys = animationGroupForKeys.locator(':scope > .drawer-domain-content > details.drawer-subgroup').filter({ hasText: 'فریم، نرخ و پوست پیازی' });
