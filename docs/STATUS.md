@@ -1141,3 +1141,12 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 
 - Test coverage added: `tests/studio-project-validation.test.js` exercises versioned NUGS restore, legacy JSON/BVH restore, duplicate-ID rejection, unsupported-version rejection, and the guarantee that invalid input does not partially mutate active state.
 - CI workflow now runs this test after Studio inline-script syntax validation. Triggered workflow run #543 (SHA `1ed29dcda6c3233a7123facc33d757f86f9e4f34`); status was queued at the time of this update. Pages run #1129 was also queued. Do not mark either successful until final conclusions are available.
+
+
+## NUGS portable project format alignment — 2026-12-26
+
+- Source commits: `552117ce3185dc145ff2982dc10f7eedc52ceb40`, `b21adc410a187af75c4018aaeb508d20ec909c9b`.
+- اصلاح عدم تطابق قرارداد: «ذخیرهٔ NUGS» و autosave اکنون `format: NUGS-PROJECT`, `version: 2` تولید می‌کنند، مطابق سند UX/Export.
+- importer از NUGS v2 پشتیبانی می‌کند و برای سازگاری، autosave قدیمی `NUGS-Studio-Project` نسخهٔ ۱ و JSON قدیمی Workbench را نیز می‌پذیرد؛ نسخه/فرمت ناشناخته رد می‌شود.
+- BVH بخشی از snapshot نسخهٔ ۲ است و در بازیابی پروژهٔ بدون BVH پاک می‌شود تا دادهٔ پروژهٔ قبلی به پروژهٔ تازه نشت نکند.
+- تست رگرسیون برای NUGS v2، legacy v1، legacy Workbench/BVH، رد نسخهٔ ناشناخته، شناسهٔ تکراری و عدم mutation ناقص توسعه یافته است. نتیجهٔ اجرای CI جدید باید از run نهایی گرفته شود.
