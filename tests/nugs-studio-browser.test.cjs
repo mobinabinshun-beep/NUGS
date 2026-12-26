@@ -65,17 +65,19 @@ const mime = {
 
     const guideGroup = page.locator('#unifiedDrawer > details.drawer-domain').filter({ hasText: 'راهنما و دقت' });
     await guideGroup.locator(':scope > summary').click();
+    const blueprintSection = guideGroup.locator(':scope > .drawer-domain-content > details').filter({ hasText: 'بلوپرینت، راهنما و کنترل دقت' });
+    await blueprintSection.locator(':scope > summary').click();
     await page.locator('#guideCenter').check();
     await page.locator('#guideXYZ').check();
     assert.ok((await page.locator('#nugsGuideOverlay').innerHTML()).includes('M500 0V560'), 'center guides render');
     assert.ok((await page.locator('#nugsGuideOverlay').innerHTML()).includes('>X<'), 'XYZ orientation marker renders');
 
+    await page.locator('#nugsDrawerBackdrop').click();
     await page.locator('#timelineMonitorToggle').check();
     await page.locator('.stage .timeline').waitFor({ state: 'visible' });
     await page.locator('#timelineMonitorClose').click();
     await page.locator('.stage .timeline').waitFor({ state: 'hidden' });
 
-    await page.locator('#nugsDrawerBackdrop').click();
     const canvas = await page.locator('#view').boundingBox();
     assert.ok(canvas && canvas.width > 300, 'canvas has a usable desktop width');
     await page.mouse.move(canvas.x + canvas.width * 0.30, canvas.y + canvas.height * 0.35);
@@ -114,6 +116,7 @@ const mime = {
     await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 1);
     assert.equal(await page.locator('#layers .layer').count(), 1, 'NUGS project import restores the layer');
 
+    await page.locator('#nugsDrawerBackdrop').click();
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('#nugsDrawerToggle').click();
     await page.waitForTimeout(300);
