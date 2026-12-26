@@ -150,6 +150,9 @@ const mime = {
     await page.locator('#zoomIn').click();
     await page.locator('#modeCamera').click();
     await page.locator('#modeObject').click();
+    for (let angle = 0; angle < 9; angle++) {
+      await page.locator('#nugPad [data-angle="' + angle + '"]').click();
+    }
     await page.waitForTimeout(500);
     const beforeReload = await page.locator('#view').evaluate((el) => el.toDataURL());
     const autosaved = await page.evaluate(() => JSON.parse(localStorage.getItem('NUGS_STUDIO_AUTOSAVE_V1')));
