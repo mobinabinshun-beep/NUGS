@@ -378,3 +378,19 @@ This newest correction supersedes the immediately preceding ±45.5px square-cent
 - HTML, runtime, calibration and readiness code remain untouched.
 - Browser/Pages rendering remains NOT VERIFIED; owner visual review is still required.
 \n\n## Status reconciliation — 2026-12-24\n\nThis specification preserves the historical cardboard-carton relay contract and its owner iterations. It must not be read as a description of the currently active loader source. The current main source is the static square/A-B-C baseline documented in [NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md](../NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md). Historical carton, ring and Tracking snapshots remain provenance only unless the owner explicitly reactivates them.\n
+
+
+## Owner superseding phase — NUGS-CALIBRATION-LOADER-IMPLEMENTATION-001 (2026-12-26)
+
+این بخش، قرارداد اجرایی تازهٔ مالک برای فاز فعلی است و هر بند قدیمی متعارض دربارهٔ «فقط CSS»، نبود canvas، یا نبود چرخهٔ RAF را برای این پیاده‌سازی supersede می‌کند؛ تاریخچه حذف نشده است.
+
+- پنجرهٔ ورودی (HTML/CSS) از موتور انیمیشن جعبه (JS/canvas) مستقل نگه داشته می‌شود.
+- یک canvas و یک RAF برای انیمیشن دو جعبه مجاز است؛ ذره، overlay محوشدن، canvas خارج‌صفحه و per-pixel state مجاز نیست.
+- مکانیک و پارامترهای موجود تثبیت شده‌اند؛ زبانهٔ کوتاه جلویی جعبهٔ بزرگ با envelope بازشدن درِ پشتی ولی لولای مستقل افزوده شده است.
+- خط بستر و tickهای دیداری حذف شده‌اند؛ support coordinate نامرئی می‌تواند برای محاسبه باقی بماند.
+- EN پیش‌فرض است؛ EN/FA در پنجره قابل تغییر و با localStorage ماندگار است.
+- Enter World بعد از browser load و یک چرخهٔ کامل کالیبراسیون فعال می‌شود؛ کلیک و Enter هر دو پذیرفته‌اند.
+- پس از ورود، black stage فعلاً placeholder است؛ رندر 360-degree celestial world به مرحلهٔ بعد واگذار شده است.
+- قانون مرحلهٔ بعد: دوربین ثابت و غیرقابل‌کنترل؛ فقط اجسام داخل frustum رندر شوند. موقعیت اشیای بیرون دید می‌تواند در داده/ریاضیات بماند، اما draw/raster هزینه نگیرد.
+- مرجع جزئیات، پارامترها، مسیر ادامه و مرز تست: `docs/NUGS-CALIBRATION-LOADER-IMPLEMENTATION-001-fa.md`.
+- snapshot سرد مستقل: مخزن `N.U-Game-Studio-Archive`، مسیر `04-RECOVERED-SOURCES/NUGS-CALIBRATION-LOADER-001`.
