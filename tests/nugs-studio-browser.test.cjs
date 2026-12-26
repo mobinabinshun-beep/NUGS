@@ -154,6 +154,14 @@ const mime = {
     await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 1);
     const afterReload = await page.locator('#view').evaluate((el) => el.toDataURL());
     assert.equal(afterReload, beforeReload, 'startup restore preserves the scene and camera view');
+    await page.locator('#nugsDrawerToggle').click();
+    await page.locator('#tools [data-tool="select"]').click();
+    await page.locator('#nugsToolSettings').waitFor({ state: 'visible' });
+    assert.ok(await page.locator('#x').evaluate((el) => !!el.closest('#nugsToolSettings')), 'selected-object properties move into the independent inspector');
+    await page.locator('#nugsToolSettingsClose').click();
+    await page.locator('#nugsDrawerToggle').click();
+    await page.locator('#tools [data-tool="brush"]').click();
+    await page.locator('#nugsDrawerToggle').click();
 
 
     const sceneGroup = page.locator('#unifiedDrawer > details.drawer-domain').filter({ hasText: 'صحنه، لایه‌ها و ویرایش' });
