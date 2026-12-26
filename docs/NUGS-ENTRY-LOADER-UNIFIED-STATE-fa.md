@@ -382,3 +382,15 @@
 ### Verification boundary
 - پس از commit، فایل‌های تغییرکرده باید دوباره از GitHub خوانده و تطبیق داده شوند.
 - آزمون دیداری مرورگر، موبایل/دسکتاپ و انتشار Pages جداگانه‌اند و تا مشاهدهٔ واقعی تأییدشده محسوب نمی‌شوند.
+
+
+## Current owner checkpoint — NUGS-CALIBRATION-LOADER-IMPLEMENTATION-001 (2026-12-26)
+
+- وضعیت اجرایی فعلی در main اکنون یک calibration window مستقل از box animation دارد؛ مرجع جزئیات: `docs/NUGS-CALIBRATION-LOADER-IMPLEMENTATION-001-fa.md`.
+- دو جعبه با مسیر/زمان‌بندی قبلی حفظ شده‌اند؛ front tongue کوتاه برای جعبهٔ بزرگ اضافه شده و با درِ پشتی هم‌زمان باز می‌شود.
+- خط بستر و tickهای دیداری حذف شده‌اند؛ support baseline فقط محاسباتی است.
+- زبان EN پیش‌فرض و FA قابل انتخاب است؛ انتخاب در localStorage باقی می‌ماند.
+- پس از browser load و یک چرخهٔ 6.4s، چراغ شروع و Enter World فعال می‌شوند. مقصد فعلی black stage placeholder است.
+- آرشیو سرد: `N.U-Game-Studio-Archive/04-RECOVERED-SOURCES/NUGS-CALIBRATION-LOADER-001`؛ پنجره و انیمیشن در پوشه‌های جدا ذخیره شده‌اند.
+- مرحلهٔ بعدی تیم: جهان کروی 360 درجه با دوربین ثابت و frustum culling؛ خارج میدان دید draw/raster نشود.
+- مرورگر واقعی و Pages هنوز تأیید نشده‌اند.
