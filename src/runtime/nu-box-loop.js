@@ -53,17 +53,17 @@
     const w=scene.w,h=scene.h,big=scene.big,g=scene.ground;
     if(!w||!h)return;
     const t=time%6.4,center=Math.round(w/2);
-    const open=ease((t-.10)/.82);
-    const jump=smooth((t-.62)/1.82);
+    const open=ease((t-.10)/1.40);
+    const jump=smooth((t-.42)/2.02);
     const camera=smooth((t-1.02)/1.42);
     const travel=Math.round(w*.76);
     const childWorldX=-travel*jump;
     const cameraShift=travel*camera;
     const childX=center+childWorldX+cameraShift;
     const parentX=center+cameraShift;
-    const jumpProgress=clamp((t-.62)/1.82,0,1);
+    const jumpProgress=clamp((t-.42)/2.02,0,1);
     const jumpHeight=Math.round(Math.sin(jumpProgress*Math.PI)*scene.h*.30);
-    const airborne=t>=.62&&t<2.44;
+    const emerging=t>=.39;
     const landed=t>=2.44;
     const scale=landed?growthScale(t):.25;
     const childSize=Math.max(2,Math.round(big*scale));
@@ -73,7 +73,7 @@
     const markGap=24,offset=Math.round(cameraShift)%markGap;
     for(let x=-markGap+offset;x<w+markGap;x+=markGap)ctx.fillRect(x,g+5,5,1);
     // Small square begins behind the large one; its rising top clears the parent's silhouette.
-    if(t>=.50){
+    if(emerging){
       const base=landed?g:g-jumpHeight;
       square(childX,base,childSize);
     }
