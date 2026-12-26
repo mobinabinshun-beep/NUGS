@@ -149,7 +149,7 @@ header{padding-right:58px!important}
 /* Canvas is the permanent work surface; navigation exists only as a slim edge handle. */
 .layout{display:block!important;min-height:calc(100dvh - 54px)!important;margin:0!important;padding:0!important}
 .layout>.stage{display:flex!important;flex-direction:column!important;width:100%!important;min-height:calc(100dvh - 54px)!important;gap:6px!important;padding:6px!important}
-#unifiedDrawer{position:fixed!important;z-index:60!important;top:58px!important;right:0!important;bottom:0!important;left:auto!important;width:min(420px,calc(100vw - 34px))!important;height:auto!important;max-height:none!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;gap:8px!important;padding:12px!important;background:#101b2c!important;border:1px solid #405878!important;border-right:0!important;border-radius:14px 0 0 14px!important;box-shadow:-18px 0 55px #0009!important;transform:translateX(110%)!important;transition:transform .24s ease!important;overscroll-behavior:contain}
+#unifiedDrawer{position:fixed!important;z-index:60!important;top:58px!important;right:0!important;bottom:0!important;left:auto!important;width:min(420px,calc(100vw - 34px))!important;min-width:0!important;box-sizing:border-box!important;height:auto!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;display:flex!important;flex-direction:column!important;gap:8px!important;padding:12px!important;background:#101b2c!important;border:1px solid #405878!important;border-right:0!important;border-radius:14px 0 0 14px!important;box-shadow:-18px 0 55px #0009!important;transform:translateX(110%)!important;transition:transform .24s ease!important;overscroll-behavior:contain}
 body.nugs-drawer-open #unifiedDrawer{transform:translateX(0)!important}
 #unifiedDrawer .workspace-brand{position:sticky!important;top:-12px!important;z-index:5!important;padding:10px 4px!important;background:#101b2c!important}
 #unifiedDrawer .workspace-brand span{display:none!important}
@@ -162,6 +162,7 @@ body.nugs-drawer-open #unifiedDrawer{transform:translateX(0)!important}
 #unifiedDrawer details>.drawer-content{display:none!important;visibility:visible!important;max-height:none!important;padding:10px!important;border-top:1px solid var(--line)!important;flex-direction:column!important;gap:9px!important}
 #unifiedDrawer details[open]>.drawer-content{display:flex!important}
 #unifiedDrawer .drawer-domain-content{padding:8px!important;background:#101b2c!important}
+#unifiedDrawer>.drawer-domain,#unifiedDrawer .drawer-domain-content,#unifiedDrawer .drawer-content{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
 #unifiedDrawer .drawer-domain-content>details{border-color:#263b57!important;background:#131e30!important}
 #unifiedDrawer .drawer-domain-content>details>summary{font-size:13px!important;color:#e3f6ff!important;background:#131e30!important}
 #unifiedDrawer .drawer-domain-content>details>.drawer-content{background:#101a29!important}
