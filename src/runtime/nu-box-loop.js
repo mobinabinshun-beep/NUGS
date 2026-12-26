@@ -70,25 +70,29 @@
     if(!w||!h)return;
     const t=time%6.4,center=Math.round(w/2);
     const open=ease((t-.10)/1.40);
-    const camera=smooth((t-1.02)/1.42);
     const travel=Math.round(w*.76);
-    // First rise vertically clear of the parent; only then begin the
-    // right-to-left world travel. The camera follows that horizontal motion.
-    const jumpProgress=clamp((t-.42)/2.02,0,1);
-    const horizontalStart=.16;
+    const launchAt=.42,landAt=2.44;
+    const jumpProgress=clamp((t-launchAt)/(landAt-launchAt),0,1);
+    // B starts at the parent's floor. Its first impulse is almost vertical;
+    // the leftward component develops only after it has begun clearing A.
+    const horizontalStart=.14;
     const horizontalProgress=smoother((jumpProgress-horizontalStart)/(1-horizontalStart));
     const childWorldX=-travel*horizontalProgress;
-    const cameraShift=travel*camera;
+    // Delayed, eased camera follow: B first reads as moving up-left, then
+    // settles near frame center while the stationary parent drifts right.
+    const cameraProgress=smoother((t-(launchAt+.12))/(landAt-(launchAt+.12)));
+    const cameraShift=travel*horizontalProgress*cameraProgress;
     const childX=center+childWorldX+cameraShift;
     const parentX=center+cameraShift;
-    // Asymmetric smooth arc: the apex is deliberately late, near the parent's fade-out.
-    const apex=.60;
+    // Asymmetric jump/dive: a clear upward launch, a late apex, then a
+    // deliberately faster downward dive with a soft ground-contact settle.
+    const apex=.58;
     const arc=jumpProgress<=apex
-      ? smoother(jumpProgress/apex)
+      ? Math.sin((jumpProgress/apex)*Math.PI*.5)
       : 1-smoother((jumpProgress-apex)/(1-apex));
     const jumpHeight=Math.round(arc*scene.h*.34);
-    const emerging=true; // Keep the child in the scene from frame one; the parent silhouette naturally conceals it until it rises above the top edge.
-    const landed=t>=2.44;
+    const emerging=true; // The child begins at A's floor and stays occluded by A until it clears the upper opening.
+    const landed=t>=landAt;
     const scale=landed?growthScale(t):.25;
     const childSize=Math.max(2,Math.round(big*scale));
     ctx.fillStyle=INK;ctx.fillRect(0,0,w,h);
