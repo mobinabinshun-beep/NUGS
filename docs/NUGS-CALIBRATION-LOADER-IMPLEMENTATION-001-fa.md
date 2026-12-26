@@ -162,3 +162,12 @@ To reuse only the animation, bring the JS module and provide its required canvas
 - **Attachment invariant:** the transform origin remains exactly at x - size/2 + 1, parentTop for the entire movement. No linear translation of the hinge, no detached segment.
 - **Intentionally untouched:** tongue width/thickness, hinge point, rear lid, box body, child trajectory, camera, landing, growth, dissolve, loop duration, CSS, and entry/world lifecycle.
 - **Verification boundary:** code and documentation updated on a focused branch. Visual confirmation on the deployed Pages site is still pending.
+
+
+## 13. Owner follow-up — start the circular swing inside the box
+
+- **Root cause in the prior arc:** the hinge was fixed, but the flap's starting angle was 0°, so its long axis lay along the top edge rather than pointing into the box. It therefore did not read as a flap physically tucked inside the box before its circular emergence.
+- **Correction:** keep the same fixed hinge and the same launch-synchronized 0.36-second swing, but change only the angular interval. The flap now starts at 45° into the box's interior and sweeps clockwise through a 135° arc to a final 180° outward-facing pose: `Math.PI*0.25 + swing*Math.PI*0.75`.
+- **Occlusion sequence:** the flap is still drawn before the box body. Its initial inward pose is covered by the body; as the rigid flap rotates around the unchanged hinge, it progressively crosses the front-left edge and becomes visible on the outside. There is no linear translation, scale reveal, or second pivot.
+- **Intentionally untouched:** hinge coordinates, tongue dimensions, swing easing and launch time, rear lid, box body, child trajectory, camera, landing, growth, dissolve, loop duration, CSS, canvas/RAF architecture, and entry/world lifecycle.
+- **Verification boundary:** this is a geometry correction based on source inspection. It has not been visually verified in a browser or on the deployed GitHub Pages site; owner review remains necessary.
