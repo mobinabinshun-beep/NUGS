@@ -23,6 +23,9 @@ for (const token of [
   'PROJECT_LIBRARY_KEY',
   'renderProjectLibrary',
   'saveToLibrary',
+  "schema:'NUGSProject/2'",
+  'selectedId:sel?.id',
+  'restoreAutosave(true)',
   "$('grid').addEventListener('change',render)",
   "$('onion').addEventListener('change',render)",
 ]) {
