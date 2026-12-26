@@ -277,6 +277,12 @@ const mime = {
     await page.locator('#projectLibraryName').fill('Browser smoke project');
     await page.locator('#saveToLibrary').click();
     assert.equal(await page.locator('#projectLibraryList .project-library-item').count(), 1, 'project can be saved to the local library');
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 1);
+    await page.locator('#nugsDrawerToggle').click();
+    await projectGroup.evaluate((el) => { el.open = true; });
+    await library.evaluate((el) => { el.open = true; });
+    assert.equal(await page.locator('#projectLibraryList .project-library-item').count(), 1, 'local project library persists across page reloads');
     await page.locator('#projectLibraryList button').filter({ hasText: 'ادامه' }).click();
     assert.equal(await page.locator('#layers .layer').count(), 1, 'local library can reopen a project');
     await page.locator('#projectLibraryList button').filter({ hasText: 'حذف' }).click();
