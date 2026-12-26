@@ -20,11 +20,11 @@
     if(u<=.78)return 1;
     return 1-smooth((u-.78)/.48);
   };
-  // Parent-specific right fade: begin at the rightmost third,
-  // and reach full disappearance one-fifth in from the right edge.
+  // Parent-specific right-zone fade: start inside the right transition band
+  // and reach zero by the outer edge of that band.
   const parentFade=(x,w)=>{
     const u=x/Math.max(1,w);
-    return 1-smoother((u-(2/3))/((4/5)-(2/3)));
+    return 1-smoother((u-.60)/(.75-.60));
   };
   const scene={w:0,h:0,dpr:1,ground:0,big:40};
   let raf=0,last=0,elapsed=0;
@@ -81,7 +81,7 @@
     // Delayed, eased camera follow: B first reads as moving up-left, then
     // stays near frame center while the stationary parent drifts right.
     const cameraProgress=smoother((t-(launchAt+.12))/(landAt-(launchAt+.12)));
-    const cameraShift=travel*horizontalProgress*cameraProgress;
+    const cameraShift=travel*cameraProgress;
     const childX=center+childWorldX+cameraShift;
     const parentX=center+cameraShift;
     // Short horizontal travel (one-fifth of the frame) paired with a higher
@@ -104,9 +104,13 @@
     // The child is revealed strictly through the top edge, never from below
     // or from either side of the parent.
     const parentTop=g-big;
-    // Fade the parent away in sync with the child's rise, reaching zero exactly at the apex.
-    const parentFadeStart=.18;
-    const parentAlpha=t<launchAt?1:1-smoother((jumpProgress-parentFadeStart)/(apex-parentFadeStart));
+    // Spatial fade is active only in the right-side transition zone. The
+    // time envelope then guarantees full disappearance exactly at the apex.
+    const spatialParentAlpha=parentFade(parentX,w);
+    const temporalParentAlpha=1-smoother((jumpProgress-.46)/(apex-.46));
+    const parentAlpha=spatialParentAlpha<1
+      ? Math.min(spatialParentAlpha,temporalParentAlpha)
+      : 1;
     if(parentAlpha>0){
       ctx.save();ctx.globalAlpha=parentAlpha;
       square(parentX,g,big);
