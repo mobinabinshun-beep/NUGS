@@ -130,6 +130,9 @@ const mime = {
     await page.locator('#fps').fill('24');
     await page.locator('#fps').dispatchEvent('change');
     assert.equal(await page.locator('#fps').inputValue(), '24', 'frame-rate setting is editable in the animation domain');
+    await page.locator('#onion').check();
+    assert.ok(await page.locator('#onion').isChecked(), 'onion-skin monitoring can be enabled');
+    await page.locator('#onion').uncheck();
     await page.locator('#fps').fill('30');
     await page.locator('#fps').dispatchEvent('change');
     await page.locator('#nugsDrawerBackdrop').click();
