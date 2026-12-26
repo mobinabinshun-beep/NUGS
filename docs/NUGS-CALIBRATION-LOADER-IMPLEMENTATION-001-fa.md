@@ -193,3 +193,12 @@ To reuse only the animation, bring the JS module and provide its required canvas
 - **Final pose:** upper lid projects horizontally to the right; lower tongue projects horizontally to the left. Both remain connected at their respective hinges.
 - **Intentionally untouched:** hinge coordinates, flap dimensions, box body, child trajectory, camera, landing, growth, dissolve, loop duration, canvas/RAF architecture, pixel pattern, CSS, entry lifecycle, and world stage. The only animation edits are the upper lid's final continuation and the lower tongue's mirrored angular path/release time.
 - **Verification boundary:** this revision is committed to a focused branch for owner testing. No browser screenshot or live GitHub Pages visual test has been performed in this session.
+
+
+## 16. بازگشت اضطراری پس از خرابی نسخهٔ ۱۵
+
+- **گزارش مالک:** پس از ادغام تغییرات مرحلهٔ ۱۵، انیمیشن از کار افتاد و فقط یک مربع سفید دیده شد.
+- **علت فنی مشخص‌شده در کد:** تابع `rearLid()` در تغییر مرحلهٔ ۱۵ از متغیر `t` استفاده می‌کرد، در حالی که این متغیر در دامنهٔ آن تابع تعریف یا به آن ارسال نشده بود. این خطا هنگام رسم در هر فریم، اجرای `draw()` را متوقف می‌کرد و چرخهٔ انیمیشن را از ادامه بازمی‌داشت.
+- **اقدام اصلاحی:** فایل اجرایی `src/runtime/nu-box-loop.js` عیناً به نسخهٔ موجود در commit پیش از PR شمارهٔ ۴۵، یعنی commit مربوط به وضعیت PR شمارهٔ ۴۴ با شناسهٔ `013ec09e540cb6163f0df853177744a18642def5`، بازگردانده شد. بنابراین هم امتداد اضافی درِ بالایی و هم چرخش نیم‌دایره‌ای زبانهٔ پایینی حذف شده‌اند و رفتار مرحلهٔ ۱۴/PR شمارهٔ ۴۴ دوباره برقرار است.
+- **دامنهٔ بازگشت:** فقط فایل اجرایی انیمیشن به نسخهٔ قبل از PR شمارهٔ ۴۵ بازگردانده می‌شود؛ هیچ پارامتر دیگری خارج از تفاوت‌های همان PR عمداً تغییر نمی‌کند. این مستندات نیز برای ثبت علت خرابی و بازگشت اضطراری به‌روزرسانی شده‌اند.
+- **تأیید:** بازبینی منبع، وجود ارجاع خارج از دامنه به `t` را در نسخهٔ PR شمارهٔ ۴۵ نشان داد. پس از ادغام بازگشت، باید صفحهٔ GitHub Pages در مرورگر بارگذاری و انیمیشن عملاً بررسی شود؛ تا انجام آن، ادعای تست بصری یا تأیید انتشار نمی‌شود.
