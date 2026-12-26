@@ -1164,3 +1164,6 @@ Strictly right-to-left relay: square A point A(right)â†’B(midpoint), square B Aâ
 - UI explains single-active-project behavior, portable NUGS handoff, session-scoped temporary save, and that NUGS/session data is not encrypted. A new explicit action clears the legacy persistent autosave.
 - New canonical policy/guide: `docs/NUGS-STUDIO-SESSION-PRIVACY-001-fa.md`.
 - Automated regression tests were expanded for sessionStorage-only autosave, explicit legacy cleanup, replacement confirmation and privacy copy. Browser lifecycle, cross-tab behavior, large-project memory benchmark and real-device acceptance remain pending until run and observed.
+
+- Verification update: `N.U Native Core` run #555 passed on source/test SHA `69784e7ccd831a855784ef2f72fd296fc379e6c3`; JavaScript syntax, Studio persistence/session contract, Studio regression test, native tests and release build all succeeded. [CI run #555](https://github.com/mobinabinshun-beep/NUGS/actions/runs/52009586233).
+- GitHub Pages run #1153 for current documentation head `f71aa83af53f37e68c77475254f596fa28527c6c` was still in progress at last check. Browser/device acceptance and memory benchmarks have not been performed.
