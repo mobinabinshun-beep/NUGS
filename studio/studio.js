@@ -130,6 +130,44 @@ const guideSection=guideGroupForControls?.querySelector(':scope > .drawer-domain
 const gridLabel=$('grid')?.closest('label');
 if(guideSection&&gridLabel)guideSection.querySelector('.drawer-content').prepend(gridLabel);
 
+/* Independent, floating tool inspector: moving controls keeps one source of truth and stable IDs. */
+const toolSettingsPanel=document.createElement('aside');toolSettingsPanel.id='nugsToolSettings';toolSettingsPanel.hidden=true;toolSettingsPanel.setAttribute('role','region');toolSettingsPanel.setAttribute('aria-label','تنظیمات ابزار فعال');
+toolSettingsPanel.innerHTML='<div class="tool-settings-header"><strong id="nugsToolSettingsTitle">تنظیمات ابزار</strong><label><input id="nugsToolSettingsPinned" type="checkbox"> سنجاق</label><button id="nugsToolSettingsClose" type="button" aria-label="بستن تنظیمات">×</button></div><div id="nugsToolSettingsContent"></div>';
+document.body.append(toolSettingsPanel);
+const toolSettingsContent=$('nugsToolSettingsContent');
+const settingsSources={
+ appearance:originalSections.find(x=>sectionLabel(x).includes('قلم و ظاهر'))?.querySelector(':scope > .drawer-content'),
+ brush:originalSections.find(x=>sectionLabel(x).includes('قلم، فیدینگ'))?.querySelector(':scope > .drawer-content'),
+ properties:originalSections.find(x=>sectionLabel(x).includes('ویژگی‌های انتخاب‌شده'))?.querySelector(':scope > .drawer-content')
+};
+const settingsNodes={appearance:[...(settingsSources.appearance?.childNodes||[])],brush:[...(settingsSources.brush?.childNodes||[])],properties:[...(settingsSources.properties?.childNodes||[])]};
+let settingsPinned=false;
+function restoreToolSettingsNodes(){
+ Object.keys(settingsNodes).forEach(key=>{const host=settingsSources[key];if(host)host.append(...settingsNodes[key])});
+}
+function refreshToolSettings(){
+ restoreToolSettingsNodes();toolSettingsContent.replaceChildren();
+ const drawingTools=['brush','eraser','line','rect','ellipse','circle','polygon','text','bone','cube'];
+ const isDrawing=drawingTools.includes(tool);
+ const isBrush=tool==='brush'||tool==='eraser';
+ const isSelected=tool==='select'&&!!sel;
+ const labels={select:'انتخاب و ویژگی‌های شیء',brush:'قلم‌مو',eraser:'پاک‌کن',line:'خط',rect:'مستطیل',ellipse:'بیضی',circle:'دایره',polygon:'چندضلعی',text:'متن',bone:'استخوان‌بندی',cube:'حجم سه‌بعدی',camera:'دوربین'};
+ $('nugsToolSettingsTitle').textContent='تنظیمات — '+(labels[tool]||tool);
+ if(isDrawing){
+  settingsNodes.appearance.forEach(node=>toolSettingsContent.append(node));
+  if(isBrush)settingsNodes.brush.forEach(node=>toolSettingsContent.append(node));
+ }else if(isSelected){
+  settingsNodes.properties.forEach(node=>toolSettingsContent.append(node));
+ }else if(settingsPinned){
+  const note=document.createElement('p');note.className='small';note.textContent=tool==='select'?'برای ویرایش، ابتدا یک شیء را روی بوم انتخاب کن.':'برای این ابزار هنوز تنظیمات اختصاصی جداگانه‌ای ثبت نشده است.';toolSettingsContent.append(note);
+ }else{
+  toolSettingsPanel.hidden=true;return;
+ }
+ toolSettingsPanel.hidden=false;
+}
+$('nugsToolSettingsPinned').onchange=e=>{settingsPinned=e.target.checked;if(settingsPinned)refreshToolSettings()};
+$('nugsToolSettingsClose').onclick=()=>{settingsPinned=false;$('nugsToolSettingsPinned').checked=false;restoreToolSettingsNodes();toolSettingsContent.replaceChildren();toolSettingsPanel.hidden=true};
+
 /* Search filters categories and subcategories without destroying or recreating controls. */
 $('toolSearch').addEventListener('input',e=>{
  const q=e.target.value.trim().toLocaleLowerCase();
@@ -182,7 +220,7 @@ let items=[],sel=null,tool='select',frame=0,duration=180,fps=30,playing=false,pa
 const clone=x=>JSON.parse(JSON.stringify(x)),uid=()=>Math.random().toString(36).slice(2,10),msg=s=>$('status').textContent=s;
 function obj(type,x,y,w=60,h=60){return{id:uid(),name:type+' '+(items.length+1),type,x,y,w,h,rot:0,opacity:1,color:$('color').value,fill:$('usefill').checked?$('fill').value:'none',stroke:+$('size').value,visible:true,locked:false,points:[],keys:[],path:[],repeat:'loop',start:0,end:90,mask:1,z:0,parentId:null,brushMode:$('brushMode')?.value||'normal'}}
 function snap(){history.push(clone(items));if(history.length>60)history.shift();future=[]}
-function choose(o){sel=o;renderLayers();props()}
+function choose(o){sel=o;renderLayers();props();refreshToolSettings()}
 function renderLayers(){$('layers').innerHTML='';[...items].reverse().forEach(o=>{let b=document.createElement('div');b.className='layer'+(o===sel?' sel':'');let name=document.createElement('span');name.textContent=o.name||o.type;let vis=document.createElement('button');vis.dataset.a='v';vis.textContent=o.visible?'◉':'○';vis.title='نمایش/پنهان';let lock=document.createElement('button');lock.dataset.a='l';lock.textContent=o.locked?'🔒':'🔓';lock.title='قفل/بازکردن';b.append(name,vis,lock);b.onclick=e=>{if(e.target.dataset.a==='v')o.visible=!o.visible;else if(e.target.dataset.a==='l')o.locked=!o.locked;else choose(o);renderLayers();render()};$('layers').append(b)})}
 function props(){if(!sel)return;let st=stateAt(sel,frame);for(let [id,v] of [['x',st.x],['y',st.y],['w',st.w],['h',st.h],['rot',st.rot],['op',st.opacity]])$(id).value=v}
 function stateAt(o,f){let k=o.keys.slice().sort((a,b)=>a.f-b.f),s={x:o.x,y:o.y,w:o.w,h:o.h,rot:o.rot,opacity:o.opacity};if(k.length){let a=k[0],b=k[k.length-1];if(f<=a.f)s={...a};else if(f>=b.f)s={...b};else for(let i=0;i<k.length-1;i++)if(f>=k[i].f&&f<=k[i+1].f){a=k[i];b=k[i+1];let t=(f-a.f)/(b.f-a.f),ease=a.ease||'linear';if(ease==='ease-in')t*=t;else if(ease==='ease-out')t=1-(1-t)*(1-t);else if(ease==='ease-in-out')t=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;else if(ease==='step')t=0;s=Object.fromEntries(['x','y','w','h','rot','opacity'].map(p=>[p,a[p]+(b[p]-a[p])*t]));break}}if(o.path&&o.path.length>1){let start=+o.start||0,end=Math.max(start+1,+o.end||90),t=(f-start)/(end-start);if(o.repeat==='loop')t=((t%1)+1)%1;else if(o.repeat==='pingpong'){t=((t%2)+2)%2;if(t>1)t=2-t}else t=Math.max(0,Math.min(1,t));let z=t*(o.path.length-1),i=Math.min(o.path.length-2,Math.floor(z)),u=z-i,a=o.path[i],b=o.path[i+1];s.x=a.x+(b.x-a.x)*u;s.y=a.y+(b.y-a.y)*u}return s}
@@ -199,7 +237,7 @@ function render(){const mainCtx=ctx;ctx=workCanvas.getContext('2d');ctx.clearRec
 function setFrame(n){frame=Math.max(0,Math.min(duration,+n||0));props();render()}
 function point(e){return camPoint(e)}
 function hit(p){return [...items].sort((a,b)=>(+b.z||0)-(+a.z||0)).find(o=>{if(!o.visible||o.locked)return false;let s=stateAt(o,frame),w=worldLayer(o,s),q=projectWorld(w.x,w.y,w.z);return Math.abs(p.x-q.x)<Math.max(20,o.w*q.scale/2)&&Math.abs(p.y-q.y)<Math.max(20,o.h*q.scale/2)})}
-$('tools').onclick=e=>{let b=e.target.closest('[data-tool]');if(!b)return;tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b));msg('ابزار: '+tool)};
+$('tools').onclick=e=>{let b=e.target.closest('[data-tool]');if(!b)return;tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b));refreshToolSettings();setDrawerOpen(false);msg('ابزار: '+tool)};
 c.onpointerdown=e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});c.setPointerCapture(e.pointerId);if(pointers.size===2){draw=null;let a=[...pointers.values()];gesture={mid:{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2},dist:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),angle:Math.atan2(a[1].y-a[0].y,a[1].x-a[0].x),camera:{...camera}};return}if(navMode==='camera'){gesture={single:{x:e.clientX,y:e.clientY},camera:{...camera}};return}let p=point(e);if(tool==='select'){let o=hit(p);if(o){p=unprojectWorld(p.x,p.y,o.z||0);choose(o);if(!o.locked){let st=stateAt(o,frame);snap();o.x=st.x;o.y=st.y;o.w=st.w;o.h=st.h;o.rot=st.rot;o.opacity=st.opacity;draw={move:o,dx:p.x-o.x,dy:p.y-o.y}}}else choose(null)}else if(tool==='polygon'){poly.push(p);if(e.detail>=2){snap();let o=obj('polygon',p.x,p.y,60,60);o.points=poly;items.push(o);poly=[];choose(o)}}else if(tool==='text'){let t=prompt('متن را بنویس');if(t){snap();let o=obj('text',p.x,p.y,180,40);o.text=t;items.push(o);choose(o)}}else{snap();draw={start:p,last:p,type:tool,points:[p]}}render()};
 c.onpointermove=e=>{if(pointers.has(e.pointerId))pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(gesture&&pointers.size>=2){let a=[...pointers.values()],mid={x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2},dist=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),ang=Math.atan2(a[1].y-a[0].y,a[1].x-a[0].x),g=gesture;camera.zoom=Math.max(.15,Math.min(8,g.camera.zoom*dist/Math.max(1,g.dist)));camera.rot=g.camera.rot+ang-g.angle;let cr=c.getBoundingClientRect(),sx=c.width/cr.width,sy=c.height/cr.height;camera.x=g.camera.x+(mid.x-g.mid.x)*sx;camera.y=g.camera.y+(mid.y-g.mid.y)*sy;render();return}if(gesture&&gesture.single){let cr=c.getBoundingClientRect();camera.x=gesture.camera.x+(e.clientX-gesture.single.x)*c.width/cr.width;camera.y=gesture.camera.y+(e.clientY-gesture.single.y)*c.height/cr.height;render();return}if(!draw)return;let p=point(e);if(draw.move){draw.move.x=p.x-draw.dx;draw.move.y=p.y-draw.dy}else if(draw.type==='brush'||draw.type==='eraser')draw.points.push(p);else{draw.last=p;draw.x=Math.min(draw.start.x,p.x);draw.y=Math.min(draw.start.y,p.y);draw.w=Math.abs(p.x-draw.start.x);draw.h=Math.abs(p.y-draw.start.y)}render()};
 c.onpointerup=e=>{pointers.delete(e.pointerId);if(gesture){if(pointers.size<2)gesture=null;return}if(!draw)return;if(draw.move){let moved=draw.move;if(moved.keys?.length){let st={f:frame,x:moved.x,y:moved.y,w:moved.w,h:moved.h,rot:moved.rot,opacity:moved.opacity,ease:$('easing').value};moved.keys=moved.keys.filter(k=>k.f!==frame);moved.keys.push(st);moved.keys.sort((a,b)=>a.f-b.f)}draw=null;props();render();return}let d=draw;draw=null;let end=d.last||d.start,bounds;if(d.type==='brush'||d.type==='eraser'){let xs=d.points.map(p=>p.x),ys=d.points.map(p=>p.y);bounds={x:(Math.min(...xs)+Math.max(...xs))/2,y:(Math.min(...ys)+Math.max(...ys))/2,w:Math.max(1,Math.max(...xs)-Math.min(...xs)),h:Math.max(1,Math.max(...ys)-Math.min(...ys))}}else bounds={x:(d.start.x+end.x)/2,y:(d.start.y+end.y)/2,w:Math.abs(end.x-d.start.x),h:Math.abs(end.y-d.start.y)};if(d.type==='circle'){let side=Math.max(bounds.w,bounds.h);bounds.x=d.start.x+(end.x>=d.start.x?side:-side)/2;bounds.y=d.start.y+(end.y>=d.start.y?side:-side)/2;bounds.w=bounds.h=side}let o=obj(d.type,bounds.x,bounds.y,bounds.w,bounds.h);if(d.type==='line'){o.lineStart={x:d.start.x-bounds.x,y:d.start.y-bounds.y};o.lineEnd={x:end.x-bounds.x,y:end.y-bounds.y}}o.stroke=+$('size').value;o.opacity=+$('alpha').value;o.color=$('color').value;o.fill=$('usefill').checked?$('fill').value:'none';if(d.type==='brush'||d.type==='eraser'){o.points=d.points;if(d.type==='eraser')o.stroke=Math.max(12,o.stroke*2)}items.push(o);choose(o);render()};
@@ -233,7 +271,7 @@ function applyProject(data){
   camera.zoom=Math.max(.15,Math.min(8,n('zoom',camera.zoom)));camera.rot=n('rot',camera.rot);
   camera.rx=n('rx',camera.rx);camera.ry=n('ry',camera.ry);camera.rz=n('rz',camera.rz);
  }
- $('fps').value=fps;$('duration').value=duration;$('frame').value=frame;window._bvh=d.bvh||null;sel=items.find(o=>o.id===d.selectedId)||items[0]||null;syncCameraUI();renderLayers();props();render();msg('پروژه با موفقیت بارگذاری شد');
+ $('fps').value=fps;$('duration').value=duration;$('frame').value=frame;window._bvh=d.bvh||null;sel=items.find(o=>o.id===d.selectedId)||items[0]||null;syncCameraUI();renderLayers();props();refreshToolSettings();render();msg('پروژه با موفقیت بارگذاری شد');
 }
 const STORAGE_KEY='NUGS_STUDIO_AUTOSAVE_V1';let autosaveTimer=0;
 function autosaveLocal(){
