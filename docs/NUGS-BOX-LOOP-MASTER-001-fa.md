@@ -356,7 +356,7 @@
 - Its inverse, «حرکت از چپ به راست», means visible screen-space left-to-right, analogous to Latin reading direction.
 - This is a visual/spatial naming convention only. It must not be inferred from page language, Unicode bidi, browser locale, CSS direction, or text layout.
 - With a tracking camera, distinguish world motion from screen motion: B travels left in world space while the camera follows; B remains near screen center and stationary world object A appears to move right on screen.
-- The reusable, project-independent rule is recorded in the knowledge library: https://github.com/mobinabinshun-beep/Danesh-NU-Library-Repository-NUGS/blob/main/domains/neutral-animation-motion-protocol-fa.md
+- Neutral motion reference: internal knowledge-library links are intentionally omitted from this public specification.
 
 ### Temporary calibration values — not final owner-approved geometry
 
@@ -612,5 +612,5 @@ Source changes and syntax checks do not prove browser appearance. The live page 
 - پس از load مرورگر و تکمیل یک چرخهٔ 6.4s، چراغ شروع چشمک می‌زند و Enter World با کلیک یا کلید Enter فعال می‌شود.
 - مقصد فعلی Enter World یک صفحهٔ سیاه خالی است؛ رندر اجرام آسمانی 360 درجه و frustum culling به تیم بعدی واگذار شده است. قانون فاز بعد: دوربین ثابت، بدون کنترل حرکت؛ فقط اشیای داخل میدان دید draw/raster شوند.
 - سند جزئیات و مسیر تیم: [NUGS-CALIBRATION-LOADER-IMPLEMENTATION-001](./NUGS-CALIBRATION-LOADER-IMPLEMENTATION-001-fa.md).
-- آرشیو سرد و مستقل: [NUGS-CALIBRATION-LOADER-001](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/tree/main/04-RECOVERED-SOURCES/NUGS-CALIBRATION-LOADER-001).
+- Cold reusable snapshot: internal archive links are intentionally omitted from this public specification.
 - **مرز تأیید:** سورس و snapshot آرشیو ثبت و دوباره دریافت شده‌اند؛ آزمون مرورگر و Pages هنوز انجام نشده است.
