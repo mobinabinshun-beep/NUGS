@@ -17,7 +17,7 @@ c.addEventListener('wheel',e=>{e.preventDefault();let before=camPoint(e);camera.
 const layout=document.querySelector('.layout'),stage=document.querySelector('.stage'),oldDrawers=[...layout.querySelectorAll(':scope > aside')],drawer=document.createElement('aside');drawer.id='unifiedDrawer';
 const brand=document.createElement('div');brand.className='workspace-brand';brand.innerHTML='<b>N.U Game Studio</b><span>میزکار یکپارچه · جست‌وجو و دسترسی مستقیم</span><input id="toolSearch" type="search" placeholder="جست‌وجوی ابزار، بخش یا فرمان…" aria-label="جست‌وجوی ابزارها">';drawer.append(brand);
 function packSections(source,prefix){let current=null,content=null;[...source.childNodes].forEach(node=>{if(node.nodeType===1&&node.tagName==='H3'){current=document.createElement('details');content=document.createElement('div');content.className='drawer-content';let summary=document.createElement('summary');summary.textContent=node.textContent.trim();current.append(summary,content);drawer.append(current)}else if(current){if(node.nodeType===1&&node.tagName==='HR')return;content.append(node)}})}
-oldDrawers.forEach((a,i)=>packSections(a,i?'properties':'tools'));oldDrawers.forEach(a=>a.remove());layout.append(drawer);
+oldDrawers.forEach((a,i)=>packSections(a,i?'properties':'tools'));oldDrawers.forEach(a=>a.remove());document.body.append(drawer);
 /* Keep high-frequency controls and the complete layer stack at the top of the workspace. */
 const priority=['لایه‌ها','ابزارهای طراحی','قلم و ظاهر','ویژگی‌های انتخاب‌شده','کتابخانهٔ نمونه‌ها'];
 const sections=[...drawer.querySelectorAll(':scope > details')];
