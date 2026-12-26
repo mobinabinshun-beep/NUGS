@@ -328,5 +328,6 @@ $('copyCode').onclick=async()=>{const value=$('codePreview').value;if(!value){$(
 $('exportGIF').disabled=true;$('exportVideo').disabled=true;
 $('exportGIF').title='در این نسخه encoder خروجی GIF وجود ندارد';$('exportVideo').title='در این نسخه encoder ویدیو وجود ندارد';
 $('svg').onclick=()=>download('nugs-workbench.svg',svgOut(),'image/svg+xml');$('htmlout').onclick=()=>download('nugs-workbench.html','<!doctype html><meta charset="utf-8"><body style="margin:0;background:#080e19">'+svgOut()+'</body>','text/html');
-renderLayers();render();\n})();
+renderLayers();render();
+})();
 </script></body></html>
