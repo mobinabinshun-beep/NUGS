@@ -5,7 +5,7 @@
 - تاریخ: 2026-12-26
 - وضعیت: PROPOSED / IMPLEMENTATION-NOT-STARTED
 - مالک پیشنهادی: NUGS Spatial Core
-- مرجع دانش: https://github.com/mobinabinshun-beep/Danesh-NU-Library-Repository-NUGS/blob/main/domains/geometric-relations-and-shape-construction-fa.md
+- مرجع دانش: [ارجاع زیرساختی داخلی حذف شد]
 - پیش‌نیاز: NU-SPEC-004 geometric line primitives
 
 ## 1. هدف
