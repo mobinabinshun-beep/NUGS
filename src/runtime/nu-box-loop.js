@@ -113,15 +113,17 @@
     pixelRect(-width,-Math.round(thickness/2),width,thickness,progress);
     ctx.restore();
   }
-  function frontTongue(x,y,size,open,progress){
+  function frontTongue(x,y,size,emerge,open,progress){
     const width=Math.max(5,Math.round(size*.34));
     const thickness=Math.max(3,Math.round(size*.12));
-    // Attached short front tongue: hinge sits exactly on the front-left top edge.
-    // Its own launch-synced envelope gives it a quick outward flick after the rear lid starts opening.
+    // The tongue starts tucked inside the box. Its inner end stays anchored at the
+    // front-left top edge while the free end slides outward, then the flap pivots.
+    const slide=ease(emerge);
+    const visibleWidth=width*slide;
     ctx.save();
     ctx.translate(Math.round(x-size/2+1),Math.round(y));
     ctx.rotate(-open*Math.PI*.34);
-    pixelRect(-width,-Math.round(thickness/2),width,thickness,progress);
+    pixelRect(-visibleWidth,-Math.round(thickness/2),visibleWidth,thickness,progress);
     ctx.restore();
   }
   function growthScale(t){
@@ -146,8 +148,10 @@
     const open=ease((t-.10)/1.40);
     const travel=Math.round(w*.25);
     const launch=.42,land=2.44;
-    // The short front tongue stays shut until launch, then flicks open over 0.16s.
-    const tongueOpen=ease((t-launch)/.16);
+    // First slide the attached tongue out from inside the box; only then pivot it.
+    // Both phases are smooth and launch-synchronized, with no sudden visibility pop.
+    const tongueEmerge=ease((t-launch)/.20);
+    const tongueOpen=ease((t-(launch+.20))/.16);
     const jump=clamp((t-launch)/(land-launch),0,1);
     const horizontal=smoother((jump-.14)/.86);
     const cameraProgress=smoother((t-(launch+.12))/(land-(launch+.12)));
@@ -167,7 +171,7 @@
 
     if(parentProgress<1){
       boxBody(parentX,g,big,parentProgress);
-      frontTongue(parentX,parentTop,big,tongueOpen,parentProgress);
+      frontTongue(parentX,parentTop,big,tongueEmerge,tongueOpen,parentProgress);
       rearLid(parentX,parentTop,big,open,parentProgress);
     }
 

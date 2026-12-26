@@ -133,3 +133,13 @@ To reuse only the animation, bring the JS module and provide its required canvas
 - **Intentionally untouched:** rear-lid hinge and motion, tongue width/thickness/rotation direction/maximum angle, box body, child trajectory, camera-follow composition, landing, growth plateaus, parent dissolve, cycle duration, canvas/RAF architecture, Entry Gate lifecycle, CSS, and world stage.
 - **Source:** `src/runtime/nu-box-loop.js`, function `frontTongue()` and the local `draw()` timing value `tongueOpen`.
 - **Verification boundary:** source and handoff text are updated on the isolated correction branch. No deployed browser or mobile visual pass is claimed; owner visual review is still required.
+
+
+## 10. Follow-up correction — gradual emergence of the attached front tongue
+
+- **Observed defect:** the tongue was already rendered at full length and only changed its angle. This made it seem to pop into view before opening, rather than emerging from inside the box.
+- **Correction:** the tongue now has a distinct smooth emergence phase synchronized to the existing child launch: `tongueEmerge = ease((t - launch) / 0.20)`. Its visible length grows continuously from zero to its unchanged full width while its hinge remains fixed at the front-left top edge.
+- **Opening phase:** only after emergence completes does the tongue rotate outward: `tongueOpen = ease((t - (launch + 0.20)) / 0.16)`. The rear lid's existing timing remains unchanged.
+- **Attachment invariant:** the free edge moves outward as the visible flap extends, but the hinge remains fixed throughout. The flap is never detached or drawn as an independent projectile.
+- **Intentionally untouched:** all body geometry, rear lid, jump path, camera follow, landing, growth, dissolve, loop cycle, render architecture, Entry Gate, CSS, and world stage.
+- **Verification boundary:** code and documentation updated on a focused branch. A browser/Pages visual review is still required; no visual acceptance is claimed.
