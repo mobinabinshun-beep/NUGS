@@ -1150,3 +1150,6 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - importer از NUGS v2 پشتیبانی می‌کند و برای سازگاری، autosave قدیمی `NUGS-Studio-Project` نسخهٔ ۱ و JSON قدیمی Workbench را نیز می‌پذیرد؛ نسخه/فرمت ناشناخته رد می‌شود.
 - BVH بخشی از snapshot نسخهٔ ۲ است و در بازیابی پروژهٔ بدون BVH پاک می‌شود تا دادهٔ پروژهٔ قبلی به پروژهٔ تازه نشت نکند.
 - تست رگرسیون برای NUGS v2، legacy v1، legacy Workbench/BVH، رد نسخهٔ ناشناخته، شناسهٔ تکراری و عدم mutation ناقص توسعه یافته است. نتیجهٔ اجرای CI جدید باید از run نهایی گرفته شود.
+
+- Final regression verification for the complete source/test batch: `N.U Native Core` run #547, SHA `42377b1ec3ccb8c4d43a303c14d16a8ddfeeda62`, SUCCESS; Studio inline JavaScript/persistence step, `tests/studio-project-validation.test.js`, celestial XML validation, native tests and release build all passed. [Run #547](https://github.com/mobinabinshun-beep/NUGS/actions/runs/52004175598).
+- The current documentation-head Pages run #1137 (SHA `90fcfe0edd7ef28f0d5818be9ef66d7a9d4a82f1`) was still pending at last check; deployment completion and real-browser acceptance are not claimed.
