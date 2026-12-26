@@ -555,3 +555,12 @@ The two square elements are persistent scene content. A request to animate the b
 - Drawer is a right-side overlay with right-to-left motion; canvas expands to the workspace width. Added initial fa/en/nl language selector and section-level translation.
 - Full specification, tests and limitations: `docs/NUGS-3D-DRAW-ANIMATION-001-fa.md`.
 - V8 syntax check passed. Real browser interaction, full localization and the full mesh/sculpt/rig/physics engine remain pending.
+
+
+## 13. حاکمیت توسعه و روال Git — NUGS-MAINLINE-ONLY-001
+
+- پروتکل canonical و لازم‌الاجرا: [NUGS-MAINLINE-ONLY-001 v1.0.0](https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project./blob/main/01-PROTOCOL-REGISTRY/NUGS-MAINLINE-ONLY-001-fa.md).
+- سیاست اجرایی محلی: [NU-POLICY-001](NU-POLICY-001-main-only-no-clones.md).
+- تنها شاخهٔ توسعه: `main`. ساخت branch، clone، fork، worktree، mirror، خط موازی و PR به‌عنوان مسیر عادی توسعه ممنوع است.
+- پیش از هر تغییر، همین Index، وضعیت پروژه، spec مرتبط و فایل هدف از `main` خوانده شود؛ SHA فعلی فایل و شاخه بررسی شود؛ تغییرات کوچک و ترتیبی باشند و پس از commit read-back شوند.
+- رخداد نقض روال: `NUGS-WORKFLOW-001`؛ branch ناخواسته و PR #47 در HOLD تاریخی هستند و بدون دستور صریح مالک نه حذف و نه merge می‌شوند. توسعه از `main` ادامه می‌یابد.
