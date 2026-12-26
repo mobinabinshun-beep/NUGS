@@ -70,3 +70,26 @@ Branches that cannot yet be deleted remain marked **CANDIDATE_DELETE** with a **
 The only active development branch remains `main`. This amendment does not authorize creation of new branches, clones, forks, worktrees, mirrors, or parallel development lines. It also does not authorize blind merging of old branch contents into `main`.
 
 The first controlled snapshot recorded for `fix/studio-functional-core-2026-12-26` preserves all nine files changed by PR #36. Its complete 109-commit history is **not yet archived as a Git-native bundle**, so that branch remains `CANDIDATE_DELETE / HOLD` and must not be deleted yet.
+
+
+## 8. Canonical normative authority — NUGS-MAINLINE-ONLY-001
+
+**Effective date:** 2026-12-27  
+**Canonical protocol:** [NUGS-MAINLINE-ONLY-001 v1.0.0](https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project./blob/main/01-PROTOCOL-REGISTRY/NUGS-MAINLINE-ONLY-001-fa.md)  
+**Status:** OWNER-DIRECTED / RATIFIED / ACTIVE
+
+This file is the repository-local execution policy. The Protocols repository above owns the canonical normative text and approval status. Both documents must remain aligned. If a mismatch is found, stop the affected operation and ask the owner; do not infer permission from the less restrictive text.
+
+## 9. Incident record — NUGS-WORKFLOW-001
+
+- **Incident ID:** `NUGS-WORKFLOW-001`
+- **Date recorded:** 2026-12-27
+- **Description:** An unauthorized separate branch was created despite the main-only instruction.
+- **Branch:** `fix/front-tongue-mirrored-half-turn-20261227`
+- **HEAD commit:** `32496ac197637569d48370130b6900036e32e4de`
+- **Related PR:** [#47](https://github.com/mobinabinshun-beep/NUGS/pull/47)
+- **Disposition:** HOLD / historical exception record only. Do not use for new work. Do not merge or delete the PR/ref without a separate explicit owner instruction.
+- **Recovery point:** Continue from the current `main` state; do not transplant the branch diff automatically.
+- **Prevention:** At every NUGS session start, read the canonical protocol and this policy before any Git operation. Never create a branch, clone, fork, worktree, mirror, or parallel PR.
+
+The incident identifier is permanent and must be reused when referring to this specific workflow violation; it must not be reassigned.
