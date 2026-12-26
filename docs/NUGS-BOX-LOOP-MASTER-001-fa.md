@@ -396,3 +396,30 @@ This record is documentation and temporary calibration only. It does not claim s
 - Stage D3 intentionally stops before landing. The next stage adds landing, exactly three growth steps and the repeated handoff after review of this first slice.
 - Commits: 9b40b2d0005e942788dae99296df57801f9dc034 (CSS), 649353733d0bf144bc020f48a13d5e01b24396e0 (JS), dae4fed8f164b495215a409b40eb85ad7cf22be6 (HTML), fb0837e3204310ae524e2be2d9cfaff6c469d415 (staged-hold correction).
 - Source re-fetch confirmed the active mount, stylesheet and script references. Browser visual test, Pages deployment and owner acceptance remain unverified.
+
+
+---
+
+## Owner feedback correction — lightweight visible Chrome-Dino-style loop
+
+**Date:** 2026-12-26  
+**Status:** implementation correction on main; browser acceptance still pending.
+
+The owner reported that the published result showed no visible animation and still looked like a square, and asked for code cleanup and lower rendering load. Source audit found two direct causes:
+
+1. The previous D3 coordinate math made B's world travel and camera translation nearly cancel in screen space, leaving B with almost no visible horizontal travel.
+2. The active page still loaded and booted the wider N.U engine stack, while the shared scene stylesheet retained many historical square/guide rules and overrides.
+
+### Corrective implementation
+
+- Replaced the old multi-engine entry page with a focused scene page: one canvas, one small stylesheet and one animation controller.
+- Removed the unrelated atmosphere, celestial, scene-experience, game, audio, lighting, VR, stereo, interaction and engine-hub boot path from this entry route. This is a page-entry performance isolation, not deletion of those project modules.
+- Replaced DOM square elements and accumulated legacy scene CSS with a canvas-drawn carton: front face, visible side depth, top plane, tape/seams, hinged lid and ground contact shadow.
+- Uses one requestAnimationFrame loop, elapsed-time progression, device-pixel-ratio cap of 1.5, no CSS filters/backdrop blur, and pauses while the document is hidden.
+- Screen-space motion is explicitly screenX = center + worldX - cameraX. B first moves visibly left; camera then follows it. A/parent moves right and fades. The fixed ground baseline stays fixed while restrained ground marks communicate relative travel.
+- Added two alternating generations in an 11.6-second loop: emergence, jump, landing, distinct 70% / 85% / 100% growth steps, then role handoff. At most two cartons are drawn.
+- Reduced-motion preference renders a settled carton without continuous motion.
+
+### Verification boundary
+
+Source changes are committed and must be re-fetched for source-level verification. This does **not** claim a real browser test, a successful Pages deployment, or visual acceptance. The live URL could not be inspected through the available page-inspection route in this session. The next acceptance target is actual desktop and mobile rendering: clear carton identity, visible leftward jump, camera follow, fixed baseline, three growth steps and seamless repeated handoff.
