@@ -137,7 +137,7 @@ $('projectImportFile').onchange=e=>{openProjectFile(e.target.files?.[0]);e.targe
 const projectDrop=$('projectDrop');
 ['dragenter','dragover'].forEach(type=>projectDrop.addEventListener(type,e=>{e.preventDefault();projectDrop.classList.add('dragover')}));
 ['dragleave','drop'].forEach(type=>projectDrop.addEventListener(type,e=>{e.preventDefault();projectDrop.classList.remove('dragover')}));
-projectDrop.addEventListener('drop',e=>{const file=[...(e.dataTransfer?.files||[])].find(f=>/\\.(nugs|json)$/i.test(f.name)||f.type==='application/json');if(file)openProjectFile(file);else msg('فقط فایل NUGS یا JSON قابل ورود است')});
+projectDrop.addEventListener('drop',e=>{const file=[...(e.dataTransfer?.files||[])].find(f=>/\.(nugs|json)$/i.test(f.name)||f.type==='application/json');if(file)openProjectFile(file);else msg('فقط فایل NUGS یا JSON قابل ورود است')});
 
 $('restoreLocal').onclick=restoreAutosave;
 $('new').onclick=()=>{if(!confirm('پروژهٔ جاری پاک شود؟ ابتدا از آن خروجی بگیر.'))return;snap();items=[];sel=null;frame=0;duration=180;fps=30;$('frame').value=0;$('duration').value=180;$('fps').value=30;renderLayers();render();msg('پروژهٔ تازه ساخته شد')};
