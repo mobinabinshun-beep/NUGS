@@ -82,7 +82,7 @@
       ? smoother(jumpProgress/apex)
       : 1-smoother((jumpProgress-apex)/(1-apex));
     const jumpHeight=Math.round(arc*scene.h*.30);
-    const emerging=t>=.39;
+    const emerging=true; // Keep the child in the scene from frame one; the parent silhouette naturally conceals it until it rises above the top edge.
     const landed=t>=2.44;
     const scale=landed?growthScale(t):.25;
     const childSize=Math.max(2,Math.round(big*scale));
