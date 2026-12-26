@@ -2,12 +2,14 @@
 
 **Status:** Active owner instruction  
 **Effective date:** 2026-12-27  
-**Repository scope:** This repository only  
+**Repository scope:** All repositories registered as part of NUGS in the canonical NUGS Map, including this repository and the central Protocol Registry  
 **Authoritative branch:** `main`
+
+**Canonical NUGS-wide policy:** [NUGS-MAINLINE-ONLY-001 v1.1.0](https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project./blob/main/01-PROTOCOL-REGISTRY/NUGS-MAINLINE-ONLY-001-fa.md)
 
 ## 1. Binding rule
 
-All future code, documentation, test, and configuration changes in this repository must be made directly and sequentially on the existing `main` branch.
+All future code, documentation, test, and configuration changes in every repository within the NUGS scope must be made directly and sequentially on that repository's existing `main` branch.
 
 ## 2. Prohibited workflow
 
