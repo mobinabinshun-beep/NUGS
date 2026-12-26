@@ -236,10 +236,12 @@ function obj(type,x,y,w=60,h=60){return{id:uid(),name:type+' '+(items.length+1),
 
 function snap(){history.push(clone(items));if(history.length>60)history.shift();future=[]}
 const AUTOSAVE_KEY='NUGS_STUDIO_AUTOSAVE_V1';let autosaveTimer=0;
-function projectSnapshot(){return{schema:'NUGS-Studio-Project',version:1,width:c.width,height:c.height,fps,duration,frame,selectedId:sel?.id||null,camera:clone(camera),items:clone(items),savedAt:new Date().toISOString()}}
+function projectSnapshot(){return{format:'NUGS-PROJECT',version:2,width:c.width,height:c.height,fps,duration,frame,selectedId:sel?.id||null,camera:clone(camera),items:clone(items),bvh:window._bvh||null,savedAt:new Date().toISOString()}}
 function autosaveLocal(){if(autosaveTimer)return;autosaveTimer=setTimeout(()=>{autosaveTimer=0;try{localStorage.setItem(AUTOSAVE_KEY,JSON.stringify(projectSnapshot()));if($('autosaveStatus'))$('autosaveStatus').textContent='ذخیرهٔ خودکار انجام شد'}catch(err){if($('autosaveStatus'))$('autosaveStatus').textContent='ذخیرهٔ خودکار در دسترس نیست'}},600)}
 function restoreProjectData(data){
  if(!data||typeof data!=='object'||Array.isArray(data)||!Array.isArray(data.items))throw new Error('ساختار پروژه معتبر نیست');
+ if(data.format&&data.format!=='NUGS-PROJECT')throw new Error('نوع پروندهٔ پروژه پشتیبانی نمی‌شود');
+ if(data.format==='NUGS-PROJECT'&&Number(data.version)!==2)throw new Error('نسخهٔ پروژه پشتیبانی نمی‌شود');
  if(data.schema&&data.schema!=='NUGS-Studio-Project')throw new Error('نوع پروندهٔ پروژه پشتیبانی نمی‌شود');
  if(data.schema==='NUGS-Studio-Project'&&Number(data.version)!==1)throw new Error('نسخهٔ پروژه پشتیبانی نمی‌شود');
  const ids=new Set();
