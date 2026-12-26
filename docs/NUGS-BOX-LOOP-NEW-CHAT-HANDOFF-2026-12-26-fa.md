@@ -110,3 +110,12 @@ The prior assistant appended a CSS block marked `NUGS-CHROME-DINO-CAMERA-001 / G
 - **مستند ادامه:** `docs/NUGS-CALIBRATION-LOADER-IMPLEMENTATION-001-fa.md`.
 - **تأیید:** GitHub source و archive read-back لازم است؛ مرورگر واقعی و Pages هنوز آزموده نشده‌اند.
 - **قدم بعدی:** عضو بعدی ابتدا این سند و archive manifest را بخواند و سپس آزمون بصری desktop/mobile را انجام دهد.
+
+
+### Final integration detail — lifecycle events and exact source snapshot
+
+- موتور لودر دو رویداد عمومی منتشر می‌کند: `nu:calibration-ready` پس از browser load + یک چرخهٔ کامل، و `nu:enter-world` پس از کلیک/Enter. عضو بعدی موتور دنیا را به این رویدادها متصل کند؛ به کد جعبه وابسته‌اش نکند.
+- Blob SHAهای snapshot فعال: `index.html` = `bdf8e156ef324be2d210fa3a8cc0ae60e7ebcc56`; CSS = `9b68415177a35eccb0b77191b3d789c76f29938c`; JS = `63482c5fa3fe7bceadce4ed832df3b10cc554fb0`.
+- Commitهای فایل‌های فعال: HTML `cc54f048e6a41f11a24994002363c6d799b9064f`; CSS `0701c253dc9053971b72a6fb3a78cdfcd4493219`; آخرین JS/lifecycle `25e566b975c5a5a9f60da4c34593a97304dcb208`.
+- آرشیو cold در مخزن `N.U-Game-Studio-Archive` با تطبیق byte-for-byte سه فایل و manifest تأیید شد. مسیر: `04-RECOVERED-SOURCES/NUGS-CALIBRATION-LOADER-001`.
+- بررسی نحوی JS با V8 موفق بود؛ این تست جایگزین تست مرورگر نیست.
