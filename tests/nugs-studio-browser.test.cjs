@@ -171,7 +171,14 @@ const mime = {
     await page.locator('#apply').click();
     const projectGroup = page.locator('#unifiedDrawer > details.drawer-domain').filter({ hasText: 'پروژه، کتابخانه و خروجی' });
     await projectGroup.evaluate((el) => { el.open = true; });
-    await projectGroup.locator(':scope > .drawer-domain-content > details.drawer-subgroup').filter({ hasText: 'فرمان‌های سریع پروژه' }).locator(':scope > summary').click();
+    const quickActions = projectGroup.locator(':scope > .drawer-domain-content > details.drawer-subgroup').filter({ hasText: 'فرمان‌های سریع پروژه' });
+    await quickActions.locator(':scope > summary').click();
+    const xBeforeUndo = await page.locator('#x').inputValue();
+    await page.locator('#undo').click();
+    const xAfterUndo = await page.locator('#x').inputValue();
+    assert.notEqual(xAfterUndo, xBeforeUndo, 'Undo restores the previous object property state');
+    await page.locator('#redo').click();
+    assert.equal(await page.locator('#x').inputValue(), xBeforeUndo, 'Redo reapplies the object property state');
 
     const projectDownloadPromise = page.waitForEvent('download');
     await page.locator('#save').click();
@@ -237,7 +244,20 @@ const mime = {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert.ok(overflow <= 1, 'mobile layout has no horizontal page overflow');
     await page.locator('#nugsDrawerToggle').click();
-
+    const quickActionsAtEnd = projectGroup.locator(':scope > .drawer-domain-content > details.drawer-subgroup').filter({ hasText: 'فرمان‌های سریع پروژه' });
+    await quickActionsAtEnd.evaluate((el) => { el.open = true; });
+    await page.locator('#play').click();
+    await page.locator('#stop').click();
+    const helpDialogPromise = page.waitForEvent('dialog');
+    await page.locator('#help').click();
+    const helpDialog = await helpDialogPromise;
+    assert.ok(helpDialog.message().includes('راهنمای سریع'), 'Help opens the quick guide');
+    await helpDialog.accept();
+    const newDialogPromise = page.waitForEvent('dialog');
+    await page.locator('#new').click();
+    const newDialog = await newDialogPromise;
+    await newDialog.accept();
+    await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 0);
     assert.deepEqual(pageErrors, [], 'no uncaught browser exceptions');
     assert.deepEqual(consoleErrors, [], 'no browser console errors');
     console.log('NUGS Studio browser smoke tests: PASS (drawer, nested tools, guides, timeline, drawing, project round-trip, PNG export, mobile layout)');
