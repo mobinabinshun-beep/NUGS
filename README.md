@@ -59,9 +59,8 @@ See [docs/STATUS.md](docs/STATUS.md). Do not claim a capability is complete unle
 - The loader now runs on page open; English is default, EN/FA preference persists, and Enter World appears after browser load plus one full calibration cycle. The destination is currently a black-stage placeholder; 360-degree celestial rendering is delegated to the next team member.
 
 
-## حاکمیت توسعه — فقط main
+## Development workflow
 
-- پروتکل canonical: [NUGS-MAINLINE-ONLY-001 v1.0.0](https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project./blob/main/01-PROTOCOL-REGISTRY/NUGS-MAINLINE-ONLY-001-fa.md) — OWNER-DIRECTED / RATIFIED / ACTIVE.
-- سیاست اجرایی مخزن: [NU-POLICY-001](docs/NU-POLICY-001-main-only-no-clones.md).
-- تنها شاخهٔ توسعه `main` است. branch، clone، fork، worktree، mirror یا PR موازی ساخته نمی‌شود.
-- رخداد ثبت‌شده: `NUGS-WORKFLOW-001`؛ PR #47 و شاخهٔ مرتبط در HOLD تاریخی‌اند و بدون دستور صریح مالک حذف یا ادغام نمی‌شوند.
+Changes to this repository are made directly and sequentially on the existing `main` branch. Do not create parallel development paths. Read the current project status and relevant specifications before editing, verify each write by reading the file back, and stop for owner direction if a safe direct update to `main` is not possible.
+
+This public repository documents the general workflow only; internal operational records and infrastructure details are maintained separately.
