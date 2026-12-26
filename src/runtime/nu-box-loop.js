@@ -41,13 +41,12 @@
   }
   function lid(x,y,size,open){
     const width=Math.round(size*1.08),thickness=Math.max(3,Math.round(size*.14));
-    // Hinge at the left edge: the free edge swings upward instead of
-    // rotating the lid around its own center.
+    // Right-side hinge; the free/left edge swings upward.
     ctx.save();
-    ctx.translate(Math.round(x-size/2),Math.round(y));
-    ctx.rotate(-open*Math.PI*.48);
+    ctx.translate(Math.round(x+size/2),Math.round(y));
+    ctx.rotate(open*Math.PI*.48);
     ctx.fillStyle=PAPER;
-    ctx.fillRect(0,-Math.round(thickness/2),width,thickness);
+    ctx.fillRect(-width,-Math.round(thickness/2),width,thickness);
     ctx.restore();
   }
   function growthScale(t){
@@ -68,12 +67,15 @@
     const jump=smoother((t-.42)/2.02);
     const camera=smooth((t-1.02)/1.42);
     const travel=Math.round(w*.76);
-    // Owner correction: visible travel is right-to-left; camera follows the child.
-    const childWorldX=-travel*jump;
+    // First rise vertically clear of the parent; only then begin the
+    // right-to-left world travel. The camera follows that horizontal motion.
+    const jumpProgress=clamp((t-.42)/2.02,0,1);
+    const horizontalStart=.16;
+    const horizontalProgress=smoother((jumpProgress-horizontalStart)/(1-horizontalStart));
+    const childWorldX=-travel*horizontalProgress;
     const cameraShift=travel*camera;
     const childX=center+childWorldX+cameraShift;
     const parentX=center+cameraShift;
-    const jumpProgress=clamp((t-.42)/2.02,0,1);
     // Asymmetric smooth arc: the apex is deliberately late, near the parent's fade-out.
     const apex=.84;
     const arc=jumpProgress<=apex
@@ -89,31 +91,40 @@
     ctx.fillStyle=PAPER;ctx.fillRect(0,g,w,1);
     const markGap=24,offset=Math.round(cameraShift)%markGap;
     for(let x=-markGap+offset;x<w+markGap;x+=markGap)ctx.fillRect(x,g+5,5,1);
-    // Draw the large square first so the emerging square can pass in front
-    // only after it clears the top edge or leaves the parent's side bounds.
-    const parentLeft=parentX-big/2,parentRight=parentX+big/2,parentTop=g-big;
-    if(t<2.55){
-      const alpha=zoneOpacity(parentX,w);
-      if(alpha>0){
-        ctx.save();ctx.globalAlpha=alpha;
-        square(parentX,g,big);
-        lid(parentX,parentTop,big,open);
-        ctx.restore();
-      }
+    // The parent fades as it travels into the right-side edge zone.
+    // The child is revealed strictly through the top edge, never from below
+    // or from either side of the parent.
+    const parentTop=g-big;
+    const parentAlpha=t<2.55?zoneOpacity(parentX,w):0;
+    if(parentAlpha>0){
+      ctx.save();ctx.globalAlpha=parentAlpha;
+      square(parentX,g,big);
+      lid(parentX,parentTop,big,open);
+      ctx.restore();
     }
     if(emerging){
       const base=landed?g:g-jumpHeight;
       ctx.save();
-      ctx.beginPath();
-      // Visible region = above the parent's top, plus the areas outside
-      // its left/right silhouette. This preserves the "from behind" read.
-      ctx.rect(0,0,w,Math.max(0,parentTop));
-      ctx.rect(0,parentTop,Math.max(0,parentLeft),Math.max(0,h-parentTop));
-      ctx.rect(Math.max(0,parentRight),parentTop,Math.max(0,w-parentRight),Math.max(0,h-parentTop));
-      ctx.clip();
+      if(parentAlpha>0&&!landed){
+        ctx.beginPath();
+        ctx.rect(0,0,w,Math.max(0,parentTop));
+        ctx.clip();
+      }
+      ctx.globalAlpha=zoneOpacity(childX,w);
       square(childX,base,childSize);
       ctx.restore();
     }
+    // A soft horizontal edge mask keeps the center clear and gradually
+    // dissolves all motion at both window margins, without changing the frame.
+    const edgeMask=ctx.createLinearGradient(0,0,w,0);
+    edgeMask.addColorStop(0,"rgba(8,14,25,1)");
+    edgeMask.addColorStop(.10,"rgba(8,14,25,.82)");
+    edgeMask.addColorStop(.23,"rgba(8,14,25,0)");
+    edgeMask.addColorStop(.77,"rgba(8,14,25,0)");
+    edgeMask.addColorStop(.90,"rgba(8,14,25,.82)");
+    edgeMask.addColorStop(1,"rgba(8,14,25,1)");
+    ctx.fillStyle=edgeMask;
+    ctx.fillRect(0,0,w,h);
     // Three explicit growth plateaus: 50%, 75%, then 100% of the original square.
   }
   function tick(now){
