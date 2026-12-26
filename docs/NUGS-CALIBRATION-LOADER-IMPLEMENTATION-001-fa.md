@@ -62,7 +62,7 @@ The following values were retained from the active source rather than re-invente
 - Hinge: exactly on the **front-left corner of the box's top edge**; it is not inset down the front side.
 - Local anchor: `x - size/2 + 1`, `parentTop`.
 - Width: `max(5, round(size*0.34))`.
-- Thickness: `max(3, round(size*0.12)`.
+- Thickness: `max(3, round(size*0.12))`.
 - Rotation: `-tongueOpen * PI * 0.34`; the existing rotation direction and maximum angle are preserved.
 - The rear lid keeps its existing opening envelope, `ease((t - 0.10) / 1.40)`.
 - The short tongue has its own delayed, launch-synchronized envelope: `tongueOpen = ease((t - launch) / 0.16)`, with `launch = 0.42s`. Thus the rear lid starts first; the tongue flicks outward as the small box launches and reaches its open pose over 0.16s.
