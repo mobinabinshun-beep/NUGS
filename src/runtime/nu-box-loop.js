@@ -22,7 +22,7 @@
     ctx.setTransform(scene.dpr,0,0,scene.dpr,0,0);
     scene.unit=clamp(Math.min(scene.w/12,scene.h/5.2),24,58);
     scene.ground=scene.h*.77;
-    draw(reduced?11.59:elapsed);
+    draw(reduced?7.99:elapsed);
   };
   function polygon(points,fill,stroke,line=1){
     ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);
@@ -60,8 +60,8 @@
   function draw(t){
     const w=scene.w,u=scene.unit,g=scene.ground;
     if(!w||!scene.h)return;
-    const center=w*.5,travel=u*3.35,phaseLength=5.8;
-    const cycle=t%(phaseLength*2),phase=cycle%phaseLength;
+    const center=w*.5,travel=u*3.35,phaseLength=8.0;
+    const phase=t%phaseLength;
     const open=ease((phase-.12)/.58);
     const move=smooth((phase-.88)/1.62);
     const camera=smooth((phase-1.0)/2.1);
@@ -93,7 +93,7 @@
     last=now;elapsed+=dt;draw(elapsed);
     raf=window.requestAnimationFrame(tick);
   }
-  function startLoop(){if(reduced){draw(11.59);return;}if(!raf)raf=window.requestAnimationFrame(tick);}
+  function startLoop(){if(reduced){draw(7.99);return;}if(!raf)raf=window.requestAnimationFrame(tick);}
   window.addEventListener("resize",resize,{passive:true});
   document.addEventListener("visibilitychange",()=>{
     if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;last=0;}
