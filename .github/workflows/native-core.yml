@@ -8,9 +8,7 @@ on:
       - "src/celestial/**/*.svg"
       - "index.html"
       - "cosmos.html"
-      - "src/runtime/nu-box-loop.css"
       - "src/runtime/nu-box-loop.js"
-      - "index.html"
       - "src/cosmos/**"
       - "tests/**"
       - ".github/workflows/native-core.yml"
@@ -21,6 +19,9 @@ on:
       - "src/cosmos/**"
       - "cosmos.html"
       - "tests/**"
+      - "src/runtime/nu-box-loop.css"
+      - "src/runtime/nu-box-loop.js"
+      - "index.html"
       - ".github/workflows/native-core.yml"
 jobs:
   test:
