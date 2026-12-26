@@ -1,26 +1,21 @@
 # N.U — NUGS Development Launcher
 
-## NUGS governance and repository workflow
-
-The canonical NUGS-wide rules are maintained in the [NUGS Protocol Registry](https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project.). All repositories registered as part of NUGS, including this repository, follow [NUGS-MAINLINE-ONLY-001]( https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project./blob/main/01-PROTOCOL-REGISTRY/NUGS-MAINLINE-ONLY-001-fa.md ): use only the existing `main` branch; do not create branches, clones, forks, worktrees, mirrors, parallel PR workflows, or alternate development paths. Make changes directly and sequentially on `main`. The Protocol Registry is the source for policy text and ratification status; this repository remains canonical for its own specialist content. If a safe direct change on `main` is not possible, stop that change and report the blocker rather than creating a parallel path.
-
-
-**Project:** N.U (Niroo / N.U)  
-**Repository:** [mobinabinshun-beep/NUGS](https://github.com/mobinabinshun-beep/NUGS)  
-**Public first-contact page:** [N.U Launcher](https://mobinabinshun-beep.github.io/NUGS/)  
-**Default language:** English  
+**Project:** N.U (Niroo Universe)  
+**Repository:** This public NUGS development repository  
+**Public first-contact page:** https://mobinabinshun-beep.github.io/NUGS/  
+**Public preview:** https://mobinabinshun-beep.github.io/NUGS/cosmos.html  
 **Product direction:** Offline-first local game runtime for personal computers.
 
-NUGS is the public development launcher and integration surface for N.U. The current Entry Gate source contains a fixed entry window, two coincident static square elements, and three pinned A/B/C markers; the square-loader motion is not yet active, and deployed browser visual acceptance remains pending. The unified current-state and continuation record is [NUGS Entry Loader — Unified State](docs/NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md). The ground-contact meaning of the baseline is owned by [NUGS-GROUND-BASELINE-001 in Documentation](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-GROUND-BASELINE-001-fa.md); NUGS records implementation geometry and verification only. A separate GPU-backed deep-space preview is available at [Cosmos Lab](https://mobinabinshun-beep.github.io/NUGS/cosmos.html). Neither page is the finished native desktop game/runtime.
+NUGS is the public development launcher and integration surface for N.U. The current Entry Gate contains a fixed entry window, two coincident static square elements, and three pinned A/B/C markers. The square-loader motion is not active, and deployed browser visual acceptance remains pending. The current public implementation state is documented in this repository's local `docs/` directory.
 
-## Start here (team handoff)
+## Start here
 
-- **N.U Game Studio (product workbench):** [Integrated product architecture, repository boundaries, file map and implementation roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-INTEGRATED-STUDIO-ARCHITECTURE-001-fa.md). The single Studio entrypoint is `studio/index.html`; this dossier links canonical specialist repositories instead of copying their code or data.
-
-1. Read [Project Index](docs/PROJECT_INDEX.md).\n2. For the current Entry Loader state and motion-history reconciliation, read [NUGS Entry Loader — Unified State](docs/NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md).
-2. Read [Implementation Status](docs/STATUS.md).
-3. Read [Offline-first Architecture Decision](docs/architecture/NU-ADR-001-offline-native-first.md).
-4. Read [Native Core README](native/README.md).\n5. Try [N.U Cosmos Lab](https://mobinabinshun-beep.github.io/NUGS/cosmos.html) and read [NU-TEST-002](docs/NU-TEST-002-cosmos-preview.md).
+1. Read [Project Index](docs/PROJECT_INDEX.md).
+2. Read [Entry Loader — Unified State](docs/NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md).
+3. Read [Implementation Status](docs/STATUS.md).
+4. Read [Offline-first Architecture Decision](docs/architecture/NU-ADR-001-offline-native-first.md).
+5. Read [Native Core README](native/README.md).
+6. Try [N.U Cosmos Lab](https://mobinabinshun-beep.github.io/NUGS/cosmos.html) and read [NU-TEST-002](docs/NU-TEST-002-cosmos-preview.md).
 
 ## Native foundation
 
@@ -39,7 +34,6 @@ The native crate currently provides world/entity storage, fixed-step clock, basi
 - N.U-owned code; no source-tree copying from legacy repositories.
 - One platform-neutral simulation; browser/native hosts are adapters.
 - Local assets and save data; no mandatory cloud/CDN/network dependency.
-- English-first runtime document (the current first-contact viewport is intentionally blank) with bundled locale dictionaries.
 - Renderer-independent N.U lighting core with bounded light selection and shadow scheduling; actual lighting requires a renderer backend.
 - Mono/stereo/anaglyph/XR are output modes over one authoritative world.
 - Resource budgets are cooperative scheduler values, not hardware reservations.
@@ -48,24 +42,8 @@ The native crate currently provides world/entity storage, fixed-step clock, basi
 
 See [docs/STATUS.md](docs/STATUS.md). Do not claim a capability is complete unless its backend and tests are present and verified.
 
-
-## هویت و ارجاع پایدار مخزن — NU-REPO-LINK-001
-
-- شناسه مخزن: `NU-REPO-PROD-001`
-- رجیستر هویت، نقش، مسیر canonical و روابط بین‌مخزنی: [NU-REPO-LINK-001 در Documentation](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/REPOSITORY-DOCUMENTATION-ARCHIVE-LIBRARY-LINK-REGISTER-001-fa.md).
-- نسخهٔ مستقل نگهداری در Archive: [Registry mirror](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/blob/main/04-OPERATIONAL-EVIDENCE/REPOSITORY-LINK-REGISTER-001-fa.md).
-- این شناسه به نام/وجود فعلی مخزن وابسته نیست و پس از حذف یا تغییر نام، برای بازیابی اسناد و snapshotها حفظ می‌شود.
-
-
-## Current calibration loader handoff — 2026-12-26
-
-- Current implementation and next-team handoff: [NUGS-CALIBRATION-LOADER-IMPLEMENTATION-001](docs/NUGS-CALIBRATION-LOADER-IMPLEMENTATION-001-fa.md).
-- Cold reusable snapshot (entry window and box animation stored separately): [NUGS-CALIBRATION-LOADER-001](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/tree/main/04-RECOVERED-SOURCES/NUGS-CALIBRATION-LOADER-001).
-- The loader now runs on page open; English is default, EN/FA preference persists, and Enter World appears after browser load plus one full calibration cycle. The destination is currently a black-stage placeholder; 360-degree celestial rendering is delegated to the next team member.
-
-
 ## Development workflow
 
-Changes to this repository are made directly and sequentially on the existing `main` branch. Do not create parallel development paths. Read the current project status and relevant specifications before editing, verify each write by reading the file back, and stop for owner direction if a safe direct update to `main` is not possible.
+Changes to this repository are made directly and sequentially on its existing `main` branch. Do not create parallel development paths. Read the current project status and relevant specifications before editing, verify each write by reading the file back, and stop for owner direction if a safe direct update to `main` is not possible.
 
-This public repository documents the general workflow only; internal operational records and infrastructure details are maintained separately.
+This public repository contains only public product information and local project documentation. Internal governance records, private repository names, infrastructure maps, access details, and operational evidence are maintained outside public repositories and are not linked here.
