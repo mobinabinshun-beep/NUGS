@@ -178,13 +178,15 @@ const mime = {
 
     const sceneGroup = page.locator('#unifiedDrawer > details.drawer-domain').filter({ hasText: 'صحنه، لایه‌ها و ویرایش' });
     await page.locator('#nugsDrawerToggle').click();
+    await page.setViewportSize({ width: 1365, height: 640 });
     const drawerScroll = await page.locator('#unifiedDrawer').evaluate((el) => {
       el.scrollTop = el.scrollHeight;
       const result = { scrollHeight: el.scrollHeight, clientHeight: el.clientHeight, scrollTop: el.scrollTop };
       el.scrollTop = 0;
       return result;
     });
-    assert.ok(drawerScroll.scrollHeight > drawerScroll.clientHeight && drawerScroll.scrollTop > 0, 'nested drawer is vertically scrollable');
+    assert.ok(drawerScroll.scrollHeight > drawerScroll.clientHeight && drawerScroll.scrollTop > 0, 'nested drawer remains vertically scrollable on a short desktop viewport');
+    await page.setViewportSize({ width: 1365, height: 900 });
     await sceneGroup.evaluate((el) => { el.open = true; });
     const editSection = sceneGroup.locator(':scope > .drawer-domain-content > details.drawer-subgroup').filter({ hasText: 'ویرایش شیء و کلیدفریم' });
     await editSection.evaluate((el) => { el.open = true; });
