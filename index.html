@@ -1,19 +1,27 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <title>N.U</title>
-  <link rel="stylesheet" href="./src/runtime/nu-box-loop.css?v=20261226-apex-fade-007">
+  <link rel="stylesheet" href="./src/runtime/nu-box-loop.css?v=20261226-calibration-loader-010">
 </head>
 <body>
-  <main class="nu-entry-gate" aria-label="N.U animation">
-    <section class="nu-entry-window" aria-label="Two-square pixel silhouette animation">
-      <canvas id="nu-box-loop" role="img" aria-label="A small square jumps from behind a larger square as its lid opens, lands, grows in three stages and repeats."></canvas>
+  <main class="nu-entry-gate" id="nu-entry-gate" aria-label="N.U calibration loader">
+    <section class="nu-entry-window" aria-label="Calibration animation window">
+      <canvas id="nu-box-loop" role="img" aria-label="Two carton boxes hand off through a continuous pixel animation."></canvas>
+      <div class="nu-loader-ui">
+        <p id="nu-loader-status" aria-live="polite">CALIBRATING ENTRY SEQUENCE</p>
+        <div class="nu-loader-actions">
+          <button id="nu-language-toggle" type="button" aria-label="Change language">EN / FA</button>
+          <button id="nu-enter-world" type="button" hidden><span class="nu-start-lamp" aria-hidden="true"></span><span id="nu-enter-label">ENTER WORLD</span></button>
+        </div>
+      </div>
     </section>
   </main>
-  <script src="./src/runtime/nu-box-loop.js?v=20261226-apex-fade-007" defer></script>
+  <main id="nu-world-stage" hidden aria-label="N.U world stage"></main>
+  <script src="./src/runtime/nu-box-loop.js?v=20261226-calibration-loader-010" defer></script>
 </body>
 </html>
