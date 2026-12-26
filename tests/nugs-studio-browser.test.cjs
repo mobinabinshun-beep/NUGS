@@ -173,8 +173,14 @@ const mime = {
     await propertiesSection.locator(':scope > summary').click();
     await page.locator('#addlayer').click();
     await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 2);
+    const selectedLayerCount = await page.locator('#layers .layer.sel').count();
+    const duplicateButtonState = await page.locator('#duplayer').evaluate((el) => ({ disabled: el.disabled, handler: typeof el.onclick }));
+    assert.equal(selectedLayerCount, 1, 'new layer is selected before duplication');
+    assert.equal(duplicateButtonState.handler, 'function', 'duplicate control has a click handler');
     await page.locator('#duplayer').click();
-    await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 3);
+    await page.waitForTimeout(100);
+    const afterDuplicateCount = await page.locator('#layers .layer').count();
+    assert.equal(afterDuplicateCount, 3, 'duplicate control adds a second copy; state=' + JSON.stringify({ selectedLayerCount, duplicateButtonState, afterDuplicateCount }));
     await page.locator('#lock').click();
     await page.locator('#lock').click();
     await page.locator('#visible').click();
