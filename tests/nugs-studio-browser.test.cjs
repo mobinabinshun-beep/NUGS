@@ -84,8 +84,8 @@ const mime = {
     await page.mouse.down();
     await page.mouse.move(canvas.x + canvas.width * 0.42, canvas.y + canvas.height * 0.44, { steps: 5 });
     await page.mouse.up();
-    await page.locator('#layers .layer').first().waitFor();
-    assert.equal(await page.locator('#layers .layer').count(), 1, 'drawing creates a layer');
+    await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 1);
+    assert.equal(await page.locator('#layers .layer').count(), 1, 'drawing creates a layer even while the layer panel is collapsed');
 
     const projectGroup = page.locator('#unifiedDrawer > details.drawer-domain').filter({ hasText: 'پروژه، کتابخانه و خروجی' });
     await page.locator('#nugsDrawerToggle').click();
