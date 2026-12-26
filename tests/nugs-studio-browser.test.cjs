@@ -210,6 +210,8 @@ const mime = {
 
     const exportSubgroup = projectGroup.locator(':scope > .drawer-domain-content > details').filter({ hasText: 'ساخت، بسته‌بندی و خروجی' });
     await exportSubgroup.locator(':scope > summary').click();
+    assert.equal(await page.locator('#exportGIF').isDisabled(), true, 'GIF stays disabled without an encoder');
+    assert.equal(await page.locator('#exportVideo').isDisabled(), true, 'video stays disabled without an encoder');
     assert.equal(await page.locator('#exportGIF').isDisabled(), true, 'unsupported GIF is honestly disabled');
     assert.equal(await page.locator('#exportVideo').isDisabled(), true, 'unsupported video is honestly disabled');
 
