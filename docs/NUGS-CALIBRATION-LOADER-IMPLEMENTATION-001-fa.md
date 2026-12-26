@@ -143,3 +143,12 @@ To reuse only the animation, bring the JS module and provide its required canvas
 - **Attachment invariant:** the free edge moves outward as the visible flap extends, but the hinge remains fixed throughout. The flap is never detached or drawn as an independent projectile.
 - **Intentionally untouched:** all body geometry, rear lid, jump path, camera follow, landing, growth, dissolve, loop cycle, render architecture, Entry Gate, CSS, and world stage.
 - **Verification boundary:** code and documentation updated on a focused branch. A browser/Pages visual review is still required; no visual acceptance is claimed.
+
+
+## 11. Owner feedback — hide the tongue inside the box before emergence
+
+- **Observed live defect:** although the flap stayed attached, the prior reveal increased its visible length outside the box. This made it look as if the tongue suddenly appeared externally instead of physically sliding out from inside.
+- **Correction:** render the full-size tongue underneath the box body and translate it outward from the interior toward the fixed front-left top-edge hinge. The body is drawn over it, naturally hiding the portion that has not cleared the edge yet.
+- **Sequence:** the tongue first slides out while remaining closed; after the slide finishes, it rotates outward around the same edge position. The slide and rotation retain separate smooth timing envelopes synchronized to the existing launch.
+- **Intentionally untouched:** hinge location at the final open/closed position, tongue dimensions, final rotation angle/direction, rear lid, box body dimensions, child trajectory, camera, landing, growth, dissolve, loop duration, CSS, and entry/world lifecycle.
+- **Verification boundary:** this corrects the rendering model in source. The published Pages animation still requires visual confirmation after deployment; no visual acceptance is claimed.
