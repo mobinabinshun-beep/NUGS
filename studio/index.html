@@ -258,7 +258,7 @@ function restoreProjectData(data){
  }
  const nextItems=clone(data.items),nextFps=Math.max(1,Math.min(120,Number(data.fps)||30)),nextDuration=Math.max(1,Math.min(3600,Number(data.duration)||180)),nextFrame=Math.max(0,Math.min(nextDuration,Number(data.frame)||0));
  camera=nextCamera;items=nextItems;fps=nextFps;duration=nextDuration;frame=nextFrame;
- if(data.bvh)window._bvh=data.bvh;
+ window._bvh=data.bvh||null;
  sel=items.find(o=>o.id===data.selectedId)||items[0]||null;history=[];future=[];renderLayers();if(sel)props();render()
 }
 
