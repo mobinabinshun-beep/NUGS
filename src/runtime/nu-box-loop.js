@@ -20,6 +20,12 @@
     if(u<=.78)return 1;
     return 1-smooth((u-.78)/.48);
   };
+  // Parent-specific right fade: begin at the rightmost third,
+  // and reach full disappearance one-fifth in from the right edge.
+  const parentFade=(x,w)=>{
+    const u=x/Math.max(1,w);
+    return 1-smoother((u-(2/3))/((4/5)-(2/3)));
+  };
   const scene={w:0,h:0,dpr:1,ground:0,big:40};
   let raf=0,last=0,elapsed=0;
   const resize=()=>{
@@ -64,7 +70,6 @@
     if(!w||!h)return;
     const t=time%6.4,center=Math.round(w/2);
     const open=ease((t-.10)/1.40);
-    const jump=smoother((t-.42)/2.02);
     const camera=smooth((t-1.02)/1.42);
     const travel=Math.round(w*.76);
     // First rise vertically clear of the parent; only then begin the
@@ -77,11 +82,11 @@
     const childX=center+childWorldX+cameraShift;
     const parentX=center+cameraShift;
     // Asymmetric smooth arc: the apex is deliberately late, near the parent's fade-out.
-    const apex=.84;
+    const apex=.60;
     const arc=jumpProgress<=apex
       ? smoother(jumpProgress/apex)
       : 1-smoother((jumpProgress-apex)/(1-apex));
-    const jumpHeight=Math.round(arc*scene.h*.30);
+    const jumpHeight=Math.round(arc*scene.h*.34);
     const emerging=true; // Keep the child in the scene from frame one; the parent silhouette naturally conceals it until it rises above the top edge.
     const landed=t>=2.44;
     const scale=landed?growthScale(t):.25;
@@ -95,7 +100,7 @@
     // The child is revealed strictly through the top edge, never from below
     // or from either side of the parent.
     const parentTop=g-big;
-    const parentAlpha=t<2.55?zoneOpacity(parentX,w):0;
+    const parentAlpha=t<2.55?parentFade(parentX,w):0;
     if(parentAlpha>0){
       ctx.save();ctx.globalAlpha=parentAlpha;
       square(parentX,g,big);
