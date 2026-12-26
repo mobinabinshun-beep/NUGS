@@ -48,6 +48,12 @@ jobs:
           node --check src/spatial/nu-spatial-core.js
           node --check studio/studio.js
           node tests/nugs-studio-ui.test.js
+      - name: Install Playwright for Studio browser smoke tests
+        run: npm install --no-save --no-package-lock playwright
+      - name: Install Chromium browser
+        run: npx playwright install --with-deps chromium
+      - name: Run Studio browser smoke tests
+        run: node tests/nugs-studio-browser.test.cjs
           node tests/nu-cosmos-preview.test.js
           node tests/nu-audio-engine.test.js
           node --check src/engines/nu-graphics-engine.js
