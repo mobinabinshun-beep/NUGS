@@ -251,15 +251,20 @@ const mime = {
     await quickActionsAtEnd.evaluate((el) => { el.open = true; });
     await page.locator('#play').click();
     await page.locator('#stop').click();
-    const helpDialogPromise = page.waitForEvent('dialog');
+    const helpDialogPromise = page.waitForEvent('dialog').then(async (dialog) => {
+      const message = dialog.message();
+      await dialog.accept();
+      return message;
+    });
     await page.locator('#help').click();
-    const helpDialog = await helpDialogPromise;
-    assert.ok(helpDialog.message().includes('راهنمای سریع'), 'Help opens the quick guide');
-    await helpDialog.accept();
-    const newDialogPromise = page.waitForEvent('dialog');
+    assert.ok((await helpDialogPromise).includes('راهنمای سریع'), 'Help opens the quick guide');
+    const newDialogPromise = page.waitForEvent('dialog').then(async (dialog) => {
+      const message = dialog.message();
+      await dialog.accept();
+      return message;
+    });
     await page.locator('#new').click();
-    const newDialog = await newDialogPromise;
-    await newDialog.accept();
+    assert.ok((await newDialogPromise).includes('پروژهٔ جاری پاک شود'), 'New Project asks for confirmation');
     await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 0);
     assert.deepEqual(pageErrors, [], 'no uncaught browser exceptions');
     assert.deepEqual(consoleErrors, [], 'no browser console errors');
