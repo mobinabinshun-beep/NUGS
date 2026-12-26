@@ -145,6 +145,11 @@ const mime = {
     await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 1);
     assert.equal(await page.locator('#layers .layer').count(), 1, 'drawing creates a layer even while the layer panel is collapsed');
     await page.locator('#zoomIn').click();
+    await page.locator('#zoomOut').click();
+    await page.locator('#zoomReset').click();
+    await page.locator('#zoomIn').click();
+    await page.locator('#modeCamera').click();
+    await page.locator('#modeObject').click();
     await page.waitForTimeout(500);
     const beforeReload = await page.locator('#view').evaluate((el) => el.toDataURL());
     const autosaved = await page.evaluate(() => JSON.parse(localStorage.getItem('NUGS_STUDIO_AUTOSAVE_V1')));
