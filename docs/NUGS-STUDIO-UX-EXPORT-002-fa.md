@@ -141,3 +141,11 @@ Studio باید ابزارهایش را واضح، قابل کشف و بدون �
 - Source commit: `bda271ae45d63fff5220bbb35d471975add58902`. CI/Pages در زمان ثبت اولیه در صف بودند؛ browser acceptance و round-trip دستی هنوز باز است.
 
 - Regression test: `tests/studio-project-validation.test.js` اکنون بازیابی NUGS نسخه‌دار، ورود legacy JSON/BVH، رد شناسهٔ تکراری، رد نسخهٔ ناشناخته و عدم تغییر ناقص state در ورودی نامعتبر را بررسی می‌کند. Workflow مرحلهٔ اجرای این تست را دارد؛ run #543 هنگام ثبت هنوز queued بود و نتیجهٔ موفق ادعا نمی‌شود.
+
+
+## 12. تثبیت قرارداد فایل NUGS نسخهٔ ۲ — 2026-12-26
+
+- سازندهٔ snapshot و autosave اکنون `format: "NUGS-PROJECT"` و `version: 2` را صادر می‌کند؛ فایل `.nugs` مطابق قرارداد بخش ۶ است.
+- importer نسخهٔ ۲ را می‌پذیرد و برای حفظ داده‌های کاربران قبلی، schema داخلی `NUGS-Studio-Project` نسخهٔ ۱ و JSON قدیمی Workbench را نیز وارد می‌کند.
+- BVH در snapshot نسخهٔ ۲ ذخیره می‌شود؛ اگر پروژهٔ واردشده BVH نداشته باشد، BVH قبلی پاک می‌شود تا state دو پروژه مخلوط نشود.
+- تست رگرسیون این قالب‌ها و خطاهای اعتبارسنجی در `tests/studio-project-validation.test.js` پوشش داده شده است؛ نتیجهٔ نهایی workflow پس از اجرا ثبت خواهد شد.
