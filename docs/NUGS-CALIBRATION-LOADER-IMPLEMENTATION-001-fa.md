@@ -4,7 +4,7 @@
 **Date:** 2026-12-26  
 **Status:** Targeted front-tongue correction prepared on an isolated branch; browser/Pages visual acceptance pending.  
 **Live source:** `index.html`, `src/runtime/nu-box-loop.css`, `src/runtime/nu-box-loop.js`  
-**Cold archive:** [N.U-Game-Studio-Archive / NUGS-CALIBRATION-LOADER-001](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/tree/main/04-RECOVERED-SOURCES/NUGS-CALIBRATION-LOADER-001)
+**Cold archive:** N.U-Game-Studio-Archive / NUGS-CALIBRATION-LOADER-001 (ارجاع زیرساختی داخلی در نسخهٔ عمومی حذف شده است)
 
 ## 1. Owner's final-stage decisions
 
