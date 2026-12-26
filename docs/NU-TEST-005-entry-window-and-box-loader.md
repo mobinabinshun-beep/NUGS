@@ -19,7 +19,7 @@
 
 ## Automated source checks
 
-- [N.U Native Core run #51216033973](https://github.com/mobinabinshun-beep/NUGS/actions/runs/51216033973) — success on source commit `a777d70dc258dc6230a89f948c4911366ae2d18b`.
+- [N.U Native Core run #51216033973]([جزئیات اجرای داخلی منتشر نمی‌شود]) — success on source commit `a777d70dc258dc6230a89f948c4911366ae2d18b`.
 - Passed steps: JavaScript runtime syntax, celestial preview XML validation, native core tests, release library build.
 - These checks do not execute the CSS animation or replace desktop/mobile browser visual acceptance.
 
@@ -303,8 +303,8 @@ This section supersedes the immediately preceding checklist that placed square c
 - [ ] Baseline remains fixed; neither square crosses it.
 - [ ] Confirm Entry Gate HTML, lifecycle, runtime and unrelated CSS are unchanged.
 - [ ] Inspect at least five full cycles on desktop and mobile in the deployed browser.
-- Baseline checkpoint: [NUGS-ANIM-BASELINE-001](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/blob/main/03-PROJECT-ARCHIVES/NUGS/2026/NUGS-ANIMATION-STEP-BASELINE-20261223-9ec5a4ac/CHECKPOINT-MANIFEST-fa.md).
-- Neutral motion protocol: [NU-ANIM-MOTION-NEUTRAL-001](https://github.com/mobinabinshun-beep/Danesh-NU-Library-Repository-NUGS/blob/main/domains/neutral-animation-motion-protocol-fa.md).
+- Baseline checkpoint: NUGS-ANIM-BASELINE-001 (ارجاع زیرساختی داخلی در نسخهٔ عمومی حذف شده است).
+- Neutral motion protocol: NU-ANIM-MOTION-NEUTRAL-001 (ارجاع زیرساختی داخلی در نسخهٔ عمومی حذف شده است).
 - CSS commit: `78762dcd991a1f5304fcf97b74b0d7438f8ff69d`.
 - Browser visual acceptance / Pages deployment: NOT VERIFIED.
 
@@ -657,4 +657,4 @@ Source commit: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`. Visual acceptance pen
 - [ ] Inspect browser console/network and confirm the deployed Pages stylesheet is the updated cache-busted asset.
 - [ ] Owner visual acceptance.
 
-**Status:** Source-level integration candidate only. No browser, Pages deployment, or visual acceptance is claimed. PR: https://github.com/mobinabinshun-beep/NUGS/pull/35.
+**Status:** Source-level integration candidate only. No browser, Pages deployment, or visual acceptance is claimed. PR: [جزئیات اجرای داخلی منتشر نمی‌شود]
