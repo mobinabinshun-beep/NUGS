@@ -75,11 +75,30 @@ const mime = {
     const toolNames = await toolButtons.evaluateAll((els) => els.map((el) => el.dataset.tool));
     assert.ok(toolNames.length >= 10, 'the current tool shelf exposes its implemented tools');
     for (const name of toolNames) {
+      const drawerOpen = await page.evaluate(() => document.body.classList.contains('nugs-drawer-open'));
+      if (!drawerOpen) await page.locator('#nugsDrawerToggle').click();
       const button = page.locator('#tools [data-tool="' + name + '"]');
       await button.click();
       assert.ok(await button.evaluate((el) => el.classList.contains('active')), 'tool selection works: ' + name);
     }
+    await page.locator('#nugsDrawerToggle').click();
     await page.locator('#tools [data-tool="brush"]').click();
+    await page.locator('#nugsToolSettings').waitFor({ state: 'visible' });
+    assert.ok(await page.locator('#color').evaluate((el) => !!el.closest('#nugsToolSettings')), 'brush settings move into the independent inspector');
+    await page.locator('#nugsToolSettingsClose').click();
+    await page.locator('#nugsToolSettings').waitFor({ state: 'hidden' });
+    assert.ok(!(await page.locator('#color').evaluate((el) => !!el.closest('#nugsToolSettings'))), 'closing inspector returns controls to the drawer');
+    await page.locator('#nugsDrawerToggle').click();
+    await page.locator('#tools [data-tool="brush"]').click();
+    await page.locator('#nugsToolSettingsPinned').check();
+    await page.locator('#nugsDrawerToggle').click();
+    await page.locator('#tools [data-tool="camera"]').click();
+    assert.ok(await page.locator('#nugsToolSettings').isVisible(), 'pinned inspector remains visible when switching tools');
+    assert.ok((await page.locator('#nugsToolSettingsContent').innerText()).includes('تنظیمات اختصاصی'), 'pinned inspector explains tools without a settings panel');
+    await page.locator('#nugsToolSettingsClose').click();
+    await page.locator('#nugsDrawerToggle').click();
+    await page.locator('#tools [data-tool="brush"]').click();
+    await page.locator('#nugsDrawerToggle').click();
 
     const guideGroup = page.locator('#unifiedDrawer > details.drawer-domain').filter({ hasText: 'راهنما و دقت' });
     await guideGroup.locator(':scope > summary').click();
