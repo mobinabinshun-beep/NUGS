@@ -47,23 +47,26 @@ jobs:
           node --check src/cosmos/nu-cosmos-preview.js
           node --check src/spatial/nu-spatial-core.js
           node --check studio/studio.js
-          node tests/nugs-studio-ui.test.js
+          node --check src/engines/nu-graphics-engine.js
+          node --check src/engines/nu-interaction-engine.js
+          node --check src/engines/nu-lighting-engine.js
+          node -e "const fs=require('fs');const s=fs.readFileSync('index.html','utf8');const m=s.match(/<script>([\\s\\S]*?)<\\/script>/);if(!m)process.exit(1);fs.writeFileSync('/tmp/nugs-inline.js',m[1]);"
+          node --check /tmp/nugs-inline.js
+          node -e "const fs=require('fs');const s=fs.readFileSync('tests/resource-manager.test.html','utf8');const m=s.match(/<script>([\\s\\S]*?)<\\/script>/);if(!m)process.exit(1);fs.writeFileSync('/tmp/nugs-resource-test.js',m[1]);"
+          node --check /tmp/nugs-resource-test.js
+      - name: Run Studio UI structure tests
+        run: node tests/nugs-studio-ui.test.js
       - name: Install Playwright for Studio browser smoke tests
         run: npm install --no-save --no-package-lock playwright
       - name: Install Chromium browser
         run: npx playwright install --with-deps chromium
       - name: Run Studio browser smoke tests
         run: node tests/nugs-studio-browser.test.cjs
+      - name: Run existing JavaScript tests
+        run: |
           node tests/nu-cosmos-preview.test.js
           node tests/nu-audio-engine.test.js
-          node --check src/engines/nu-graphics-engine.js
-          node --check src/engines/nu-interaction-engine.js
-          node --check src/engines/nu-lighting-engine.js
           node tests/nu-lighting-engine.test.js
-          node -e "const fs=require('fs');const s=fs.readFileSync('index.html','utf8');const m=s.match(/<script>([\\s\\S]*?)<\\/script>/);if(!m)process.exit(1);fs.writeFileSync('/tmp/nugs-inline.js',m[1]);"
-          node --check /tmp/nugs-inline.js
-          node -e "const fs=require('fs');const s=fs.readFileSync('tests/resource-manager.test.html','utf8');const m=s.match(/<script>([\\s\\S]*?)<\\/script>/);if(!m)process.exit(1);fs.writeFileSync('/tmp/nugs-resource-test.js',m[1]);"
-          node --check /tmp/nugs-resource-test.js
       - name: Validate celestial preview XML
         run: |
           python - <<'PY'
