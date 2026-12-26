@@ -119,12 +119,11 @@
     // The tongue starts tucked inside the box. Its inner end stays anchored at the
     // front-left top edge while the free end slides outward, then the flap pivots.
     const slide=ease(emerge);
-    const reveal=clamp(slide*1.08-.08,0,1);
+    const visibleWidth=width*slide;
     ctx.save();
     ctx.translate(Math.round(x-size/2+1),Math.round(y));
     ctx.rotate(-open*Math.PI*.34);
-    ctx.translate(-width*(1-slide),0);
-    pixelRect(-width,-Math.round(thickness/2),width*reveal,thickness,progress);
+    pixelRect(-visibleWidth,-Math.round(thickness/2),visibleWidth,thickness,progress);
     ctx.restore();
   }
   function growthScale(t){
