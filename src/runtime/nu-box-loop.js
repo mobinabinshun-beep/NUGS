@@ -49,21 +49,22 @@
     scene.ground=Math.round(scene.h*.62);
     draw(elapsed);
   };
-  // Stable, inexpensive pixel dropout: the same cells stay on/off across frames.
-  // No particles, alpha veil, offscreen canvas, or per-cell animation state.
-  function pixelOn(col,row,seed,density){
-    let n=(Math.imul(col|0,374761393)+Math.imul(row|0,668265263)+Math.imul(seed|0,1442695041))|0;
-    n=Math.imul(n^(n>>>13),1274126177);
-    n=(n^(n>>>16))>>>0;
-    return n/4294967296<clamp(density,0,1);
-  }
-  function pixelRect(x,y,width,height,density,seed){
+  // Four-cell pixel groups dissolve in exact 25% steps.
+  // The spatial delay makes the right edge advance first, then the front moves left.
+  // A fixed 3px cell keeps rendering predictable; no particles or per-cell state.
+  function pixelRect(x,y,width,height,progress){
     const cell=3;
     const cols=Math.ceil(width/cell),rows=Math.ceil(height/cell);
     ctx.fillStyle=PAPER;
     for(let row=0;row<rows;row++){
       for(let col=0;col<cols;col++){
-        if(!pixelOn(col,row,seed,density))continue;
+        // Each 2x2 group is one four-pixel unit: 1, then 2, then 3, then 4 off.
+        // Within each group, the right column is extinguished before the left.
+        const rank=((1-(col&1))<<1)|(row&1);
+        const rightToLeftDelay=.55*((cols-1-col)/Math.max(1,cols-1));
+        const localProgress=clamp((progress-rightToLeftDelay)/(1-rightToLeftDelay),0,1);
+        const stage=Math.min(4,Math.floor(localProgress*4+1e-9));
+        if(rank<stage)continue;
         ctx.fillRect(
           Math.round(x+col*cell),
           Math.round(y+row*cell),
@@ -73,18 +74,18 @@
       }
     }
   }
-  function square(x,base,size,density=1){
+  function square(x,base,size,dissolveProgress=0){
     const s=Math.max(1,Math.round(size));
     const left=Math.round(x-s/2),top=Math.round(base-s);
-    pixelRect(left,top,s,s,density,11);
+    pixelRect(left,top,s,s,dissolveProgress);
   }
-  function lid(x,y,size,open,density=1){
+  function lid(x,y,size,open,dissolveProgress=0){
     const width=Math.round(size*1.08),thickness=Math.max(3,Math.round(size*.14));
-    // Right-side hinge; pixel cells are drawn in the lid's local rotated space.
+    // The pixel pattern is applied in the lid's local space after hinge rotation.
     ctx.save();
     ctx.translate(Math.round(x+size/2),Math.round(y));
     ctx.rotate(open*Math.PI*.48);
-    pixelRect(-width,-Math.round(thickness/2),width,thickness,density,23);
+    pixelRect(-width,-Math.round(thickness/2),width,thickness,dissolveProgress);
     ctx.restore();
   }
   function growthScale(t){
@@ -136,12 +137,13 @@
     // The child is revealed strictly through the top edge, never from below
     // or from either side of the parent.
     const parentTop=g-big;
-    // The box dissolves by losing stable pixel cells, not by a scene overlay or wipe.
-    // Body and rotating lid use separate local pixel grids, preserving the hinge geometry.
-    const parentVisibility=parentFade(parentX,w);
-    if(parentVisibility>0){
-      square(parentX,g,big,parentVisibility);
-      lid(parentX,parentTop,big,open,parentVisibility);
+    // Four-stage pixel extinction sweeps from the right edge toward the left.
+    // The parentVisibility value remains only for the child's occlusion test.
+    const parentDissolveProgress=1-parentFade(parentX,w);
+    const parentVisibility=1-parentDissolveProgress;
+    if(parentDissolveProgress<1){
+      square(parentX,g,big,parentDissolveProgress);
+      lid(parentX,parentTop,big,open,parentDissolveProgress);
     }
     if(emerging){
       const base=landed?g:g-jumpHeight;
