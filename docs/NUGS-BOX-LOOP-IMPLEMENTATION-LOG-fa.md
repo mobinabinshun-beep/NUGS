@@ -84,3 +84,11 @@ These are provisional starting points, not final owner-approved geometry:
 - **Browser:** not tested.
 - **Pages deployment:** not verified.
 - **Owner visual acceptance:** pending.
+
+
+### D3 follow-up verification addendum
+
+- **Final JS correction:** parent carton fade now uses an explicit 650ms elapsed-time interval after the child has cleared the parent; JS commit 4d8651b25b1a36d4773d3942e7722fde73ca1617; final JS blob f694cf8b68c827075f8000936e1f6bfe4dd39156.
+- **Math-only trajectory check:** sampled world/camera positions show B remains within approximately 4px of screen center through the tracking segment while A moves right; this is a coordinate calculation, not browser rendering.
+- **GitHub checks:** workflow lookup for documentation checkpoint commit 191727f9b95029f73033d1d6c93031b057153187 returned no push workflow runs; combined status returned no status checks. This is not a passing CI result.
+- **Published page check:** the published Pages URL was not accessible through the available page-inspection route in this session. Deployment and live rendering remain unverified.
