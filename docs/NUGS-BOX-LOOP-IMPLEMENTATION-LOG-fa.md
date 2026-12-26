@@ -92,3 +92,5 @@ These are provisional starting points, not final owner-approved geometry:
 - **Math-only trajectory check:** sampled world/camera positions show B remains within approximately 4px of screen center through the tracking segment while A moves right; this is a coordinate calculation, not browser rendering.
 - **GitHub checks:** workflow lookup for documentation checkpoint commit 191727f9b95029f73033d1d6c93031b057153187 returned no push workflow runs; combined status returned no status checks. This is not a passing CI result.
 - **Published page check:** the published Pages URL was not accessible through the available page-inspection route in this session. Deployment and live rendering remain unverified.
+
+- **Reduced-motion completion fix:** reduced-motion users are placed in the settled hold state without running the timeline; commit d4d2f46cfab2b5afb6c4a8653481b8eda7bb766d; final JS blob c2dd2bac1c910ea8e937408621c8ef6d8ba6ee38.
