@@ -195,6 +195,7 @@ const mime = {
     await page.locator('#unifiedDrawer').evaluate((el) => { el.scrollTop = el.scrollHeight; });
     await page.locator('#addlayer').click();
     await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 2);
+    await page.locator('#unifiedDrawer').evaluate((el) => { el.scrollTop = el.scrollHeight; });
     const selectedLayerCount = await page.locator('#layers .layer.sel').count();
     const duplicateButtonState = await page.locator('#duplayer').evaluate((el) => ({ disabled: el.disabled, handler: typeof el.onclick }));
     assert.equal(selectedLayerCount, 1, 'new layer is selected before duplication');
