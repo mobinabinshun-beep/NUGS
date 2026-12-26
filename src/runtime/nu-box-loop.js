@@ -71,8 +71,8 @@
       const worldX=-this.travel*travelProgress;
       const cameraX=-this.travel*cameraProgress;
       const aScreenX=this.root.clientWidth/2-cameraX;
-      const fadeStart=this.root.clientWidth/2+this.travel*.72;
-      const fade=easeOut((aScreenX-fadeStart)/(this.root.clientWidth*.22));
+      const fadeStart=this.root.clientWidth/2+this.travel*.35;
+      const fade=easeOut((aScreenX-fadeStart)/(this.travel*.65));
       const bScale=.55;
       this.lid.style.transform="perspective(90px) rotateX("+(-118*open)+"deg)";
       this.a.style.opacity=String(1-fade);
