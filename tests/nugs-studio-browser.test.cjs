@@ -188,12 +188,11 @@ const mime = {
       if (expected) assert.ok(data.toString('utf8').includes(expected), id + ' emits the expected content');
     }
 
+    const library = page.locator('#projectLibrary');
+    await library.locator(':scope > summary').click();
     await page.locator('#projectImportFile').setInputFiles(projectPath);
     await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 1);
     assert.equal(await page.locator('#layers .layer').count(), 1, 'NUGS project import restores the layer');
-
-    const library = page.locator('#projectLibrary');
-    await library.locator(':scope > summary').click();
     await page.locator('#projectLibraryName').fill('Browser smoke project');
     await page.locator('#saveToLibrary').click();
     assert.equal(await page.locator('#projectLibraryList .project-library-item').count(), 1, 'project can be saved to the local library');
