@@ -185,6 +185,7 @@ const mime = {
     await page.waitForTimeout(100);
     const afterDuplicateCount = await page.locator('#layers .layer').count();
     assert.equal(afterDuplicateCount, 3, 'duplicate control adds a second copy; state=' + JSON.stringify({ selectedLayerCount, duplicateButtonState, afterDuplicateCount }));
+    assert.deepEqual(pageErrors, [], 'duplicating a layer does not throw a browser exception');
     await page.locator('#lock').click();
     await page.locator('#lock').click();
     await page.locator('#visible').click();
