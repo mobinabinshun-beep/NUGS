@@ -602,3 +602,15 @@ Source changes and syntax checks do not prove browser appearance. The live page 
 - **Commit:** `72d017ea25d7ca536d9cdeb734fb2d5b4387e9a0`.
 - **مرز تأیید:** سورس باید دوباره دریافت و بررسی شود؛ آزمون مرورگر، انتشار Pages و پذیرش دیداری هنوز تأیید نشده‌اند.
 
+
+## Final owner phase — NUGS-CALIBRATION-LOADER-IMPLEMENTATION-001 (2026-12-26)
+
+- تثبیت مسیر و زمان‌بندی موجود جعبه‌ها؛ حفظ چرخه 6.4s، پرش، دنبال‌کردن افقی دوربین، فرود، رشد سه‌مرحله‌ای و محوشدن پیکسلی.
+- زبانهٔ کوتاه جلویی به جعبهٔ بزرگ اضافه شد؛ با همان envelope بازشدن درِ پشتی و با لولای مستقل می‌چرخد.
+- خط بستر و نشانه‌های متحرک از خروجی حذف شدند؛ مختصات تکیه‌گاه فقط به‌صورت ریاضی و نامرئی باقی است.
+- پنجرهٔ ورودی و موتور انیمیشن دو لایهٔ مستقل‌اند. زبان پیش‌فرض انگلیسی است و EN/FA با localStorage حفظ می‌شود.
+- پس از load مرورگر و تکمیل یک چرخهٔ 6.4s، چراغ شروع چشمک می‌زند و Enter World با کلیک یا کلید Enter فعال می‌شود.
+- مقصد فعلی Enter World یک صفحهٔ سیاه خالی است؛ رندر اجرام آسمانی 360 درجه و frustum culling به تیم بعدی واگذار شده است. قانون فاز بعد: دوربین ثابت، بدون کنترل حرکت؛ فقط اشیای داخل میدان دید draw/raster شوند.
+- سند جزئیات و مسیر تیم: [NUGS-CALIBRATION-LOADER-IMPLEMENTATION-001](./NUGS-CALIBRATION-LOADER-IMPLEMENTATION-001-fa.md).
+- آرشیو سرد و مستقل: [NUGS-CALIBRATION-LOADER-001](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/tree/main/04-RECOVERED-SOURCES/NUGS-CALIBRATION-LOADER-001).
+- **مرز تأیید:** سورس و snapshot آرشیو ثبت و دوباره دریافت شده‌اند؛ آزمون مرورگر و Pages هنوز انجام نشده است.
