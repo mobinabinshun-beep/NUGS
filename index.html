@@ -3,110 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#080d13">
   <meta name="color-scheme" content="dark">
-  <title>N.U</title>
-  <link rel="stylesheet" href="./src/atmosphere/atmosphere.css">
-  <link rel="stylesheet" href="./src/celestial/celestial.css">
-  <link rel="stylesheet" href="./src/runtime/nu-scene-experience.css?v=20261226-chrome-dino-gate1-001">
-  <link rel="stylesheet" href="./src/runtime/nu-box-loop.css?v=20261226-d3-scene-001">
-  <style>
-    html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000}
-    body{min-height:100vh}
-  </style>
+  <title>N.U — Carton Motion</title>
+  <link rel="stylesheet" href="./src/runtime/nu-box-loop.css?v=20261226-canvas-loop-001">
 </head>
 <body>
-<div id="nu-entry-gate" class="nu-entry-gate" role="dialog" aria-modal="true" aria-label="Entering N.U">
-  <div class="nu-entry-window" aria-label="N.U entry stage"><div class="nu-box-loop-scene" data-stage="initial" aria-label="Carton emergence scene"><div class="nu-box-loop-ground" aria-hidden="true"></div><div class="nu-box-loop-world"><div class="nu-carton nu-carton-a" aria-label="Parent carton A"><div class="nu-carton-body"><i class="nu-carton-side"></i><i class="nu-carton-top"></i></div><i class="nu-carton-lid"></i></div><div class="nu-carton nu-carton-b" aria-label="Child carton B"><div class="nu-carton-body"><i class="nu-carton-side"></i><i class="nu-carton-top"></i></div><i class="nu-carton-lid"></i></div></div></div></div>
-</div>
-<!-- NUGS-ANIM-TRACK-013: static A/B/C baseline anchors; B is the exact intersection of the red center axis and baseline. -->
-
-<script src="./src/runtime/nu-resource-manager.js"></script>
-<script src="./src/runtime/nu-speed-engine.js"></script>
-<script src="./src/runtime/nu-engine-hub.js"></script>
-<script src="./src/runtime/nu-language-engine.js"></script>
-<script src="./src/world/nu-time-engine.js"></script>
-<script src="./src/world/nu-earth-engine.js"></script>
-<script src="./src/core/nu-game-kernel.js"></script>
-<script src="./src/platform/nu-platform-adapter.js"></script>
-<script src="./src/engines/nu-vr-engine.js"></script>
-<script src="./src/engines/nu-stereo-engine.js"></script>
-<script src="./src/engines/nu-anaglyph-engine.js"></script>
-<script src="./src/engines/nu-audio-engine.js"></script>
-<script src="./src/engines/nu-graphics-engine.js"></script>
-<script src="./src/engines/nu-interaction-engine.js"></script>
-<script src="./src/engines/nu-lighting-engine.js"></script>
-<script src="./src/atmosphere/atmosphere-engine.js"></script>
-<script src="./src/celestial/celestial-engine.js"></script>
-<script src="./src/runtime/nu-scene-experience.js?v=20261224-static-abc-points-006"></script>
-<script src="./src/runtime/nu-box-loop.js?v=20261226-d3-scene-001"></script>
-<script>
-(async function bootNU(){
-  "use strict";
-  const manager=window.NUResourceManager;
-  const hub=window.NUEngineHub;
-  const language=window.NULanguageEngine;
-  const speed=window.NUSpeedEngine;
-  language.start();
-  language.setLanguage("en");
-  speed.start();
-  speed.setBudget(1);
-  hub.register("language",language,{enabled:true,resourceManaged:false});
-  hub.register("speed-governor",speed,{enabled:true,resourceManaged:false});
-  hub.register("world-time",window.NUTimeEngine,{parentId:"macro-world",weight:15,min:0,priority:95});
-  hub.register("earth-environment",window.NUEarthEngine,{parentId:"macro-world",weight:20,min:0,priority:62});
-  hub.register("game-kernel",{
-    start:()=>{window.NUGameKernel.simulation.start();return window.NUGameKernel;},
-    stop:()=>window.NUGameKernel.simulation.pause(),
-    setBudget:()=>{}
-  },{parentId:"macro-gameplay",weight:100,min:0,priority:100});
-  hub.register("vr",window.NUVREngine,{parentId:"micro-gameplay",weight:10,min:0,priority:65});
-  hub.register("stereo",window.NUStereoEngine,{parentId:"micro-gameplay",weight:8,min:0,priority:45});
-  hub.register("anaglyph",window.NUAnaglyphEngine,{parentId:"micro-gameplay",weight:5,min:0,priority:25});
-  hub.register("audio",window.NUAudioEngine,{enabled:true,resourceManaged:false});
-  hub.register("graphics",window.NUGraphicsEngine,{parentId:"micro-world",weight:15,min:0,priority:80});
-  hub.register("interaction",window.NUInteractionEngine,{parentId:"micro-gameplay",weight:12,min:0,priority:85});
-  hub.register("lighting",window.NULightingEngine,{enabled:true,resourceManaged:false});
-  hub.register("atmosphere",{
-    start:()=>window.NUAtmosphere.start(manager,{profile:"A00"}),
-    stop:()=>window.NUAtmosphere.destroy(),
-    setBudget:budget=>{window.NUAtmosphere.budget=budget;window.NUAtmosphere.refresh();}
-  },{enabled:false,parentId:"macro-world",weight:35,min:0,priority:60});
-  hub.register("celestial",{
-    start:()=>window.NUCelestial.start(manager),
-    stop:()=>window.NUCelestial.destroy(),
-    setBudget:()=>window.NUCelestial.refreshQuality()
-  },{enabled:false,parentId:"macro-world",weight:20,min:0,priority:52});
-  hub.register("scene-experience",window.NUSceneExperience,{enabled:true,resourceManaged:false});
-  const sharedWorkloadIds=[
-    ["camera-macro-world","macro-world",8],["camera-macro-gameplay","macro-gameplay",8],["camera-micro-world","micro-world",8],["camera-micro-gameplay","micro-gameplay",8],
-    ["audio-macro-world","macro-world",10],["audio-macro-gameplay","macro-gameplay",10],["audio-micro-world","micro-world",10],["audio-micro-gameplay","micro-gameplay",10],
-    ["lighting-macro-world","macro-world",10],["lighting-macro-gameplay","macro-gameplay",10],["lighting-micro-world","micro-world",10],["lighting-micro-gameplay","micro-gameplay",10]
-  ];
-  sharedWorkloadIds.forEach(([id,parentId,weight])=>manager.registerSubsystem(id,{parentId,weight,min:0,priority:88}));
-  const syncSharedBudgets=budgets=>{
-    const domains={macroWorld:budgets["camera-macro-world"],macroGameplay:budgets["camera-macro-gameplay"],microWorld:budgets["camera-micro-world"],microGameplay:budgets["camera-micro-gameplay"]};
-    window.NUSceneExperience.setDomainBudgets(domains);
-    window.NUAudioEngine.setDomainBudgets({macroWorld:budgets["audio-macro-world"],macroGameplay:budgets["audio-macro-gameplay"],microWorld:budgets["audio-micro-world"],microGameplay:budgets["audio-micro-gameplay"]});
-    window.NULightingEngine.setDomainBudgets({macroWorld:budgets["lighting-macro-world"],macroGameplay:budgets["lighting-macro-gameplay"],microWorld:budgets["lighting-micro-world"],microGameplay:budgets["lighting-micro-gameplay"]});
-  };
-  manager.on("budget",syncSharedBudgets);
-  manager.on("calibrated",()=>syncSharedBudgets(manager.getBudgets()));
-  window.addEventListener("nu:render-pressure",event=>{
-    window.NUGameKernel.setRenderMotionScale(event.detail.motionScale);
-    speed.setPressure(event.detail.pressure);
-  });
-  await manager.calibrate({reason:"page-entry-cache-policy"});
-  await hub.startAll();
-  window.NU_RUNTIME_READY=true;
-  window.dispatchEvent(new CustomEvent("nu:runtime-ready",{detail:{version:"0.2.0",mode:"blank-first-contact",offlineCapableCore:true}}));
-})().catch(error=>{
-  window.NU_RUNTIME_ERROR=String(error);
-  window.dispatchEvent(new CustomEvent("nu:runtime-error",{detail:{message:String(error)}}));
-});
-</script>
-
-
-
+  <main class="nu-entry-gate" aria-label="N.U carton animation">
+    <section class="nu-entry-window" aria-label="Carton animation scene">
+      <canvas id="nu-box-loop" role="img" aria-label="A small carton jumps out of a larger carton, travels left while the camera follows, lands and grows."></canvas>
+      <p class="nu-scene-caption" aria-hidden="true">N.U · CONTINUOUS MOTION STUDY</p>
+    </section>
+  </main>
+  <script src="./src/runtime/nu-box-loop.js?v=20261226-canvas-loop-001" defer></script>
 </body>
 </html>
