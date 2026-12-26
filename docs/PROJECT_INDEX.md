@@ -97,8 +97,7 @@ Do not create a second competing project index. Extend this index and link new d
 ## 7. Celestial V6 handoff (2026-12-22)
 
 - Current visual asset: `src/celestial/celestial-layer-preview.svg` (V6).
-- Canonical specification: `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md` (V1.2).
-- Coordinate convention: right-handed XYZ in metres; +X east, +Y above sea level, +Z south; north is -Z.
+- Canonical specification: `docs/architecture/NU-SPEC-003-celestial-camera-xyz.md` (V1.2).- Coordinate convention: right-handed XYZ in metres; +X east, +Y above sea level, +Z south; north is -Z.
 - Observer horizontal reference: X=0.5609m, Z=2.0m. Y=0m is sea level only; camera eye height is still a separate pending value.
 - Default first-person heading: north, yaw=0°, pitch=0°, roll=0°. Polaris is centered horizontally as a preview north reference; its runtime elevation must be derived from observer latitude.
 - The V6 SVG is a transparent preview overlay. Atmospheric Foundation remains the sole owner of sky, clouds, haze, scattering and horizon.
@@ -196,7 +195,6 @@ Do not create a second competing project index. Extend this index and link new d
 - Both are registered in the existing Engine Hub from `index.html`. No parallel manager or duplicate camera controller was created.
 - Browser visual test entry: https://mobinabinshun-beep.github.io/NUGS/
 - Prototype limitations and outstanding verification are documented in `docs/STATUS.md` and `docs/architecture/NU-SPEC-006-interactive-camera-render-test-pass.md`.
-
 
 ## 16. Celestial Engine V8.4 — first-person preview handoff (2026-12-22)
 
@@ -297,8 +295,7 @@ Do not create a second competing project index. Extend this index and link new d
 ## 10. Shared support-engine handoff
 
 - Camera, Lighting and Audio share four virtual budget entries each: Macro World, Macro Gameplay, Micro World and Micro Gameplay. They do not own independent fixed pools.
-- Audio v2 policy is in src/engines/nu-audio-engine.js; canonical behavior is specified in docs/architecture/NU-SPEC-008-spatial-audio-and-environmental-soundscape.md.
-- Audio audibility is 360-degree and listener-centred, with near/far/very-far/inaudible zones, distance attenuation, occlusion and budget-capped priority voice selection.
+- Audio v2 policy is in src/engines/nu-audio-engine.js; canonical behavior is specified in docs/architecture/NU-SPEC-008-spatial-audio-and-environmental-soundscape.md.- Audio audibility is 360-degree and listener-centred, with near/far/very-far/inaudible zones, distance attenuation, occlusion and budget-capped priority voice selection.
 - Environmental mix descriptors use biome, settlement, population/activity, weather, wind and day phase. Real audio assets and world/game source adapters remain pending.
 - AudioContext unlock is deferred to explicit user interaction; first-contact boot stays silent.
 
@@ -399,7 +396,6 @@ The two square elements are persistent scene content. A request to animate the b
 - This is an isolated tool page; it does not alter the Entry Gate, scene objects, guide lines, baseline, or runtime.
 - Browser and mobile acceptance remains pending.
 
-
 ## NUGS-VISUAL-STUDIO-002 — مسیر چندنقطه‌ای
 
 - کارگاه مستقل `studio/index.html` از مسیر تک‌قطعه‌ای به مسیر چندایستگاهی و مدار بسته ارتقا یافت.
@@ -498,7 +494,6 @@ The two square elements are persistent scene content. A request to animate the b
 - دستور مالک: نقش هر مربع از رنگ و جایگاه تعریف‌شدهٔ پروژه تشخیص داده شود و منطق حرکت نمونه روی همان مربع موجود اعمال شود.
 - تعریف مالک دربارهٔ چرخه: «لوپ با به پایان رسیدن مربع آبی و ناپدید شدنش به پایان نمایش و تکرار مجدد چرخه نمایش برمیگرده».
 - ابهام اعلام‌شدهٔ مالک: مسیر/جایگاه عمودی مربع آبی و اینکه حرکت افقی آن دقیقاً روی خط بستر باشد هنوز قطعی نیست.
-
 ### Role mapping from the existing project contract
 - A: مربع آبی در زون راست، رنگ پروژه #2583ff؛ حرکت افقی به راست و محوشدن.
 - B: مربع قرمز در محور/زون میانی، رنگ پروژه #ff173b؛ پرش عمودی چندمرحله‌ای و بازگشت به خط شروع.
@@ -557,13 +552,13 @@ The two square elements are persistent scene content. A request to animate the b
 - V8 syntax check passed. Real browser interaction, full localization and the full mesh/sculpt/rig/physics engine remain pending.
 
 
-## 13. حاکمیت توسعه و روال Git — NUGS-MAINLINE-ONLY-001
+## 13. روال توسعه
 
-- پروتکل canonical و لازم‌الاجرا: [NUGS-MAINLINE-ONLY-001 v1.0.0](https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project./blob/main/01-PROTOCOL-REGISTRY/NUGS-MAINLINE-ONLY-001-fa.md).
-- سیاست اجرایی محلی: [NU-POLICY-001](NU-POLICY-001-main-only-no-clones.md).
-- تنها شاخهٔ توسعه: `main`. ساخت branch، clone، fork، worktree، mirror، خط موازی و PR به‌عنوان مسیر عادی توسعه ممنوع است.
-- پیش از هر تغییر، همین Index، وضعیت پروژه، spec مرتبط و فایل هدف از `main` خوانده شود؛ SHA فعلی فایل و شاخه بررسی شود؛ تغییرات کوچک و ترتیبی باشند و پس از commit read-back شوند.
-- رخداد نقض روال: `NUGS-WORKFLOW-001`؛ branch ناخواسته و PR #47 در HOLD تاریخی هستند و بدون دستور صریح مالک نه حذف و نه merge می‌شوند. توسعه از `main` ادامه می‌یابد.
+- تغییرات این مخزن مستقیماً و به‌صورت ترتیبی روی شاخهٔ موجود `main` انجام می‌شوند.
+- پیش از تغییر، همین Index، وضعیت پروژه، مشخصات مرتبط و فایل هدف از `main` خوانده شوند.
+- تغییرات باید محدود و قابل بازبینی باشند؛ پس از هر ثبت، فایل دوباره خوانده شود.
+- اگر تغییر مستقیم و ایمن روی `main` ممکن نیست، کار متوقف می‌شود تا دستور مالک دریافت شود.
+- این سند عمومی فقط قاعدهٔ کلی توسعه را نگه می‌دارد و شامل شناسه‌ها، سوابق رخدادها یا جزئیات عملیاتی داخلی نیست.
 
 
 ## NUGS-STUDIO-SESSION-PRIVACY-001 — نشست سبک و پروژهٔ فعال واحد (2026-12-27)
