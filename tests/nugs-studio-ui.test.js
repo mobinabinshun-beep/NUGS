@@ -26,6 +26,7 @@ for (const token of [
 assert.ok(!js.includes('nugsCategoryRail'), 'the permanent multi-button category rail must be removed');
 assert.ok(js.includes("append(commandBar)"), 'project and export commands must be hosted inside the drawer');
 assert.ok(js.includes("append(el)"), 'existing header command buttons must be moved, not recreated');
+assert.ok(!js.includes('\\\\n'), 'text exports must use real newline escapes, not literal backslash-n text');
 
 const marker = '/* NUGS 2026-12-26: canvas-first nested drawer and user-pinned monitors */';
 const uxLayer = css.lastIndexOf(marker);
