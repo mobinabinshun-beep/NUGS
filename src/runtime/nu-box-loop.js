@@ -66,7 +66,7 @@
       const launch=easeOut((t-.55)/.38);
       const travelProgress=smooth((t-.78)/1.62);
       const cameraProgress=smooth((t-.55-this.cameraDelay)/1.85);
-      const jumpProgress=clamp((t-.72)/1.85,0,1);
+      const jumpProgress=clamp((t-.72)/1.85,0,.94);
       const jumpY=this.apex*4*jumpProgress*(1-jumpProgress);
       const worldX=-this.travel*travelProgress;
       const cameraX=-this.travel*cameraProgress;
