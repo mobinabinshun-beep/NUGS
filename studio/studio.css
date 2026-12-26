@@ -204,3 +204,14 @@ header>span[style]{display:none!important}
  .stage .timeline{max-height:48dvh!important}
  .track{grid-template-columns:74px minmax(0,1fr)!important}
 }
+
+
+/* NUGS local project shelf */
+#projectLibraryName{width:100%!important}
+.project-library-list{display:flex!important;flex-direction:column!important;gap:7px!important;max-height:34vh!important;overflow:auto!important}
+.project-library-item{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;gap:6px!important;align-items:center!important;padding:8px!important;border:1px solid var(--line)!important;border-radius:8px!important;background:#0b1524!important}
+.project-library-info{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important}
+.project-library-info strong{overflow-wrap:anywhere!important;font-size:12px!important;color:var(--ink)!important}
+.project-library-info span{font-size:10px!important;color:var(--muted)!important}
+.project-library-item button{min-height:32px!important;padding:5px 8px!important;font-size:11px!important}
+@media(max-width:480px){.project-library-item{grid-template-columns:minmax(0,1fr) auto!important}.project-library-item button:last-child{grid-column:2!important}}
