@@ -70,9 +70,8 @@
       const jumpY=this.apex*4*jumpProgress*(1-jumpProgress);
       const worldX=-this.travel*travelProgress;
       const cameraX=-this.travel*cameraProgress;
-      const aScreenX=this.root.clientWidth/2-cameraX;
-      const fadeStart=this.root.clientWidth/2+this.travel*.35;
-      const fade=easeOut((aScreenX-fadeStart)/(this.travel*.65));
+      const fadeStartTime=.78+1.62*.43;
+      const fade=easeOut((t-fadeStartTime)/.65);
       const bScale=.55;
       this.lid.style.transform="perspective(90px) rotateX("+(-118*open)+"deg)";
       this.a.style.opacity=String(1-fade);
