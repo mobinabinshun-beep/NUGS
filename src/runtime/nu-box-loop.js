@@ -13,13 +13,23 @@
   const smoother=t=>{t=clamp(t,0,1);return t*t*t*(t*(t*6-15)+10);};
   // Five operational viewport zones: far-left exit, left reveal, center action,
   // right-side fade onset, far-right full disappearance.
-  const zoneOpacity=(x,w)=>{
+  const zoneVisibility=(x,w)=>{
     const u=x/Math.max(1,w);
     if(u<-.26||u>1.26)return 0;
     if(u<.22)return smooth((u+.26)/.48);
     if(u<=.78)return 1;
     return 1-smooth((u-.78)/.48);
   };
+  // Reveal/erase the square's actual geometry with a hard-edged horizontal wipe.
+  // "left" keeps the left portion; "right" keeps the right portion.
+  function clipSquare(x,base,size,visible,anchor){
+    const s=Math.max(1,Math.round(size));
+    const left=Math.round(x-s/2),top=Math.round(base-s);
+    const amount=Math.round(s*clamp(visible,0,1));
+    ctx.beginPath();
+    ctx.rect(anchor==="right"?left+s-amount:left,top,amount,s);
+    ctx.clip();
+  }
   // Parent-specific right-zone fade: start inside the right transition band
   // and reach zero by the outer edge of that band.
   const parentFade=(x,w)=>{
@@ -106,13 +116,12 @@
     const parentTop=g-big;
     // Spatial fade is active only in the right-side transition zone. The
     // time envelope then guarantees full disappearance exactly at the apex.
-    const spatialParentAlpha=parentFade(parentX,w);
-    const temporalParentAlpha=1-smoother((jumpProgress-.46)/(apex-.46));
-    const parentAlpha=spatialParentAlpha<1
-      ? Math.min(spatialParentAlpha,temporalParentAlpha)
-      : 1;
-    if(parentAlpha>0){
-      ctx.save();ctx.globalAlpha=parentAlpha;
+    const spatialParentVisibility=parentFade(parentX,w);
+    const temporalParentVisibility=1-smoother((jumpProgress-.46)/(apex-.46));
+    const parentVisibility=Math.min(spatialParentVisibility,temporalParentVisibility);
+    if(parentVisibility>0){
+      ctx.save();
+      clipSquare(parentX,g,big,parentVisibility,"right");
       square(parentX,g,big);
       lid(parentX,parentTop,big,open);
       ctx.restore();
@@ -120,26 +129,20 @@
     if(emerging){
       const base=landed?g:g-jumpHeight;
       ctx.save();
-      if(parentAlpha>0&&!landed){
+      if(parentVisibility>0&&!landed){
         ctx.beginPath();
         ctx.rect(0,0,w,Math.max(0,parentTop));
         ctx.clip();
       }
-      ctx.globalAlpha=zoneOpacity(childX,w);
-      square(childX,base,childSize);
+      const childVisibility=zoneVisibility(childX,w);
+      const childAnchor=childX/w<.22?"left":"right";
+      if(childVisibility>0){
+        clipSquare(childX,base,childSize,childVisibility,childAnchor);
+        square(childX,base,childSize);
+      }
       ctx.restore();
     }
-    // A soft horizontal edge mask keeps the center clear and gradually
-    // dissolves all motion at both window margins, without changing the frame.
-    const edgeMask=ctx.createLinearGradient(0,0,w,0);
-    edgeMask.addColorStop(0,"rgba(8,14,25,1)");
-    edgeMask.addColorStop(.10,"rgba(8,14,25,.82)");
-    edgeMask.addColorStop(.23,"rgba(8,14,25,0)");
-    edgeMask.addColorStop(.77,"rgba(8,14,25,0)");
-    edgeMask.addColorStop(.90,"rgba(8,14,25,.82)");
-    edgeMask.addColorStop(1,"rgba(8,14,25,1)");
-    ctx.fillStyle=edgeMask;
-    ctx.fillRect(0,0,w,h);
+    // Square entry/exit is handled by geometry clipping above, not a viewport alpha veil.
     // Three explicit growth plateaus: 50%, 75%, then 100% of the original square.
   }
   function tick(now){
