@@ -6,7 +6,6 @@
   if(!canvas)return;
   const ctx=canvas.getContext("2d",{alpha:false,desynchronized:true});
   if(!ctx)return;
-  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const INK="#000000",PAPER="#f2f2f2";
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const ease=t=>{t=clamp(t,0,1);return 1-Math.pow(1-t,3);};
@@ -22,7 +21,7 @@
     ctx.setTransform(scene.dpr,0,0,scene.dpr,0,0);
     scene.big=scene.w<=400?34:40;
     scene.ground=Math.round(scene.h*.62);
-    draw(reduced?6.39:elapsed);
+    draw(elapsed);
   };
   function square(x,base,size){
     const s=Math.max(1,Math.round(size));
@@ -57,8 +56,9 @@
     const jump=smooth((t-.42)/2.02);
     const camera=smooth((t-1.02)/1.42);
     const travel=Math.round(w*.76);
-    const childWorldX=-travel*jump;
-    const cameraShift=travel*camera;
+    // Owner direction: the child visibly travels from screen-left toward screen-right.
+    const childWorldX=travel*jump;
+    const cameraShift=-travel*camera;
     const childX=center+childWorldX+cameraShift;
     const parentX=center+cameraShift;
     const jumpProgress=clamp((t-.42)/2.02,0,1);
@@ -83,11 +83,6 @@
       lid(parentX,g-big, big,open);
     }
     // Three explicit growth plateaus: 50%, 75%, then 100% of the original square.
-    if(reduced){
-      ctx.fillStyle=INK;ctx.fillRect(0,0,w,h);
-      ctx.fillStyle=PAPER;ctx.fillRect(0,g,w,1);
-      square(center,g,big);
-    }
   }
   function tick(now){
     const dt=last?Math.min(.05,(now-last)/1000):0;
@@ -95,7 +90,6 @@
     raf=window.requestAnimationFrame(tick);
   }
   function start(){
-    if(reduced){draw(6.39);return;}
     if(!raf)raf=window.requestAnimationFrame(tick);
   }
   window.addEventListener("resize",resize,{passive:true});
