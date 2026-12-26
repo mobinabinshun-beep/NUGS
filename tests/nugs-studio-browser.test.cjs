@@ -115,6 +115,17 @@ const mime = {
     await page.mouse.up();
     await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 1);
     assert.equal(await page.locator('#layers .layer').count(), 1, 'drawing creates a layer even while the layer panel is collapsed');
+    await page.locator('#zoomIn').click();
+    await page.waitForTimeout(500);
+    const beforeReload = await page.locator('#view').evaluate((el) => el.toDataURL());
+    const autosaved = await page.evaluate(() => JSON.parse(localStorage.getItem('NUGS_STUDIO_AUTOSAVE_V1')));
+    assert.ok(autosaved && autosaved.camera && autosaved.camera.zoom > 1, 'autosave records camera state');
+    assert.equal(autosaved.schema, 'NUGSProject/2', 'autosave uses project schema v2');
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 1);
+    const afterReload = await page.locator('#view').evaluate((el) => el.toDataURL());
+    assert.equal(afterReload, beforeReload, 'startup restore preserves the scene and camera view');
+
 
     const sceneGroup = page.locator('#unifiedDrawer > details.drawer-domain').filter({ hasText: 'صحنه، لایه‌ها و ویرایش' });
     await page.locator('#nugsDrawerToggle').click();
@@ -144,6 +155,7 @@ const mime = {
     await projectDownload.saveAs(projectPath);
     const project = JSON.parse(fs.readFileSync(projectPath, 'utf8'));
     assert.ok(Array.isArray(project.items) && project.items.length === 1, 'project export preserves the drawn layer');
+    assert.ok(project.camera && project.camera.zoom > 1 && project.selectedId === project.items[0].id, 'project export preserves camera and selection state');
 
     const exportSubgroup = projectGroup.locator(':scope > .drawer-domain-content > details.drawer-subgroup').filter({ hasText: 'مدیریت فایل و قالب‌های خروجی' });
     await exportSubgroup.locator(':scope > summary').click();
