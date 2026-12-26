@@ -143,7 +143,11 @@ const settingsSources={
 const settingsNodes={appearance:[...(settingsSources.appearance?.childNodes||[])],brush:[...(settingsSources.brush?.childNodes||[])],properties:[...(settingsSources.properties?.childNodes||[])]};
 let settingsPinned=false;
 function restoreToolSettingsNodes(){
- Object.keys(settingsNodes).forEach(key=>{const host=settingsSources[key];if(host)host.append(...settingsNodes[key])});
+ Object.keys(settingsNodes).forEach(key=>{const host=settingsSources[key];if(host){host.querySelector(':scope > .tool-settings-in-panel-note')?.remove();host.append(...settingsNodes[key])}});
+}
+function moveToolSettingsNodes(key){
+ const host=settingsSources[key];settingsNodes[key].forEach(node=>toolSettingsContent.append(node));
+ if(host){const note=document.createElement('p');note.className='small tool-settings-in-panel-note';note.textContent='تنظیمات این بخش در پنل شناور «تنظیمات ابزار» باز است.';host.append(note)}
 }
 function refreshToolSettings(){
  restoreToolSettingsNodes();toolSettingsContent.replaceChildren();
@@ -154,10 +158,10 @@ function refreshToolSettings(){
  const labels={select:'انتخاب و ویژگی‌های شیء',brush:'قلم‌مو',eraser:'پاک‌کن',line:'خط',rect:'مستطیل',ellipse:'بیضی',circle:'دایره',polygon:'چندضلعی',text:'متن',bone:'استخوان‌بندی',cube:'حجم سه‌بعدی',camera:'دوربین'};
  $('nugsToolSettingsTitle').textContent='تنظیمات — '+(labels[tool]||tool);
  if(isDrawing){
-  settingsNodes.appearance.forEach(node=>toolSettingsContent.append(node));
-  if(isBrush)settingsNodes.brush.forEach(node=>toolSettingsContent.append(node));
+  moveToolSettingsNodes('appearance');
+  if(isBrush)moveToolSettingsNodes('brush');
  }else if(isSelected){
-  settingsNodes.properties.forEach(node=>toolSettingsContent.append(node));
+  moveToolSettingsNodes('properties');
  }else if(settingsPinned){
   const note=document.createElement('p');note.className='small';note.textContent=tool==='select'?'برای ویرایش، ابتدا یک شیء را روی بوم انتخاب کن.':'برای این ابزار هنوز تنظیمات اختصاصی جداگانه‌ای ثبت نشده است.';toolSettingsContent.append(note);
  }else{
