@@ -149,3 +149,6 @@ Studio باید ابزارهایش را واضح، قابل کشف و بدون �
 - importer نسخهٔ ۲ را می‌پذیرد و برای حفظ داده‌های کاربران قبلی، schema داخلی `NUGS-Studio-Project` نسخهٔ ۱ و JSON قدیمی Workbench را نیز وارد می‌کند.
 - BVH در snapshot نسخهٔ ۲ ذخیره می‌شود؛ اگر پروژهٔ واردشده BVH نداشته باشد، BVH قبلی پاک می‌شود تا state دو پروژه مخلوط نشود.
 - تست رگرسیون این قالب‌ها و خطاهای اعتبارسنجی در `tests/studio-project-validation.test.js` پوشش داده شده است؛ نتیجهٔ نهایی workflow پس از اجرا ثبت خواهد شد.
+
+- تأیید CI: run #547 روی SHA `42377b1ec3ccb8c4d43a303c14d16a8ddfeeda62` موفق شد؛ بررسی syntax، قرارداد persistence، تست مستقل NUGS v2/legacy/BVH، آزمون‌های native و build همگی PASS هستند. [مشاهدهٔ run](https://github.com/mobinabinshun-beep/NUGS/actions/runs/52004175598).
+- Pages run #1137 برای head مستندات هنگام آخرین بررسی pending بود؛ deploy و پذیرش واقعی مرورگر هنوز تأیید نشده‌اند.
