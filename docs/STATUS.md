@@ -1153,3 +1153,14 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 
 - Final regression verification for the complete source/test batch: `N.U Native Core` run #547, SHA `42377b1ec3ccb8c4d43a303c14d16a8ddfeeda62`, SUCCESS; Studio inline JavaScript/persistence step, `tests/studio-project-validation.test.js`, celestial XML validation, native tests and release build all passed. [Run #547](https://github.com/mobinabinshun-beep/NUGS/actions/runs/52004175598).
 - The current documentation-head Pages run #1137 (SHA `90fcfe0edd7ef28f0d5818be9ef66d7a9d4a82f1`) was still pending at last check; deployment completion and real-browser acceptance are not claimed.
+
+
+## Studio single-active-project session model — 2026-12-27
+
+- Owner direction: one active project per Studio session; other projects remain portable files and must not consume browser memory/render resources until explicitly imported.
+- Source commits: `e5e060e2b10eaa3d16eaba512b4d6e97c9b40d67` (session-scoped autosave and replacement flow), `c9350001f52cab7fb89806faa5c22ea07fb093e3` (new-project refresh fix), `d99bcea9812eca9819585a18680ad4e8bc5efb42` (privacy notice), `0ef675ff8edf2c46a3286f359b89d8dd4f38bbd6` (regression coverage).
+- Autosave now uses tab-scoped `sessionStorage`; it is restored only in that tab session. The persistent legacy `localStorage` snapshot is not auto-read and is deleted only after explicit user confirmation.
+- Importing a new file now asks before replacing a non-empty active project. Starting a blank project asks before clearing the current project and its session snapshot.
+- UI explains single-active-project behavior, portable NUGS handoff, session-scoped temporary save, and that NUGS/session data is not encrypted. A new explicit action clears the legacy persistent autosave.
+- New canonical policy/guide: `docs/NUGS-STUDIO-SESSION-PRIVACY-001-fa.md`.
+- Automated regression tests were expanded for sessionStorage-only autosave, explicit legacy cleanup, replacement confirmation and privacy copy. Browser lifecycle, cross-tab behavior, large-project memory benchmark and real-device acceptance remain pending until run and observed.
