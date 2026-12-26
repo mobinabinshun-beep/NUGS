@@ -60,13 +60,25 @@ const mime = {
     await design.locator(':scope > summary').click();
     const tools = design.locator(':scope > .drawer-domain-content > details').filter({ hasText: 'ابزارهای طراحی' });
     await tools.locator(':scope > summary').click();
+    const toolButtons = page.locator('#tools [data-tool]');
+    const toolNames = await toolButtons.evaluateAll((els) => els.map((el) => el.dataset.tool));
+    assert.ok(toolNames.length >= 10, 'the current tool shelf exposes its implemented tools');
+    for (const name of toolNames) {
+      const button = page.locator('#tools [data-tool="' + name + '"]');
+      await button.click();
+      assert.ok(await button.evaluate((el) => el.classList.contains('active')), 'tool selection works: ' + name);
+    }
     await page.locator('#tools [data-tool="brush"]').click();
-    assert.ok(await page.locator('#tools [data-tool="brush"]').evaluate((el) => el.classList.contains('active')), 'brush tool can be selected');
 
     const guideGroup = page.locator('#unifiedDrawer > details.drawer-domain').filter({ hasText: 'راهنما و دقت' });
     await guideGroup.locator(':scope > summary').click();
     const blueprintSection = guideGroup.locator(':scope > .drawer-domain-content > details').filter({ hasText: 'بلوپرینت، راهنما و کنترل دقت' });
     await blueprintSection.locator(':scope > summary').click();
+    const gridBefore = await page.locator('#view').evaluate((el) => el.toDataURL());
+    await page.locator('#grid').uncheck();
+    const gridAfter = await page.locator('#view').evaluate((el) => el.toDataURL());
+    assert.notEqual(gridAfter, gridBefore, 'grid checkbox redraws the canvas immediately');
+    await page.locator('#grid').check();
     await page.locator('#guideCenter').check();
     await page.locator('#guideXYZ').check();
     assert.ok((await page.locator('#nugsGuideOverlay').innerHTML()).includes('M500 0V560'), 'center guides render');
@@ -78,6 +90,17 @@ const mime = {
     await page.locator('#timelineMonitorClose').click();
     await page.locator('.stage .timeline').waitFor({ state: 'hidden' });
 
+    const animationGroup = page.locator('#unifiedDrawer > details.drawer-domain').filter({ hasText: 'انیمیشن و حرکت' });
+    await page.locator('#nugsDrawerToggle').click();
+    await animationGroup.locator(':scope > summary').click();
+    const frameSettings = animationGroup.locator(':scope > .drawer-domain-content > details.drawer-subgroup').filter({ hasText: 'فریم، نرخ و پوست پیازی' });
+    await frameSettings.locator(':scope > summary').click();
+    await page.locator('#fps').fill('24');
+    await page.locator('#fps').dispatchEvent('change');
+    assert.equal(await page.locator('#fps').inputValue(), '24', 'frame-rate setting is editable in the animation domain');
+    await page.locator('#fps').fill('30');
+    await page.locator('#fps').dispatchEvent('change');
+    await page.locator('#nugsDrawerBackdrop').click();
     const canvas = await page.locator('#view').boundingBox();
     assert.ok(canvas && canvas.width > 300, 'canvas has a usable desktop width');
     await page.mouse.move(canvas.x + canvas.width * 0.30, canvas.y + canvas.height * 0.35);
@@ -87,8 +110,24 @@ const mime = {
     await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 1);
     assert.equal(await page.locator('#layers .layer').count(), 1, 'drawing creates a layer even while the layer panel is collapsed');
 
-    const projectGroup = page.locator('#unifiedDrawer > details.drawer-domain').filter({ hasText: 'پروژه، کتابخانه و خروجی' });
+    const sceneGroup = page.locator('#unifiedDrawer > details.drawer-domain').filter({ hasText: 'صحنه، لایه‌ها و ویرایش' });
     await page.locator('#nugsDrawerToggle').click();
+    await sceneGroup.locator(':scope > summary').click();
+    const editSection = sceneGroup.locator(':scope > .drawer-domain-content > details.drawer-subgroup').filter({ hasText: 'ویرایش شیء و کلیدفریم' });
+    await editSection.locator(':scope > summary').click();
+    const animationGroupForKeys = page.locator('#unifiedDrawer > details.drawer-domain').filter({ hasText: 'انیمیشن و حرکت' });
+    await animationGroupForKeys.locator(':scope > summary').click();
+    const frameSettingsForKeys = animationGroupForKeys.locator(':scope > .drawer-domain-content > details.drawer-subgroup').filter({ hasText: 'فریم، نرخ و پوست پیازی' });
+    await frameSettingsForKeys.locator(':scope > summary').click();
+    await page.locator('#frame').fill('0');
+    await page.locator('#frame').dispatchEvent('change');
+    await page.locator('#key').click();
+    await page.locator('#frame').fill('30');
+    await page.locator('#frame').dispatchEvent('change');
+    await page.locator('#x').fill('420');
+    await page.locator('#apply').click();
+    const projectGroup = page.locator('#unifiedDrawer > details.drawer-domain').filter({ hasText: 'پروژه، کتابخانه و خروجی' });
+    await projectGroup.locator(':scope > summary').click();
     await projectGroup.locator(':scope > summary').click();
     await projectGroup.locator(':scope > .drawer-domain-content > details.drawer-subgroup').filter({ hasText: 'فرمان‌های سریع پروژه' }).locator(':scope > summary').click();
 
@@ -112,9 +151,38 @@ const mime = {
     await pngDownload.saveAs(pngPath);
     assert.ok(fs.statSync(pngPath).size > 100, 'PNG export produces non-empty data');
 
+    for (const [id, fileName, expected] of [
+      ['exportJPG', 'nugs-browser-export.jpg', null],
+      ['exportWEBP', 'nugs-browser-export.webp', null],
+      ['exportXML', 'nugs-browser-export.xml', '?>\\n<nugs-project>'],
+      ['exportJS', 'nugs-browser-export.js', '// NUGS scene data\\nwindow.NUGS_PROJECT'],
+      ['exportCSS', 'nugs-browser-export.css', '@keyframes nugs-layer-'],
+      ['exportAnimatedSVG', 'nugs-browser-export.svg', '<svg'],
+      ['exportHTML', 'nugs-browser-export.html', '<!doctype html>'],
+    ]) {
+      const promise = page.waitForEvent('download');
+      await page.locator('#' + id).click();
+      const download = await promise;
+      const filePath = path.join(require('node:os').tmpdir(), fileName);
+      await download.saveAs(filePath);
+      const data = fs.readFileSync(filePath);
+      assert.ok(data.length > 100, id + ' creates a non-empty export');
+      if (expected) assert.ok(data.toString('utf8').includes(expected), id + ' emits the expected content');
+    }
+
     await page.locator('#projectImportFile').setInputFiles(projectPath);
     await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 1);
     assert.equal(await page.locator('#layers .layer').count(), 1, 'NUGS project import restores the layer');
+
+    const library = page.locator('#projectLibrary');
+    await library.locator(':scope > summary').click();
+    await page.locator('#projectLibraryName').fill('Browser smoke project');
+    await page.locator('#saveToLibrary').click();
+    assert.equal(await page.locator('#projectLibraryList .project-library-item').count(), 1, 'project can be saved to the local library');
+    await page.locator('#projectLibraryList button').filter({ hasText: 'ادامه' }).click();
+    assert.equal(await page.locator('#layers .layer').count(), 1, 'local library can reopen a project');
+    await page.locator('#projectLibraryList button').filter({ hasText: 'حذف' }).click();
+    assert.equal(await page.locator('#projectLibraryList .project-library-item').count(), 0, 'local library can remove a project');
 
     await page.locator('#nugsDrawerBackdrop').click();
     await page.setViewportSize({ width: 390, height: 844 });
