@@ -1,0 +1,56 @@
+# NUGS Box Loop — New Chat Handoff (2026-12-26)
+
+## Owner's current request
+Continue the box-loading animation work in a new ChatGPT conversation using the connected GitHub repository. Do not ask the owner to repeat the already documented motion description. The owner rejected Gate 1 as completely wrong and explicitly reported that the repeated animation looks stop-start / stuttering.
+
+## Canonical project context
+- Repository: `mobinabinshun-beep/NUGS`
+- Only work on `main`; repository policy prohibits creating a new branch/clone/worktree.
+- Published page: https://mobinabinshun-beep.github.io/NUGS/
+- Active page source: `index.html`
+- Active stylesheet: `src/runtime/nu-scene-experience.css`
+- Primary owner motion spec: `docs/NUGS-BOX-LOOP-MASTER-001-fa.md`, section `NUGS-CHROME-DINO-CAMERA-001`.
+- Current state/history and constraints: `docs/NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md`, `docs/PROJECT_INDEX.md`, `docs/STATUS.md`, `README.md`.
+- Ground contact contract: external Documentation repo, `NUGS-GROUND-BASELINE-001-fa.md` (linked from the master spec).
+
+## Owner's intended motion (already documented; do not reinterpret)
+- A is a carton box, seen in side profile, aligned to the horizon/ground baseline. Its lid opens.
+- B is a smaller, visually related carton that emerges from inside A.
+- B travels to the LEFT. The camera follows B so B remains near the center of the viewport, with the continuous horizontal-travel feel of Chrome Dino.
+- A stays in world space, therefore appears to move RIGHT relative to the tracking camera and eventually exits/fades.
+- B lands on the fixed ground baseline.
+- After landing, B grows in three clearly perceptible stages until it reaches A's original size.
+- The grown B becomes the next parent A and the next smaller box emerges; repeat continuously.
+- No more than two boxes visible at once.
+- No guide lines outside the animation window. Debug guides, if needed, must remain inside the window and be hidden in the final view.
+- Stage-by-stage review is required, but each presented motion must be continuous and intentional, not a short loop with visible resets.
+
+## Rejected implementation — do not build on top of it
+The prior assistant appended a CSS block marked `NUGS-CHROME-DINO-CAMERA-001 / GATE 1` to the END of `src/runtime/nu-scene-experience.css` and changed the stylesheet query key in `index.html`.
+- CSS commit: `7442a57ab5913ec447351153904107d9a1bbf56e`
+- HTML commit: `23283f6db94b5c8adc52b9f19dc719597a558071`
+- Current blob SHAs at handoff: CSS `2479cbc906c0cd52ffa9d974223960d48fe5c8c6`; HTML `e58fe488fea6f0b301e0fc7ec1cb7785364df487`.
+- The assistant verified only that strings were present in GitHub files. It did NOT run a real browser, inspect the rendered page, or verify GitHub Pages deployment.
+- Owner rejected the result: the repeated animation visibly stops/starts and is wholly unlike the intended motion.
+
+### Concrete defects visible in the committed source
+1. The animation uses `6.4s infinite` for A, B and the lid. At the end of the cycle the boxes disappear, then jump back to their start positions. This creates the obvious periodic stop/reset the owner reported.
+2. B does not travel left. Its `left` changes from 42% to 50% and then remains at 50%; this is not a leftward run with camera tracking.
+3. There is no camera model or coordinated world transform. Only a repeating background gradient on the baseline moves, which is not equivalent to camera tracking.
+4. The boxes are plain CSS squares, not convincingly drawn cartons with readable side profile, volume, lid hinge and consistent perspective.
+5. The DOM places `.nu-ring-square-a` and `.nu-ring-square-b` as children of `.nu-scene-baseline`, whose height is only 2px. The appended CSS applies large `top: calc(50% + 26px - ...)` values to those children as though their containing block were the full scene window. Their absolute-position coordinates are therefore based on the 2px baseline, not the window. Fix the scene coordinate system before animating.
+6. The CSS file already contains many historical override blocks and duplicate keyframes. Appending another competing block is not an acceptable workflow; determine the actual winning cascade and simplify/replace the relevant active rules carefully.
+7. Existing debug/guide selectors and pseudo-elements have historical overrides. Do not assume one late `display:none` rule proves the final rendering without browser inspection.
+
+## Required next-chat workflow
+1. Connect to GitHub and re-fetch the current `main` versions and blob SHAs of all relevant files before any write.
+2. Read the complete master motion spec and the unified state/recovery playbook/ground baseline references. Resolve contradictions using the newest explicit owner instruction; do not resurrect older A/B/C square-only demos.
+3. Inspect the actual HTML hierarchy and effective CSS cascade. In particular, fix the coordinate-space/containing-block problem. The box scene should have a dedicated scene/window containing block; ground baseline and boxes should be positioned in that same scene coordinate space, not nested under a 2px line.
+4. Design one coherent continuous timeline/state machine for parent A, child B and camera/world movement. Avoid independent infinite CSS animations that reset at different or visible moments. A seamless loop may use a continuous world timeline or JS requestAnimationFrame with elapsed-time modulo and mathematically continuous transforms; ensure position, opacity, scale and camera state are continuous at the loop boundary.
+5. Implement only a small, reviewable slice, but make that slice genuinely continuous. Do not present an arbitrary 6-second repeating demo as a camera-follow animation.
+6. Validate with an actual browser if a browser-capable tool is available. If not, clearly state that rendered visual inspection is unavailable; do not claim that the owner can see a verified result just because GitHub accepted the files.
+7. Separate source commit, Pages deployment, browser visual verification, and owner acceptance in status reporting. Keep commits on `main`.
+8. Do not make further source changes until the new conversation has inspected this handoff and the current GitHub state. The rejected Gate 1 should be treated as a failed experiment, not as an accepted baseline.
+
+## New chat opening prompt
+«مخزن GitHub من متصل است. ابتدا فایل `docs/NUGS-BOX-LOOP-NEW-CHAT-HANDOFF-2026-12-26-fa.md` را در شاخه main بخوان، سپس مستند مرجع `docs/NUGS-BOX-LOOP-MASTER-001-fa.md` و فایل‌های فعال را از GitHub دوباره دریافت کن. پیاده‌سازی Gate 1 با commitهای 7442a57 و 23283f6 کاملاً رد شده؛ لوپ 6.4 ثانیه‌ای آن استاپ‌استاپ است، B به چپ حرکت نمی‌کند، دوربین واقعی وجود ندارد و مختصات جعبه‌ها نسبت به والد 2px اشتباه محاسبه شده‌اند. هیچ چیز را روی آن وصله نزن. اول cascade و ساختار مختصات را ممیزی کن، سپس راه‌حل پیوسته و واقعی مطابق دستور مالک بساز. فقط main؛ ادعای تست مرورگر/Pages بدون مشاهده واقعی ممنوع.»
