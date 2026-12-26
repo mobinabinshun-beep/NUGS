@@ -22,7 +22,7 @@ vm.createContext(context);
 vm.runInContext(implementation, context);
 
 const project = {
-  schema: 'NUGS-Studio-Project', version: 1,
+  format: 'NUGS-PROJECT', version: 2,
   fps: 24, duration: 120, frame: 42, selectedId: 'shape-a',
   camera: { x: 12, y: -4, zoom: 1.5 },
   items: [{ id: 'shape-a', type: 'rect', x: 10, y: 20, w: 30, h: 40, rot: 0, opacity: 1 }]
@@ -37,6 +37,12 @@ assert.equal(context.camera.zoom, 1.5);
 assert.equal(context.sel.id, 'shape-a');
 assert.equal(context.history.length, 0);
 assert.equal(context.future.length, 0);
+
+context.restoreProjectData({
+  schema: 'NUGS-Studio-Project', version: 1,
+  items: [{ id: 'autosave-v1', type: 'rect', x: 0, y: 0, w: 1, h: 1 }]
+});
+assert.equal(context.items[0].id, 'autosave-v1');
 
 context.restoreProjectData({
   app: 'NUGS Workbench', version: 1, fps: 30, duration: 90,
@@ -57,6 +63,6 @@ assert.throws(() => context.restoreProjectData({
 assert.equal(JSON.stringify({ items: context.items, camera: context.camera, fps: context.fps }), before,
   'invalid input must not partially mutate the active project');
 assert.throws(() => context.restoreProjectData({
-  schema: 'NUGS-Studio-Project', version: 99, items: []
+  format: 'NUGS-PROJECT', version: 99, items: []
 }), /نسخهٔ پروژه پشتیبانی نمی‌شود/);
 console.log('Studio project restore/import validation: PASS');
