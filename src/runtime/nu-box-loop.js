@@ -116,9 +116,10 @@
   function frontTongue(x,y,size,open,progress){
     const width=Math.max(5,Math.round(size*.34));
     const thickness=Math.max(3,Math.round(size*.12));
-    // Short front flap hinged at the front-left upper edge; same opening envelope as lid.
+    // Attached short front tongue: hinge sits exactly on the front-left top edge.
+    // Its own launch-synced envelope gives it a quick outward flick after the rear lid starts opening.
     ctx.save();
-    ctx.translate(Math.round(x-size/2+1),Math.round(y+size*.22));
+    ctx.translate(Math.round(x-size/2+1),Math.round(y));
     ctx.rotate(-open*Math.PI*.34);
     pixelRect(-width,-Math.round(thickness/2),width,thickness,progress);
     ctx.restore();
@@ -145,6 +146,8 @@
     const open=ease((t-.10)/1.40);
     const travel=Math.round(w*.25);
     const launch=.42,land=2.44;
+    // The short front tongue stays shut until launch, then flicks open over 0.16s.
+    const tongueOpen=ease((t-launch)/.16);
     const jump=clamp((t-launch)/(land-launch),0,1);
     const horizontal=smoother((jump-.14)/.86);
     const cameraProgress=smoother((t-(launch+.12))/(land-(launch+.12)));
@@ -164,7 +167,7 @@
 
     if(parentProgress<1){
       boxBody(parentX,g,big,parentProgress);
-      frontTongue(parentX,parentTop,big,open,parentProgress);
+      frontTongue(parentX,parentTop,big,tongueOpen,parentProgress);
       rearLid(parentX,parentTop,big,open,parentProgress);
     }
 

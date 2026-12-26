@@ -2,14 +2,14 @@
 
 **Document ID:** NUGS-CALIBRATION-LOADER-IMPLEMENTATION-001  
 **Date:** 2026-12-26  
-**Status:** Source integrated on main; browser/Pages visual acceptance pending.  
+**Status:** Targeted front-tongue correction prepared on an isolated branch; browser/Pages visual acceptance pending.  
 **Live source:** `index.html`, `src/runtime/nu-box-loop.css`, `src/runtime/nu-box-loop.js`  
 **Cold archive:** [N.U-Game-Studio-Archive / NUGS-CALIBRATION-LOADER-001](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/tree/main/04-RECOVERED-SOURCES/NUGS-CALIBRATION-LOADER-001)
 
 ## 1. Owner's final-stage decisions
 
 1. Stabilize the approved box positions and motion mechanics; do not casually retune the path, apex, camera-follow illusion, landing, growth phases, or parent exit.
-2. Add a short front tongue/flap to the large box. It opens with the same eased opening envelope as the rear lid but rotates around its own front hinge.
+2. Keep the short front tongue attached to the box. Its hinge is fixed exactly on the front-left top edge; it begins a separate, quick outward opening at the small box's launch, after the rear lid has already started opening. It must rotate as an attached flap and never detach.
 3. Remove the visible ground/baseline and its scrolling marks. Keep only the invisible mathematical support coordinate needed to align the boxes.
 4. Remove obsolete/unused code from the active animation path. Only the current visible animation and entry lifecycle should consume render work.
 5. Cold-store the entry window and box animation separately, so the animation can be reused with a different host/window or in a different repository.
@@ -29,7 +29,7 @@
 - One canvas and one requestAnimationFrame loop.
 - Pixel cells are deterministic and fixed at 3 CSS pixels. No particles, alpha veil, offscreen canvas, or per-pixel state.
 - Parent and child positions, jump arc, camera-follow composition, landing, three-stage growth, and parent dissolve timing retain the established values.
-- The large box has a rear lid and a short front tongue. They share the eased opening envelope and use independent hinge transforms.
+- The large box has a rear lid and a short front tongue. They use independent hinge transforms and deliberately different opening timing: the rear lid starts first; the attached short tongue flicks outward in sync with the child's launch.
 - The visible ground line and scrolling marks are removed. `scene.ground` remains only as an invisible support/contact coordinate.
 
 ### C. World stage (next team)
@@ -58,13 +58,15 @@ The following values were retained from the active source rather than re-invente
 | Pixel cell | 3 px |
 | Growth plateaus | 25%, 50%, 75%, 100% |
 
-### Front tongue geometry
-- Hinge: front-left upper-side region of the large box.
-- Local anchor: `x - size/2 + 1`, `parentTop + size*0.22`.
+### Front tongue geometry and timing — owner correction
+- Hinge: exactly on the **front-left corner of the box's top edge**; it is not inset down the front side.
+- Local anchor: `x - size/2 + 1`, `parentTop`.
 - Width: `max(5, round(size*0.34))`.
 - Thickness: `max(3, round(size*0.12))`.
-- Rotation: `-open * PI * 0.34`.
-- It is drawn as part of the box animation, not as a separate DOM layer.
+- Rotation: `-tongueOpen * PI * 0.34`; the existing rotation direction and maximum angle are preserved.
+- The rear lid keeps its existing opening envelope, `ease((t - 0.10) / 1.40)`.
+- The short tongue has its own delayed, launch-synchronized envelope: `tongueOpen = ease((t - launch) / 0.16)`, with `launch = 0.42s`. Thus the rear lid starts first; the tongue flicks outward as the small box launches and reaches its open pose over 0.16s.
+- The tongue remains mechanically attached at its hinge throughout. It only rotates outward; it is never detached, spawned, or drawn as an independent flying piece.
 
 ### Rear lid geometry
 - Right hinge: `x + size/2`, at `parentTop`.
@@ -121,3 +123,13 @@ To reuse only the animation, bring the JS module and provide its required canvas
 - No real browser session, mobile viewport, GitHub Pages deployment, runtime console, or visual owner acceptance was performed in this work session.
 - The Enter World destination is currently a black stage placeholder. The celestial 360-degree world renderer is intentionally delegated to the next team member.
 
+
+
+## 9. Owner-directed localized correction — front tongue hinge and launch flick
+
+- **Observed defect:** the short front tongue's hinge was inset below the top edge (`parentTop + size*0.22`) and it reused the rear lid's opening envelope.
+- **Correction:** move only the tongue's hinge anchor to the front-left top corner (`x - size/2 + 1`, `parentTop`); give it a separate `ease((t - launch) / 0.16)` opening envelope so its quick outward flick begins with the child's `0.42s` launch.
+- **Attachment invariant:** the tongue remains connected to the box at all times and rotates around that hinge. No detached flap or independent projectile is created.
+- **Intentionally untouched:** rear-lid hinge and motion, tongue width/thickness/rotation direction/maximum angle, box body, child trajectory, camera-follow composition, landing, growth plateaus, parent dissolve, cycle duration, canvas/RAF architecture, Entry Gate lifecycle, CSS, and world stage.
+- **Source:** `src/runtime/nu-box-loop.js`, function `frontTongue()` and the local `draw()` timing value `tongueOpen`.
+- **Verification boundary:** source and handoff text are updated on the isolated correction branch. No deployed browser or mobile visual pass is claimed; owner visual review is still required.
