@@ -33,14 +33,11 @@ const codeWorkbench=document.createElement('details');codeWorkbench.id='codeWork
 
 /* Compact category rail + one focused slide-over drawer. */
 const drawerToggle=document.createElement('button');drawerToggle.id='nugsDrawerToggle';drawerToggle.type='button';drawerToggle.setAttribute('aria-label','باز کردن کشوی ابزارها');drawerToggle.textContent='☷';
-drawerToggle.onclick=()=>{document.body.classList.toggle('nugs-drawer-open');drawerToggle.setAttribute('aria-expanded',document.body.classList.contains('nugs-drawer-open')?'true':'false')};document.body.append(drawerToggle);
-const drawerBackdrop=document.createElement('button');drawerBackdrop.id='nugsDrawerBackdrop';drawerBackdrop.type='button';drawerBackdrop.setAttribute('aria-label','بستن کشوی ابزارها');drawerBackdrop.onclick=()=>document.body.classList.remove('nugs-drawer-open');document.body.append(drawerBackdrop);
-const categoryRail=document.createElement('nav');categoryRail.id='nugsCategoryRail';categoryRail.setAttribute('aria-label','دسته‌بندی ابزارها');
-let drawerSections=[...drawer.querySelectorAll(':scope > details')];
-drawerSections.forEach((section,index)=>{const title=section.querySelector(':scope > summary')?.textContent.trim()||'ابزارها';const btn=document.createElement('button');btn.type='button';btn.className='drawer-category';btn.textContent=title;btn.title=title;btn.onclick=()=>{drawerSections.forEach(x=>x.classList.remove('active-section'));drawerSections[index].classList.add('active-section');drawerSections[index].open=true;document.body.classList.add('nugs-drawer-open');drawerToggle.setAttribute('aria-expanded','true');};categoryRail.append(btn)});
-document.body.append(categoryRail);
-if(drawerSections.length){drawerSections.forEach(x=>{x.open=false;x.classList.remove('active-section')});drawerSections[0].classList.add('active-section');drawerSections[0].open=true}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.body.classList.remove('nugs-drawer-open');drawerToggle.setAttribute('aria-expanded','false')}});
+function setDrawerOpen(open){document.body.classList.toggle('nugs-drawer-open',!!open);drawerToggle.setAttribute('aria-expanded',open?'true':'false')}
+drawerToggle.onclick=()=>setDrawerOpen(!document.body.classList.contains('nugs-drawer-open'));document.body.append(drawerToggle);
+const drawerBackdrop=document.createElement('button');drawerBackdrop.id='nugsDrawerBackdrop';drawerBackdrop.type='button';drawerBackdrop.setAttribute('aria-label','بستن کشوی ابزارها');drawerBackdrop.onclick=()=>setDrawerOpen(false);document.body.append(drawerBackdrop);
+/* Navigation is grouped into nested sections below; no permanent category strip is rendered. */
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){setDrawerOpen(false)}});
 const cameraTools=document.createElement('details');cameraTools.id='advanced3dTools';cameraTools.open=true;cameraTools.innerHTML='<summary>دوربین و محورهای سه‌بعدی</summary><div class="drawer-content"><div class="row"><label>چرخش X <input id="camRX" type="range" min="-180" max="180" value="0"></label><label>چرخش Y <input id="camRY" type="range" min="-180" max="180" value="0"></label></div><div class="row"><label>چرخش Z <input id="camRZ" type="range" min="-180" max="180" value="0"></label><label>عمق دوربین Z <input id="camZ" type="range" min="-500" max="500" value="0"></label></div><div class="tools"><button data-view="front">روبرو</button><button data-view="back">پشت</button><button data-view="top">بالا</button><button data-view="bottom">پایین</button><button data-view="left">چپ</button><button data-view="right">راست</button><button data-view="iso">ایزومتریک</button></div><p class="small">نمایش فعلی، دوربین پرسپکتیو سبک روی بوم Canvas است؛ هنوز موتور مش سه‌بعدی، نورپردازی فیزیکی و ویرایش رأس‌ها نیست.</p></div>';drawer.append(cameraTools);
 function syncCameraUI(){if(!$('camRX'))return;$('camRX').value=Math.round(camera.rx*180/Math.PI);$('camRY').value=Math.round(camera.ry*180/Math.PI);$('camRZ').value=Math.round(camera.rz*180/Math.PI);$('camZ').value=camera.z}
 ['camRX','camRY','camRZ','camZ'].forEach(id=>{let el=()=>$(id);document.addEventListener('input',e=>{if(e.target.id!==id)return;let v=+e.target.value;if(id==='camRX')camera.rx=v*Math.PI/180;if(id==='camRY')camera.ry=v*Math.PI/180;if(id==='camRZ'){camera.rz=v*Math.PI/180;camera.rot=camera.rz}if(id==='camZ')camera.z=v;render()})});
@@ -64,6 +61,96 @@ const translations={fa:{'ابزارهای طراحی':'ابزارهای طراح
 function setLanguage(lang){document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';let dict=translations[lang];drawer.querySelectorAll('summary').forEach(el=>{let key=el.dataset.fa||el.textContent.trim();if(!el.dataset.fa)el.dataset.fa=key;if(dict[key])el.textContent=dict[key]});drawerToggle.textContent=dict['☷ ابزارها'];}
 $('uiLanguage').onchange=e=>setLanguage(e.target.value);
 
+/* Hierarchical tool organization: domain > work group > original control section. */
+const studioGroups=[
+ {title:'طراحی و ترسیم',match:['ابزارهای طراحی','قلم و ظاهر','کتابخانهٔ نمونه‌ها','قلم، فیدینگ','پالت رنگ سه‌سطحی']},
+ {title:'صحنه، لایه‌ها و ویرایش',match:['لایه‌ها','ویژگی‌های انتخاب‌شده','مسیر حرکت','ابزارهای 3D و ریگ','عمق، فاصله و اتصال لایه‌ها']},
+ {title:'انیمیشن و حرکت',match:['حرکت، ریگ و موشن‌کپچر']},
+ {title:'فضای سه‌بعدی و هندسه',match:['مدل‌سازی، مجسمه‌سازی و مواد','هندسه، توپولوژی و مقیاس‌های جهان','دوربین و محورهای سه‌بعدی']},
+ {title:'پروژه، کتابخانه و خروجی',match:['ساخت، بسته‌بندی و خروجی','بازبینی و استخراج کد']},
+ {title:'راهنما و دقت',match:['بلوپرینت، راهنما و کنترل دقت']},
+ {title:'تنظیمات میزکار',match:['زبان میزکار','صدا از رنگ، حجم و حرکت']}
+];
+const originalSections=[...drawer.querySelectorAll(':scope > details')];
+const sectionLabel=el=>el.querySelector(':scope > summary')?.textContent.trim()||'';
+const groupNodes=[];
+studioGroups.forEach(def=>{
+ const group=document.createElement('details');group.className='drawer-domain';
+ const summary=document.createElement('summary');summary.textContent=def.title;
+ const content=document.createElement('div');content.className='drawer-content drawer-domain-content';
+ group.append(summary,content);drawer.append(group);groupNodes.push(group);
+ def.match.forEach(label=>{const section=originalSections.find(x=>sectionLabel(x).includes(label));if(section){content.append(section);section.open=false}});
+});
+originalSections.filter(x=>!x.parentElement?.classList.contains('drawer-domain-content')).forEach(section=>{
+ const fallback=groupNodes[groupNodes.length-1].querySelector(':scope > .drawer-content');fallback.append(section);
+});
+/* Move duplicate global commands into the project drawer; keep IDs and handlers intact. */
+const projectGroup=groupNodes.find(x=>x.querySelector(':scope > summary')?.textContent.includes('پروژه'));
+const projectContent=projectGroup?.querySelector(':scope > .drawer-content');
+if(projectContent){
+ const actions=document.createElement('details');actions.className='drawer-subgroup';
+ actions.innerHTML='<summary>فرمان‌های سریع پروژه</summary><div class="drawer-content"></div>';
+ const actionHost=actions.querySelector('.drawer-content');
+ ['new','undo','redo','play','stop','save','load','svg','htmlout','help'].forEach(id=>{const el=$(id);if(el)actionHost.append(el)});
+ projectContent.append(actions);
+ const commandBar=$('studioCommandBar');
+ if(commandBar){const exports=document.createElement('details');exports.className='drawer-subgroup';exports.innerHTML='<summary>مدیریت فایل و قالب‌های خروجی</summary><div class="drawer-content"></div>';exports.querySelector('.drawer-content').append(commandBar);projectContent.append(exports)}
+}
+/* Keep object-editing actions with scene management rather than consuming canvas space. */
+const sceneGroup=groupNodes.find(x=>x.querySelector(':scope > summary')?.textContent.includes('صحنه'));
+if(sceneGroup){
+ const sceneContent=sceneGroup.querySelector(':scope > .drawer-content');
+ const editPanel=document.querySelector('.stage > .panel:not(.toolbar):not(.timeline)');
+ if(editPanel){const editDetails=document.createElement('details');editDetails.className='drawer-subgroup';editDetails.innerHTML='<summary>ویرایش شیء و کلیدفریم</summary><div class="drawer-content"></div>';editDetails.querySelector('.drawer-content').append(editPanel);sceneContent.prepend(editDetails)}
+}
+/* Search filters categories and subcategories without destroying or recreating controls. */
+$('toolSearch').addEventListener('input',e=>{
+ const q=e.target.value.trim().toLocaleLowerCase();
+ groupNodes.forEach(group=>{
+  let visible=false;
+  group.querySelectorAll(':scope > .drawer-domain-content > details').forEach(section=>{
+   const hay=(sectionLabel(section)+' '+(section.querySelector('.drawer-content')?.textContent||'')).toLocaleLowerCase();
+   const match=!q||hay.includes(q);section.hidden=!match;visible=visible||match;
+   if(q&&match){group.open=true;section.open=true}
+  });
+  group.hidden=!visible;
+ });
+});
+/* Timeline is a user-pinned monitor, not permanent canvas furniture. */
+let timelineVisible=false;
+try{timelineVisible=localStorage.getItem('NUGS_TIMELINE_VISIBLE')==='1'}catch(e){}
+const timelinePanel=document.querySelector('.stage .timeline');
+const stageToolbar=document.querySelector('.stage > .toolbar');
+const timelineToggleLabel=document.createElement('label');timelineToggleLabel.className='monitor-toggle';
+timelineToggleLabel.innerHTML='<input id="timelineMonitorToggle" type="checkbox"> نمایش تایم‌لاین';
+stageToolbar?.append(timelineToggleLabel);
+const timelineClose=document.createElement('button');timelineClose.type='button';timelineClose.id='timelineMonitorClose';timelineClose.textContent='×';timelineClose.title='بستن پنل تایم‌لاین';
+timelinePanel?.querySelector('.toolbar')?.append(timelineClose);
+function setTimelineVisible(show){
+ timelineVisible=!!show;timelinePanel?.classList.toggle('is-collapsed',!timelineVisible);
+ const input=$('timelineMonitorToggle');if(input)input.checked=timelineVisible;
+ try{localStorage.setItem('NUGS_TIMELINE_VISIBLE',timelineVisible?'1':'0')}catch(e){}
+ if(timelineVisible)timeline();
+}
+$('timelineMonitorToggle').onchange=e=>setTimelineVisible(e.target.checked);
+timelineClose.onclick=()=>setTimelineVisible(false);
+setTimelineVisible(timelineVisible);
+/* Guide overlays are editor-only: they never become part of exported artwork. */
+const guideSvgNS='http://www.w3.org/2000/svg';
+const guideOverlay=document.createElementNS(guideSvgNS,'svg');guideOverlay.id='nugsGuideOverlay';
+guideOverlay.setAttribute('viewBox','0 0 1000 560');guideOverlay.setAttribute('preserveAspectRatio','none');
+guideOverlay.setAttribute('aria-hidden','true');document.querySelector('.viewport')?.append(guideOverlay);
+function updateGuideOverlay(){
+ if(!guideOverlay)return;
+ const center=$('guideCenter')?.checked,xyz=$('guideXYZ')?.checked;
+ const transform='translate('+(500+camera.x)+' '+(280+camera.y)+') rotate('+(camera.rot*180/Math.PI)+') scale('+camera.zoom+') translate(-500 -280)';
+ guideOverlay.innerHTML=(center?'<g transform="'+transform+'" fill="none" stroke="#42e7ee" stroke-width="1.25" stroke-dasharray="7 6" opacity=".8"><path d="M500 0V560 M0 280H1000"/></g>':'')+
+ (xyz?'<g transform="translate(30 520)" fill="none" stroke-linecap="round" stroke-width="2.5"><path d="M0 0H30" stroke="#ff596e"/><path d="M0 0V-30" stroke="#a4ff45"/><path d="M0 0L-18 17" stroke="#42e7ee" stroke-dasharray="3 3"/><g fill="#f4f7ff" stroke="none" font-size="12"><text x="34" y="4">X</text><text x="-4" y="-35">Y</text><text x="-28" y="28">Z</text></g></g>':'');
+}
+$('guideCenter')?.addEventListener('change',updateGuideOverlay);
+$('guideXYZ')?.addEventListener('change',updateGuideOverlay);
+
+
 let items=[],sel=null,tool='select',frame=0,duration=180,fps=30,playing=false,pathMode=false,draw=null,poly=[],history=[],future=[],raf=0,last=0;
 const clone=x=>JSON.parse(JSON.stringify(x)),uid=()=>Math.random().toString(36).slice(2,10),msg=s=>$('status').textContent=s;
 function obj(type,x,y,w=60,h=60){return{id:uid(),name:type+' '+(items.length+1),type,x,y,w,h,rot:0,opacity:1,color:$('color').value,fill:$('usefill').checked?$('fill').value:'none',stroke:+$('size').value,visible:true,locked:false,points:[],keys:[],path:[],repeat:'loop',start:0,end:90,mask:1,z:0,parentId:null,brushMode:$('brushMode')?.value||'normal'}}
@@ -81,7 +168,7 @@ else if(o.type==='text'){ctx.font=Math.max(14,s.h)+'px Tahoma';ctx.fillStyle=o.c
 else if(o.type==='bone'){ctx.beginPath();ctx.moveTo(-s.w/2,-s.h/2);ctx.lineTo(s.w/2,s.h/2);ctx.stroke();ctx.fillStyle=o.color;ctx.beginPath();ctx.arc(-s.w/2,-s.h/2,7,0,7);ctx.arc(s.w/2,s.h/2,7,0,7);ctx.fill()}else if(o.type==='camera'){ctx.strokeRect(-s.w/2,-s.h/2,s.w,s.h);ctx.beginPath();ctx.moveTo(s.w/2-s.w*.12,-s.h*.25);ctx.lineTo(s.w/2+s.w*.25,-s.h*.45);ctx.lineTo(s.w/2+s.w*.25,s.h*.45);ctx.lineTo(s.w/2-s.w*.12,s.h*.25);ctx.closePath();ctx.stroke();ctx.beginPath();ctx.arc(0,0,Math.min(s.w,s.h)*.22,0,Math.PI*2);ctx.stroke()}
 else if(o.type.startsWith('spatial-')){const g=o.spatial||{},sx=Math.max(12,s.w*.42),sy=Math.max(12,s.h*.42),project=v=>({x:(v[0]-(v[2]||0)*.48)*sx,y:(v[1]+(v[2]||0)*.3)*sy});ctx.lineWidth=Math.max(1,o.stroke);ctx.strokeStyle=o.color;ctx.fillStyle=o.color+'22';if(g.schema==='NUGeometryPrimitive/1'){const a=g.origin,d=g.direction,scale=p=>({x:(p[0]-(p[2]||0)*.48)*sx,y:(p[1]+(p[2]||0)*.3)*sy}),p1=scale(g.kind==='line'?a.map((v,i)=>v-d[i]*2.5):a),p2=scale(a.map((v,i)=>v+d[i]*(g.kind==='segment'?g.length:2.5)));ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();if(g.kind!=='line'){ctx.beginPath();ctx.arc(p1.x,p1.y,3.5,0,Math.PI*2);ctx.fill()}}else if(g.kind==='point'){ctx.beginPath();ctx.arc(0,0,Math.max(4,o.stroke),0,Math.PI*2);ctx.fill();ctx.stroke()}else if(g.kind==='line'){ctx.beginPath();ctx.moveTo(-sx,0);ctx.lineTo(sx,0);ctx.stroke()}else if(g.kind==='atom'){ctx.strokeStyle=o.color;g.atomic.shells.forEach((sh,i)=>{ctx.beginPath();ctx.ellipse(0,0,sx*sh.radius,sy*sh.radius*.72,i*.65,0,Math.PI*2);ctx.stroke();for(let n=0;n<sh.electrons;n++){let a=sh.phase+n*Math.PI*2/sh.electrons;ctx.beginPath();ctx.arc(Math.cos(a)*sx*sh.radius,Math.sin(a)*sy*sh.radius*.72,4,0,Math.PI*2);ctx.fill()}});ctx.beginPath();ctx.arc(0,0,Math.max(8,sx*.13),0,Math.PI*2);ctx.fill();ctx.stroke()}else if(g.kind==='atmosphere'){ctx.strokeStyle=o.color;ctx.beginPath();ctx.arc(0,0,sx*g.atmosphere.bodyRadius,0,Math.PI*2);ctx.fill();ctx.stroke();g.atmosphere.layers.forEach((l,i)=>{ctx.globalAlpha*=.82;ctx.beginPath();ctx.arc(0,0,sx*l.radius,0,Math.PI*2);ctx.stroke()})}else if(g.kind==='universe'){ctx.strokeStyle=o.color;ctx.fillStyle=o.color;for(let i=0;i<g.universe.starCount;i++){let a=i*2.399963,r=(i%37)/37;ctx.globalAlpha=.35+(i%5)*.12;ctx.fillRect(Math.cos(a)*sx*r,Math.sin(a)*sy*r,1.5,1.5)}ctx.globalAlpha=1;for(let arm=0;arm<3;arm++){ctx.beginPath();for(let i=0;i<70;i++){let t=i/69*5.2,a=t+arm*Math.PI*2/3,r=t/5.2;let x=Math.cos(a)*sx*r,y=Math.sin(a)*sy*r*.72;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)}ctx.stroke()}ctx.beginPath();ctx.ellipse(0,0,sx*.95,sy*.68,0,0,Math.PI*2);ctx.stroke()}else{const verts=(g.vertices||[]).map(project);(g.faces||[]).forEach(f=>{ctx.beginPath();f.forEach((ix,i)=>{let p=verts[ix];if(!p)return;if(i)ctx.lineTo(p.x,p.y);else ctx.moveTo(p.x,p.y)});ctx.closePath();ctx.fill();ctx.stroke()});(g.edges||[]).forEach(e=>{let a=verts[e[0]],b=verts[e[1]];if(!a||!b)return;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()});if(g.kind==='topology')verts.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,3.5,0,Math.PI*2);ctx.fillStyle=o.color;ctx.fill()})}}ctx.restore();if(o===sel&&!ghost){ctx.save();ctx.strokeStyle='#ffffff88';ctx.setLineDash([5,4]);ctx.strokeRect(s.x-s.w/2,s.y-s.h/2,s.w,s.h);ctx.restore()}}
 function drawRelations(){ctx.save();ctx.setLineDash([5,5]);ctx.lineWidth=1.5;items.forEach(o=>{let p=items.find(v=>v.id===o.parentId);if(!p||!o.visible||!p.visible)return;let a=worldLayer(p,stateAt(p,frame)),b=worldLayer(o,stateAt(o,frame)),pa=projectWorld(a.x,a.y,a.z),pb=projectWorld(b.x,b.y,b.z);ctx.strokeStyle='#a4ff45aa';ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);ctx.stroke()});ctx.restore()}
-function render(){const mainCtx=ctx;ctx=workCanvas.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.save();applyCamera();drawRelations();if($('onion').checked&&sel){let old=frame;frame=Math.max(0,old-1);drawObject(sel,true);frame=old;frame=Math.min(duration,old+1);drawObject(sel,true);frame=old}items.slice().sort((a,b)=>(+a.z||0)-(+b.z||0)).forEach(o=>drawObject(o));if(draw){ctx.strokeStyle=$('color').value;ctx.lineWidth=+$('size').value;if(draw.type==='brush'||draw.type==='eraser'){if(draw.type==='eraser')ctx.globalCompositeOperation='destination-out';ctx.beginPath();draw.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke()}else if(draw.type==='line'){ctx.beginPath();ctx.moveTo(draw.start.x,draw.start.y);ctx.lineTo(draw.last.x,draw.last.y);ctx.stroke()}else if(draw.type==='circle'||draw.type==='ellipse'){let w=Math.abs(draw.last.x-draw.start.x),hh=Math.abs(draw.last.y-draw.start.y);if(draw.type==='circle')w=hh=Math.max(w,hh);ctx.beginPath();ctx.ellipse((draw.start.x+draw.last.x)/2,(draw.start.y+draw.last.y)/2,w/2,hh/2,0,0,Math.PI*2);ctx.stroke()}else ctx.strokeRect(draw.x,draw.y,draw.w,draw.h)}ctx.restore();ctx=mainCtx;ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='#080e19';ctx.fillRect(0,0,c.width,c.height);ctx.save();applyCamera();if($('grid').checked){ctx.strokeStyle='#26364b';ctx.lineWidth=1;for(let x=0;x<c.width;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,c.height);ctx.stroke()}for(let y=0;y<c.height;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(c.width,y);ctx.stroke()}}ctx.restore();ctx.drawImage(workCanvas,0,0);timeline();autosaveLocal()}function timeline(){$('frame').value=frame;$('tracks').innerHTML='';items.forEach(o=>{let row=document.createElement('div');row.className='track';let name=document.createElement('span');name.textContent=o.name;let cells=document.createElement('div');cells.className='cells';o.keys.forEach(k=>{let d=document.createElement('i');d.className='key';d.style.left=(k.f/Math.max(1,duration)*100)+'%';d.title='فریم '+k.f;d.onclick=e=>{e.stopPropagation();setFrame(k.f)};cells.append(d)});cells.onclick=e=>{let r=cells.getBoundingClientRect();setFrame(Math.round((e.clientX-r.left)/r.width*duration))};let ph=document.createElement('i');ph.className='playhead';ph.style.left=(frame/Math.max(1,duration)*100)+'%';cells.append(ph);row.append(name,cells);$('tracks').append(row)})}
+function render(){const mainCtx=ctx;ctx=workCanvas.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.save();applyCamera();drawRelations();if($('onion').checked&&sel){let old=frame;frame=Math.max(0,old-1);drawObject(sel,true);frame=old;frame=Math.min(duration,old+1);drawObject(sel,true);frame=old}items.slice().sort((a,b)=>(+a.z||0)-(+b.z||0)).forEach(o=>drawObject(o));if(draw){ctx.strokeStyle=$('color').value;ctx.lineWidth=+$('size').value;if(draw.type==='brush'||draw.type==='eraser'){if(draw.type==='eraser')ctx.globalCompositeOperation='destination-out';ctx.beginPath();draw.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke()}else if(draw.type==='line'){ctx.beginPath();ctx.moveTo(draw.start.x,draw.start.y);ctx.lineTo(draw.last.x,draw.last.y);ctx.stroke()}else if(draw.type==='circle'||draw.type==='ellipse'){let w=Math.abs(draw.last.x-draw.start.x),hh=Math.abs(draw.last.y-draw.start.y);if(draw.type==='circle')w=hh=Math.max(w,hh);ctx.beginPath();ctx.ellipse((draw.start.x+draw.last.x)/2,(draw.start.y+draw.last.y)/2,w/2,hh/2,0,0,Math.PI*2);ctx.stroke()}else ctx.strokeRect(draw.x,draw.y,draw.w,draw.h)}ctx.restore();ctx=mainCtx;ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='#080e19';ctx.fillRect(0,0,c.width,c.height);ctx.save();applyCamera();if($('grid').checked){ctx.strokeStyle='#26364b';ctx.lineWidth=1;for(let x=0;x<c.width;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,c.height);ctx.stroke()}for(let y=0;y<c.height;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(c.width,y);ctx.stroke()}}ctx.restore();ctx.drawImage(workCanvas,0,0);if(timelineVisible)timeline();updateGuideOverlay();autosaveLocal()}function timeline(){$('frame').value=frame;$('tracks').innerHTML='';items.forEach(o=>{let row=document.createElement('div');row.className='track';let name=document.createElement('span');name.textContent=o.name;let cells=document.createElement('div');cells.className='cells';o.keys.forEach(k=>{let d=document.createElement('i');d.className='key';d.style.left=(k.f/Math.max(1,duration)*100)+'%';d.title='فریم '+k.f;d.onclick=e=>{e.stopPropagation();setFrame(k.f)};cells.append(d)});cells.onclick=e=>{let r=cells.getBoundingClientRect();setFrame(Math.round((e.clientX-r.left)/r.width*duration))};let ph=document.createElement('i');ph.className='playhead';ph.style.left=(frame/Math.max(1,duration)*100)+'%';cells.append(ph);row.append(name,cells);$('tracks').append(row)})}
 function setFrame(n){frame=Math.max(0,Math.min(duration,+n||0));props();render()}
 function point(e){return camPoint(e)}
 function hit(p){return [...items].sort((a,b)=>(+b.z||0)-(+a.z||0)).find(o=>{if(!o.visible||o.locked)return false;let s=stateAt(o,frame),w=worldLayer(o,s),q=projectWorld(w.x,w.y,w.z);return Math.abs(p.x-q.x)<Math.max(20,o.w*q.scale/2)&&Math.abs(p.y-q.y)<Math.max(20,o.h*q.scale/2)})}
@@ -145,7 +232,7 @@ $('undo').onclick=()=>{if(!history.length)return msg('مرحله‌ای برای
 $('redo').onclick=()=>{if(!future.length)return msg('مرحله‌ای برای تکرار وجود ندارد');history.push(clone(items));items=future.pop();sel=items.find(o=>o.id===sel?.id)||items[0]||null;renderLayers();props();render();msg('مرحله دوباره اعمال شد')};
 $('fps').onchange=e=>{fps=Math.max(1,Math.min(120,Number(e.target.value)||30));e.target.value=fps;render()};
 $('duration').onchange=e=>{duration=Math.max(1,Math.min(3600,Number(e.target.value)||180));e.target.value=duration;frame=Math.min(frame,duration);$('frame').value=frame;render()};
-$('help').onclick=()=>alert('راهنمای سریع N.U Game Studio\\n۱) ابزار را انتخاب کن و روی بوم بکش.\\n۲) از بخش لایه‌ها، ویژگی‌ها و ترتیب را مدیریت کن.\\n۳) برای انیمیشن فریم را تغییر بده و کلیدفریم ثبت کن.\\n۴) پروژه را با «ذخیرهٔ NUGS» ذخیره کن؛ بازیابی خودکار نیز در همین مرورگر فعال است.\\n۵) خروجی‌های تصویر، SVG و HTML از نوار بالا در دسترس‌اند. خروجی GIF/ویدیو در این نسخه هنوز پیاده‌سازی نشده است.');
+$('help').onclick=()=>alert('راهنمای سریع N.U Game Studio\\n۱) ابزار را انتخاب کن و روی بوم بکش.\\n۲) از بخش لایه‌ها، ویژگی‌ها و ترتیب را مدیریت کن.\\n۳) برای انیمیشن فریم را تغییر بده و کلیدفریم ثبت کن.\\n۴) پروژه را با «ذخیرهٔ NUGS» ذخیره کن؛ بازیابی خودکار نیز در همین مرورگر فعال است.\\n۵) مدیریت پروژه و خروجی‌ها در کشوی «پروژه، کتابخانه و خروجی» قرار دارند. ۶) تایم‌لاین را با گزینهٔ نمایش تایم‌لاین باز و با × ببند.');
 document.addEventListener('keydown',e=>{
  const mod=e.ctrlKey||e.metaKey;if(!mod)return;
  const key=e.key.toLowerCase(),tag=e.target?.tagName;
