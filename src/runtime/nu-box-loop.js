@@ -29,7 +29,7 @@
       document.addEventListener("visibilitychange",this.onVisibility);
       root.addEventListener("resize",this.onResize,{passive:true});
       this.running=true;
-      if(this.reduced){this.render(this.duration);return true;}
+      if(this.reduced){this.render(this.duration);this.root.dataset.stage="hold";this.running=false;return true;}
       this.request();
       return true;
     }
