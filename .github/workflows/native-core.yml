@@ -47,6 +47,7 @@ jobs:
           node --check src/cosmos/nu-cosmos-preview.js
           node --check src/spatial/nu-spatial-core.js
           node --check studio/studio.js
+          node tests/nugs-studio-ui.test.js
           node tests/nu-cosmos-preview.test.js
           node tests/nu-audio-engine.test.js
           node --check src/engines/nu-graphics-engine.js
