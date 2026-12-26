@@ -40,7 +40,8 @@ const marker = '/* NUGS 2026-12-26: canvas-first nested drawer and user-pinned m
 const uxLayer = css.lastIndexOf(marker);
 assert.ok(uxLayer >= 0, 'authoritative canvas-first CSS layer must exist');
 const finalCss = css.slice(uxLayer);
-assert.match(finalCss, /#nugsDrawerToggle\{[^}]*width:8px!important/s, 'collapsed drawer handle must be a slim edge tab');
+assert.match(finalCss, /#nugsDrawerToggle\{[^}]*width:28px!important/s, 'drawer tab must have a touch-sized hit area');
+assert.match(finalCss, /#nugsDrawerToggle:before\{[^}]*width:8px/s, 'visible drawer tab must remain visually slim');
 assert.match(finalCss, /#unifiedDrawer details\[open\]>.drawer-content\{display:flex!important/s, 'nested drawer content must open on demand');
 assert.match(finalCss, /#nugsCategoryRail\{display:none!important\}/, 'old category rail must remain hidden');
 assert.match(finalCss, /\.timeline\.is-collapsed\{display:none!important\}/, 'timeline monitor must be hideable');
