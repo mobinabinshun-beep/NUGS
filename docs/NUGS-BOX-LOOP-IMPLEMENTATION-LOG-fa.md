@@ -113,3 +113,13 @@ These are provisional starting points, not final owner-approved geometry:
 - **Next step:** re-fetch all active source files, verify the page references only the lightweight scene, run available source/CI checks, then request visual confirmation from the published page.
 
 - **Loop calibration correction:** finalized the logical cycle at 8.0 seconds (not 11.6); after landing and the three growth steps, the grown child holds at the fixed baseline and becomes the next parent at the seamless cycle boundary. Final JS blob: 8d6e9845ba33e61e3b4e1fab5c1c5d84874bc2ac.
+
+
+### CI and source verification follow-up
+
+- The first Native Core run after the HTML simplification failed because its old check required an inline script in index.html. The new page intentionally loads a dedicated deferred external script; this was a stale CI assumption, not a syntax error in the canvas controller.
+- Updated .github/workflows/native-core.yml to syntax-check src/runtime/nu-box-loop.js and validate the new canvas mount instead of extracting a page-inline script. The workflow path filters now include the carton scene assets on push and pull request.
+- Workflow correction commits: b5c80b8b19be47272b6f6476dec8e2413044ff4e and 7ac7c4acc0263a91d0a385f8c7a8c6230a957a4c.
+- Final source re-fetch and checks: all 13 source assertions passed; the JS parsed successfully; legacy square selectors and unrelated engine boot are absent from the active page. A coordinate calculation sampled B at about 36–39 px left of center before camera catch-up, while A moves right; this is math/source verification, not browser rendering.
+- Native Core run 51894612476: JavaScript syntax, celestial XML validation and native core tests completed successfully; release build was still in progress at the last status read.
+- Pages build/deployment run 51894625242: queued at the last status read. Published page and visual rendering remain unverified.
