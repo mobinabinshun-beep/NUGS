@@ -190,6 +190,7 @@ const mime = {
     await editSection.evaluate((el) => { el.open = true; });
     const propertiesSection = sceneGroup.locator(':scope > .drawer-domain-content > details').filter({ hasText: 'ویژگی‌های انتخاب‌شده' });
     await propertiesSection.evaluate((el) => { el.open = true; });
+    await page.locator('#unifiedDrawer').evaluate((el) => { el.scrollTop = el.scrollHeight; });
     await page.locator('#addlayer').click();
     await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 2);
     const selectedLayerCount = await page.locator('#layers .layer.sel').count();
@@ -213,6 +214,7 @@ const mime = {
     await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 1);
     const layersSection = sceneGroup.locator(':scope > .drawer-domain-content > details').filter({ hasText: 'لایه‌ها' });
     await layersSection.evaluate((el) => { el.open = true; });
+    await page.locator('#unifiedDrawer').evaluate((el) => { el.scrollTop = el.scrollHeight; });
     await page.locator('#layers .layer').first().click();
     const animationGroupForKeys = page.locator('#unifiedDrawer > details.drawer-domain').filter({ hasText: 'انیمیشن و حرکت' });
     await animationGroupForKeys.evaluate((el) => { el.open = true; });
