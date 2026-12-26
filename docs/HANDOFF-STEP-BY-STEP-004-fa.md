@@ -6,11 +6,11 @@
 
 ## منابع
 - [مخزن NUGS](https://github.com/mobinabinshun-beep/NUGS)
-- [مخزن Documentation](https://github.com/mobinabinshun-beep/Documentation)
+- مخزن Documentation (ارجاع زیرساختی داخلی در نسخهٔ عمومی حذف شده است)
 - CSS فعال: `src/runtime/nu-scene-experience.css`
 - شناسه رفتار: `NUGS-ANIM-STEP-BY-STEP-004`
 - commit کد: `88aacbaa26f9c29a594a46f9b3dcafbf1d1584c2`
-- [مشخصات فنی](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-ANIMATION-LOADER-MOTION-SPEC-001-fa.md)
+- مشخصات فنی (ارجاع زیرساختی داخلی در نسخهٔ عمومی حذف شده است)
 - [تست پذیرش](https://github.com/mobinabinshun-beep/NUGS/blob/main/docs/NU-TEST-005-entry-window-and-box-loader.md)
 - [وضعیت](https://github.com/mobinabinshun-beep/NUGS/blob/main/docs/STATUS.md)
 - [Change Record](https://github.com/mobinabinshun-beep/NUGS/blob/main/docs/CHANGE-RECORD-NU-SPEC-010-ENTRY-GATE-RELAY.md)
@@ -115,7 +115,7 @@
 - مربع A از B به C می‌رسد و در C کاملاً محو می‌شود.
 - سپس مربع B از B به C می‌پرد، فرود می‌آید و مکث می‌کند.
 - پس از مکث، سن و مربع B در حالت نامرئی reb​​ase می‌شوند؛ C به لنگر B چرخهٔ بعد تبدیل می‌شود و حرکت برگشت دیده نمی‌شود.
-- کد عمومی در [Danesh Library: NU-ANIM-TRACK-HANDOFF-001](https://github.com/mobinabinshun-beep/Danesh-NU-Library-Repository-NUGS/blob/main/guides/reusable-tracking-anchor-handoff-css-pattern-fa.md) ثبت شده است.
+- کد عمومی در Danesh Library: NU-ANIM-TRACK-HANDOFF-001 (ارجاع زیرساختی داخلی در نسخهٔ عمومی حذف شده است) ثبت شده است.
 - آزمون مرورگر واقعی و تأیید انتشار همچنان باز است.
 
 
