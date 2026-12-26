@@ -122,7 +122,9 @@
     const hingeX=Math.round(x-size/2+1);
     ctx.save();
     ctx.translate(hingeX,Math.round(y));
-    ctx.rotate(swing*Math.PI*.66);
+    // Start diagonally into the box (and therefore fully occluded), then
+    // sweep clockwise around the fixed hinge until the flap points outward.
+    ctx.rotate(Math.PI*.25+swing*Math.PI*.75);
     pixelRect(0,Math.round(thickness/2),width,thickness,progress);
     ctx.restore();
   }
