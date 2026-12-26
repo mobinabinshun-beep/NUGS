@@ -1,11 +1,11 @@
 ## Current work record — monochrome ringless step motion (2026-12-23)
 
-- Work ID: `NUGS-ANIM-GRAVITY-003`; canonical specification: [NUGS-ANIM-MOTION-SPEC-001 v1.4.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-ANIMATION-LOADER-MOTION-SPEC-001-fa.md).
+- Detailed internal motion-specification references are intentionally omitted from this public status page.
 - Both markers are solid `#25f5e4`, 40×40px; all gradient/shading/border effects removed.
 - Circular circumference removed. The diameter/chord remains and follows the exact same left positions, angles, glow, and 2.4s linear cycle. Only the keyframe identifier was renamed to `nu-baseline-diameter-travel`.
 - Marker keyframes, ±25.5px offsets, counter-rotation and fixed baseline are unchanged.
-- Neutral protocol: [NU-ANIM-MOTION-NEUTRAL-001 in Danesh](https://github.com/mobinabinshun-beep/Danesh-NU-Library-Repository-NUGS/blob/main/domains/neutral-animation-motion-protocol-fa.md).
-- Pre-change exact source checkpoint: [NUGS-ANIM-BASELINE-001](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/blob/main/03-PROJECT-ARCHIVES/NUGS/2026/NUGS-ANIMATION-STEP-BASELINE-20261223-9ec5a4ac/CHECKPOINT-MANIFEST-fa.md).
+- Internal knowledge-library references are intentionally omitted from this public status page.
+- Internal archive and recovery-evidence references are intentionally omitted from this public status page.
 - CSS commit: `78762dcd991a1f5304fcf97b74b0d7438f8ff69d`.
 - Source-level state recorded; Pages deployment and real-browser visual acceptance remain NOT VERIFIED.
 
@@ -21,7 +21,7 @@
 
 ## Current work record (2026-12-23) — gravity-stabilized walking markers
 
-- Work ID: `NUGS-ANIM-GRAVITY-001`; canonical motion specification: [NUGS-ANIM-MOTION-SPEC-001 v1.2.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-ANIMATION-LOADER-MOTION-SPEC-001-fa.md).
+- Detailed internal motion-specification references are intentionally omitted from this public status page.
 - Both 8×8px step markers continue travelling on the rotating diameter with the ring, but each marker now counter-rotates by the inverse of the ring angle. Their position follows the rotating diameter while their square faces remain upright relative to fixed downward gravity.
 - The lower edge is visually weighted with a darker band/bottom border; the upper edge is lighter. The weighted edge always faces down toward the fixed baseline.
 - CSS-only implementation in `src/runtime/nu-scene-experience.css`; commit: `f03e3f85e4b6724c37c60774f83bf5ed70781cf1`.
@@ -51,7 +51,7 @@
 - Replaced the two generic loader squares in the existing Entry Gate with two reusable three-quarter cardboard box assemblies and attached lid/flap geometry.
 - The CSS relay uses a half-cycle phase offset: one box is the source while the other is its emerging child; roles alternate without generating additional box nodes.
 - Replaced the previous active NU-SPEC-010 styling, removing the ground line, gradient, glow and ground-shadow treatment.
-- Preserved the reusable editor in the private Tools repository at `tools/animation-lab/index.html`; no public lab page is retained in NUGS.
+- Internal editor/tool locations are intentionally omitted from this public status page; no public lab page is retained in NUGS.
 - Source integration and Change Record are committed. GitHub Pages and real-browser visual acceptance remain pending.
 - GitHub Actions `N.U Native Core` run [#51216033973](https://github.com/mobinabinshun-beep/NUGS/actions/runs/51216033973) passed on Entry Gate source commit `a777d70dc258dc6230a89f948c4911366ae2d18b`: JavaScript syntax check, celestial XML validation, native core tests and release build. This does not validate CSS motion or browser appearance.
 
@@ -558,7 +558,7 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 
 - Owner explicitly approved direct integration; no additional animation approval gate remains.
 - The root Entry Gate owns the animation. The two-box relay is implemented in the existing shared stylesheet and existing markup location.
-- The standalone public lab page is not part of NUGS. The reusable editor is preserved in the private Tools repository.
+- Internal editor/tool locations are intentionally omitted from this public status page; no public lab page is retained in NUGS.
 - Runtime and camera architecture remain unchanged. Real browser, mobile and deployed Pages verification remain pending.
 
 ## Loader motion correction (2026-12-23)
@@ -603,11 +603,11 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 
 ## Box relay review implementation (2026-12-23)
 
-- Integrated the owner-defined continuous carton relay directly into the existing `index.html` Entry Gate; the reusable editor is maintained in the private Tools repository.
+- Internal editor/tool locations are intentionally omitted from this public status page; no public lab page is retained in NUGS.
 - The preview uses exactly two reusable box elements with phase-offset CSS animation; no growing chain or dynamically created boxes.
 - Replaced conflicting motion descriptions in `docs/architecture/NU-SPEC-010-entry-window-and-box-calibration-loader.md` with the current authoritative two-box choreography, three-quarter view, carton flaps, right-to-left handoff, and strict simplicity constraints.
 - Updated `docs/NU-TEST-005-entry-window-and-box-loader.md` with a focused owner-review procedure.
-- The launcher/runtime were not changed. The animation is integrated directly into the existing Entry Gate; the reusable editor is preserved in the private Tools repository. GitHub Pages deployment and visual owner acceptance are pending.
+- Internal editor/tool locations are intentionally omitted from this public status page; no public lab page is retained in NUGS.
 
 ## NU-SPEC-010 choreography rebuild (2026-12-23)
 
