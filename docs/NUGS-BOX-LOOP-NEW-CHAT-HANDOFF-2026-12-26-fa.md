@@ -97,3 +97,16 @@ The prior assistant appended a CSS block marked `NUGS-CHROME-DINO-CAMERA-001 / G
 - **Commit:** `72d017ea25d7ca536d9cdeb734fb2d5b4387e9a0`.
 - **قدم بعدی:** بررسی دیداریِ چهار مرحله و جهت جبهه در مرورگر؛ سپس فقط تنظیم ظریف اندازهٔ خانه یا گسترهٔ جبهه، در صورت نیاز.
 
+
+## آخرین checkpoint — NUGS-CALIBRATION-LOADER-IMPLEMENTATION-001 (2026-12-26)
+
+- **فایل‌های فعال:** `index.html`, `src/runtime/nu-box-loop.css`, `src/runtime/nu-box-loop.js`.
+- **رفتار:** موقعیت‌ها و زمان‌بندی فعلی تثبیت شدند؛ زبانهٔ جلویی کوتاه به بدنه اضافه شد و با همان easing درِ پشتی، روی لولای خودش باز می‌شود.
+- **بستر:** خط و tickهای دیداری حذف شدند؛ support coordinate فقط نامرئی برای محاسبه باقی مانده.
+- **Entry lifecycle:** شروع انیمیشن با بازشدن صفحه؛ بعد از load و یک چرخهٔ کامل، چراغ چشمک‌زن و Enter World فعال می‌شوند؛ کلیک یا Enter وارد صفحهٔ سیاه می‌شود.
+- **زبان:** English پیش‌فرض؛ EN/FA toggle در پنجره و ذخیره در localStorage.
+- **آرشیو سرد:** [NUGS-CALIBRATION-LOADER-001](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/tree/main/04-RECOVERED-SOURCES/NUGS-CALIBRATION-LOADER-001)، با host و animation جدا و SOURCE-MANIFEST.
+- **مرحلهٔ واگذارشده:** رندر اجرام 360 درجه، مختصات کروی و frustum culling. دوربین ثابت می‌ماند؛ فقط اشیای داخل میدان دید رسم شوند.
+- **مستند ادامه:** `docs/NUGS-CALIBRATION-LOADER-IMPLEMENTATION-001-fa.md`.
+- **تأیید:** GitHub source و archive read-back لازم است؛ مرورگر واقعی و Pages هنوز آزموده نشده‌اند.
+- **قدم بعدی:** عضو بعدی ابتدا این سند و archive manifest را بخواند و سپس آزمون بصری desktop/mobile را انجام دهد.
