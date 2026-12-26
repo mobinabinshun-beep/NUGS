@@ -41,7 +41,20 @@ These are provisional starting points, not final owner-approved geometry:
 - growth steps 70%, 85%, 100% of A size, 180ms ease-out per step;
 - maximum two visible cartons.
 
-## Stage D3 — scene architecture (next)
+## Stage D3 — rebuilt scene and first motion slice
+
+- **Status:** source committed; post-write fetch verification passed; browser/visual review pending.
+- **New scene mount:** index.html replaces the old A/B/C square/guide DOM with a dedicated scene root, fixed ground line, world layer, parent carton A and child carton B.
+- **New isolated assets:** src/runtime/nu-box-loop.css and src/runtime/nu-box-loop.js. The rejected Gate 1 square selectors/keyframes are not reused.
+- **Coordinate model:** world objects use local X; camera translation is a separate world-layer transform. B travels left in world space while remaining near screen center; stationary A moves right on screen and fades.
+- **Carton geometry:** front body, side face, top face and hinged lid; B uses the same geometry at 55% scale. The fixed baseline shares the scene coordinate system; the carton support edge aligns to its top edge.
+- **Timeline:** elapsed-time requestAnimationFrame controller, not independent CSS infinite keyframes. Lid opens, B emerges and moves left, camera follows, A moves right and fades. The review slice ends with B still slightly airborne; landing, three-stage growth and repeated handoff are deliberately deferred to the next owner-reviewed stage.
+- **Temporary values applied:** 2.4 × A width travel; 1.15 × A jump height; 120ms camera follow delay; 650ms intended fade window; B scale 55%. The first slice is a one-pass motion segment and holds; it does not pretend the full repeating cycle is complete.
+- **Commits:** CSS 9b40b2d0005e942788dae99296df57801f9dc034; JS 649353733d0bf144bc020f48a13d5e01b24396e0; HTML mount dae4fed8f164b495215a409b40eb85ad7cf22be6; staged-hold correction fb0837e3204310ae524e2be2d9cfaff6c469d415.
+- **Post-write source fetch:** index.html blob e8ec9b14dd72fc191e7454fe297e9d58848fe7e0; CSS blob 8e5f9dc6738123fb3cd20d007cfef84ae783754b; JS blob to be re-fetched after the staged-hold correction. New mount and asset references were present.
+- **Tests:** source-level checks only (presence of mount, stylesheet/script references, fixed ground, separate camera transform, elapsed-time RAF). No real browser was available/run; no visual acceptance or Pages deployment is claimed.
+
+## Stage D4 — landing, three-step growth and repeated handoff (not started)
 
 - Create a dedicated scene/window containing block for all scene objects.
 - Keep the ground baseline fixed in that same scene coordinate space.
