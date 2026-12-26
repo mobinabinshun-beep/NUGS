@@ -21,7 +21,7 @@ for (const token of [
   'guideXYZ',
   'updateGuideOverlay',
 ]) {
-  assert.ok(js.includes(token), \`missing workspace feature token: \${token}\`);
+  assert.ok(js.includes(token), 'missing workspace feature token: ' + token);
 }
 assert.ok(!js.includes('nugsCategoryRail'), 'the permanent multi-button category rail must be removed');
 assert.ok(js.includes("append(commandBar)"), 'project and export commands must be hosted inside the drawer');
