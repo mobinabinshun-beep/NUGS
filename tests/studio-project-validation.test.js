@@ -68,4 +68,37 @@ assert.equal(JSON.stringify({ items: context.items, camera: context.camera, fps:
 assert.throws(() => context.restoreProjectData({
   format: 'NUGS-PROJECT', version: 99, items: []
 }), /نسخهٔ پروژه پشتیبانی نمی‌شود/);
-console.log('Studio project restore/import validation: PASS');
+
+const autoStart = html.indexOf('function autosaveLocal(){');
+const autoEnd = html.indexOf('\nfunction importProjectData', autoStart);
+assert(autoStart >= 0 && autoEnd > autoStart, 'session autosave function must be isolated');
+const autoSource = html.slice(autoStart, autoEnd);
+assert.match(html, /const AUTOSAVE_KEY='NUGS_STUDIO_SESSION_V1'/);
+assert.match(autoSource, /sessionStorage\.setItem\(AUTOSAVE_KEY/);
+assert.doesNotMatch(autoSource, /localStorage/);
+assert.match(html, /sessionStorage\.getItem\(AUTOSAVE_KEY\)/);
+assert.match(html, /sessionStorage\.removeItem\(AUTOSAVE_KEY\)/);
+assert.match(html, /هر نشست فقط یک پروژه فعال است/);
+assert.match(html, /فایل خروجی رمزگذاری‌شده نیست/);
+assert.match(html, /localStorage\.removeItem\(LEGACY_AUTOSAVE_KEY\)/,
+  'legacy persistent autosave must be removable only through explicit user action');
+
+const importStart = html.indexOf('function importProjectData(data){');
+const importEnd = html.indexOf('\nfunction restoreProjectData', importStart);
+assert(importStart >= 0 && importEnd > importStart, 'project replacement guard must be isolated');
+const importSource = html.slice(importStart, importEnd);
+const importContext = {
+  items: [{ id: 'active', type: 'rect' }],
+  window: { confirm: () => false },
+  restoreProjectData: () => { throw new Error('cancelled replacement must not restore'); }
+};
+vm.createContext(importContext);
+vm.runInContext(importSource, importContext);
+assert.equal(importContext.importProjectData({ items: [] }), false);
+importContext.window.confirm = () => true;
+let restored = false;
+importContext.restoreProjectData = () => { restored = true; };
+assert.equal(importContext.importProjectData({ items: [] }), true);
+assert.equal(restored, true);
+
+console.log('Studio project restore/import/session privacy validation: PASS');
