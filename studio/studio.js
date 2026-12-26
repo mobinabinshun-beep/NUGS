@@ -165,7 +165,7 @@ function refreshToolSettings(){
  }
  toolSettingsPanel.hidden=false;
 }
-$('nugsToolSettingsPinned').onchange=e=>{settingsPinned=e.target.checked;if(settingsPinned)refreshToolSettings()};
+$('nugsToolSettingsPinned').onchange=e=>{settingsPinned=e.target.checked;refreshToolSettings()};
 $('nugsToolSettingsClose').onclick=()=>{settingsPinned=false;$('nugsToolSettingsPinned').checked=false;restoreToolSettingsNodes();toolSettingsContent.replaceChildren();toolSettingsPanel.hidden=true};
 
 /* Search filters categories and subcategories without destroying or recreating controls. */
