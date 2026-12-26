@@ -147,8 +147,7 @@ const mime = {
     await page.locator('#x').fill('420');
     await page.locator('#apply').click();
     const projectGroup = page.locator('#unifiedDrawer > details.drawer-domain').filter({ hasText: 'پروژه، کتابخانه و خروجی' });
-    await projectGroup.locator(':scope > summary').click();
-    await projectGroup.locator(':scope > summary').click();
+    await projectGroup.evaluate((el) => { el.open = true; });
     await projectGroup.locator(':scope > .drawer-domain-content > details.drawer-subgroup').filter({ hasText: 'فرمان‌های سریع پروژه' }).locator(':scope > summary').click();
 
     const projectDownloadPromise = page.waitForEvent('download');
