@@ -78,6 +78,7 @@ The following values were retained from the active source rather than re-invente
 - Readiness is the conjunction of browser `load` and one completed 6.4-second visual calibration cycle. This is a loader-level readiness gate, not proof that the future world engine has booted.
 - When ready, the Enter World button appears with a blinking start lamp.
 - Click or Enter activates the same transition.
+- The loader emits `nu:calibration-ready` after the browser load + first complete visual cycle, then emits `nu:enter-world` when the player activates entry. The world/runtime layer can subscribe to these events without being coupled to the box animation.
 - Language defaults to English; EN/FA toggle is inside the window and saved under `nu-entry-language`.
 - If localStorage is unavailable, the UI safely falls back to English for that visit.
 
