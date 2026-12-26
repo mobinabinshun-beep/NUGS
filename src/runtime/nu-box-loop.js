@@ -41,11 +41,13 @@
   }
   function lid(x,y,size,open){
     const width=Math.round(size*1.08),thickness=Math.max(3,Math.round(size*.14));
+    // Hinge at the left edge: the free edge swings upward instead of
+    // rotating the lid around its own center.
     ctx.save();
-    ctx.translate(Math.round(x),Math.round(y));
+    ctx.translate(Math.round(x-size/2),Math.round(y));
     ctx.rotate(-open*Math.PI*.48);
     ctx.fillStyle=PAPER;
-    ctx.fillRect(-Math.round(width/2),-thickness,width,thickness);
+    ctx.fillRect(0,-Math.round(thickness/2),width,thickness);
     ctx.restore();
   }
   function growthScale(t){
@@ -87,20 +89,30 @@
     ctx.fillStyle=PAPER;ctx.fillRect(0,g,w,1);
     const markGap=24,offset=Math.round(cameraShift)%markGap;
     for(let x=-markGap+offset;x<w+markGap;x+=markGap)ctx.fillRect(x,g+5,5,1);
-    // Small square begins behind the large one; its rising top clears the parent's silhouette.
-    if(emerging){
-      const base=landed?g:g-jumpHeight;
-      square(childX,base,childSize);
-    }
-    // Large square remains still while the lid opens, then recedes with camera/world motion.
+    // Draw the large square first so the emerging square can pass in front
+    // only after it clears the top edge or leaves the parent's side bounds.
+    const parentLeft=parentX-big/2,parentRight=parentX+big/2,parentTop=g-big;
     if(t<2.55){
       const alpha=zoneOpacity(parentX,w);
       if(alpha>0){
         ctx.save();ctx.globalAlpha=alpha;
         square(parentX,g,big);
-        lid(parentX,g-big,big,open);
+        lid(parentX,parentTop,big,open);
         ctx.restore();
       }
+    }
+    if(emerging){
+      const base=landed?g:g-jumpHeight;
+      ctx.save();
+      ctx.beginPath();
+      // Visible region = above the parent's top, plus the areas outside
+      // its left/right silhouette. This preserves the "from behind" read.
+      ctx.rect(0,0,w,Math.max(0,parentTop));
+      ctx.rect(0,parentTop,Math.max(0,parentLeft),Math.max(0,h-parentTop));
+      ctx.rect(Math.max(0,parentRight),parentTop,Math.max(0,w-parentRight),Math.max(0,h-parentTop));
+      ctx.clip();
+      square(childX,base,childSize);
+      ctx.restore();
     }
     // Three explicit growth plateaus: 50%, 75%, then 100% of the original square.
   }
