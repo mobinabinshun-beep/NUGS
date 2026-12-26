@@ -30,11 +30,11 @@
     ctx.rect(anchor==="right"?left+s-amount:left,top,amount,s);
     ctx.clip();
   }
-  // Parent-specific right-zone fade: start inside the right transition band
-  // and reach zero by the outer edge of that band.
+  // Parent geometry is progressively erased from its trailing/right edge.
+  // The wider interval spreads the transition across the full camera-follow motion.
   const parentFade=(x,w)=>{
     const u=x/Math.max(1,w);
-    return 1-smoother((u-.60)/(.75-.60));
+    return 1-smoother((u-.50)/(.65-.50));
   };
   const scene={w:0,h:0,dpr:1,ground:0,big:40};
   let raf=0,last=0,elapsed=0;
@@ -114,17 +114,21 @@
     // The child is revealed strictly through the top edge, never from below
     // or from either side of the parent.
     const parentTop=g-big;
-    // Spatial fade is active only in the right-side transition zone. The
-    // time envelope then guarantees full disappearance exactly at the apex.
-    const spatialParentVisibility=parentFade(parentX,w);
-    const temporalParentVisibility=1-smoother((jumpProgress-.46)/(apex-.46));
-    const parentVisibility=spatialParentVisibility<1
-      ? Math.min(spatialParentVisibility,temporalParentVisibility)
-      : 1;
+    // Erase the parent body progressively while the camera tracks the child.
+    // Keep the lid on its own clipping pass so the body mask cannot distort its hinge.
+    const parentVisibility=parentFade(parentX,w);
     if(parentVisibility>0){
       ctx.save();
-      clipSquare(parentX,g,big,parentVisibility,"right");
+      clipSquare(parentX,g,big,parentVisibility,"left");
       square(parentX,g,big);
+      ctx.restore();
+
+      const lidLeft=parentX-big*.62;
+      const lidWidth=big*1.12;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(lidLeft,parentTop-big*.70,lidWidth*parentVisibility,big*1.35);
+      ctx.clip();
       lid(parentX,parentTop,big,open);
       ctx.restore();
     }
