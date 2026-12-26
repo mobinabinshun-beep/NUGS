@@ -157,7 +157,7 @@ const mime = {
     assert.ok(Array.isArray(project.items) && project.items.length === 1, 'project export preserves the drawn layer');
     assert.ok(project.camera && project.camera.zoom > 1 && project.selectedId === project.items[0].id, 'project export preserves camera and selection state');
 
-    const exportSubgroup = projectGroup.locator(':scope > .drawer-domain-content > details.drawer-subgroup').filter({ hasText: 'مدیریت فایل و قالب‌های خروجی' });
+    const exportSubgroup = projectGroup.locator(':scope > .drawer-domain-content > details').filter({ hasText: 'ساخت، بسته‌بندی و خروجی' });
     await exportSubgroup.locator(':scope > summary').click();
     assert.equal(await page.locator('#exportGIF').isDisabled(), true, 'unsupported GIF is honestly disabled');
     assert.equal(await page.locator('#exportVideo').isDisabled(), true, 'unsupported video is honestly disabled');
