@@ -17,6 +17,10 @@ const mime = {
 (async () => {
   const server = http.createServer((req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
+    if (pathname === '/favicon.ico') {
+      res.writeHead(204).end();
+      return;
+    }
     let target = path.resolve(root, '.' + pathname);
     if (!target.startsWith(root + path.sep) && target !== root) {
       res.writeHead(403).end('Forbidden');
