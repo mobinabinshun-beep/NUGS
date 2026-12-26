@@ -264,6 +264,10 @@ const mime = {
 
     const library = page.locator('#projectLibrary');
     await library.locator(':scope > summary').click();
+    const projectFileDownloadPromise = page.waitForEvent('download');
+    await page.locator('#saveProjectFile').click();
+    const projectFileDownload = await projectFileDownloadPromise;
+    assert.ok(projectFileDownload.suggestedFilename().endsWith('.nugs'), 'project library section can export a native NUGS project');
     const projectFileChooserPromise = page.waitForEvent('filechooser');
     await page.locator('#importProject').click();
     const projectFileChooser = await projectFileChooserPromise;
