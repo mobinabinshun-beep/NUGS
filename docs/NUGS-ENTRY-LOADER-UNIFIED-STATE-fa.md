@@ -69,7 +69,7 @@
 | پذیرش سورس | تطبیق ساختار/کد با قرارداد؛ به‌تنهایی اثبات نمایش صحیح نیست |
 | پذیرش بصری | مشاهدهٔ واقعی در مرورگر و بررسی چرخه‌ها، اندازه‌ها و رفتار در desktop/mobile |
 
-**اصلاح واژگانی مهم:** «بستر» و «خط بستر» مترادف نیستند. خط بستر در نسخهٔ فعلی ثابت است و نباید صرفاً به‌خاطر حرکت یک مربع، متحرک تلقی شود. معنای هندسی و مرجع تماس زمین در سند مستقل [NUGS-GROUND-BASELINE-001](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-GROUND-BASELINE-001-fa.md) تعریف شده است.
+**اصلاح واژگانی مهم:** «بستر» و «خط بستر» مترادف نیستند. خط بستر در نسخهٔ فعلی ثابت است و نباید صرفاً به‌خاطر حرکت یک مربع، متحرک تلقی شود. معنای هندسی و مرجع تماس زمین در سند مستقل NUGS-GROUND-BASELINE-001 (ارجاع زیرساختی داخلی در نسخهٔ عمومی حذف شده است) تعریف شده است.
 
 ---
 
@@ -77,8 +77,8 @@
 
 خط بستر فقط یک خط راهنما یا محل قرارگیری مرکز مربع نیست؛ این خط مرجع زمین است و مربع/جعبه در حالت اتکا باید از لبهٔ پایینی/سطح اتکای خود با آن تماس داشته باشد. رابطهٔ تماس به‌صورت `support-edge-y = ground-baseline-y` تعریف می‌شود؛ مرکز شیء روی خط قرار نمی‌گیرد. خط ثابت می‌ماند و برای جبران جای‌گذاری نادرست شیء جابه‌جا نمی‌شود. این تعریف در مخزن Documentation مالک معنایی دارد و NUGS فقط پیاده‌سازی و اندازه‌گیری سورس را ثبت می‌کند.
 
-- مرجع معنایی: [NUGS-GROUND-BASELINE-001](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-GROUND-BASELINE-001-fa.md).
-- مرجع حرکت: [NUGS-ANIM-MOTION-SPEC-001](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-ANIMATION-LOADER-MOTION-SPEC-001-fa.md).
+- مرجع معنایی: NUGS-GROUND-BASELINE-001 (ارجاع زیرساختی داخلی در نسخهٔ عمومی حذف شده است).
+- مرجع حرکت: NUGS-ANIM-MOTION-SPEC-001 (ارجاع زیرساختی داخلی در نسخهٔ عمومی حذف شده است).
 - مرجع پیاده‌سازی: `src/runtime/nu-scene-experience.css` و mount موجود در `index.html`.
 - این قرارداد به‌تنهایی مجوز افزودن کف سه‌بعدی، سکو، سایه یا حرکت جدید نیست.
 
@@ -305,8 +305,8 @@
 
 ## 12. منابع مرجع
 
-- [NUGS-GROUND-BASELINE-001 — قرارداد خط بستر زمین و تماس اشیا](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-GROUND-BASELINE-001-fa.md)
-- [NUGS-ANIM-MOTION-SPEC-001 — مرجع حرکت canonical](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-ANIMATION-LOADER-MOTION-SPEC-001-fa.md)
+- NUGS-GROUND-BASELINE-001 — قرارداد خط بستر زمین و تماس اشیا (ارجاع زیرساختی داخلی در نسخهٔ عمومی حذف شده است)
+- NUGS-ANIM-MOTION-SPEC-001 — مرجع حرکت canonical (ارجاع زیرساختی داخلی در نسخهٔ عمومی حذف شده است)
 
 - [NU-SPEC-010](./architecture/NU-SPEC-010-entry-window-and-box-calibration-loader.md)
 - [NU-TEST-005](./NU-TEST-005-entry-window-and-box-loader.md)
