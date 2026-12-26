@@ -47,3 +47,8 @@ See [docs/STATUS.md](docs/STATUS.md). Do not claim a capability is complete unle
 Changes to this repository are made directly and sequentially on its existing `main` branch. Do not create parallel development paths. Read the current project status and relevant specifications before editing, verify each write by reading the file back, and stop for owner direction if a safe direct update to `main` is not possible.
 
 This public repository contains only public product information and local project documentation. Internal governance records, private repository names, infrastructure maps, access details, and operational evidence are maintained outside public repositories and are not linked here.
+
+
+## مرجع یگانهٔ مستندات NUGS
+
+تمام مستندات NUGS فقط در [مخزن Documentation](https://github.com/mobinabinshun-beep/Documentation) نگهداری و اصلاح می‌شوند. پیش از هر کار مستنداتی، [NUGS-DOCUMENTATION-SINGLE-SOURCE-001](https://github.com/mobinabinshun-beep/Documentation/blob/main/00-START-HERE/NUGS-DOCUMENTATION-SINGLE-SOURCE-001-fa.md) و [دستورالعمل عامل‌ها](https://github.com/mobinabinshun-beep/Documentation/blob/main/AGENTS.md) را بخوانید. این مخزن فقط می‌تواند به سند canonical ارجاع دهد؛ نسخهٔ کامل موازی نسازید. تغییرات فقط روی `main` موجود و بدون branch/PR موازی انجام می‌شوند.
