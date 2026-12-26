@@ -461,3 +461,9 @@ Restore the exact prior entry-window dimensions from the source before the isola
 ### Acceptance boundary
 
 Source changes and syntax checks do not prove browser appearance. The live page must be checked at desktop and mobile sizes for: restored 440×220 / mobile 200px window, two-color pixel silhouette, visible lid opening, small square emerging from behind at half-open, upward jump, big square receding with the scene, fixed landing, three clear growth stages, and repeated reset. No browser or deployment success may be claimed without direct evidence.
+
+
+### Final source refinement
+- Small-square emergence starts at 0.39s, when the lid has reached approximately half-open; upward launch begins at 0.42s.
+- Jump and camera follow settle together at 2.44s; landing is locked to the same instant.
+- Canvas backing resolution is 1:1 CSS pixels to preserve crisp pixel edges and reduce render cost.
