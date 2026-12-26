@@ -75,6 +75,7 @@ assert(autoStart >= 0 && autoEnd > autoStart, 'session autosave function must be
 const autoSource = html.slice(autoStart, autoEnd);
 assert.match(html, /const AUTOSAVE_KEY='NUGS_STUDIO_SESSION_V1'/);
 assert.match(autoSource, /sessionStorage\.setItem\(AUTOSAVE_KEY/);
+assert.match(autoSource, /if\(!items\.length\).*sessionStorage\.removeItem\(AUTOSAVE_KEY\)/);
 assert.doesNotMatch(autoSource, /localStorage/);
 assert.match(html, /sessionStorage\.getItem\(AUTOSAVE_KEY\)/);
 assert.match(html, /sessionStorage\.removeItem\(AUTOSAVE_KEY\)/);
