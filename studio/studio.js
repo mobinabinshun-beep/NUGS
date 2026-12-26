@@ -95,6 +95,10 @@ if(projectContent){
  projectContent.append(actions);
  const commandBar=$('studioCommandBar');
  if(commandBar){const exports=document.createElement('details');exports.className='drawer-subgroup';exports.innerHTML='<summary>مدیریت فایل و قالب‌های خروجی</summary><div class="drawer-content"></div>';exports.querySelector('.drawer-content').append(commandBar);projectContent.append(exports)}
+ const library=document.createElement('details');library.className='drawer-subgroup';library.id='projectLibrary';
+ library.innerHTML='<summary>کتابخانهٔ پروژه‌ها و ادامهٔ کار</summary><div class="drawer-content"><label>نام نسخه <input id="projectLibraryName" type="text" maxlength="80" placeholder="نام پروژه یا نسخه"></label><button id="saveToLibrary">ذخیرهٔ پروژهٔ جاری در کتابخانه</button><div id="projectDrop">فایل پروژهٔ .nugs یا .json را اینجا رها کن تا ادامهٔ کار را باز کنی.</div><div id="projectLibraryList" class="project-library-list" aria-live="polite"></div><p class="small">کتابخانه در همین مرورگر و دستگاه ذخیره می‌شود. در این نسخه فقط پروژه‌های NUGS/JSON پشتیبانی می‌شوند؛ فایل مدل‌های سه‌بعدی هنوز واردکنندهٔ مستقل ندارد.</p></div>';
+ const dropTarget=$('projectDrop');if(dropTarget)library.querySelector('.drawer-content').insertBefore(dropTarget,library.querySelector('#projectLibraryList'));
+ projectContent.append(library);
 }
 /* Keep object-editing actions with scene management rather than consuming canvas space. */
 const sceneGroup=groupNodes.find(x=>x.querySelector(':scope > summary')?.textContent.includes('صحنه'));
@@ -103,6 +107,20 @@ if(sceneGroup){
  const editPanel=document.querySelector('.stage > .panel:not(.toolbar):not(.timeline)');
  if(editPanel){const editDetails=document.createElement('details');editDetails.className='drawer-subgroup';editDetails.innerHTML='<summary>ویرایش شیء و کلیدفریم</summary><div class="drawer-content"></div>';editDetails.querySelector('.drawer-content').append(editPanel);sceneContent.prepend(editDetails)}
 }
+/* Move frame controls into the animation domain and grid controls into guides. */
+const animationGroup=groupNodes.find(x=>x.querySelector(':scope > summary')?.textContent.includes('انیمیشن'));
+const animationContent=animationGroup?.querySelector(':scope > .drawer-domain-content');
+if(animationContent){
+ const frameSettings=document.createElement('details');frameSettings.className='drawer-subgroup';
+ frameSettings.innerHTML='<summary>فریم، نرخ و پوست پیازی</summary><div class="drawer-content"></div>';
+ ['frame','fps','duration','onion'].forEach(id=>{const el=$(id),label=el?.closest('label');if(label)frameSettings.querySelector('.drawer-content').append(label)});
+ animationContent.append(frameSettings);
+}
+const guideGroupForControls=groupNodes.find(x=>x.querySelector(':scope > summary')?.textContent.includes('راهنما'));
+const guideSection=guideGroupForControls?.querySelector(':scope > .drawer-domain-content > details');
+const gridLabel=$('grid')?.closest('label');
+if(guideSection&&gridLabel)guideSection.querySelector('.drawer-content').prepend(gridLabel);
+
 /* Search filters categories and subcategories without destroying or recreating controls. */
 $('toolSearch').addEventListener('input',e=>{
  const q=e.target.value.trim().toLocaleLowerCase();
@@ -179,7 +197,8 @@ c.onpointerup=e=>{pointers.delete(e.pointerId);if(gesture){if(pointers.size<2)ge
 $('apply').onclick=()=>{if(!sel)return;snap();for(let [id,p] of [['x','x'],['y','y'],['w','w'],['h','h'],['rot','rot'],['op','opacity']])sel[p]=+$(id).value;if(sel.keys?.length){let k={f:frame,x:sel.x,y:sel.y,w:sel.w,h:sel.h,rot:sel.rot,opacity:sel.opacity,ease:$('easing').value};sel.keys=sel.keys.filter(v=>v.f!==frame);sel.keys.push(k);sel.keys.sort((a,b)=>a.f-b.f)}props();render()};
 $('addlayer').onclick=()=>{snap();let o=obj('rect',500,280);items.push(o);choose(o);render()};$('addbone').onclick=()=>{snap();let o=obj('bone',500,250,100,100);items.push(o);choose(o);render()};$('addcube').onclick=()=>{snap();let o=obj('cube',500,270,120,120);items.push(o);choose(o);render()};
 $('duplayer').onclick=()=>{if(!sel)return;snap();let o=clone(sel);o.id=uid();o.name+=' copy';o.x+=25;o.y+=25;items.push(o);choose(o);render()};$('delete').onclick=()=>{if(!sel)return;snap();items=items.filter(o=>o!==sel);sel=null;renderLayers();render()};$('lock').onclick=()=>{if(sel){sel.locked=!sel.locked;renderLayers()}};$('visible').onclick=()=>{if(sel){sel.visible=!sel.visible;renderLayers();render()}};$('front').onclick=()=>{if(sel){items.splice(items.indexOf(sel),1);items.push(sel);render()}};$('back').onclick=()=>{if(sel){items.splice(items.indexOf(sel),1);items.unshift(sel);render()}};
-$('key').onclick=()=>{if(!sel)return msg('ابتدا لایه را انتخاب کن');snap();let cur=stateAt(sel,frame),s={f:frame,x:cur.x,y:cur.y,w:cur.w,h:cur.h,rot:cur.rot,opacity:cur.opacity,ease:$('easing')?.value||'linear'};sel.keys=sel.keys.filter(k=>k.f!==frame);sel.keys.push(s);render();msg('کلیدفریم ثبت شد')};$('delkey').onclick=()=>{if(!sel)return;snap();sel.keys=sel.keys.filter(k=>k.f!==frame);render()};$('frame').onchange=e=>setFrame(e.target.value);$('duration').onchange=e=>{duration=+e.target.value||180;render()};$('prev').onclick=()=>setFrame(frame-1);$('next').onclick=()=>setFrame(frame+1);$('home').onclick=()=>setFrame(0);
+$('key').onclick=()=>{if(!sel)return msg('ابتدا لایه را انتخاب کن');snap();let cur=stateAt(sel,frame),s={f:frame,x:cur.x,y:cur.y,w:cur.w,h:cur.h,rot:cur.rot,opacity:cur.opacity,ease:$('easing')?.value||'linear'};sel.keys=sel.keys.filter(k=>k.f!==frame);sel.keys.push(s);render();msg('کلیدفریم ثبت شد')};$('delkey').onclick=()=>{if(!sel)return;snap();sel.keys=sel.keys.filter(k=>k.f!==frame);render()};$('grid').addEventListener('change',render);$('onion').addEventListener('change',render);
+$('frame').onchange=e=>setFrame(e.target.value);$('duration').onchange=e=>{duration=+e.target.value||180;render()};$('prev').onclick=()=>setFrame(frame-1);$('next').onclick=()=>setFrame(frame+1);$('home').onclick=()=>setFrame(0);
 function tick(t){if(!playing)return;if(t-last>1000/fps){last=t;frame++;if(frame>duration){if(items.some(o=>o.repeat==='loop'))frame=0;else{playing=false;return}}render()}raf=requestAnimationFrame(tick)}
 $('play').onclick=()=>{if(playing)return;playing=true;last=0;raf=requestAnimationFrame(tick)};$('stop').onclick=()=>{playing=false;cancelAnimationFrame(raf)};
 $('pathmode').onclick=()=>{pathMode=!pathMode;msg(pathMode?'برای لایهٔ انتخابی نقاط مسیر را روی بوم بزن':'ثبت مسیر پایان یافت')};c.addEventListener('click',e=>{if(!pathMode||!sel)return;let p=point(e);sel.path.push(p);render()});$('clearpath').onclick=()=>{if(sel){snap();sel.path=[];render()}};$('applypath').onclick=()=>{if(sel){snap();sel.repeat=$('repeat').value;sel.start=+$('start').value;sel.end=+$('end').value;msg('تنظیم مسیر ثبت شد')}};
@@ -225,6 +244,31 @@ const projectDrop=$('projectDrop');
 ['dragenter','dragover'].forEach(type=>projectDrop.addEventListener(type,e=>{e.preventDefault();projectDrop.classList.add('dragover')}));
 ['dragleave','drop'].forEach(type=>projectDrop.addEventListener(type,e=>{e.preventDefault();projectDrop.classList.remove('dragover')}));
 projectDrop.addEventListener('drop',e=>{const file=[...(e.dataTransfer?.files||[])].find(f=>/\.(nugs|json)$/i.test(f.name)||f.type==='application/json');if(file)openProjectFile(file);else msg('فقط فایل NUGS یا JSON قابل ورود است')});
+const PROJECT_LIBRARY_KEY='NUGS_PROJECT_LIBRARY_V1';
+function readProjectLibrary(){try{const value=JSON.parse(localStorage.getItem(PROJECT_LIBRARY_KEY)||'[]');return Array.isArray(value)?value.filter(x=>x&&x.data&&Array.isArray(x.data.items)):[]}catch(e){return[]}}
+function renderProjectLibrary(){
+ const host=$('projectLibraryList');if(!host)return;host.textContent='';
+ const records=readProjectLibrary().sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')));
+ if(!records.length){const empty=document.createElement('p');empty.className='small';empty.textContent='هنوز پروژه‌ای در کتابخانه ذخیره نشده است.';host.append(empty);return}
+ records.forEach(record=>{
+  const card=document.createElement('div');card.className='project-library-item';
+  const info=document.createElement('div');info.className='project-library-info';
+  const title=document.createElement('strong');title.textContent=record.name||'پروژهٔ بی‌نام';
+  const date=document.createElement('span');date.textContent=record.updatedAt?new Date(record.updatedAt).toLocaleString():'';
+  info.append(title,date);
+  const open=document.createElement('button');open.type='button';open.textContent='ادامه';open.onclick=()=>{try{applyProject(record.data);msg('پروژه از کتابخانه باز شد')}catch(err){msg('بازکردن پروژه ناموفق بود: '+err.message)}};
+  const remove=document.createElement('button');remove.type='button';remove.textContent='حذف';remove.onclick=()=>{const next=readProjectLibrary().filter(x=>x.id!==record.id);try{localStorage.setItem(PROJECT_LIBRARY_KEY,JSON.stringify(next));renderProjectLibrary()}catch(err){msg('حذف نسخه از کتابخانه ناموفق بود')}};
+  card.append(info,open,remove);host.append(card);
+ });
+}
+$('saveToLibrary').onclick=()=>{
+ const name=$('projectLibraryName').value.trim()||'پروژهٔ بی‌نام';
+ const record={id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),name,updatedAt:new Date().toISOString(),data:projectData()};
+ const next=[record,...readProjectLibrary().filter(x=>x.name!==name)].slice(0,8);
+ try{localStorage.setItem(PROJECT_LIBRARY_KEY,JSON.stringify(next));renderProjectLibrary();msg('نسخه در کتابخانهٔ محلی ذخیره شد')}
+ catch(err){msg('فضای ذخیره‌سازی کتابخانه کافی نیست؛ پروژه را به‌صورت فایل NUGS ذخیره کن')}
+};
+renderProjectLibrary();
 
 $('restoreLocal').onclick=restoreAutosave;
 $('new').onclick=()=>{if(!confirm('پروژهٔ جاری پاک شود؟ ابتدا از آن خروجی بگیر.'))return;snap();items=[];sel=null;frame=0;duration=180;fps=30;$('frame').value=0;$('duration').value=180;$('fps').value=30;renderLayers();render();msg('پروژهٔ تازه ساخته شد')};
