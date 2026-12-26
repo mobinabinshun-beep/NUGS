@@ -564,3 +564,13 @@ The two square elements are persistent scene content. A request to animate the b
 - تنها شاخهٔ توسعه: `main`. ساخت branch، clone، fork، worktree، mirror، خط موازی و PR به‌عنوان مسیر عادی توسعه ممنوع است.
 - پیش از هر تغییر، همین Index، وضعیت پروژه، spec مرتبط و فایل هدف از `main` خوانده شود؛ SHA فعلی فایل و شاخه بررسی شود؛ تغییرات کوچک و ترتیبی باشند و پس از commit read-back شوند.
 - رخداد نقض روال: `NUGS-WORKFLOW-001`؛ branch ناخواسته و PR #47 در HOLD تاریخی هستند و بدون دستور صریح مالک نه حذف و نه merge می‌شوند. توسعه از `main` ادامه می‌یابد.
+
+
+## NUGS-STUDIO-SESSION-PRIVACY-001 — نشست سبک و پروژهٔ فعال واحد (2026-12-27)
+- تعریف مالک: یک پروژه در هر نشست؛ پروژه‌های متعدد فقط به شکل فایل قابل‌انتقال، بدون بارگذاری هم‌زمان در مرورگر.
+- autosave به sessionStorage همان زبانه محدود شده؛ NUGS v2 برای ادامه در نشست/دستگاه دیگر استفاده می‌شود.
+- جایگزینی پروژه و شروع پروژهٔ خالی تأیید می‌خواهند؛ پاک‌سازی localStorage قدیمی فقط با اقدام صریح کاربر انجام می‌شود.
+- هشدار حریم خصوصی: فایل و sessionStorage رمزنگاری نشده‌اند؛ secrets در پروژه قرار نگیرد.
+- پیاده‌سازی: `studio/index.html`; آزمون: `tests/studio-project-validation.test.js`.
+- سند مرجع، راهنمای کاربر، معیارهای پذیرش و محدودیت‌ها: [NUGS-STUDIO-SESSION-PRIVACY-001](NUGS-STUDIO-SESSION-PRIVACY-001-fa.md).
+- آزمون lifecycle واقعی مرورگر و benchmark حافظه هنوز باز است.
