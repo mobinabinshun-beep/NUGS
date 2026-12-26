@@ -271,7 +271,7 @@ function applyProject(data){
   camera.zoom=Math.max(.15,Math.min(8,n('zoom',camera.zoom)));camera.rot=n('rot',camera.rot);
   camera.rx=n('rx',camera.rx);camera.ry=n('ry',camera.ry);camera.rz=n('rz',camera.rz);
  }
- $('fps').value=fps;$('duration').value=duration;$('frame').value=frame;window._bvh=d.bvh||null;sel=items.find(o=>o.id===d.selectedId)||items[0]||null;syncCameraUI();renderLayers();props();refreshToolSettings();render();msg('پروژه با موفقیت بارگذاری شد');
+ $('fps').value=fps;$('duration').value=duration;$('frame').value=frame;window._bvh=d.bvh||null;sel=items.find(o=>o.id===d.selectedId)||items[0]||null;syncCameraUI();renderLayers();props();if(!toolSettingsPanel.hidden||settingsPinned)refreshToolSettings();render();msg('پروژه با موفقیت بارگذاری شد');
 }
 const STORAGE_KEY='NUGS_STUDIO_AUTOSAVE_V1';let autosaveTimer=0;
 function autosaveLocal(){
