@@ -193,7 +193,13 @@ const mime = {
     const propertiesSection = sceneGroup.locator(':scope > .drawer-domain-content > details').filter({ hasText: 'ویژگی‌های انتخاب‌شده' });
     await propertiesSection.evaluate((el) => { el.open = true; });
     await page.locator('#unifiedDrawer').evaluate((el) => { el.scrollTop = el.scrollHeight; });
-    await page.locator('#addlayer').click();
+    const addLayerGeometry = await page.locator('#addlayer').evaluate((el) => {
+      el.scrollIntoView({ block: 'center', inline: 'center' });
+      const r = el.getBoundingClientRect();
+      const d = document.querySelector('#unifiedDrawer').getBoundingClientRect();
+      return { button: { x: r.x, y: r.y, width: r.width, height: r.height }, drawer: { x: d.x, y: d.y, width: d.width, height: d.height }, viewport: { width: innerWidth, height: innerHeight } };
+    });
+    await page.locator('#addlayer').click({ timeout: 5000 }).catch((error) => { throw new Error('Add layer control is not reachable: ' + JSON.stringify(addLayerGeometry) + ' / ' + error.message); });
     await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 2);
     await page.locator('#unifiedDrawer').evaluate((el) => { el.scrollTop = el.scrollHeight; });
     const selectedLayerCount = await page.locator('#layers .layer.sel').count();
