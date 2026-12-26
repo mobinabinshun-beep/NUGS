@@ -139,3 +139,5 @@ Studio باید ابزارهایش را واضح، قابل کشف و بدون �
 - پس از اعتبارسنجی، items، FPS، duration، frame، camera و selected layer بازیابی می‌شوند؛ دادهٔ BVH در فایل‌های legacy نیز حفظ می‌شود.
 - فایل‌های legacy فاقد schema همچنان قابل ورودند، مشروط بر داشتن آرایهٔ معتبر items؛ schema ناشناخته یا نسخهٔ پروژهٔ پشتیبانی‌نشده رد می‌شود.
 - Source commit: `bda271ae45d63fff5220bbb35d471975add58902`. CI/Pages در زمان ثبت اولیه در صف بودند؛ browser acceptance و round-trip دستی هنوز باز است.
+
+- Regression test: `tests/studio-project-validation.test.js` اکنون بازیابی NUGS نسخه‌دار، ورود legacy JSON/BVH، رد شناسهٔ تکراری، رد نسخهٔ ناشناخته و عدم تغییر ناقص state در ورودی نامعتبر را بررسی می‌کند. Workflow مرحلهٔ اجرای این تست را دارد؛ run #543 هنگام ثبت هنوز queued بود و نتیجهٔ موفق ادعا نمی‌شود.
