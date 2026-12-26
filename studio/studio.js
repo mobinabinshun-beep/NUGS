@@ -33,7 +33,7 @@ const codeWorkbench=document.createElement('details');codeWorkbench.id='codeWork
 
 /* Compact category rail + one focused slide-over drawer. */
 const drawerToggle=document.createElement('button');drawerToggle.id='nugsDrawerToggle';drawerToggle.type='button';drawerToggle.setAttribute('aria-label','باز کردن کشوی ابزارها');drawerToggle.setAttribute('aria-controls','unifiedDrawer');drawerToggle.setAttribute('aria-expanded','false');drawerToggle.textContent='☷';
-function setDrawerOpen(open){document.body.classList.toggle('nugs-drawer-open',!!open);drawerToggle.setAttribute('aria-expanded',open?'true':'false')}
+function setDrawerOpen(open){document.body.classList.toggle('nugs-drawer-open',!!open);drawerToggle.setAttribute('aria-expanded',open?'true':'false');drawerToggle.setAttribute('aria-label',open?'بستن کشوی ابزارها':'باز کردن کشوی ابزارها')}
 drawerToggle.onclick=()=>setDrawerOpen(!document.body.classList.contains('nugs-drawer-open'));document.body.append(drawerToggle);
 const drawerBackdrop=document.createElement('button');drawerBackdrop.id='nugsDrawerBackdrop';drawerBackdrop.type='button';drawerBackdrop.setAttribute('aria-label','بستن کشوی ابزارها');drawerBackdrop.onclick=()=>setDrawerOpen(false);document.body.append(drawerBackdrop);
 /* Navigation is grouped into nested sections below; no permanent category strip is rendered. */
