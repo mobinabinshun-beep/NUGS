@@ -155,6 +155,10 @@ const mime = {
     const afterReload = await page.locator('#view').evaluate((el) => el.toDataURL());
     assert.equal(afterReload, beforeReload, 'startup restore preserves the scene and camera view');
     await page.locator('#nugsDrawerToggle').click();
+    const designGroupAfterReload = page.locator('#unifiedDrawer > details.drawer-domain').filter({ hasText: 'طراحی و ترسیم' });
+    await designGroupAfterReload.evaluate((el) => { el.open = true; });
+    const toolsSectionAfterReload = designGroupAfterReload.locator(':scope > .drawer-domain-content > details').filter({ hasText: 'ابزارهای طراحی' });
+    await toolsSectionAfterReload.evaluate((el) => { el.open = true; });
     await page.locator('#tools [data-tool="select"]').click();
     await page.locator('#nugsToolSettings').waitFor({ state: 'visible' });
     assert.ok(await page.locator('#x').evaluate((el) => !!el.closest('#nugsToolSettings')), 'selected-object properties move into the independent inspector');
