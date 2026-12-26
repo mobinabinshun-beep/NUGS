@@ -105,9 +105,11 @@ These are provisional starting points, not final owner-approved geometry:
 - **Changed on main:**
   - index.html: reduced to the carton-scene shell and one deferred animation script; removed unrelated engine boot and module imports from this entry route.
   - src/runtime/nu-box-loop.css: replaced accumulated scene styles with a small responsive canvas stylesheet.
-  - src/runtime/nu-box-loop.js: replaced DOM square animation with one canvas RAF loop; carton has front/side/top planes, tape seams, hinged lid and ground contact; B visibly travels left before camera follow catches it; A moves right/fades; three distinct growth steps and alternating handoff repeat in an 11.6s loop.
+  - src/runtime/nu-box-loop.js: replaced DOM square animation with one canvas RAF loop; carton has front/side/top planes, tape seams, hinged lid and ground contact; B visibly travels left before camera follow catches it; A moves right/fades; three distinct growth steps and alternating handoff repeat in an 8.0s loop.
 - **Performance controls:** one canvas; one RAF; DPR capped at 1.5; no blur/backdrop filters; no engine boot on this route; pause when tab is hidden; reduced-motion settled frame.
 - **Commits:** HTML 6b1e21b73ebd9d0efe581fec3e298956e47431fd; CSS 2878d5ed2be16119302dae45c7157ac2b69b12fb; first canvas JS 4efd3864c58b998ed245fc2869df1a75734b4bc2; JS growth correction 4dfcb0b6f19177c70500f362aff8c195b78bd7ea.
 - **Current JS blob:** fa7df96ec3b1ed4751bacb72af3e7fbd92fd7802.
 - **Not claimed:** no real browser rendering test, no verified Pages deployment, no visual acceptance. The Pages URL was not accessible through the available inspection route.
 - **Next step:** re-fetch all active source files, verify the page references only the lightweight scene, run available source/CI checks, then request visual confirmation from the published page.
+
+- **Loop calibration correction:** finalized the logical cycle at 8.0 seconds (not 11.6); after landing and the three growth steps, the grown child holds at the fixed baseline and becomes the next parent at the seamless cycle boundary. Final JS blob: 8d6e9845ba33e61e3b4e1fab5c1c5d84874bc2ac.
