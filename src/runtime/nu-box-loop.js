@@ -49,20 +49,42 @@
     scene.ground=Math.round(scene.h*.62);
     draw(elapsed);
   };
-  function square(x,base,size){
+  // Stable, inexpensive pixel dropout: the same cells stay on/off across frames.
+  // No particles, alpha veil, offscreen canvas, or per-cell animation state.
+  function pixelOn(col,row,seed,density){
+    let n=(Math.imul(col|0,374761393)+Math.imul(row|0,668265263)+Math.imul(seed|0,1442695041))|0;
+    n=Math.imul(n^(n>>>13),1274126177);
+    n=(n^(n>>>16))>>>0;
+    return n/4294967296<clamp(density,0,1);
+  }
+  function pixelRect(x,y,width,height,density,seed){
+    const cell=3;
+    const cols=Math.ceil(width/cell),rows=Math.ceil(height/cell);
+    ctx.fillStyle=PAPER;
+    for(let row=0;row<rows;row++){
+      for(let col=0;col<cols;col++){
+        if(!pixelOn(col,row,seed,density))continue;
+        ctx.fillRect(
+          Math.round(x+col*cell),
+          Math.round(y+row*cell),
+          Math.min(cell,Math.ceil(width-col*cell)),
+          Math.min(cell,Math.ceil(height-row*cell))
+        );
+      }
+    }
+  }
+  function square(x,base,size,density=1){
     const s=Math.max(1,Math.round(size));
     const left=Math.round(x-s/2),top=Math.round(base-s);
-    ctx.fillStyle=PAPER;
-    ctx.fillRect(left,top,s,s);
+    pixelRect(left,top,s,s,density,11);
   }
-  function lid(x,y,size,open){
+  function lid(x,y,size,open,density=1){
     const width=Math.round(size*1.08),thickness=Math.max(3,Math.round(size*.14));
-    // Right-side hinge; the free/left edge swings upward.
+    // Right-side hinge; pixel cells are drawn in the lid's local rotated space.
     ctx.save();
     ctx.translate(Math.round(x+size/2),Math.round(y));
     ctx.rotate(open*Math.PI*.48);
-    ctx.fillStyle=PAPER;
-    ctx.fillRect(-width,-Math.round(thickness/2),width,thickness);
+    pixelRect(-width,-Math.round(thickness/2),width,thickness,density,23);
     ctx.restore();
   }
   function growthScale(t){
@@ -114,23 +136,12 @@
     // The child is revealed strictly through the top edge, never from below
     // or from either side of the parent.
     const parentTop=g-big;
-    // Erase the parent body progressively while the camera tracks the child.
-    // Keep the lid on its own clipping pass so the body mask cannot distort its hinge.
+    // The box dissolves by losing stable pixel cells, not by a scene overlay or wipe.
+    // Body and rotating lid use separate local pixel grids, preserving the hinge geometry.
     const parentVisibility=parentFade(parentX,w);
     if(parentVisibility>0){
-      ctx.save();
-      clipSquare(parentX,g,big,parentVisibility,"left");
-      square(parentX,g,big);
-      ctx.restore();
-
-      const lidLeft=parentX-big*.62;
-      const lidWidth=big*1.12;
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(lidLeft,parentTop-big*.70,lidWidth*parentVisibility,big*1.35);
-      ctx.clip();
-      lid(parentX,parentTop,big,open);
-      ctx.restore();
+      square(parentX,g,big,parentVisibility);
+      lid(parentX,parentTop,big,open,parentVisibility);
     }
     if(emerging){
       const base=landed?g:g-jumpHeight;
