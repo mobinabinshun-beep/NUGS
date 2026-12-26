@@ -15,7 +15,7 @@
   let raf=0,last=0,elapsed=0;
   const resize=()=>{
     const r=canvas.getBoundingClientRect();
-    scene.dpr=Math.min(window.devicePixelRatio||1,1.5);
+    scene.dpr=1;
     scene.w=Math.max(1,r.width);scene.h=Math.max(1,r.height);
     canvas.width=Math.round(scene.w*scene.dpr);
     canvas.height=Math.round(scene.h*scene.dpr);
