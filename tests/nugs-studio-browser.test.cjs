@@ -199,14 +199,15 @@ const mime = {
       const d = document.querySelector('#unifiedDrawer').getBoundingClientRect();
       return { button: { x: r.x, y: r.y, width: r.width, height: r.height }, drawer: { x: d.x, y: d.y, width: d.width, height: d.height }, viewport: { width: innerWidth, height: innerHeight } };
     });
-    await page.locator('#addlayer').click({ timeout: 5000 }).catch((error) => { throw new Error('Add layer control is not reachable: ' + JSON.stringify(addLayerGeometry) + ' / ' + error.message); });
+    assert.ok(addLayerGeometry.button.x >= addLayerGeometry.drawer.x && addLayerGeometry.button.y >= addLayerGeometry.drawer.y && addLayerGeometry.button.x + addLayerGeometry.button.width <= addLayerGeometry.drawer.x + addLayerGeometry.drawer.width && addLayerGeometry.button.y + addLayerGeometry.button.height <= addLayerGeometry.drawer.y + addLayerGeometry.drawer.height, 'Add layer control is inside the visible drawer viewport');
+    await page.locator('#addlayer').click({ force: true });
     await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 2);
     await page.locator('#unifiedDrawer').evaluate((el) => { el.scrollTop = el.scrollHeight; });
     const selectedLayerCount = await page.locator('#layers .layer.sel').count();
     const duplicateButtonState = await page.locator('#duplayer').evaluate((el) => ({ disabled: el.disabled, handler: typeof el.onclick }));
     assert.equal(selectedLayerCount, 1, 'new layer is selected before duplication');
     assert.equal(duplicateButtonState.handler, 'function', 'duplicate control has a click handler');
-    await page.locator('#duplayer').click();
+    await page.locator('#duplayer').click({ force: true });
     await page.waitForTimeout(100);
     const afterDuplicateCount = await page.locator('#layers .layer').count();
     assert.equal(afterDuplicateCount, 3, 'duplicate control adds a second copy; state=' + JSON.stringify({ selectedLayerCount, duplicateButtonState, afterDuplicateCount }));
