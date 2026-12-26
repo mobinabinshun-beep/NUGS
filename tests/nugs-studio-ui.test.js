@@ -36,6 +36,7 @@ for (const token of [
 }
 assert.ok(!js.includes('nugsCategoryRail'), 'the permanent multi-button category rail must be removed');
 assert.ok(js.includes("append(commandBar)"), 'project and export commands must be hosted inside the drawer');
+assert.ok(js.includes('document.body.append(drawer)'), 'drawer must be mounted above the backdrop in the root layer');
 assert.ok(js.includes("append(el)"), 'existing header command buttons must be moved, not recreated');
 assert.ok(!js.includes('\\\\n'), 'text exports must use real newline escapes, not literal backslash-n text');
 
