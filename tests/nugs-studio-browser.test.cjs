@@ -244,6 +244,7 @@ const mime = {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert.ok(overflow <= 1, 'mobile layout has no horizontal page overflow');
     await page.locator('#nugsDrawerToggle').click();
+    await page.locator('#nugsDrawerToggle').click();
     const quickActionsAtEnd = projectGroup.locator(':scope > .drawer-domain-content > details.drawer-subgroup').filter({ hasText: 'فرمان‌های سریع پروژه' });
     await quickActionsAtEnd.evaluate((el) => { el.open = true; });
     await page.locator('#play').click();
