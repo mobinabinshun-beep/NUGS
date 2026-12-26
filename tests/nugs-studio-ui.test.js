@@ -41,7 +41,7 @@ assert.match(finalCss, /#nugsDrawerToggle\{[^}]*width:8px!important/s, 'collapse
 assert.match(finalCss, /#unifiedDrawer details\[open\]>.drawer-content\{display:flex!important/s, 'nested drawer content must open on demand');
 assert.match(finalCss, /#nugsCategoryRail\{display:none!important\}/, 'old category rail must remain hidden');
 assert.match(finalCss, /\.timeline\.is-collapsed\{display:none!important\}/, 'timeline monitor must be hideable');
-assert.match(finalCss, /\\.project-library-item\\{[^}]*display:grid!important/s, 'local project shelf must have a compact list layout');
+assert.match(finalCss, /\.project-library-item\{[^}]*display:grid!important/s, 'local project shelf must have a compact list layout');
 assert.match(finalCss, /#nugsGuideOverlay\{[^}]*pointer-events:none!important/s, 'guide overlay must not intercept canvas input');
 
 const cssWithoutComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
