@@ -171,3 +171,14 @@ To reuse only the animation, bring the JS module and provide its required canvas
 - **Occlusion sequence:** the flap is still drawn before the box body. Its initial inward pose is covered by the body; as the rigid flap rotates around the unchanged hinge, it progressively crosses the front-left edge and becomes visible on the outside. There is no linear translation, scale reveal, or second pivot.
 - **Intentionally untouched:** hinge coordinates, tongue dimensions, swing easing and launch time, rear lid, box body, child trajectory, camera, landing, growth, dissolve, loop duration, CSS, canvas/RAF architecture, and entry/world lifecycle.
 - **Verification boundary:** this is a geometry correction based on source inspection. It has not been visually verified in a browser or on the deployed GitHub Pages site; owner review remains necessary.
+
+
+## 14. Owner correction — lower tongue released by the opened upper lid
+
+- **Owner clarification:** the upper lid's existing right-side hinge and opening motion are correct and must remain unchanged. As that lid opens, it releases the lower/front tongue; the tongue then opens in the opposite, mirrored direction and comes to rest along the **left side** of the box, still attached.
+- **Upper lid:** no geometry, hinge, angle, or timing change. Its existing opening envelope remains `ease((t - 0.10) / 1.40)`; it reaches its current fully-open pose at 1.50s. The upper lid remains attached at its right hinge.
+- **Lower tongue release timing:** remove the previous launch-synchronized trigger. The tongue now waits until 1.50s, when the upper lid has completed its existing opening, then performs its own smooth 0.36s rotation.
+- **Lower tongue path:** retain the fixed front-left top-edge hinge and the same width/thickness. Start with the tongue extending inward across the top edge, hidden beneath the body. Rotate it clockwise through a quarter-turn (`swing * PI * 0.5`) so it drops down beside the left wall. The body occludes the tucked portion during the swing; no linear translation, scaling, detachment, or second hinge is used.
+- **Final pose:** the upper lid stays open from its right hinge; the lower tongue hangs alongside the left side from its own fixed hinge. Both remain connected to the box.
+- **Intentionally untouched:** upper-lid implementation and all its parameters, box body, child trajectory, camera, landing, growth, dissolve, loop duration, canvas/RAF architecture, CSS, entry lifecycle, and world stage.
+- **Verification boundary:** source and this handoff are updated on a focused branch. The deployed page has not been browser-tested in this session; owner visual testing is requested before any further tuning.
