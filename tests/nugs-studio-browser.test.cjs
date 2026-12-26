@@ -54,7 +54,8 @@ const mime = {
     assert.deepEqual(duplicateIds, [], 'runtime drawer composition must not duplicate DOM IDs');
     assert.equal(await page.locator('#projectDrop').count(), 1, 'one project upload/drop target exists');
     const handle = await page.locator('#nugsDrawerToggle').boundingBox();
-    assert.ok(handle && handle.width <= 12 && handle.height >= 60, 'drawer handle is a thin edge tab');
+    const visibleHandleWidth = await page.locator('#nugsDrawerToggle').evaluate((el) => getComputedStyle(el, '::before').width);
+    assert.ok(handle && handle.width >= 24 && handle.height >= 60 && visibleHandleWidth === '8px', 'drawer tab has a touch-sized hit area but a slim visible edge');
     assert.ok(await page.locator('#nugsCategoryRail').count() === 0, 'legacy category rail is absent');
 
     await page.locator('#nugsDrawerToggle').click();
