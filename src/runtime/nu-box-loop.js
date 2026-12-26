@@ -113,18 +113,17 @@
     pixelRect(-width,-Math.round(thickness/2),width,thickness,progress);
     ctx.restore();
   }
-  function frontTongue(x,y,size,emerge,open,progress){
+  function frontTongue(x,y,size,swing,progress){
     const width=Math.max(5,Math.round(size*.34));
     const thickness=Math.max(3,Math.round(size*.12));
-    // Keep the whole flap at full size, tucked under the box body at first.
-    // Slide it outward from beneath the front edge; the body masks the hidden part.
-    // Once its inner edge reaches the fixed hinge, pivot it as a connected flap.
-    const slide=ease(emerge);
+    // The flap begins fully tucked inside the box, pointing inward from the hinge.
+    // It follows one continuous circular arc around the fixed hinge and clears the
+    // front-left edge as it swings outward; it is never translated off the hinge.
     const hingeX=Math.round(x-size/2+1);
     ctx.save();
-    ctx.translate(Math.round(hingeX+width*(1-slide)),Math.round(y));
-    ctx.rotate(-open*Math.PI*.34);
-    pixelRect(-width,-Math.round(thickness/2),width,thickness,progress);
+    ctx.translate(hingeX,Math.round(y));
+    ctx.rotate(swing*Math.PI*.66);
+    pixelRect(0,Math.round(thickness/2),width,thickness,progress);
     ctx.restore();
   }
   function growthScale(t){
@@ -149,10 +148,9 @@
     const open=ease((t-.10)/1.40);
     const travel=Math.round(w*.25);
     const launch=.42,land=2.44;
-    // First slide the attached tongue out from inside the box; only then pivot it.
-    // Both phases are smooth and launch-synchronized, with no sudden visibility pop.
-    const tongueEmerge=ease((t-launch)/.20);
-    const tongueOpen=ease((t-(launch+.20))/.16);
+    // One continuous hinge swing: the tongue travels on a circular arc from
+    // inside the box to its outward pose, synchronized with the child's launch.
+    const tongueSwing=ease((t-launch)/.36);
     const jump=clamp((t-launch)/(land-launch),0,1);
     const horizontal=smoother((jump-.14)/.86);
     const cameraProgress=smoother((t-(launch+.12))/(land-(launch+.12)));
@@ -171,9 +169,9 @@
     ctx.fillRect(0,0,w,h);
 
     if(parentProgress<1){
-      // Draw the tongue first so the box body naturally occludes the portion
-      // that is still inside; the exposed part slides out continuously.
-      frontTongue(parentX,parentTop,big,tongueEmerge,tongueOpen,parentProgress);
+      // Draw beneath the body: the hidden inner portion is occluded while
+      // the flap swings out on its circular hinge arc.
+      frontTongue(parentX,parentTop,big,tongueSwing,parentProgress);
       boxBody(parentX,g,big,parentProgress);
       rearLid(parentX,parentTop,big,open,parentProgress);
     }

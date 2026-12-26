@@ -152,3 +152,13 @@ To reuse only the animation, bring the JS module and provide its required canvas
 - **Sequence:** the tongue first slides out while remaining closed; after the slide finishes, it rotates outward around the same edge position. The slide and rotation retain separate smooth timing envelopes synchronized to the existing launch.
 - **Intentionally untouched:** hinge location at the final open/closed position, tongue dimensions, final rotation angle/direction, rear lid, box body dimensions, child trajectory, camera, landing, growth, dissolve, loop duration, CSS, and entry/world lifecycle.
 - **Verification boundary:** this corrects the rendering model in source. The published Pages animation still requires visual confirmation after deployment; no visual acceptance is claimed.
+
+
+## 12. Owner refinement — circular emergence around the fixed hinge
+
+- **Requested motion:** the tongue must not slide linearly outward and then open. It must emerge by rotating in a circular arc around the same fixed hinge.
+- **Correction:** replace the slide-then-pivot sequence with one continuous angular swing. The tongue starts tucked inside the box, extending inward from the hinge; it rotates through a smooth arc of 0.66π over 0.36 seconds, synchronized to the existing 0.42-second launch.
+- **Occlusion:** the tongue is drawn beneath the box body. The body hides the part still inside, while the part crossing the front-left edge becomes visible naturally during the rotation.
+- **Attachment invariant:** the transform origin remains exactly at x - size/2 + 1, parentTop for the entire movement. No linear translation of the hinge, no detached segment.
+- **Intentionally untouched:** tongue width/thickness, hinge point, rear lid, box body, child trajectory, camera, landing, growth, dissolve, loop duration, CSS, and entry/world lifecycle.
+- **Verification boundary:** code and documentation updated on a focused branch. Visual confirmation on the deployed Pages site is still pending.
