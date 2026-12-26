@@ -207,7 +207,7 @@ spatial.addEventListener('click',e=>{let b=e.target.closest('[data-spatial]');if
 
 function preset(k){snap();items=[];sel=null;if(k==='nugs'){duration=90;$('duration').value=90;let a=obj('line',775.0678,133.6217,17.6152,868.5939);a.name='A — مرز عمودی فیروزه‌ای (ثابت)';a.color='#42e7ee';a.stroke=16;let cc=obj('line',218.1572,194.5994,4.065,742.5733);cc.name='C — مرز عمودی سبز (ثابت)';cc.color='#a4ff45';cc.stroke=16;let b=obj('rect',499.3225,235.2512,69.1057,77.2385);b.name='B — مربع قرمز (مدار عمودی)';b.color='#ff435e';b.stroke=16;b.keys=[{f:0,x:499.3225,y:235.2512,w:69.1057,h:77.2385,rot:0,opacity:1},{f:12,x:499.3225,y:159.3678,w:69.1057,h:77.2385,rot:0,opacity:1},{f:25,x:502.0325,y:97.035,w:69.1057,h:77.2385,rot:0,opacity:1},{f:38,x:500.6775,y:55.0282,w:69.1057,h:77.2385,rot:0,opacity:1},{f:51,x:499.3225,y:118.716,w:69.1057,h:77.2385,rot:0,opacity:1},{f:64,x:500.6775,y:187.8241,w:69.1057,h:77.2385,rot:0,opacity:1},{f:77,x:499.3225,y:232.5411,w:69.1057,h:77.2385,rot:0,opacity:1},{f:90,x:499.3225,y:235.2512,w:69.1057,h:77.2385,rot:0,opacity:1}];let aa=obj('rect',500,235,66,75);aa.name='A — مربع فیروزه‌ای (حرکت و محوشدن)';aa.color='#42e7ee';aa.stroke=16;aa.keys=[{f:0,x:500,y:235,w:66,h:75,rot:0,opacity:1},{f:1,x:498.645,y:235,w:66,h:75,rot:0,opacity:1},{f:16,x:624.661,y:235,w:66,h:75,rot:0,opacity:1},{f:28,x:718.157,y:232.29,w:66,h:75,rot:0,opacity:1},{f:36,x:777,y:232.29,w:66,h:75,rot:0,opacity:1},{f:50,x:877,y:230.935,w:66,h:75,rot:0,opacity:.3},{f:64,x:972.9,y:228.225,w:66,h:75,rot:0,opacity:0},{f:89,x:972.9,y:228.225,w:66,h:75,rot:0,opacity:0},{f:90,x:500,y:235,w:66,h:75,rot:0,opacity:1}];items=[a,cc,b,aa];choose(aa)}else if(k==='bounce'){let o=obj('circle',500,400,70,70);o.keys=[{f:0,x:500,y:400,w:70,h:70,rot:0,opacity:1},{f:30,x:500,y:150,w:70,h:70,rot:0,opacity:1},{f:60,x:500,y:400,w:70,h:70,rot:0,opacity:1}];items=[o];choose(o)}else if(k==='walk'){let specs=[['سر',500,140,35,35],['تنه',500,235,20,110],['بازو چپ',460,220,75,12],['بازو راست',540,220,75,12],['پا چپ',480,340,80,12],['پا راست',520,340,80,12]];items=specs.map(s=>{let o=obj('bone',s[1],s[2],s[3],s[4]);o.name=s[0];o.color='#a4ff45';return o});choose(items[0])}else if(k==='cube'){let o=obj('cube',500,280,150,150);items=[o];choose(o)}else if(k==='title'){let o=obj('text',500,280,500,90);o.text='N.U.G.S';o.color='#42e7ee';o.keys=[{f:0,x:350,y:280,w:500,h:90,rot:-8,opacity:0},{f:30,x:500,y:280,w:500,h:90,rot:0,opacity:1}];items=[o];choose(o)}else if(k==='orbit'){let o=obj('circle',500,280,32,32);o.color='#ff435e';o.path=Array.from({length:33},(_,i)=>({x:500+170*Math.cos(i*Math.PI/16),y:280+100*Math.sin(i*Math.PI/16)}));items=[o];choose(o)}frame=0;renderLayers();render();msg('نمونه بارگذاری شد')}$('addpreset').onclick=()=>preset($('preset').value);
 $('bvh').onchange=async e=>{let f=e.target.files[0];if(!f)return;let text=await f.text();let joints=(text.match(/JOINT\s+\S+/g)||[]).length+1,frames=+(text.match(/Frames:\s*(\d+)/)||[])[1]||0,rate=+(text.match(/Frame Time:\s*([\d.]+)/)||[])[1]||0;$('mocapinfo').textContent='فایل خوانده شد: '+joints+' مفصل، '+frames+' فریم، زمان هر فریم '+rate+'s. دادهٔ BVH خام در پروژه نگهداری می‌شود.';window._bvh={name:f.name,text};msg('BVH بارگذاری شد؛ دادهٔ خام آمادهٔ پردازش/تبدیل است')};
-function projectData(){return{app:'NUGS Workbench',schema:'NUGSProject/1',version:1,width:c.width,height:c.height,fps,duration,frame,items,bvh:window._bvh||null,exportedAt:new Date().toISOString()}}
+function projectData(){return{app:'NUGS Workbench',schema:'NUGSProject/2',version:2,width:c.width,height:c.height,fps,duration,frame,camera:{x:camera.x,y:camera.y,z:camera.z,zoom:camera.zoom,rot:camera.rot,rx:camera.rx,ry:camera.ry,rz:camera.rz},selectedId:sel?.id||null,items,bvh:window._bvh||null,exportedAt:new Date().toISOString()}}
 function validateProject(data){
  if(!data||typeof data!=='object'||!Array.isArray(data.items))throw new Error('ساختار پروژه معتبر نیست');
  if(data.items.length>10000)throw new Error('تعداد لایه‌ها بیش از حد مجاز است');
@@ -218,16 +218,22 @@ function validateProject(data){
 function applyProject(data){
  const d=validateProject(data);snap();items=d.items.map(o=>({...o,keys:Array.isArray(o.keys)?o.keys:[],points:Array.isArray(o.points)?o.points:[],path:Array.isArray(o.path)?o.path:[]}));
  fps=Math.max(1,Math.min(120,Number(d.fps)||30));duration=Math.max(1,Math.min(3600,Number(d.duration)||180));frame=Math.max(0,Math.min(duration,Number(d.frame)||0));
- $('fps').value=fps;$('duration').value=duration;$('frame').value=frame;window._bvh=d.bvh||null;sel=items[0]||null;renderLayers();props();render();msg('پروژه با موفقیت بارگذاری شد');
+ if(d.camera&&typeof d.camera==='object'){
+  const n=(key,fallback)=>Number.isFinite(Number(d.camera[key]))?Number(d.camera[key]):fallback;
+  camera.x=n('x',camera.x);camera.y=n('y',camera.y);camera.z=n('z',camera.z);
+  camera.zoom=Math.max(.15,Math.min(8,n('zoom',camera.zoom)));camera.rot=n('rot',camera.rot);
+  camera.rx=n('rx',camera.rx);camera.ry=n('ry',camera.ry);camera.rz=n('rz',camera.rz);
+ }
+ $('fps').value=fps;$('duration').value=duration;$('frame').value=frame;window._bvh=d.bvh||null;sel=items.find(o=>o.id===d.selectedId)||items[0]||null;syncCameraUI();renderLayers();props();render();msg('پروژه با موفقیت بارگذاری شد');
 }
 const STORAGE_KEY='NUGS_STUDIO_AUTOSAVE_V1';let autosaveTimer=0;
 function autosaveLocal(){
  if(autosaveTimer)clearTimeout(autosaveTimer);
  autosaveTimer=setTimeout(()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(projectData()));$('autosaveStatus').textContent='ذخیرهٔ خودکار: '+new Date().toLocaleTimeString();}catch(err){$('autosaveStatus').textContent='ذخیرهٔ خودکار در دسترس نیست';}},350);
 }
-function restoreAutosave(){
- try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw){msg('نسخهٔ ذخیره‌شده‌ای پیدا نشد');return}applyProject(JSON.parse(raw));msg('نسخهٔ ذخیره‌شده بازیابی شد')}
- catch(err){msg('بازیابی ناموفق: '+err.message)}
+function restoreAutosave(silent=false){
+ try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw){if(!silent)msg('نسخهٔ ذخیره‌شده‌ای پیدا نشد');return false}applyProject(JSON.parse(raw));if(!silent)msg('نسخهٔ ذخیره‌شده بازیابی شد');return true}
+ catch(err){if(!silent)msg('بازیابی ناموفق: '+err.message);return false}
 }
 function openProjectFile(file){
  if(!file)return;const reader=new FileReader();
@@ -270,7 +276,7 @@ $('saveToLibrary').onclick=()=>{
 };
 renderProjectLibrary();
 
-$('restoreLocal').onclick=restoreAutosave;
+$('restoreLocal').onclick=()=>restoreAutosave(false);
 $('new').onclick=()=>{if(!confirm('پروژهٔ جاری پاک شود؟ ابتدا از آن خروجی بگیر.'))return;snap();items=[];sel=null;frame=0;duration=180;fps=30;$('frame').value=0;$('duration').value=180;$('fps').value=30;renderLayers();render();msg('پروژهٔ تازه ساخته شد')};
 $('undo').onclick=()=>{if(!history.length)return msg('مرحله‌ای برای بازگشت وجود ندارد');future.push(clone(items));items=history.pop();sel=items.find(o=>o.id===sel?.id)||items[0]||null;renderLayers();props();render();msg('یک مرحله بازگردانده شد')};
 $('redo').onclick=()=>{if(!future.length)return msg('مرحله‌ای برای تکرار وجود ندارد');history.push(clone(items));items=future.pop();sel=items.find(o=>o.id===sel?.id)||items[0]||null;renderLayers();props();render();msg('مرحله دوباره اعمال شد')};
@@ -307,5 +313,5 @@ $('copyCode').onclick=async()=>{const value=$('codePreview').value;if(!value){$(
 $('exportGIF').disabled=true;$('exportVideo').disabled=true;
 $('exportGIF').title='در این نسخه encoder خروجی GIF وجود ندارد';$('exportVideo').title='در این نسخه encoder ویدیو وجود ندارد';
 $('svg').onclick=()=>download('nugs-workbench.svg',svgOut(),'image/svg+xml');$('htmlout').onclick=()=>download('nugs-workbench.html','<!doctype html><meta charset="utf-8"><body style="margin:0;background:#080e19">'+svgOut()+'</body>','text/html');
-renderLayers();render();
+if(!restoreAutosave(true)){renderLayers();render()}
 })();
