@@ -174,8 +174,8 @@ const mime = {
     for (const [id, fileName, expected] of [
       ['exportJPG', 'nugs-browser-export.jpg', null],
       ['exportWEBP', 'nugs-browser-export.webp', null],
-      ['exportXML', 'nugs-browser-export.xml', '?>\\n<nugs-project>'],
-      ['exportJS', 'nugs-browser-export.js', '// NUGS scene data\\nwindow.NUGS_PROJECT'],
+      ['exportXML', 'nugs-browser-export.xml', '?>\n<nugs-project>'],
+      ['exportJS', 'nugs-browser-export.js', '// NUGS scene data\nwindow.NUGS_PROJECT'],
       ['exportCSS', 'nugs-browser-export.css', '@keyframes nugs-layer-'],
       ['exportAnimatedSVG', 'nugs-browser-export.svg', '<svg'],
       ['exportHTML', 'nugs-browser-export.html', '<!doctype html>'],
