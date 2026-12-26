@@ -6,7 +6,7 @@
   if(!canvas)return;
   const ctx=canvas.getContext("2d",{alpha:false,desynchronized:true});
   if(!ctx)return;
-  const INK="#000000",PAPER="#f2f2f2";
+  const INK="#080e19",PAPER="#f2f2f2";
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const ease=t=>{t=clamp(t,0,1);return 1-Math.pow(1-t,3);};
   const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
