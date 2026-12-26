@@ -264,7 +264,10 @@ const mime = {
 
     const library = page.locator('#projectLibrary');
     await library.locator(':scope > summary').click();
-    await page.locator('#projectImportFile').setInputFiles(projectPath);
+    const projectFileChooserPromise = page.waitForEvent('filechooser');
+    await page.locator('#importProject').click();
+    const projectFileChooser = await projectFileChooserPromise;
+    await projectFileChooser.setFiles(projectPath);
     await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 1);
     assert.equal(await page.locator('#layers .layer').count(), 1, 'NUGS project import restores the layer');
     await page.locator('#projectLibraryName').fill('Browser smoke project');
