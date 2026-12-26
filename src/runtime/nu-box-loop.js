@@ -10,6 +10,16 @@
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const ease=t=>{t=clamp(t,0,1);return 1-Math.pow(1-t,3);};
   const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
+  const smoother=t=>{t=clamp(t,0,1);return t*t*t*(t*(t*6-15)+10);};
+  // Five operational viewport zones: far-left exit, left reveal, center action,
+  // right-side fade onset, far-right full disappearance.
+  const zoneOpacity=(x,w)=>{
+    const u=x/Math.max(1,w);
+    if(u<-.26||u>1.26)return 0;
+    if(u<.22)return smooth((u+.26)/.48);
+    if(u<=.78)return 1;
+    return 1-smooth((u-.78)/.48);
+  };
   const scene={w:0,h:0,dpr:1,ground:0,big:40};
   let raf=0,last=0,elapsed=0;
   const resize=()=>{
@@ -53,16 +63,21 @@
     if(!w||!h)return;
     const t=time%6.4,center=Math.round(w/2);
     const open=ease((t-.10)/1.40);
-    const jump=smooth((t-.42)/2.02);
+    const jump=smoother((t-.42)/2.02);
     const camera=smooth((t-1.02)/1.42);
     const travel=Math.round(w*.76);
-    // Owner direction: the child visibly travels from screen-left toward screen-right.
-    const childWorldX=travel*jump;
-    const cameraShift=-travel*camera;
+    // Owner correction: visible travel is right-to-left; camera follows the child.
+    const childWorldX=-travel*jump;
+    const cameraShift=travel*camera;
     const childX=center+childWorldX+cameraShift;
     const parentX=center+cameraShift;
     const jumpProgress=clamp((t-.42)/2.02,0,1);
-    const jumpHeight=Math.round(Math.sin(jumpProgress*Math.PI)*scene.h*.30);
+    // Asymmetric smooth arc: the apex is deliberately late, near the parent's fade-out.
+    const apex=.84;
+    const arc=jumpProgress<=apex
+      ? smoother(jumpProgress/apex)
+      : 1-smoother((jumpProgress-apex)/(1-apex));
+    const jumpHeight=Math.round(arc*scene.h*.30);
     const emerging=t>=.39;
     const landed=t>=2.44;
     const scale=landed?growthScale(t):.25;
@@ -79,8 +94,13 @@
     }
     // Large square remains still while the lid opens, then recedes with camera/world motion.
     if(t<2.55){
-      square(parentX,g,big);
-      lid(parentX,g-big, big,open);
+      const alpha=zoneOpacity(parentX,w);
+      if(alpha>0){
+        ctx.save();ctx.globalAlpha=alpha;
+        square(parentX,g,big);
+        lid(parentX,g-big,big,open);
+        ctx.restore();
+      }
     }
     // Three explicit growth plateaus: 50%, 75%, then 100% of the original square.
   }
