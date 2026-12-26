@@ -47,6 +47,12 @@ const mime = {
     await page.goto('http://127.0.0.1:4173/studio/', { waitUntil: 'networkidle' });
     await page.locator('#view').waitFor();
     assert.equal(await page.locator('#unifiedDrawer').count(), 1, 'one canonical tool drawer');
+    const duplicateIds = await page.evaluate(() => {
+      const values = [...document.querySelectorAll('[id]')].map((el) => el.id);
+      return [...new Set(values.filter((id, index) => values.indexOf(id) !== index))];
+    });
+    assert.deepEqual(duplicateIds, [], 'runtime drawer composition must not duplicate DOM IDs');
+    assert.equal(await page.locator('#projectDrop').count(), 1, 'one project upload/drop target exists');
     const handle = await page.locator('#nugsDrawerToggle').boundingBox();
     assert.ok(handle && handle.width <= 12 && handle.height >= 60, 'drawer handle is a thin edge tab');
     assert.ok(await page.locator('#nugsCategoryRail').count() === 0, 'legacy category rail is absent');
