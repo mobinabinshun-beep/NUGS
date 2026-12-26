@@ -124,7 +124,9 @@
     ctx.translate(hingeX,Math.round(y));
     // Start diagonally into the box (and therefore fully occluded), then
     // sweep clockwise around the fixed hinge until the flap points outward.
-    ctx.rotate(Math.PI*.25+swing*Math.PI*.75);
+    // Mirror the upper lid: the flap rotates down from the left hinge
+    // and settles alongside the box's left wall, still attached.
+    ctx.rotate(swing*Math.PI*.5);
     pixelRect(0,Math.round(thickness/2),width,thickness,progress);
     ctx.restore();
   }
@@ -152,7 +154,9 @@
     const launch=.42,land=2.44;
     // One continuous hinge swing: the tongue travels on a circular arc from
     // inside the box to its outward pose, synchronized with the child's launch.
-    const tongueSwing=ease((t-launch)/.36);
+    // The lower flap is released only after the upper lid reaches its
+    // existing fully-open pose (1.50s); its own mirrored swing takes 0.36s.
+    const tongueSwing=ease((t-1.50)/.36);
     const jump=clamp((t-launch)/(land-launch),0,1);
     const horizontal=smoother((jump-.14)/.86);
     const cameraProgress=smoother((t-(launch+.12))/(land-(launch+.12)));
