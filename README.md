@@ -1,5 +1,10 @@
 # N.U — NUGS Development Launcher
 
+## NUGS governance and repository workflow
+
+The canonical NUGS-wide rules are maintained in the [NUGS Protocol Registry](https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project.). All repositories registered as part of NUGS, including this repository, follow [NUGS-MAINLINE-ONLY-001]( https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project./blob/main/01-PROTOCOL-REGISTRY/NUGS-MAINLINE-ONLY-001-fa.md ): use only the existing `main` branch; do not create branches, clones, forks, worktrees, mirrors, parallel PR workflows, or alternate development paths. Make changes directly and sequentially on `main`. The Protocol Registry is the source for policy text and ratification status; this repository remains canonical for its own specialist content. If a safe direct change on `main` is not possible, stop that change and report the blocker rather than creating a parallel path.
+
+
 **Project:** N.U (Niroo / N.U)  
 **Repository:** [mobinabinshun-beep/NUGS](https://github.com/mobinabinshun-beep/NUGS)  
 **Public first-contact page:** [N.U Launcher](https://mobinabinshun-beep.github.io/NUGS/)  
