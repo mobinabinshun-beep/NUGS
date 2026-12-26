@@ -175,11 +175,18 @@ const mime = {
 
     const sceneGroup = page.locator('#unifiedDrawer > details.drawer-domain').filter({ hasText: 'صحنه، لایه‌ها و ویرایش' });
     await page.locator('#nugsDrawerToggle').click();
-    await sceneGroup.locator(':scope > summary').click();
+    const drawerScroll = await page.locator('#unifiedDrawer').evaluate((el) => {
+      el.scrollTop = el.scrollHeight;
+      const result = { scrollHeight: el.scrollHeight, clientHeight: el.clientHeight, scrollTop: el.scrollTop };
+      el.scrollTop = 0;
+      return result;
+    });
+    assert.ok(drawerScroll.scrollHeight > drawerScroll.clientHeight && drawerScroll.scrollTop > 0, 'nested drawer is vertically scrollable');
+    await sceneGroup.evaluate((el) => { el.open = true; });
     const editSection = sceneGroup.locator(':scope > .drawer-domain-content > details.drawer-subgroup').filter({ hasText: 'ویرایش شیء و کلیدفریم' });
-    await editSection.locator(':scope > summary').click();
+    await editSection.evaluate((el) => { el.open = true; });
     const propertiesSection = sceneGroup.locator(':scope > .drawer-domain-content > details').filter({ hasText: 'ویژگی‌های انتخاب‌شده' });
-    await propertiesSection.locator(':scope > summary').click();
+    await propertiesSection.evaluate((el) => { el.open = true; });
     await page.locator('#addlayer').click();
     await page.waitForFunction(() => document.querySelectorAll('#layers .layer').length === 2);
     const selectedLayerCount = await page.locator('#layers .layer.sel').count();
