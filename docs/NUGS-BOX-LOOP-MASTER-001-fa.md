@@ -423,3 +423,41 @@ The owner reported that the published result showed no visible animation and sti
 ### Verification boundary
 
 Source changes are committed and must be re-fetched for source-level verification. This does **not** claim a real browser test, a successful Pages deployment, or visual acceptance. The live URL could not be inspected through the available page-inspection route in this session. The next acceptance target is actual desktop and mobile rendering: clear carton identity, visible leftward jump, camera follow, fixed baseline, three growth steps and seamless repeated handoff.
+
+
+---
+
+## Latest owner instruction — NUGS-PIXEL-SQUARE-LOOP-002 (supersedes prior carton treatment)
+
+**Owner's exact visual direction (2026-12-26):** «سبک پیکسری CLD و سیلوعت دو رنگ»؛ no carton illustration. Use only a flat pixel-style square silhouette with two colors. The previous carton drawing is rejected and must not be used as a visual reference.
+
+### Locked composition
+
+- Big square is stationary at the start; its top lid opens.
+- Small square is exactly one quarter of the big square's side length.
+- While the lid is approximately half open, the small square emerges from behind the big square and jumps upward.
+- After launch, the camera/scene follows the small square; the big square is left behind and exits the frame. The ground reference line remains fixed in viewport coordinates; only scene marks travel with the camera.
+- The small square lands, becomes stationary on the ground, then grows through three distinct steps: 50%, 75%, 100% of the original big-square size.
+- After a short hold, the scene restarts at the initial pose and repeats continuously.
+- No labels, bevels, 3D faces, textures, gradients on the subject, or decorative carton details. The visual language is two flat colors with hard pixel edges.
+
+### Protected viewport dimensions
+
+Restore the exact prior entry-window dimensions from the source before the isolated canvas replacement (commit cb4931012e142d0cb5465e14f49e2747c56a5d6b):
+- Desktop: width min(440px, calc(100vw - 40px)); height 220px.
+- Mobile at max-width 480px: width calc(100vw - 32px); height 200px.
+- Do not change these dimensions as part of animation work.
+
+### Current implementation calibration
+
+- Loop: 6.4 seconds.
+- Big square: 40px desktop, 34px when scene width is at most 400px.
+- Small square: 25% of big square at emergence.
+- Door opens from closed to nearly upright; small square begins appearing at approximately the half-open point.
+- Jump and camera settle finish together at 2.44s; small square then remains fixed on the baseline.
+- Growth transitions: 25→50%, 50→75%, 75→100%, each over 200ms with a hold between steps.
+- One Canvas, one requestAnimationFrame loop, DPR capped at 1.5, no filters or blur.
+
+### Acceptance boundary
+
+Source changes and syntax checks do not prove browser appearance. The live page must be checked at desktop and mobile sizes for: restored 440×220 / mobile 200px window, two-color pixel silhouette, visible lid opening, small square emerging from behind at half-open, upward jump, big square receding with the scene, fixed landing, three clear growth stages, and repeated reset. No browser or deployment success may be claimed without direct evidence.
