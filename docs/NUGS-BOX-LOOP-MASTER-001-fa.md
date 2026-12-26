@@ -417,7 +417,7 @@ The owner reported that the published result showed no visible animation and sti
 - Replaced DOM square elements and accumulated legacy scene CSS with a canvas-drawn carton: front face, visible side depth, top plane, tape/seams, hinged lid and ground contact shadow.
 - Uses one requestAnimationFrame loop, elapsed-time progression, device-pixel-ratio cap of 1.5, no CSS filters/backdrop blur, and pauses while the document is hidden.
 - Screen-space motion is explicitly screenX = center + worldX - cameraX. B first moves visibly left; camera then follows it. A/parent moves right and fades. The fixed ground baseline stays fixed while restrained ground marks communicate relative travel.
-- Added two alternating generations in an 11.6-second loop: emergence, jump, landing, distinct 70% / 85% / 100% growth steps, then role handoff. At most two cartons are drawn.
+- Added two alternating generations in an 8-second loop: emergence, jump, landing, distinct 70% / 85% / 100% growth steps, then role handoff. At most two cartons are drawn.
 - Reduced-motion preference renders a settled carton without continuous motion.
 
 ### Verification boundary
