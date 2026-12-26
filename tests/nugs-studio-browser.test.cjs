@@ -212,6 +212,13 @@ const mime = {
     const afterDuplicateCount = await page.locator('#layers .layer').count();
     assert.equal(afterDuplicateCount, 3, 'duplicate control adds a second copy; state=' + JSON.stringify({ selectedLayerCount, duplicateButtonState, afterDuplicateCount }));
     assert.deepEqual(pageErrors, [], 'duplicating a layer does not throw a browser exception');
+    const lockGeometry = await page.locator('#lock').evaluate((el) => {
+      el.scrollIntoView({ block: 'center', inline: 'nearest' });
+      const r = el.getBoundingClientRect();
+      const d = document.querySelector('#unifiedDrawer').getBoundingClientRect();
+      return { button: { top: r.top, bottom: r.bottom, left: r.left, right: r.right }, drawer: { top: d.top, bottom: d.bottom, left: d.left, right: d.right }, visible: getComputedStyle(el).visibility, display: getComputedStyle(el).display };
+    });
+    assert.ok(lockGeometry.visible === 'visible' && lockGeometry.display !== 'none' && lockGeometry.button.top >= lockGeometry.drawer.top && lockGeometry.button.bottom <= lockGeometry.drawer.bottom && lockGeometry.button.left >= lockGeometry.drawer.left && lockGeometry.button.right <= lockGeometry.drawer.right, 'lock action remains reachable inside the nested drawer after layer selection changes: ' + JSON.stringify(lockGeometry));
     await page.locator('#lock').click();
     await page.locator('#lock').click();
     await page.locator('#visible').click();
