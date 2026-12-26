@@ -82,8 +82,8 @@ Studio باید ابزارهایش را واضح، قابل کشف و بدون �
 | تصویر ثابت | JPG/JPEG | Canvas `toBlob` |
 | تصویر ثابت | WebP | Canvas `toBlob` |
 | انیمیشن برداری | SVG متحرک | SVG + SMIL `animateTransform` و مسیر |
-| انیمیشن | GIF | encoder داخلی GIF89a با palette 3-3-2 |
-| ویدیو | MP4 یا WebM | MediaRecorder/canvas.captureStream؛ بر اساس پشتیبانی مرورگر |
+| انیمیشن | GIF | فعلاً غیرفعال؛ encoder در مسیر اجرایی فعلی فعال نیست |
+| ویدیو | MP4/WebM | فعلاً غیرفعال؛ مسیر ضبط در رابط فعلی غیرفعال است |
 | ساختار پروژه | XML | XML لایه‌ها، کلیدفریم‌ها و دادهٔ JSON هر لایه |
 | کد سبک | CSS | قواعد و keyframes تولیدشده |
 | کد اجرایی | JavaScript | دادهٔ صحنه و تابع نمونهٔ ارزیابی فریم |
