@@ -134,7 +134,7 @@ function setTimelineVisible(show){
 }
 $('timelineMonitorToggle').onchange=e=>setTimelineVisible(e.target.checked);
 timelineClose.onclick=()=>setTimelineVisible(false);
-setTimelineVisible(timelineVisible);
+timelinePanel?.classList.toggle('is-collapsed',!timelineVisible);$('timelineMonitorToggle').checked=timelineVisible;
 /* Guide overlays are editor-only: they never become part of exported artwork. */
 const guideSvgNS='http://www.w3.org/2000/svg';
 const guideOverlay=document.createElementNS(guideSvgNS,'svg');guideOverlay.id='nugsGuideOverlay';
