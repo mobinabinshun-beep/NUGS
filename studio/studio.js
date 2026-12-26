@@ -98,7 +98,15 @@ if(projectContent){
  if(commandBar&&exportSection)exportSection.querySelector('.drawer-content').append(commandBar);
  const library=document.createElement('details');library.className='drawer-subgroup';library.id='projectLibrary';
  library.innerHTML='<summary>کتابخانهٔ پروژه‌ها و ادامهٔ کار</summary><div class="drawer-content"><label>نام نسخه <input id="projectLibraryName" type="text" maxlength="80" placeholder="نام پروژه یا نسخه"></label><button id="saveToLibrary">ذخیرهٔ پروژهٔ جاری در کتابخانه</button><div id="projectLibraryList" class="project-library-list" aria-live="polite"></div><p class="small">کتابخانه در همین مرورگر و دستگاه ذخیره می‌شود. در این نسخه فقط پروژه‌های NUGS/JSON پشتیبانی می‌شوند؛ فایل مدل‌های سه‌بعدی هنوز واردکنندهٔ مستقل ندارد.</p></div>';
- const dropTarget=$('projectDrop');if(dropTarget)library.querySelector('.drawer-content').insertBefore(dropTarget,library.querySelector('#projectLibraryList'));
+ const libraryContent=library.querySelector('.drawer-content');
+ const dropTarget=$('projectDrop');if(dropTarget)libraryContent.insertBefore(dropTarget,library.querySelector('#projectLibraryList'));
+ if(commandBar){
+  const projectCommands=[...commandBar.querySelectorAll('.command-group')].find(x=>x.querySelector('.command-label')?.textContent.trim()==='پروژه');
+  if(projectCommands)libraryContent.append(projectCommands);
+  const autosaveStatus=$('autosaveStatus');if(autosaveStatus)libraryContent.append(autosaveStatus);
+  const importInput=$('projectImportFile');if(importInput)libraryContent.append(importInput);
+  commandBar.querySelector('.grow')?.remove();
+ }
  projectContent.append(library);
 }
 /* Keep object-editing actions with scene management rather than consuming canvas space. */
