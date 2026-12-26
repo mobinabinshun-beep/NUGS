@@ -4,7 +4,7 @@
 - **Date opened:** 2026-12-26
 - **Branch policy:** main only
 - **Project repository:** mobinabinshun-beep/NUGS
-- **Knowledge protocol:** [NU-ANIM-MOTION-NEUTRAL-001](https://github.com/mobinabinshun-beep/Danesh-NU-Library-Repository-NUGS/blob/main/domains/neutral-animation-motion-protocol-fa.md)
+- **Knowledge protocol:** NU-ANIM-MOTION-NEUTRAL-001 (ارجاع زیرساختی داخلی در نسخهٔ عمومی حذف شده است)
 - **Behavioral authority:** [NUGS-BOX-LOOP-MASTER-001-fa.md](./NUGS-BOX-LOOP-MASTER-001-fa.md)
 
 ## Working rules
