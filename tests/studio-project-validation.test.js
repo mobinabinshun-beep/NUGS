@@ -1,0 +1,62 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+const html = fs.readFileSync('studio/index.html', 'utf8');
+const start = html.indexOf('function restoreProjectData(data){');
+const end = html.indexOf('\n\nfunction choose', start);
+assert(start >= 0 && end > start, 'restoreProjectData must remain an extractable, isolated function');
+const implementation = html.slice(start, end);
+
+const context = {
+  camera: { x: 0, y: 0, z: 0, zoom: 1, rot: 0, rx: 0, ry: 0, rz: 0 },
+  items: [{ id: 'existing', type: 'rect' }],
+  fps: 30, duration: 180, frame: 0, sel: null,
+  history: ['old'], future: ['old'],
+  clone: value => JSON.parse(JSON.stringify(value)),
+  renderLayers() {}, props() {}, render() {},
+  window: {}
+};
+vm.createContext(context);
+vm.runInContext(implementation, context);
+
+const project = {
+  schema: 'NUGS-Studio-Project', version: 1,
+  fps: 24, duration: 120, frame: 42, selectedId: 'shape-a',
+  camera: { x: 12, y: -4, zoom: 1.5 },
+  items: [{ id: 'shape-a', type: 'rect', x: 10, y: 20, w: 30, h: 40, rot: 0, opacity: 1 }]
+};
+context.restoreProjectData(project);
+assert.equal(context.items[0].id, 'shape-a');
+assert.equal(context.fps, 24);
+assert.equal(context.duration, 120);
+assert.equal(context.frame, 42);
+assert.equal(context.camera.x, 12);
+assert.equal(context.camera.zoom, 1.5);
+assert.equal(context.sel.id, 'shape-a');
+assert.equal(context.history.length, 0);
+assert.equal(context.future.length, 0);
+
+context.restoreProjectData({
+  app: 'NUGS Workbench', version: 1, fps: 30, duration: 90,
+  items: [{ id: 'legacy-a', type: 'rect', x: 0, y: 0, w: 1, h: 1 }],
+  bvh: { name: 'motion.bvh', text: 'HIERARCHY' }
+});
+assert.equal(context.items[0].id, 'legacy-a');
+assert.equal(context.window._bvh.name, 'motion.bvh');
+
+const before = JSON.stringify({ items: context.items, camera: context.camera, fps: context.fps });
+assert.throws(() => context.restoreProjectData({
+  schema: 'NUGS-Studio-Project', version: 1,
+  items: [
+    { id: 'duplicate', type: 'rect', x: 0, y: 0, w: 1, h: 1 },
+    { id: 'duplicate', type: 'rect', x: 1, y: 1, w: 1, h: 1 }
+  ]
+}), /شناسه یا نوع لایه معتبر نیست/);
+assert.equal(JSON.stringify({ items: context.items, camera: context.camera, fps: context.fps }), before,
+  'invalid input must not partially mutate the active project');
+assert.throws(() => context.restoreProjectData({
+  schema: 'NUGS-Studio-Project', version: 99, items: []
+}), /نسخهٔ پروژه پشتیبانی نمی‌شود/);
+console.log('Studio project restore/import validation: PASS');
