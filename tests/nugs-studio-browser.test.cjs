@@ -60,10 +60,12 @@ const mime = {
     const handle = await page.locator('#nugsDrawerToggle').boundingBox();
     const visibleHandleWidth = await page.locator('#nugsDrawerToggle').evaluate((el) => getComputedStyle(el, '::before').width);
     assert.ok(handle && handle.width >= 24 && handle.height >= 60 && visibleHandleWidth === '8px', 'drawer tab has a touch-sized hit area but a slim visible edge');
+    assert.equal(await page.locator('#nugsDrawerToggle').getAttribute('aria-expanded'), 'false', 'drawer starts collapsed');
     assert.ok(await page.locator('#nugsCategoryRail').count() === 0, 'legacy category rail is absent');
 
     await page.locator('#nugsDrawerToggle').click();
     await page.waitForTimeout(300);
+    assert.equal(await page.locator('#nugsDrawerToggle').getAttribute('aria-expanded'), 'true', 'drawer announces its open state');
     const drawerBox = await page.locator('#unifiedDrawer').boundingBox();
     assert.ok(drawerBox && drawerBox.x < 1365 && drawerBox.width > 250, 'drawer opens over the canvas');
 
