@@ -47,3 +47,26 @@ For every future work batch, report:
 - any remaining unverified behavior.
 
 Never claim that browser/device acceptance passed unless it was actually performed.
+
+
+## 7. Owner amendment — controlled retirement of existing parallel refs
+
+**Amendment date:** 2026-12-26  
+**Authority:** explicit repository-owner instruction  
+**This section supersedes Section 4 only for the controlled retirement process below.**
+
+Existing non-main branches are not to be treated as active development paths. They must be inventoried and assigned the operational identifier **`حذف - کاندید حذف` / `CANDIDATE_DELETE`** in the canonical branch-consolidation register. This identifier is a retirement queue marker, not an instruction to delete immediately.
+
+Before deleting any existing branch/ref:
+
+1. Create a cold, recoverable snapshot in the official `N.U-Game-Studio-Archive` repository. A manifest that only records a branch name/SHA is not a full source backup; preservation of the source tree and, where required, the complete Git history must be verified.
+2. Record the archive path, source HEAD SHA, file/blob hashes, recovery procedure, and verification result in the Documentation repository's canonical branch-consolidation register.
+3. Review all associated PRs, commit ancestry, tags/releases, workflows, deployments, and consumers/dependencies. Resolve or explicitly hold any branch with an open PR or unknown provenance.
+4. Confirm that no unreviewed useful change is being discarded and that no branch is needed for an active release or recovery.
+5. Only then delete the ref using an authorized GitHub operation, and verify its absence from the branch inventory. Record the exact result in Documentation.
+
+Branches that cannot yet be deleted remain marked **CANDIDATE_DELETE** with a **HOLD** reason. They must not be selected as a source for new work or reintroduced during cleanup/reconstruction. GitHub does not provide ordinary labels directly on branch refs; use the canonical register and its linked tracking issue as the authoritative marker.
+
+The only active development branch remains `main`. This amendment does not authorize creation of new branches, clones, forks, worktrees, mirrors, or parallel development lines. It also does not authorize blind merging of old branch contents into `main`.
+
+The first controlled snapshot recorded for `fix/studio-functional-core-2026-12-26` preserves all nine files changed by PR #36. Its complete 109-commit history is **not yet archived as a Git-native bundle**, so that branch remains `CANDIDATE_DELETE / HOLD` and must not be deleted yet.
