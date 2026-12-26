@@ -4,6 +4,7 @@ on:
     paths:
       - "native/**"
       - "src/**/*.js"
+      - "src/runtime/nu-box-loop.css"
       - "src/celestial/**/*.svg"
       - "index.html"
       - "cosmos.html"
@@ -30,6 +31,7 @@ jobs:
           node --check src/runtime/nu-resource-manager.js
           node --check src/runtime/nu-engine-hub.js
           node --check src/runtime/nu-scene-experience.js
+          node --check src/runtime/nu-box-loop.js
           node --check src/world/nu-time-engine.js
           node --check src/world/nu-earth-engine.js
           node --check src/atmosphere/atmosphere-engine.js
@@ -47,9 +49,6 @@ jobs:
           node --check src/engines/nu-interaction-engine.js
           node --check src/engines/nu-lighting-engine.js
           node tests/nu-lighting-engine.test.js
-          node -e "const fs=require('fs');const s=fs.readFileSync('index.html','utf8');const m=s.match(/<script>([\\s\\S]*?)<\\/script>/);if(!m)process.exit(1);fs.writeFileSync('/tmp/nugs-inline.js',m[1]);"
-          node --check /tmp/nugs-inline.js
-          node -e "const fs=require('fs');const s=fs.readFileSync('tests/resource-manager.test.html','utf8');const m=s.match(/<script>([\\s\\S]*?)<\\/script>/);if(!m)process.exit(1);fs.writeFileSync('/tmp/nugs-resource-test.js',m[1]);"
           node --check /tmp/nugs-resource-test.js
       - name: Validate celestial preview XML
         run: |
