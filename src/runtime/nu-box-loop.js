@@ -18,7 +18,7 @@
   const ease=t=>{t=clamp(t,0,1);return 1-Math.pow(1-t,3);};
   const smoother=t=>{t=clamp(t,0,1);return t*t*t*(t*(t*6-15)+10);};
   const scene={w:0,h:0,ground:0,big:40};
-  let raf=0,last=0,elapsed=0,loaded=document.readyState==="complete",calibrated=false,entered=false;
+  let raf=0,last=0,elapsed=0,loaded=document.readyState==="complete",calibrated=false,readyDispatched=false,entered=false;
   let language="en";
 
   try{
@@ -43,6 +43,10 @@
     if(!entered&&loaded&&calibrated){
       enterButton.hidden=false;
       updateLanguage();
+      if(!readyDispatched){
+        readyDispatched=true;
+        window.dispatchEvent(new CustomEvent("nu:calibration-ready",{detail:{loader:"NUGS-CALIBRATION-LOADER-001",language}}));
+      }
     }
   }
   languageButton.addEventListener("click",()=>{
@@ -53,6 +57,7 @@
   function enterWorld(){
     if(entered||!loaded||!calibrated)return;
     entered=true;
+    window.dispatchEvent(new CustomEvent("nu:enter-world",{detail:{loader:"NUGS-CALIBRATION-LOADER-001",language}}));
     if(raf)cancelAnimationFrame(raf);
     raf=0;
     gate.classList.add("is-entered");
