@@ -50,3 +50,10 @@ See [docs/STATUS.md](docs/STATUS.md). Do not claim a capability is complete unle
 - رجیستر هویت، نقش، مسیر canonical و روابط بین‌مخزنی: [NU-REPO-LINK-001 در Documentation](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/REPOSITORY-DOCUMENTATION-ARCHIVE-LIBRARY-LINK-REGISTER-001-fa.md).
 - نسخهٔ مستقل نگهداری در Archive: [Registry mirror](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/blob/main/04-OPERATIONAL-EVIDENCE/REPOSITORY-LINK-REGISTER-001-fa.md).
 - این شناسه به نام/وجود فعلی مخزن وابسته نیست و پس از حذف یا تغییر نام، برای بازیابی اسناد و snapshotها حفظ می‌شود.
+
+
+## Current calibration loader handoff — 2026-12-26
+
+- Current implementation and next-team handoff: [NUGS-CALIBRATION-LOADER-IMPLEMENTATION-001](docs/NUGS-CALIBRATION-LOADER-IMPLEMENTATION-001-fa.md).
+- Cold reusable snapshot (entry window and box animation stored separately): [NUGS-CALIBRATION-LOADER-001](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/tree/main/04-RECOVERED-SOURCES/NUGS-CALIBRATION-LOADER-001).
+- The loader now runs on page open; English is default, EN/FA preference persists, and Enter World appears after browser load plus one full calibration cycle. The destination is currently a black-stage placeholder; 360-degree celestial rendering is delegated to the next team member.
