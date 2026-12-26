@@ -118,7 +118,9 @@
     // time envelope then guarantees full disappearance exactly at the apex.
     const spatialParentVisibility=parentFade(parentX,w);
     const temporalParentVisibility=1-smoother((jumpProgress-.46)/(apex-.46));
-    const parentVisibility=Math.min(spatialParentVisibility,temporalParentVisibility);
+    const parentVisibility=spatialParentVisibility<1
+      ? Math.min(spatialParentVisibility,temporalParentVisibility)
+      : 1;
     if(parentVisibility>0){
       ctx.save();
       clipSquare(parentX,g,big,parentVisibility,"right");
