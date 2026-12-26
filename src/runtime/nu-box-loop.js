@@ -104,7 +104,9 @@
     // The child is revealed strictly through the top edge, never from below
     // or from either side of the parent.
     const parentTop=g-big;
-    const parentAlpha=t<2.55?parentFade(parentX,w):0;
+    // Fade the parent away in sync with the child's rise, reaching zero exactly at the apex.
+    const parentFadeStart=.34;
+    const parentAlpha=t<launchAt?1:1-smoother((jumpProgress-parentFadeStart)/(apex-parentFadeStart));
     if(parentAlpha>0){
       ctx.save();ctx.globalAlpha=parentAlpha;
       square(parentX,g,big);
