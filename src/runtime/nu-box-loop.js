@@ -70,7 +70,7 @@
     if(!w||!h)return;
     const t=time%6.4,center=Math.round(w/2);
     const open=ease((t-.10)/1.40);
-    const travel=Math.round(w*.20);
+    const travel=Math.round(w*.25);
     const launchAt=.42,landAt=2.44;
     const jumpProgress=clamp((t-launchAt)/(landAt-launchAt),0,1);
     // B starts at the parent's floor. Its first impulse is almost vertical;
@@ -105,7 +105,7 @@
     // or from either side of the parent.
     const parentTop=g-big;
     // Fade the parent away in sync with the child's rise, reaching zero exactly at the apex.
-    const parentFadeStart=.34;
+    const parentFadeStart=.18;
     const parentAlpha=t<launchAt?1:1-smoother((jumpProgress-parentFadeStart)/(apex-parentFadeStart));
     if(parentAlpha>0){
       ctx.save();ctx.globalAlpha=parentAlpha;
