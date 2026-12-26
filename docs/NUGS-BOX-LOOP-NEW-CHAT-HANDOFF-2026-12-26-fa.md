@@ -105,7 +105,7 @@ The prior assistant appended a CSS block marked `NUGS-CHROME-DINO-CAMERA-001 / G
 - **بستر:** خط و tickهای دیداری حذف شدند؛ support coordinate فقط نامرئی برای محاسبه باقی مانده.
 - **Entry lifecycle:** شروع انیمیشن با بازشدن صفحه؛ بعد از load و یک چرخهٔ کامل، چراغ چشمک‌زن و Enter World فعال می‌شوند؛ کلیک یا Enter وارد صفحهٔ سیاه می‌شود.
 - **زبان:** English پیش‌فرض؛ EN/FA toggle در پنجره و ذخیره در localStorage.
-- **آرشیو سرد:** [NUGS-CALIBRATION-LOADER-001](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/tree/main/04-RECOVERED-SOURCES/NUGS-CALIBRATION-LOADER-001)، با host و animation جدا و SOURCE-MANIFEST.
+- **آرشیو سرد:** NUGS-CALIBRATION-LOADER-001 (ارجاع زیرساختی داخلی در نسخهٔ عمومی حذف شده است)، با host و animation جدا و SOURCE-MANIFEST.
 - **مرحلهٔ واگذارشده:** رندر اجرام 360 درجه، مختصات کروی و frustum culling. دوربین ثابت می‌ماند؛ فقط اشیای داخل میدان دید رسم شوند.
 - **مستند ادامه:** `docs/NUGS-CALIBRATION-LOADER-IMPLEMENTATION-001-fa.md`.
 - **تأیید:** GitHub source و archive read-back لازم است؛ مرورگر واقعی و Pages هنوز آزموده نشده‌اند.
