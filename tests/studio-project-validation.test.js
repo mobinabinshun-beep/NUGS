@@ -25,6 +25,7 @@ const project = {
   format: 'NUGS-PROJECT', version: 2,
   fps: 24, duration: 120, frame: 42, selectedId: 'shape-a',
   camera: { x: 12, y: -4, zoom: 1.5 },
+  bvh: { name: 'v2-motion.bvh', text: 'HIERARCHY' },
   items: [{ id: 'shape-a', type: 'rect', x: 10, y: 20, w: 30, h: 40, rot: 0, opacity: 1 }]
 };
 context.restoreProjectData(project);
@@ -34,6 +35,7 @@ assert.equal(context.duration, 120);
 assert.equal(context.frame, 42);
 assert.equal(context.camera.x, 12);
 assert.equal(context.camera.zoom, 1.5);
+assert.equal(context.window._bvh.name, 'v2-motion.bvh');
 assert.equal(context.sel.id, 'shape-a');
 assert.equal(context.history.length, 0);
 assert.equal(context.future.length, 0);
@@ -43,6 +45,7 @@ context.restoreProjectData({
   items: [{ id: 'autosave-v1', type: 'rect', x: 0, y: 0, w: 1, h: 1 }]
 });
 assert.equal(context.items[0].id, 'autosave-v1');
+assert.equal(context.window._bvh, null, 'a project without BVH must clear stale BVH data');
 
 context.restoreProjectData({
   app: 'NUGS Workbench', version: 1, fps: 30, duration: 90,
