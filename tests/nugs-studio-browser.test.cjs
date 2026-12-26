@@ -325,7 +325,14 @@ const mime = {
     assert.ok(mobileDrawer && mobileDrawer.width <= 365, 'drawer fits a narrow mobile viewport');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert.ok(overflow <= 1, 'mobile layout has no horizontal page overflow');
-    await page.locator('#nugsDrawerToggle').click();
+    const designGroupMobile = page.locator('#unifiedDrawer > details.drawer-domain').filter({ hasText: 'طراحی و ترسیم' });
+    await designGroupMobile.evaluate((el) => { el.open = true; });
+    const toolsSectionMobile = designGroupMobile.locator(':scope > .drawer-domain-content > details').filter({ hasText: 'ابزارهای طراحی' });
+    await toolsSectionMobile.evaluate((el) => { el.open = true; });
+    await page.locator('#tools [data-tool="brush"]').click();
+    const mobileInspector = await page.locator('#nugsToolSettings').boundingBox();
+    assert.ok(mobileInspector && mobileInspector.width <= 374, 'floating tool inspector fits a narrow mobile viewport');
+    await page.locator('#nugsToolSettingsClose').click();
     await page.locator('#nugsDrawerToggle').click();
     const quickActionsAtEnd = projectGroup.locator(':scope > .drawer-domain-content > details.drawer-subgroup').filter({ hasText: 'فرمان‌های سریع پروژه' });
     await quickActionsAtEnd.evaluate((el) => { el.open = true; });
