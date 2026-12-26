@@ -339,3 +339,50 @@
 - پس از هر مرحله، سورس را دوباره بخوان، diff را محدود نگه دار و نتیجهٔ مرورگر واقعی را از بررسی سورس جدا گزارش کن.
 
 **Checkpoint:** این به‌روزرسانی فقط مستندات است. هیچ فایل اجرایی، CSS، HTML، runtime یا خط راهنمایی در این commit تغییر نکرده است.
+
+
+---
+
+## Owner clarification — screen-direction convention and provisional calibration
+
+**Record ID:** NUGS-SCREEN-DIRECTION-001  
+**Date:** 2026-12-26  
+**Status:** OWNER-APPROVED SEMANTIC RULE; TEMPORARY MOTION VALUES FOR ITERATIVE REVIEW  
+**Authority:** Owner confirmed that temporary values may be selected and refined during staged implementation.
+
+### Direction semantics confirmed with owner
+
+- In a two-dimensional screen composition, «حرکت از راست به چپ» means the subject's visible screen-space direction is right-to-left, analogous to Persian reading and the Chrome Dino runner's leftward travel convention.
+- Its inverse, «حرکت از چپ به راست», means visible screen-space left-to-right, analogous to Latin reading direction.
+- This is a visual/spatial naming convention only. It must not be inferred from page language, Unicode bidi, browser locale, CSS direction, or text layout.
+- With a tracking camera, distinguish world motion from screen motion: B travels left in world space while the camera follows; B remains near screen center and stationary world object A appears to move right on screen.
+- The reusable, project-independent rule is recorded in the knowledge library: https://github.com/mobinabinshun-beep/Danesh-NU-Library-Repository-NUGS/blob/main/domains/neutral-animation-motion-protocol-fa.md
+
+### Temporary calibration values — not final owner-approved geometry
+
+These are starting values for implementation and review, not permanent design constraints.
+
+| Parameter | Temporary value | Review target |
+|---|---:|---|
+| Logical cycle | 8.0 s | Room for emergence, tracking, landing and three growth steps |
+| Initial B size | 55% of A | Clearly child-sized, same carton identity |
+| B horizontal travel | 2.4 × A width in world space | Visible leftward travel while camera tracks |
+| Jump apex | 1.15 × A height above ground | Readable jump within the scene window |
+| Camera follow | Starts 120 ms after launch; smooth follow | Avoid an instantaneous camera snap |
+| A fade | 650 ms after B clears A | Preserve causal order |
+| Growth stages | 70%, 85%, 100% of A size | Three distinct steps; final size equals A |
+| Growth transition | 180 ms ease-out per step, then short hold | Make each stage perceptible |
+| Visible cartons | Maximum 2 | Hard invariant |
+
+All geometry must be normalized to the measured scene/window and fixed ground baseline. The carton support edge, not its center, controls landing contact. Desktop and mobile dimensions are derived independently from the active scene frame.
+
+### Stage and evidence log
+
+- D0 — source recovery and audit: handoff, master, active HTML/CSS and ground-contact contract fetched from GitHub main; prior Gate 1 identified as rejected and not a base for edits.
+- D1 — direction language: owner clarified screen-space RTL/LTR semantics; reusable neutral convention is recorded in the knowledge library.
+- D2 — scene architecture: dedicated scene coordinate space, fixed ground baseline, world transform and camera transform are required. No runtime source changes in this documentation checkpoint.
+- Next implementation slice: rebuild scene coordinate hierarchy and carton geometry, then implement lid opening → B emergence → camera follow → A screen-right exit/fade. Landing, three-step growth and repeated handoff follow after review of that slice.
+
+### Verification boundary
+
+This record is documentation and temporary calibration only. It does not claim source implementation, browser rendering, GitHub Pages deployment or owner visual acceptance. Every subsequent stage must record exact paths, blob SHAs, commit SHA, checks actually run, unverified items and the single next step.
