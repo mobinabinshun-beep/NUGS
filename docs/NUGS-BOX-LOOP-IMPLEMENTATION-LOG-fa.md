@@ -123,3 +123,18 @@ These are provisional starting points, not final owner-approved geometry:
 - Final source re-fetch and checks: all 13 source assertions passed; the JS parsed successfully; legacy square selectors and unrelated engine boot are absent from the active page. A coordinate calculation sampled B at about 36–39 px left of center before camera catch-up, while A moves right; this is math/source verification, not browser rendering.
 - Native Core run 51894612476: JavaScript syntax, celestial XML validation and native core tests completed successfully; release build was still in progress at the last status read.
 - Pages build/deployment run 51894625242: queued at the last status read. Published page and visual rendering remain unverified.
+
+
+---
+
+## Owner correction — Stage D6: two-tone pixel square loop
+
+- **Rejected visual:** prior 3D carton illustration. Removed; it is not part of the target design.
+- **Owner sequence implemented:** large stationary square opens a lid; a 1/4-size square emerges from behind when the lid is about half open and jumps upward; camera/scene follows the small square so the large square is left behind and exits; small square lands and holds; it grows to 50%, 75%, 100%; the scene resets and loops.
+- **Style:** two flat colors only (black and off-white), hard-edged pixel silhouette, no 3D faces, textures, gradients on the subject, labels, or shadows.
+- **Window restoration:** recovered the prior source dimensions from index.html / src/runtime/nu-scene-experience.css at commit cb4931012e142d0cb5465e14f49e2747c56a5d6b: desktop 440×220; mobile at max-width 480px width calc(100vw - 32px) and height 200px. New isolated scene CSS restores these exact dimensions.
+- **Files changed on main:** index.html, src/runtime/nu-box-loop.css, src/runtime/nu-box-loop.js.
+- **Commits:** HTML 048601a6c0b3b029e870ca9fa5f3fe899df1a427; CSS 5d3ae51452eb107b6834bb34fc9b671fbc3e24a0; initial JS a9f8eb7ff088cae41c127ba7c0912699e38b45f5; landing/camera alignment fe992c89fdf4acbdb665f6c340f1787e18629298.
+- **Current behavior timing:** 6.4s cycle; half-open emergence begins near 0.5s; jump/camera settle and landing at 2.44s; three growth steps follow; reset after a short hold.
+- **Verification:** source re-fetch and syntax checks pending. No browser test, live Pages visual confirmation, or owner acceptance claimed yet.
+- **One next step:** fetch final files from main, check dimensions and animation source, then inspect Actions state.
