@@ -16,7 +16,6 @@
   const INK="#080e19",PAPER="#f2f2f2",CELL=3,CYCLE=6.4;
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const ease=t=>{t=clamp(t,0,1);return 1-Math.pow(1-t,3);};
-  const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
   const smoother=t=>{t=clamp(t,0,1);return t*t*t*(t*(t*6-15)+10);};
   const scene={w:0,h:0,ground:0,big:40};
   let raf=0,last=0,elapsed=0,loaded=document.readyState==="complete",calibrated=false,entered=false;
@@ -114,9 +113,9 @@
     const thickness=Math.max(3,Math.round(size*.12));
     // Short front flap hinged at the front-left upper edge; same opening envelope as lid.
     ctx.save();
-    ctx.translate(Math.round(x-size/2+1),Math.round(y-size*.24));
+    ctx.translate(Math.round(x-size/2+1),Math.round(y+size*.22));
     ctx.rotate(-open*Math.PI*.34);
-    pixelRect(0,-Math.round(thickness/2),width,thickness,progress);
+    pixelRect(-width,-Math.round(thickness/2),width,thickness,progress);
     ctx.restore();
   }
   function growthScale(t){
