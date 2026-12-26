@@ -20,6 +20,9 @@ for (const token of [
   'guideCenter',
   'guideXYZ',
   'updateGuideOverlay',
+  'nugsToolSettings',
+  'refreshToolSettings',
+  'restoreToolSettingsNodes',
   'PROJECT_LIBRARY_KEY',
   'renderProjectLibrary',
   'saveToLibrary',
@@ -46,6 +49,7 @@ assert.match(finalCss, /#unifiedDrawer details\[open\]>.drawer-content\{display:
 assert.match(finalCss, /#nugsCategoryRail\{display:none!important\}/, 'old category rail must remain hidden');
 assert.match(finalCss, /\.timeline\.is-collapsed\{display:none!important\}/, 'timeline monitor must be hideable');
 assert.match(finalCss, /\.project-library-item\{[^}]*display:grid!important/s, 'local project shelf must have a compact list layout');
+assert.match(css, /#nugsToolSettings\\{[^}]*position:fixed!important/s, 'tool inspector must float without consuming canvas layout');
 assert.match(finalCss, /#nugsGuideOverlay\{[^}]*pointer-events:none!important/s, 'guide overlay must not intercept canvas input');
 
 const cssWithoutComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
