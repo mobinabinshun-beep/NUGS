@@ -138,3 +138,11 @@ These are provisional starting points, not final owner-approved geometry:
 - **Current behavior timing:** 6.4s cycle; half-open emergence begins near 0.5s; jump/camera settle and landing at 2.44s; three growth steps follow; reset after a short hold.
 - **Verification:** source re-fetch and syntax checks pending. No browser test, live Pages visual confirmation, or owner acceptance claimed yet.
 - **One next step:** fetch final files from main, check dimensions and animation source, then inspect Actions state.
+
+
+### D6 source verification addendum
+- **Timing refinement:** lid half-open / child begins emerging at about 0.39s; launch begins at 0.42s; camera catch-up and landing both finish at 2.44s.
+- **Pixel-render refinement:** canvas backing resolution fixed to 1:1 CSS pixels (rather than high-DPR upscaling) for hard pixel edges and lower rendering cost.
+- **Final JS commit:** e95a8e7c89306a6d7ca01ae4968416582203d435; final JS blob 9feabe1ea52fc93aa0070b9db7e1e5f2db45fbeb.
+- **Source verification:** all required assertions for 440×220 desktop and 200px mobile frame, two-color palette, 1/4-size emergence, half-open timing, jump/camera alignment, large-square exit, three growth transitions, 6.4s reset and reduced-motion behavior passed. JavaScript parsed successfully. The RAF controller has one scheduled animation loop (one scheduling call in the loop and one initial kick-off call).
+- **Not tested:** no real browser screenshot/visual run and no live Pages verification yet.
