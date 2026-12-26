@@ -70,7 +70,7 @@
     if(!w||!h)return;
     const t=time%6.4,center=Math.round(w/2);
     const open=ease((t-.10)/1.40);
-    const travel=Math.round(w*.76);
+    const travel=Math.round(w*.20);
     const launchAt=.42,landAt=2.44;
     const jumpProgress=clamp((t-launchAt)/(landAt-launchAt),0,1);
     // B starts at the parent's floor. Its first impulse is almost vertical;
@@ -79,18 +79,18 @@
     const horizontalProgress=smoother((jumpProgress-horizontalStart)/(1-horizontalStart));
     const childWorldX=-travel*horizontalProgress;
     // Delayed, eased camera follow: B first reads as moving up-left, then
-    // settles near frame center while the stationary parent drifts right.
+    // stays near frame center while the stationary parent drifts right.
     const cameraProgress=smoother((t-(launchAt+.12))/(landAt-(launchAt+.12)));
     const cameraShift=travel*horizontalProgress*cameraProgress;
     const childX=center+childWorldX+cameraShift;
     const parentX=center+cameraShift;
-    // Asymmetric jump/dive: a clear upward launch, a late apex, then a
-    // deliberately faster downward dive with a soft ground-contact settle.
+    // Short horizontal travel (one-fifth of the frame) paired with a higher
+    // apex; the camera follows horizontally so the child stays near center.
     const apex=.58;
     const arc=jumpProgress<=apex
       ? Math.sin((jumpProgress/apex)*Math.PI*.5)
       : 1-smoother((jumpProgress-apex)/(1-apex));
-    const jumpHeight=Math.round(arc*scene.h*.34);
+    const jumpHeight=Math.round(arc*scene.h*.46);
     const emerging=true; // The child begins at A's floor and stays occluded by A until it clears the upper opening.
     const landed=t>=landAt;
     const scale=landed?growthScale(t):.25;
