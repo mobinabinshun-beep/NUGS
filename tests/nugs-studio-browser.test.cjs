@@ -206,8 +206,10 @@ const mime = {
     assert.equal(await page.locator('#layers .layer').count(), 1, 'local library can reopen a project');
     await page.locator('#projectLibraryList button').filter({ hasText: 'حذف' }).click();
     assert.equal(await page.locator('#projectLibraryList .project-library-item').count(), 0, 'local library can remove a project');
+    const drawerAfterLibrary = await page.locator('#unifiedDrawer').boundingBox();
+    assert.ok(drawerAfterLibrary && drawerAfterLibrary.width <= 450, 'project library content stays within the compact drawer width');
 
-    await page.locator('#nugsDrawerBackdrop').click();
+    await page.locator('#nugsDrawerToggle').click();
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('#nugsDrawerToggle').click();
     await page.waitForTimeout(300);
@@ -215,7 +217,7 @@ const mime = {
     assert.ok(mobileDrawer && mobileDrawer.width <= 365, 'drawer fits a narrow mobile viewport');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert.ok(overflow <= 1, 'mobile layout has no horizontal page overflow');
-    await page.locator('#nugsDrawerBackdrop').click();
+    await page.locator('#nugsDrawerToggle').click();
 
     assert.deepEqual(pageErrors, [], 'no uncaught browser exceptions');
     assert.deepEqual(consoleErrors, [], 'no browser console errors');
