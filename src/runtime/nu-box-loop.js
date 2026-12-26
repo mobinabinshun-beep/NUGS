@@ -116,14 +116,15 @@
   function frontTongue(x,y,size,emerge,open,progress){
     const width=Math.max(5,Math.round(size*.34));
     const thickness=Math.max(3,Math.round(size*.12));
-    // The tongue starts tucked inside the box. Its inner end stays anchored at the
-    // front-left top edge while the free end slides outward, then the flap pivots.
+    // Keep the whole flap at full size, tucked under the box body at first.
+    // Slide it outward from beneath the front edge; the body masks the hidden part.
+    // Once its inner edge reaches the fixed hinge, pivot it as a connected flap.
     const slide=ease(emerge);
-    const visibleWidth=width*slide;
+    const hingeX=Math.round(x-size/2+1);
     ctx.save();
-    ctx.translate(Math.round(x-size/2+1),Math.round(y));
+    ctx.translate(Math.round(hingeX+width*(1-slide)),Math.round(y));
     ctx.rotate(-open*Math.PI*.34);
-    pixelRect(-visibleWidth,-Math.round(thickness/2),visibleWidth,thickness,progress);
+    pixelRect(-width,-Math.round(thickness/2),width,thickness,progress);
     ctx.restore();
   }
   function growthScale(t){
@@ -170,8 +171,10 @@
     ctx.fillRect(0,0,w,h);
 
     if(parentProgress<1){
-      boxBody(parentX,g,big,parentProgress);
+      // Draw the tongue first so the box body naturally occludes the portion
+      // that is still inside; the exposed part slides out continuously.
       frontTongue(parentX,parentTop,big,tongueEmerge,tongueOpen,parentProgress);
+      boxBody(parentX,g,big,parentProgress);
       rearLid(parentX,parentTop,big,open,parentProgress);
     }
 
