@@ -30,7 +30,7 @@ NUGS is the browser-accessible development launcher and integration surface for 
 
 - ورودی رسمی و یگانهٔ Studio: [N.U Game Studio](https://mobinabinshun-beep.github.io/NUGS/studio/)
 - سورس canonical رابط Studio: `studio/index.html`
-- پروندهٔ یکپارچهٔ محصول، معماری، مرزبندی مخازن، نقشهٔ فایل‌ها و مسیر تکمیل: [NUGS-INTEGRATED-STUDIO-ARCHITECTURE-001-fa.md](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-INTEGRATED-STUDIO-ARCHITECTURE-001-fa.md)
+- مرجع معماری عمومی و وضعیت پیاده‌سازی: اسناد محلی همین مخزن؛ جزئیات نقشهٔ داخلی و پیوندهای زیرساختی در نسخهٔ عمومی منتشر نمی‌شوند.
 - این پرونده، درگاه معماری محصول Studio است؛ اسناد تخصصی UX، Spatial، Geometry و Animation در مسیرهای canonical خود باقی می‌مانند و کپی نمی‌شوند.
 - آدرس قدیمی Workbench میزکار دوم محسوب نمی‌شود؛ قرارداد آن در [NUGS-UNIFIED-STUDIO-002-fa.md](NUGS-UNIFIED-STUDIO-002-fa.md) ثبت شده است.
 
@@ -369,10 +369,10 @@ Camera, Lighting and Audio each receive virtual allocations from all four render
 - Canonical contract: docs/architecture/NU-SPEC-010-entry-window-and-box-calibration-loader.md.
 - Change Record: docs/CHANGE-RECORD-NU-SPEC-010-ENTRY-GATE-RELAY.md.
 - Manual acceptance: docs/NU-TEST-005-entry-window-and-box-loader.md. Browser and deployment verification remain pending.
-- Reusable editor/tool: https://github.com/mobinabinshun-beep/N.U_G_S_Tools/tree/main/tools/animation-lab/
+- Reusable editor/tool: internal tooling details are intentionally omitted from this public project index.
 
 
-- The two-box relay is integrated in the real root Entry Gate; no separate public lab page is used. The reusable Animation Lab editor is preserved in the private Tools repository at `tools/animation-lab/index.html`.
+- The two-box relay is integrated in the real root Entry Gate; no separate public lab page is used. Internal editor/tool locations are intentionally omitted from this public index.
 \n\n## Entry Loader — authoritative state reconciliation (2026-12-24)\n\n- Unified current-state record: [NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md](NUGS-ENTRY-LOADER-UNIFIED-STATE-fa.md).\n- Current source state is TRACK-014: two static, co-located square elements and fixed A/B/C points; no square animation is active.\n- Earlier carton-relay, moving-ring, Tracking and moving-marker implementations remain historical unless explicitly reactivated by a new owner instruction.\n- The first continuation task is to verify square-to-baseline geometry in desktop/mobile before adding motion.\n
 
 ## Entry baseline motion — BASELINE-MOTION-001
