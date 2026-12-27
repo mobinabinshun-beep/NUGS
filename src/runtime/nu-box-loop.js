@@ -122,11 +122,10 @@
     const hingeX=Math.round(x-size/2+1);
     ctx.save();
     ctx.translate(hingeX,Math.round(y));
-    // Start diagonally into the box (and therefore fully occluded), then
-    // sweep clockwise around the fixed hinge until the flap points outward.
-    // Mirror the upper lid: the flap rotates down from the left hinge
-    // and settles alongside the box's left wall, still attached.
-    ctx.rotate(swing*Math.PI*.5);
+    // Keep the hinge fixed. After the upper lid opens, swing the tucked
+    // tongue through a mirrored half-circle to its leftward outward pose.
+    // The box body occludes the tucked portion throughout the rotation.
+    ctx.rotate(-swing*Math.PI);
     pixelRect(0,Math.round(thickness/2),width,thickness,progress);
     ctx.restore();
   }
