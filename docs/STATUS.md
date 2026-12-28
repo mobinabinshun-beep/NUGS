@@ -1251,4 +1251,4 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - علت پنهان‌شدن فرمان‌های پروژه پس از انتقال به کشو، selector سراسری `#studioCommandBar,#sessionInfo` بود.
 - مخفی‌سازی به عناصر مستقیم `body` محدود شد تا نوار فرمان پس از route شدن به دستهٔ «پروژه و خروجی» قابل مشاهده بماند.
 - آزمون regression موجود برای این قرارداد گسترش یافت؛ source و test روی `main` موجود ثبت شدند.
-- کد و آزمون از GitHub دوباره‌خوانی شدند. GitHub Actions run `52352893610` روی commit `50e26a8917730ae969d56e44f5f42b7c22421ff7` موفق شد: syntax، قرارداد Studio/persistence، آزمون regression، XML، native tests و release build همگی PASS. Pages run آخرین commit عمومی پس از ثبت این اصلاح باید تکمیل شود؛ مشاهدهٔ مرورگر واقعی و پذیرش مالک `PENDING / NOT-VERIFIED` است.
+- کد و آزمون از GitHub دوباره‌خوانی شدند. GitHub Actions run `52352893610` روی commit `50e26a8917730ae969d56e44f5f42b7c22421ff7` موفق شد: syntax، قرارداد Studio/persistence، regression، XML، native tests و release build همگی PASS. GitHub Pages run `52353115149` برای commit `2ca886b9bee15be729e02aff70f94088c01f2042` با موفقیت deploy شد؛ آزمون مرورگر واقعی و پذیرش مالک هنوز `PENDING / NOT-VERIFIED` هستند.
