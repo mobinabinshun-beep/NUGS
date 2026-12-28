@@ -666,7 +666,7 @@ document.addEventListener('keydown',e=>{
  }
  const session=document.getElementById('sessionInfo');
  if(session){
-  const p=addPanel(project,'projectSession','نشست و حریم خصوصی',[...session.children]);
+  const p=addPanel(project,'projectSession','نشست و حریم خصوصی',[...session.children].filter(n=>n.tagName!=='SUMMARY'));
   const summary=p.node.querySelector(':scope > summary');
   summary.textContent='نشست و حریم خصوصی';
   session.remove();
@@ -708,6 +708,7 @@ document.addEventListener('keydown',e=>{
   rail.setAttribute('aria-expanded',value?'true':'false');
  };
  rail.textContent='';
+ rail.onclick=null;
  rail.setAttribute('aria-label','باز کردن کشوی ابزارها');
  rail.setAttribute('aria-expanded','false');
  rail.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')setOpen(true)});
