@@ -274,5 +274,6 @@ assert.deepEqual(JSON.parse(JSON.stringify(cropContext.normalizeImageCrop({left:
 assert.match(html, /id="applyImageCrop"/, 'image crop must have an explicit apply action');
 assert.match(html, /id="resetImageCrop"/, 'image crop must be reversible');
 assert.match(html, /ctx\.clip\(\);ctx\.drawImage\(source,-s\.w\/2,-s\.h\/2,s\.w,s\.h\)/, 'image crop must clip the existing source without rewriting imageData');
+assert.match(html, /clip-path=\"url\(#'\+id\+'\)\"/, 'SVG export must preserve non-destructive image clipping');
 assert.match(html, /sel\.crop=crop/, 'crop settings must be persisted on the existing image layer');
 assert.match(html, /delete sel\.crop/, 'crop reset must remove only the crop metadata');
