@@ -105,11 +105,24 @@
     const s=Math.max(1,Math.round(size));
     pixelRect(Math.round(x-s/2),Math.round(base-s),s,s,progress);
   }
-  function rearLid(x,y,size,open,progress){
-    const width=Math.round(size*1.08),thickness=Math.max(3,Math.round(size*.14));
+  function rearLidFlange(x,y,size,angle,progress){
+    const thickness=Math.max(2,Math.round(size*.075));
+    const flangeLength=Math.max(4,Math.round(size*.18));
+    // The short return is integral to the lid: it points into the box
+    // while closed and turns upward as the lid reaches its final pose.
+    // Draw it behind the body so the portion still inside stays occluded.
     ctx.save();
     ctx.translate(Math.round(x+size/2),Math.round(y));
-    ctx.rotate(open*Math.PI*.48);
+    ctx.rotate(angle);
+    pixelRect(-thickness,0,thickness,flangeLength,progress);
+    ctx.restore();
+  }
+  function rearLid(x,y,size,angle,progress){
+    const width=Math.round(size*1.08);
+    const thickness=Math.max(2,Math.round(size*.075));
+    ctx.save();
+    ctx.translate(Math.round(x+size/2),Math.round(y));
+    ctx.rotate(angle);
     pixelRect(-width,-Math.round(thickness/2),width,thickness,progress);
     ctx.restore();
   }
@@ -146,6 +159,10 @@
     if(!w||!h||entered)return;
     const t=time%CYCLE,center=Math.round(w/2);
     const open=ease((t-.10)/1.40);
+    // Preserve the approved opening envelope through 1.50s, then continue
+    // the same attached lid rotation smoothly to its horizontal rightward pose.
+    const lidAngle=t<=1.50?open*Math.PI*.48:
+      Math.PI*(.48+.52*smoother((t-1.50)/.36));
     const travel=Math.round(w*.25);
     const launch=.42,land=2.44;
     // The rear lid starts first; the attached front tongue flicks open
@@ -172,8 +189,9 @@
       // Draw beneath the body: the hidden inner portion is occluded while
       // the flap swings out on its circular hinge arc.
       frontTongue(parentX,parentTop,big,tongueSwing,parentProgress);
+      rearLidFlange(parentX,parentTop,big,lidAngle,parentProgress);
       boxBody(parentX,g,big,parentProgress);
-      rearLid(parentX,parentTop,big,open,parentProgress);
+      rearLid(parentX,parentTop,big,lidAngle,parentProgress);
     }
 
     // The child is hidden by the parent until it clears the upper opening.
