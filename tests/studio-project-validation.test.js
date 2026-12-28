@@ -179,7 +179,7 @@ assert.match(html, /تصویر وارد شد/, "image import must report its act
 assert.match(html, /نمایش پیکسل‌آرت با کاهش وضوح و کوانتیزه‌کردن رنگ فعال شد/, "pixel-art conversion must report its active processing mode");
 
 const pixelStart = html.indexOf("function pixelPoint(p){");
-const pixelEnd = html.indexOf("\\n$('importImage')", pixelStart);
+const pixelEnd = html.indexOf("\n$('importImage')", pixelStart);
 assert(pixelStart >= 0 && pixelEnd > pixelStart, "pixel snapping helper must remain isolated");
 const pixelContext = { $: id => ({ value: id === 'pixelSize' ? 8 : 1 }) };
 vm.createContext(pixelContext);
