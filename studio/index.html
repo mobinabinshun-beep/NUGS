@@ -658,30 +658,7 @@ $('exportJS').onclick=()=>download('nugs-studio-project.js',projectJs(),'text/ja
 $('exportHTML').onclick=()=>download('nugs-studio.html',projectHtml(),'text/html');
 $('htmlout').onclick=()=>$('exportHTML').click();
 
-/* Refresh the category rail after all sections have been registered. */
-drawerSections=[...drawer.querySelectorAll(':scope > details')];
-categoryRail.innerHTML='';
-drawerSections.forEach((section,index)=>{
- const title=section.querySelector(':scope > summary')?.textContent.trim()||'ابزارها';
- if(!section.id)section.id='nugs-panel-'+(index+1);
- const btn=document.createElement('button');btn.type='button';btn.className='drawer-category';
- btn.textContent=categoryNames[title]||title.slice(0,5);btn.title=title;
- btn.setAttribute('aria-label','باز کردن بخش '+title);btn.setAttribute('aria-controls',section.id);
- btn.setAttribute('aria-pressed',index===0?'true':'false');
- btn.onclick=()=>{
-  drawerSections.forEach((x,i)=>{x.classList.toggle('active-section',i===index);x.open=i===index;categoryRail.children[i].setAttribute('aria-pressed',i===index?'true':'false')});
-  document.body.classList.add('nugs-drawer-open');drawerToggle.setAttribute('aria-expanded','true');
- };
- categoryRail.append(btn);
-});
-drawerSections.forEach((section,index)=>{section.open=index===0;section.classList.toggle('active-section',index===0)});
-$('toolSearch').addEventListener('input',e=>{
- const query=e.target.value.trim().toLocaleLowerCase();
- const buttons=[...categoryRail.children];
- const matches=drawerSections.map(section=>!query||section.textContent.toLocaleLowerCase().includes(query));
- buttons.forEach((button,index)=>button.hidden=!matches[index]);
- if(query){const first=matches.findIndex(Boolean);if(first>=0){drawerSections.forEach((x,i)=>{x.classList.toggle('active-section',i===first);x.open=i===first;categoryRail.children[i].setAttribute('aria-pressed',i===first?'true':'false')});document.body.classList.add('nugs-drawer-open');drawerToggle.setAttribute('aria-expanded','true')}}
-});
+/* Legacy category-rail builder removed; the unified two-level drawer owns navigation. */
 const projectDrop=$('projectDrop');
 if(projectDrop){
  projectDrop.addEventListener('dragover',e=>{e.preventDefault();projectDrop.classList.add('dragover')});
