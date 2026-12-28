@@ -124,8 +124,9 @@ const controlContracts = [
 for (const [label, pattern] of controlContracts) assert.match(html, pattern, label + " must be wired");
 assert.match(html, /id="exportGIF" disabled/, "GIF must not be advertised as active before an encoder exists");
 assert.match(html, /id="exportVideo" disabled/, "video must not be advertised as active before a recorder exists");
-assert.match(html, /\$\('save'\)\.onclick=\(\)=>download\('nugs-studio\.nugs',JSON\.stringify\(projectSnapshot\(\)/,
-  "the primary Save button must emit the canonical NUGS v2 project");
+assert.match(html, /function downloadProjectFile\(\)/, "canonical project download handler must remain available");
+assert.match(html, /\$\('save'\)\.onclick=downloadProjectFile/, "legacy save alias must use the canonical download handler");
+assert.match(html, /\$\('saveProjectFile'\)\.onclick=downloadProjectFile/, "visible save action must use the canonical download handler");
 assert.match(html, /function projectXml\(/);
 assert.match(html, /function projectCss\(/);
 assert.match(html, /function projectJs\(/);
