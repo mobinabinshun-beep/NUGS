@@ -143,25 +143,24 @@ assert.match(html, /data-group="project"/, "project actions must be grouped toge
 assert.match(html, /data-group="image"/, "image exports must be grouped together");
 assert.match(html, /data-group="motion"/, "motion exports must be grouped together");
 assert.match(html, /data-group="code"/, "code exports must be grouped together");
-assert.match(html, /NUGS-HIERARCHICAL-RTL-DRAWER-V1/, "workspace must use the hierarchical RTL drawer shell");
-assert.match(html, /width:2px!important/, "collapsed drawer access rail must remain two pixels wide");
-assert.match(html, /right:0!important[\s\S]*?transform:translateX\(105%\)/, "drawer must enter from the right edge");
+assert.match(html, /NUGS-STUDIO-DRAWER-V2/, "workspace must use the final two-level RTL drawer shell");
+assert.match(html, /transform:translateX\\(calc\\(100% - 2px\\)\\)/, "collapsed drawer must leave the two-pixel right edge visible");
+assert.match(html, /width:18px!important/, "drawer tab must have a usable pointer target");
+assert.match(html, /width:2px;min-width:2px/, "visible drawer edge must be at least two pixels wide");
+assert.match(html, /#unifiedDrawer\\{direction:rtl!important;position:fixed!important/, "drawer must overlay the canvas from the right in RTL");
+assert.match(html, /#unifiedDrawer>details>\\.drawer-content/, "first drawer level must contain its child panels");
+assert.match(html, /#unifiedDrawer \\.drawer-content>details>summary/, "second drawer level must expose its panel headings");
+assert.match(html, /const categories=\\[/, "drawer categories must be built from one category registry");
+assert.match(html, /const buckets=categories\\.map/, "all drawer categories must use the same two-level container");
+assert.match(html, /drawer\\.addEventListener\\('pointerover'/, "drawer categories and panels must open on hover");
+assert.match(html, /drawer\\.addEventListener\\('pointerout'/, "drawer categories and panels must close on pointer exit");
+assert.match(html, /const primary=buckets\\.find\\(x=>x\\.id==='cat2D'\\)/, "2D tools must be immediately discoverable");
+assert.match(html, /primary\\.node\\.open=true/, "the 2D category must open by default");
+assert.match(html, /addPanel\\(buckets\\.find\\(x=>x\\.id==='catMotion'\\),'timelinePanel'/, "timeline controls must be moved into the motion drawer");
+assert.match(html, /addPanel\\(project,'projectSession','نشست و حریم خصوصی'/, "session guidance must be inside the project drawer");
+assert.match(html, /#nugsCategoryRail\\{display:none!important\\}/, "the vertical category rail must not appear in the workspace");
+assert.match(html, /#studioCommandBar,#sessionInfo\\{display:none!important\\}/, "legacy command rows must not remain above the canvas");
 
-assert.match(html, /#unifiedDrawer\{position:fixed!important/, "drawer must overlay the canvas instead of reserving workspace columns");
-
-assert.match(html, /#unifiedDrawer details>summary\{display:flex!important;visibility:visible!important/, "drawer section headings must override the legacy hidden-summary rule");
-assert.match(html, /const primary2D=buckets\.find\(x=>x\.g\.id==='drawer2D'\)/, "the 2D workspace must be immediately discoverable in the drawer");
-assert.match(html, /primary2D\.d\.open=true/, "the primary 2D drawer section must open by default");
-
-assert.match(html, /\.stage>\.viewport\{width:100%;height:calc\(100dvh - 46px\)/, "canvas viewport must retain the full workspace surface beneath the drawer");
-assert.match(html, /#nugsDrawerToggle\{position:fixed!important[\s\S]*?width:2px!important/, "overlay drawer access must keep the two-pixel edge rail");
-
-assert.match(html, /direction:rtl!important/, "drawer content must use RTL layout");
-assert.match(html, /Hover opens each drawer level/, "drawer levels must support hover opening");
-assert.match(html, /Exclusive siblings at each level/, "only one drawer path may remain open at each level");
-assert.match(html, /if\(oldRail\)oldRail\.remove\(\)/, "vertical category rail must be removed from the live interface");
-assert.match(html, /drawer\.append\(projectExport\)/, "project and export commands must be inside the drawer");
-assert.match(html, /drawer\.append\(d\)[\s\S]*?drawerTimeline/, "timeline controls must be relocated into the drawer");
 assert.match(html, /option value="en" disabled>English — در دست توسعه/ , "incomplete English localization must not be selectable");
 assert.match(html, /option value="nl" disabled>Nederlands — در دست توسعه/, "incomplete Dutch localization must not be selectable");
 assert.match(html, /aria-expanded/, "the drawer toggle must expose its expanded state");
