@@ -722,7 +722,8 @@ document.addEventListener('keydown',e=>{
   {id:'catLayers',title:'لایه‌ها و ویژگی‌ها',match:t=>/لایه‌ها|ویژگی‌های انتخاب‌شده|عمق، فاصله و اتصال لایه‌ها/.test(t)},
   {id:'catMotion',title:'انیمیشن و حرکت',match:t=>/مسیر حرکت|موشن‌کپچر|تایم‌لاین|کلیدفریم/.test(t)},
   {id:'cat3D',title:'سه‌بعدی و فضا',match:t=>/ابزارهای 3D|سه‌بعدی|هندسه، توپولوژی|دوربین و محورهای سه‌بعدی/.test(t)},
-  {id:'catView',title:'نمایش و تنظیمات',match:t=>/زبان میزکار/.test(t)}
+  {id:'catView',title:'نمایش و تنظیمات',match:t=>/زبان میزکار/.test(t)},
+  {id:'catAudio',title:'صدا و رسانه',match:t=>/تولید صدا و آکوستیک/.test(t)}
  ];
  const makeDetails=(id,title)=>{
   const d=document.createElement('details');d.id=id;
@@ -781,6 +782,12 @@ document.addEventListener('keydown',e=>{
   const target=buckets.find(x=>x.match(title))||buckets.find(x=>x.id==='catView');
   target.body.append(section);
  });
+ /* Preserve dynamically constructed canonical workbenches across the final drawer rebuild. */
+ [
+  [spatial,'cat3D'],[cameraTools,'cat3D'],[layerTools,'catLayers'],
+  [palette,'cat2D'],[language,'catView'],[codeWorkbench,'catProject'],
+  [audioWorkbench,'catAudio']
+ ].forEach(([panel,category])=>{if(panel)buckets.find(x=>x.id===category).body.append(panel)});
  buckets.forEach(bucket=>drawer.append(bucket.node));
  const cameraDock=document.getElementById('cameraDock');
  if(cameraDock){
