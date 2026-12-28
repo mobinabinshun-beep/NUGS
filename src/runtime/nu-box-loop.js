@@ -116,17 +116,13 @@
   function frontTongue(x,y,size,swing,progress){
     const width=Math.max(5,Math.round(size*.34));
     const thickness=Math.max(3,Math.round(size*.12));
-    // The flap begins fully tucked inside the box, pointing inward from the hinge.
-    // It follows one continuous circular arc around the fixed hinge and clears the
-    // front-left edge as it swings outward; it is never translated off the hinge.
+    // Fixed hinge at the front-left corner of the top edge.
+    // The flap stays attached and swings outward with the owner's specified
+    // negative rotation; the body is drawn afterward to occlude its tucked-in part.
     const hingeX=Math.round(x-size/2+1);
     ctx.save();
     ctx.translate(hingeX,Math.round(y));
-    // Start diagonally into the box (and therefore fully occluded), then
-    // sweep clockwise around the fixed hinge until the flap points outward.
-    // Mirror the upper lid: the flap rotates down from the left hinge
-    // and settles alongside the box's left wall, still attached.
-    ctx.rotate(swing*Math.PI*.5);
+    ctx.rotate(-swing*Math.PI*.34);
     pixelRect(0,Math.round(thickness/2),width,thickness,progress);
     ctx.restore();
   }
@@ -152,11 +148,9 @@
     const open=ease((t-.10)/1.40);
     const travel=Math.round(w*.25);
     const launch=.42,land=2.44;
-    // One continuous hinge swing: the tongue travels on a circular arc from
-    // inside the box to its outward pose, synchronized with the child's launch.
-    // The lower flap is released only after the upper lid reaches its
-    // existing fully-open pose (1.50s); its own mirrored swing takes 0.36s.
-    const tongueSwing=ease((t-1.50)/.36);
+    // The rear lid starts first; the attached front tongue flicks open
+    // with the child's launch and reaches its outward pose in 0.16s.
+    const tongueSwing=ease((t-launch)/.16);
     const jump=clamp((t-launch)/(land-launch),0,1);
     const horizontal=smoother((jump-.14)/.86);
     const cameraProgress=smoother((t-(launch+.12))/(land-(launch+.12)));
