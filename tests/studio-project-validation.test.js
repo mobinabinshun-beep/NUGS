@@ -144,13 +144,13 @@ assert.match(html, /data-group="motion"/, "motion exports must be grouped togeth
 assert.match(html, /data-group="code"/, "code exports must be grouped together");
 assert.match(html, /NUGS-HIERARCHICAL-RTL-DRAWER-V1/, "workspace must use the hierarchical RTL drawer shell");
 assert.match(html, /width:2px!important/, "collapsed drawer access rail must remain two pixels wide");
-assert.match(html, /right:0!important[\\s\\S]*?transform:translateX\\(105%\\)/, "drawer must enter from the right edge");
+assert.match(html, /right:0!important[\s\S]*?transform:translateX\(105%\)/, "drawer must enter from the right edge");
 assert.match(html, /direction:rtl!important/, "drawer content must use RTL layout");
 assert.match(html, /Hover opens each drawer level/, "drawer levels must support hover opening");
 assert.match(html, /Exclusive siblings at each level/, "only one drawer path may remain open at each level");
-assert.match(html, /if\\(oldRail\\)oldRail\\.remove\\(\\)/, "vertical category rail must be removed from the live interface");
+assert.match(html, /if\(oldRail\)oldRail\.remove\(\)/, "vertical category rail must be removed from the live interface");
 assert.match(html, /drawer\.append\(projectExport\)/, "project and export commands must be inside the drawer");
-assert.match(html, /drawer\.append\(d\)[\\s\\S]*?drawerTimeline/, "timeline controls must be relocated into the drawer");
+assert.match(html, /drawer\.append\(d\)[\s\S]*?drawerTimeline/, "timeline controls must be relocated into the drawer");
 assert.match(html, /option value="en" disabled>English — در دست توسعه/ , "incomplete English localization must not be selectable");
 assert.match(html, /option value="nl" disabled>Nederlands — در دست توسعه/, "incomplete Dutch localization must not be selectable");
 assert.match(html, /aria-expanded/, "the drawer toggle must expose its expanded state");
