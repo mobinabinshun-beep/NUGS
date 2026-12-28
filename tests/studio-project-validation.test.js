@@ -184,7 +184,7 @@ assert.match(html, /o\.type==='pixel'\|\|o\.type==='pixel-eraser'/, "pixel strok
 assert.match(html, /o\.type==='image'&&o\.imageData/, "imported images must remain editable project layers");
 assert.match(html, /image-rendering=\"pixelated\"/, "SVG export must preserve pixel-art rendering intent");
 assert.match(html, /پیکسل‌آرت و تصویر/, "pixel-art and image tools must have a dedicated drawer section");
-assert.match(html, /پیکسل‌آرت و تصویر/.test(html) ? /drawer2D/ : /$^/, "pixel-art section must be grouped under the 2D workspace");
+assert.match(html, /پیکسل‌آرت و تصویر/.test(html) ? /cat2D/ : /$^/, "pixel-art section must be grouped under the 2D workspace");
 assert.match(html, /تصویر وارد شد/, "image import must report its actual result");
 
 assert.match(html, /im\.naturalWidth\*im\.naturalHeight>40000000/, "image import must bound decoded pixel dimensions");
