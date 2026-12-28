@@ -1167,3 +1167,14 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 
 - Verification update: `N.U Native Core` run #555 passed on source/test SHA `69784e7ccd831a855784ef2f72fd296fc379e6c3`; JavaScript syntax, Studio persistence/session contract, Studio regression test, native tests and release build all succeeded. [CI run #555](https://github.com/mobinabinshun-beep/NUGS/actions/runs/52009586233).
 - GitHub Pages run #1153 for current documentation head `f71aa83af53f37e68c77475254f596fa28527c6c` was still in progress at last check. Browser/device acceptance and memory benchmarks have not been performed.
+
+
+## Studio operational hardening — 2026-12-28
+
+- Source reviewed on `main`: `studio/index.html` (pre-change blob SHA `635cb7c2ea35c878728a943d8201edebf3e53ce5`).
+- Added keyboard shortcuts: Ctrl/⌘+S saves the canonical NUGS v2 file; Ctrl/⌘+Z undo; Ctrl/⌘+Shift+Z and Ctrl/⌘+Y redo. Shortcuts are ignored while focus is in input, textarea, select or editable content.
+- Main operation and autosave status outputs now use accessible live-region semantics; keyboard focus styling and a compact shortcut hint were added.
+- Both visible project-save controls share one canonical save handler.
+- Documentation corrected against executable source: GIF/video are disabled; XML is a JSON-in-XML envelope; JavaScript is a data module without frame evaluator; CSS is a limited snapshot; undo/redo tracks layer-array snapshots only.
+- Automated source-contract checks were added for keyboard shortcuts and accessible status announcements.
+- Verification boundary: this entry records implementation intent only. Do not mark CI, Pages deployment, browser/device acceptance or owner acceptance successful until independently observed for the resulting commit.
