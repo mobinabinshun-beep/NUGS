@@ -244,3 +244,16 @@ assert.match(html, /id="brushMirrorY"/);
 assert.match(html, /mirroredStrokePaths\(draw\.points,c\.width,c\.height/, 'brush and pixel symmetry must be visible during live drawing preview');
 
 console.log('Studio project restore/import/session privacy validation: PASS');
+
+const resizeStart = html.indexOf('function selectionResizeState(');
+const resizeEnd = html.indexOf('\nfunction selectionHandles()', resizeStart);
+assert(resizeStart >= 0 && resizeEnd > resizeStart, 'selection resize geometry must remain independently testable');
+const resizeContext = {};
+vm.createContext(resizeContext);
+vm.runInContext(html.slice(resizeStart, resizeEnd), resizeContext);
+assert.deepEqual(JSON.parse(JSON.stringify(resizeContext.selectionResizeState({w:100,h:80},{x:1,y:1},{x:80,y:70}))),{w:130,h:110,dx:15,dy:15});
+assert.deepEqual(JSON.parse(JSON.stringify(resizeContext.selectionResizeState({w:100,h:80},{x:0,y:-1},{x:30,y:-60}))),{w:100,h:100,dx:0,dy:-10});
+assert.match(html,/function selectedHandleAt\(p,o\)/);
+assert.match(html,/function drawSelectionOverlay\(\)/);
+assert.match(html,/kind:'rotate'/);
+assert.match(html,/draw\.transform/);
