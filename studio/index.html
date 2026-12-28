@@ -382,6 +382,24 @@ body.nugs-drawer-open #unifiedDrawer{transform:translateX(0)!important}
 #studioCommandBar,#sessionInfo{direction:rtl!important;text-align:right!important}
 @media(max-width:700px){#unifiedDrawer{inset-inline-end:0!important;width:min(410px,calc(100vw - 38px))!important}}
 @media(prefers-reduced-motion:reduce){#unifiedDrawer{transition:none!important}}
+
+
+/* NUGS drawer interaction parity: visible category headings, click/touch/keyboard activation, two levels only. */
+#unifiedDrawer>details:not(.active-section)>summary,
+#unifiedDrawer>details.active-section>summary{
+ display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+ direction:rtl!important;text-align:right!important;min-height:44px!important;
+}
+#unifiedDrawer>details.active-section>.drawer-content{display:flex!important;visibility:visible!important}
+#unifiedDrawer>details:not(.active-section)>.drawer-content{display:none!important}
+#unifiedDrawer>details>.drawer-content>details>summary{
+ display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+ direction:rtl!important;text-align:right!important;min-height:40px!important;
+}
+#unifiedDrawer>details>.drawer-content>details>.drawer-content{display:none!important}
+#unifiedDrawer>details>.drawer-content>details[open]>.drawer-content{display:flex!important}
+#nugsDrawerToggle{width:36px!important;min-width:36px!important;right:0!important;left:auto!important}
+#nugsDrawerToggle:before{width:2px!important;min-width:2px!important}
 </style></head><body>
 <header class="studio-header">
  <div class="studio-brand"><strong>N.U Game Studio</strong><span class="pill">میزکار تولید</span></div>
@@ -893,6 +911,26 @@ document.addEventListener('keydown',e=>{
    if(root instanceof HTMLDetailsElement)root.open=true;
    current.open=true;
    [...parent.children].filter(x=>x instanceof HTMLDetailsElement&&x!==current).forEach(x=>x.open=false);
+  }
+ });
+ drawer.addEventListener('click',e=>{
+  const summary=e.target.closest('summary');
+  if(!summary||!drawer.contains(summary))return;
+  const current=summary.parentElement;
+  if(!(current instanceof HTMLDetailsElement))return;
+  const parent=current.parentElement;
+  e.preventDefault();
+  if(parent===drawer){
+   activateRoot(current);
+   setOpen(true);
+   return;
+  }
+  if(parent.classList.contains('drawer-content')){
+   const root=parent.parentElement;
+   if(root instanceof HTMLDetailsElement)activateRoot(root);
+   current.open=true;
+   [...parent.children].filter(x=>x instanceof HTMLDetailsElement&&x!==current).forEach(x=>x.open=false);
+   setOpen(true);
   }
  });
  drawer.addEventListener('pointerout',e=>{
