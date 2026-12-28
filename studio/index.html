@@ -236,7 +236,9 @@ const clone=x=>JSON.parse(JSON.stringify(x)),uid=()=>Math.random().toString(36).
 function obj(type,x,y,w=60,h=60){return{id:uid(),name:type+' '+(items.length+1),type,x,y,w,h,rot:0,opacity:1,color:$('color').value,fill:$('usefill').checked?$('fill').value:'none',stroke:+$('size').value,visible:true,locked:false,points:[],keys:[],path:[],repeat:'loop',start:0,end:90,mask:1,z:0,parentId:null,brushMode:$('brushMode')?.value||'normal'}}
 
 function snap(){history.push(clone(items));if(history.length>60)history.shift();future=[]}
-function restoreHistory(from,to,label){if(!from.length)return msg('مرحله‌ای برای '+label+' وجود ندارد');to.push(clone(items));items=from.pop();sel=items.find(o=>o.id===sel?.id)||items[0]||null;renderLayers();if(sel)props();render();msg(label+' انجام شد')}\nfunction undo(){restoreHistory(history,future,'برگشت')}\nfunction redo(){restoreHistory(future,history,'دوباره')}
+function restoreHistory(from,to,label){if(!from.length)return msg('مرحله‌ای برای '+label+' وجود ندارد');to.push(clone(items));items=from.pop();sel=items.find(o=>o.id===sel?.id)||items[0]||null;renderLayers();if(sel)props();render();msg(label+' انجام شد')}
+function undo(){restoreHistory(history,future,'برگشت')}
+function redo(){restoreHistory(future,history,'دوباره')}
 const AUTOSAVE_KEY='NUGS_STUDIO_SESSION_V1',LEGACY_AUTOSAVE_KEY='NUGS_STUDIO_AUTOSAVE_V1';let autosaveTimer=0;
 function projectSnapshot(){return{format:'NUGS-PROJECT',version:2,width:c.width,height:c.height,fps,duration,frame,selectedId:sel?.id||null,camera:clone(camera),items:clone(items),bvh:window._bvh||null,savedAt:new Date().toISOString()}}
 function autosaveLocal(){if(!items.length){try{sessionStorage.removeItem(AUTOSAVE_KEY)}catch(err){}return}if(autosaveTimer)return;autosaveTimer=setTimeout(()=>{autosaveTimer=0;try{sessionStorage.setItem(AUTOSAVE_KEY,JSON.stringify(projectSnapshot()));if($('autosaveStatus'))$('autosaveStatus').textContent='ذخیرهٔ موقت این نشست انجام شد'}catch(err){if($('autosaveStatus'))$('autosaveStatus').textContent='ذخیرهٔ موقت در دسترس نیست'}},600)}
