@@ -109,12 +109,14 @@
     const width=Math.round(size);
     const thickness=Math.max(2,Math.round(size*.075));
     const flangeLength=Math.max(4,Math.round(size*.18));
-    // Keep only the second L-shaped return at the far end of the lid.
-    // Draw behind the body so its inner portion remains naturally occluded.
+    // Open the far-end return until it runs parallel with the box top
+    // when the main lid reaches its final horizontal pose.
     ctx.save();
     ctx.translate(Math.round(x+size/2),Math.round(y));
     ctx.rotate(angle);
-    pixelRect(-width,0,thickness,flangeLength,progress);
+    ctx.translate(-width,0);
+    ctx.rotate(-Math.PI*.5);
+    pixelRect(0,0,thickness,flangeLength,progress);
     ctx.restore();
   }
   function rearLid(x,y,size,angle,progress){
