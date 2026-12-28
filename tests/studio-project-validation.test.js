@@ -174,7 +174,7 @@ assert.match(html, /stage\.addEventListener\('pointerdown'/, "neutral canvas int
 assert.match(html, /#nugsDrawerToggle:after[\s\S]*?width:32px;height:44px;display:grid;place-items:center/, "two-pixel edge rail must include a visible pull tab");
 assert.match(html, /drawer\.addEventListener\('pointerout'/, "drawer categories and panels must close on pointer exit");
 assert.match(html, /const primary=buckets\.find\(x=>x\.id==='cat2D'\)/, "2D tools must be immediately discoverable");
-assert.match(html, /if\(primary\)activateRoot\(primary\.node\)/, "the 2D category must activate by default");
+assert.match(html, /if\(primary\)\{[\s\S]*?activateRoot\(primary\.node\)[\s\S]*?firstGroup\.open=true/, "the 2D category and its first tool group must activate by default");
 assert.match(html, /addPanel\(buckets\.find\(x=>x\.id==='catMotion'\),'timelinePanel'/, "timeline controls must be moved into the motion drawer");
 assert.match(html, /addPanel\(project,'projectSession','نشست و حریم خصوصی'/, "session guidance must be inside the project drawer");
 assert.match(html, /#nugsCategoryRail,#nugsDrawerBackdrop,#nugsDrawerClose\{display:none!important\}/, "the vertical category rail must not appear in the workspace");
