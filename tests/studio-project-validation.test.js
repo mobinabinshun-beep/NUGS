@@ -237,8 +237,8 @@ assert.equal(mirrorBoth.length, 4, 'dual-axis symmetry must create four strokes'
 assert.deepEqual(JSON.parse(JSON.stringify(mirrorX[1][0])), { x: 900, y: 50 });
 assert.deepEqual(JSON.parse(JSON.stringify(mirrorY[1][0])), { x: 100, y: 450 });
 assert.deepEqual(JSON.parse(JSON.stringify(mirrorBoth[3][0])), { x: 900, y: 450 });
-assert.match(html, /o\\.mirrorX=!!\\$\\('brushMirrorX'\\)\\?\\.checked/);
-assert.match(html, /o\\.mirrorY=!!\\$\\('brushMirrorY'\\)\\?\\.checked/);
+assert.match(html, /o\.mirrorX=!!\$\(\'brushMirrorX\'\)\?\.checked/);
+assert.match(html, /o\.mirrorY=!!\$\(\'brushMirrorY\'\)\?\.checked/);
 assert.match(html, /id="brushMirrorX"/);
 assert.match(html, /id="brushMirrorY"/);
 assert.match(html, /mirroredStrokePaths\(draw\.points,c\.width,c\.height/, 'brush and pixel symmetry must be visible during live drawing preview');
