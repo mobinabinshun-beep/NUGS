@@ -6,7 +6,9 @@
 - Existing canonical files only; no new workspace, parallel engine, branch or repository.
 - Regression tests expanded in `tests/studio-project-validation.test.js`; spatial core operations passed isolated V8 tests.
 - Studio inline JavaScript syntax: PASS.
-- CI for test commit `692fdbd2969ba5b2c882874f90524123e1269c7a`: pending; no PASS claim.
+- Final source routing commit: `e8ade01cc3febf2e24a06d00d1e63ce6502526b6`; final test commit: `dad598e37e829457ce5bb576c8802b14068b254d`.
+- GitHub Actions run `52345995272`: SUCCESS; Studio inline syntax, persistence contract, regression suite, celestial XML, native tests and release build all passed.
+- GitHub Pages deployment run `52345994478`: SUCCESS. Live browser inspection and owner acceptance remain pending.
 - Browser QA for stylus pressure, blend modes, AudioContext, WAV download, mesh manipulation and undo/redo remains pending.
 - Not yet complete: full professional painting engine/color management, full 3D renderer/sculpt/UV/rig/IK, live mocap, multitrack video editing, physical audio engine/mixer, exported TTS assets, Unity/Godot end-to-end build adapters.
 - Private implementation/architecture record: Documentation `05-PROJECT-SPECIFICATIONS/NUGS-INTEGRATED-STUDIO-ARCHITECTURE-001-fa.md`.
