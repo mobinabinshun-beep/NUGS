@@ -434,31 +434,6 @@ const codeWorkbench=document.createElement('details');codeWorkbench.id='codeWork
 /* Compact category rail + one focused slide-over drawer. */
 const drawerToggle=document.createElement('button');drawerToggle.id='nugsDrawerToggle';drawerToggle.type='button';drawerToggle.setAttribute('aria-label','باز کردن کشوی ابزارها');drawerToggle.textContent='☷';
 drawerToggle.onclick=()=>{document.body.classList.toggle('nugs-drawer-open');drawerToggle.setAttribute('aria-expanded',document.body.classList.contains('nugs-drawer-open')?'true':'false')};document.body.append(drawerToggle);
-const drawerBackdrop=document.createElement('button');drawerBackdrop.id='nugsDrawerBackdrop';drawerBackdrop.type='button';drawerBackdrop.setAttribute('aria-label','بستن کشوی ابزارها');drawerBackdrop.onclick=()=>document.body.classList.remove('nugs-drawer-open');document.body.append(drawerBackdrop);
-const categoryRail=document.createElement('nav');categoryRail.id='nugsCategoryRail';categoryRail.setAttribute('aria-label','دسته‌بندی ابزارها');
-let drawerSections=[...drawer.querySelectorAll(':scope > details')];
-const categoryNames={
- 'لایه‌ها':'لایه','ابزارهای طراحی':'ابزار','قلم و ظاهر':'قلم','ویژگی‌های انتخاب‌شده':'ویژگی','کتابخانهٔ نمونه‌ها':'نمونه',
- 'مسیر حرکت':'حرکت','ابزارهای 3D و ریگ':'ریگ','موشن‌کپچر':'موشن','هندسه، توپولوژی و مقیاس‌های جهان':'فضا',
- 'دوربین و محورهای سه‌بعدی':'دوربین','عمق، فاصله و اتصال لایه‌ها':'اتصال','پالت رنگ سه‌سطحی':'رنگ','زبان میزکار':'زبان',
- 'بازبینی و استخراج کد':'کد'
-};
-drawerSections.forEach((section,index)=>{
- const title=section.querySelector(':scope > summary')?.textContent.trim()||'ابزارها';
- if(!section.id)section.id='nugs-panel-'+(index+1);
- const btn=document.createElement('button');btn.type='button';btn.className='drawer-category';
- btn.textContent=categoryNames[title]||title.slice(0,5);btn.title=title;
- btn.setAttribute('aria-label','باز کردن بخش '+title);btn.setAttribute('aria-controls',section.id);
- btn.setAttribute('aria-pressed',index===0?'true':'false');
- btn.onclick=()=>{
-  drawerSections.forEach((x,i)=>{x.classList.toggle('active-section',i===index);x.open=i===index;categoryRail.children[i].setAttribute('aria-pressed',i===index?'true':'false')});
-  document.body.classList.add('nugs-drawer-open');drawerToggle.setAttribute('aria-expanded','true');
- };
- categoryRail.append(btn);
-});
-document.body.append(categoryRail);
-if(drawerSections.length){drawerSections.forEach(x=>{x.open=false;x.classList.remove('active-section')});drawerSections[0].classList.add('active-section');drawerSections[0].open=true}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.body.classList.remove('nugs-drawer-open');drawerToggle.setAttribute('aria-expanded','false')}});
 const cameraTools=document.createElement('details');cameraTools.id='advanced3dTools';cameraTools.open=true;cameraTools.innerHTML='<summary>دوربین و محورهای سه‌بعدی</summary><div class="drawer-content"><div class="row"><label>چرخش X <input id="camRX" type="range" min="-180" max="180" value="0"></label><label>چرخش Y <input id="camRY" type="range" min="-180" max="180" value="0"></label></div><div class="row"><label>چرخش Z <input id="camRZ" type="range" min="-180" max="180" value="0"></label><label>عمق دوربین Z <input id="camZ" type="range" min="-500" max="500" value="0"></label></div><div class="tools"><button data-view="front">روبرو</button><button data-view="back">پشت</button><button data-view="top">بالا</button><button data-view="bottom">پایین</button><button data-view="left">چپ</button><button data-view="right">راست</button><button data-view="iso">ایزومتریک</button></div><p class="small">نمایش فعلی، دوربین پرسپکتیو سبک روی بوم Canvas است؛ هنوز موتور مش سه‌بعدی، نورپردازی فیزیکی و ویرایش رأس‌ها نیست.</p></div>';drawer.append(cameraTools);
 function syncCameraUI(){if(!$('camRX'))return;$('camRX').value=Math.round(camera.rx*180/Math.PI);$('camRY').value=Math.round(camera.ry*180/Math.PI);$('camRZ').value=Math.round(camera.rz*180/Math.PI);$('camZ').value=camera.z}
 ['camRX','camRY','camRZ','camZ'].forEach(id=>{let el=()=>$(id);document.addEventListener('input',e=>{if(e.target.id!==id)return;let v=+e.target.value;if(id==='camRX')camera.rx=v*Math.PI/180;if(id==='camRY')camera.ry=v*Math.PI/180;if(id==='camRZ'){camera.rz=v*Math.PI/180;camera.rot=camera.rz}if(id==='camZ')camera.z=v;render()})});
