@@ -156,6 +156,11 @@ assert.match(html, /#unifiedDrawer \.drawer-content>details>summary/, "second dr
 assert.match(html, /const categories=\[/, "drawer categories must be built from one category registry");
 assert.match(html, /const buckets=categories\.map/, "all drawer categories must use the same two-level container");
 assert.match(html, /drawer\.addEventListener\('pointerover'/, "drawer categories and panels must open on hover");
+assert.match(html, /let pinned=false/, "drawer can be pinned open independently from hover");
+assert.match(html, /rail\.setAttribute\('aria-controls','unifiedDrawer'\)/, "drawer handle must expose its controlled panel");
+assert.match(html, /const children=\[\.\.\.active\.querySelectorAll\(':scope > \.drawer-content > details'\)\]/, "opening the drawer must restore a visible first child panel");
+assert.match(html, /stage\.addEventListener\('pointerdown'/, "neutral canvas interaction must close unpinned navigation");
+assert.match(html, /width:28px;height:44px;display:grid;place-items:center/, "two-pixel edge rail must include a visible pull tab");
 assert.match(html, /drawer\.addEventListener\('pointerout'/, "drawer categories and panels must close on pointer exit");
 assert.match(html, /const primary=buckets\.find\(x=>x\.id==='cat2D'\)/, "2D tools must be immediately discoverable");
 assert.match(html, /primary\.node\.open=true/, "the 2D category must open by default");
