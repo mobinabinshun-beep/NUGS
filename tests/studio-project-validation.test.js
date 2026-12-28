@@ -144,6 +144,9 @@ assert.match(html, /data-group="image"/, "image exports must be grouped together
 assert.match(html, /data-group="motion"/, "motion exports must be grouped together");
 assert.match(html, /data-group="code"/, "code exports must be grouped together");
 assert.match(html, /NUGS-STUDIO-DRAWER-V2/, "workspace must use the final two-level RTL drawer shell");
+assert.match(html, /getElementById\(['"]nugsCategoryRail['"]\)\?\.remove\(\)/, "obsolete vertical category rail must be removed from the live DOM");
+assert.match(html, /id:'catProject',title:'پروژه و خروجی',match:t=>\/بازبینی و استخراج کد\//, "code export panel must be grouped with project outputs");
+
 assert.match(html, /transform:translateX\(calc\(100% - 2px\)\)/, "collapsed drawer must leave the two-pixel right edge visible");
 assert.match(html, /width:18px!important/, "drawer tab must have a usable pointer target");
 assert.match(html, /width:2px;min-width:2px/, "visible drawer edge must be at least two pixels wide");
