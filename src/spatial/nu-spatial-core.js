@@ -13,7 +13,7 @@ function create(kind){
  case 'point':g=base(kind,'نقطه');g.scaleDomain='geometry';g.vertices=[[0,0,0]];break;
  case 'line':g=base(kind,'پاره‌خط سه‌بعدی');g.scaleDomain='geometry';g.vertices=[[-1,0,0],[1,0,0]];g.edges=[[0,1]];break;
  case 'surface':g=base(kind,'سطح شبکه‌ای');g.scaleDomain='geometry';g.vertices=[[-1,-1,0],[0,-1,.12],[1,-1,0],[-1,0,.12],[0,0,.3],[1,0,.12],[-1,1,0],[0,1,.12],[1,1,0]];g.faces=[[0,1,4],[0,4,3],[1,2,5],[1,5,4],[3,4,7],[3,7,6],[4,5,8],[4,8,7]];g.edges=[[0,1],[1,2],[3,4],[4,5],[6,7],[7,8],[0,3],[3,6],[1,4],[4,7],[2,5],[5,8]];break;
- case 'volume':g=base(kind,'حجم مکعبی');g.scaleDomain='geometry';g.vertices=cubeVertices;g.edges=cubeEdges;break;
+ case 'volume':g=base(kind,'حجم مکعبی');g.scaleDomain='geometry';g.vertices=clone(cubeVertices);g.edges=clone(cubeEdges);g.faces=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];g.validation=validate(g);break;
  case 'topology':g=base(kind,'توپولوژی مش');g.scaleDomain='topology';g.vertices=[[-1,-.65,0],[-.35,-1,.15],[.45,-.85,0],[1,-.25,.1],[.7,.65,0],[0,1,.2],[-.8,.55,0],[0,0,.55]];g.faces=[[0,1,7],[1,2,7],[2,3,7],[3,4,7],[4,5,7],[5,6,7],[6,0,7]];g.edges=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[0,7],[1,7],[2,7],[3,7],[4,7],[5,7],[6,7]];g.validation=validate(g);break;
  case 'atom':g=base(kind,'مدل اتمی شماتیک');g.scaleDomain='atomic';g.atomic={nucleus:{protons:3,neutrons:4},shells:[{electrons:2,radius:.48,phase:0},{electrons:1,radius:.82,phase:1.2}]};break;
  case 'atmosphere':g=base(kind,'سیاره و لایه‌های اتمسفر');g.scaleDomain='planetary';g.atmosphere={bodyRadius:.48,layers:[{name:'تروپوسفر',radius:.62},{name:'استراتوسفر',radius:.76},{name:'مزوسفر',radius:.9},{name:'ترموسفر',radius:1.04}]};g.hierarchy=[{id:'body',kind:'planet',label:'جرم سیاره'},{id:'atm-1',kind:'atmosphere-layer',label:'تروپوسفر',parentId:'body'},{id:'atm-2',kind:'atmosphere-layer',label:'استراتوسفر',parentId:'body'},{id:'atm-3',kind:'atmosphere-layer',label:'مزوسفر',parentId:'body'},{id:'atm-4',kind:'atmosphere-layer',label:'ترموسفر',parentId:'body'}];break;
@@ -163,6 +163,50 @@ function validate(g){
  (g.faces||[]).forEach((f,i)=>{if(f.length<3||f.some(v=>!Number.isInteger(v)||v<0||v>=n))errors.push('face:'+i)});
  return{valid:errors.length===0,vertexCount:n,edgeCount:(g.edges||[]).length,faceCount:(g.faces||[]).length,errors};
 }
+
+function faceNormal(g,face){
+ if(!Array.isArray(face)||face.length<3||face.some(i=>!Number.isInteger(i)||i<0||i>=g.vertices.length))throw new RangeError('Invalid face index');
+ const a=g.vertices[face[0]],b=g.vertices[face[1]],d=g.vertices[face[2]],u=b.map((v,i)=>v-a[i]),v=d.map((x,i)=>x-a[i]);
+ const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],len=Math.hypot(...n);
+ if(len<=1e-12)throw new RangeError('Cannot operate on a degenerate face');
+ return n.map(x=>x/len);
+}
+function appendEdge(g,a,b){
+ if(a===b)return;
+ if(!g.edges.some(e=>(e[0]===a&&e[1]===b)||(e[0]===b&&e[1]===a)))g.edges.push([a,b]);
+}
+function extrudeFace(entity,faceIndex,distanceValue){
+ if(!entity||!Array.isArray(entity.vertices)||!Array.isArray(entity.faces))throw new TypeError('A mesh entity is required');
+ const distanceValueNumber=Number(distanceValue);
+ if(!Number.isFinite(distanceValueNumber)||Math.abs(distanceValueNumber)<=1e-9)throw new RangeError('Extrusion distance must be finite and non-zero');
+ const g=clone(entity),face=g.faces[faceIndex];
+ if(!face)throw new RangeError('Face index does not exist');
+ const normal=faceNormal(g,face),newIndices=[];
+ face.forEach(index=>{const p=g.vertices[index];newIndices.push(g.vertices.length);g.vertices.push(p.map((v,i)=>v+normal[i]*distanceValueNumber))});
+ const sides=[];
+ for(let i=0;i<face.length;i++){const j=(i+1)%face.length,a=face[i],b=face[j],na=newIndices[i],nb=newIndices[j];sides.push([a,b,nb,na]);appendEdge(g,a,b);appendEdge(g,a,na);appendEdge(g,na,nb)}
+ g.faces.push(...sides,newIndices.slice().reverse());
+ return {entity:g,extrudedFaceIndex:g.faces.length-1,createdVertices:newIndices,normal,validation:validate(g)};
+}
+function moveVertex(entity,vertexIndex,position){
+ if(!entity||!Array.isArray(entity.vertices)||!Number.isInteger(vertexIndex)||!entity.vertices[vertexIndex])throw new RangeError('Vertex index does not exist');
+ if(!point3(position))throw new TypeError('Vertex position must be finite XYZ');
+ const g=clone(entity);g.vertices[vertexIndex]=position.slice();return {entity:g,validation:validate(g)};
+}
+function translateMesh(entity,delta){
+ if(!entity||!Array.isArray(entity.vertices)||!point3(delta))throw new TypeError('A mesh and finite XYZ translation are required');
+ const g=clone(entity);g.vertices=g.vertices.map(p=>p.map((v,i)=>v+delta[i]));return {entity:g,validation:validate(g)};
+}
+function subdivideFace(entity,faceIndex){
+ if(!entity||!Array.isArray(entity.vertices)||!Array.isArray(entity.faces))throw new TypeError('A mesh entity is required');
+ const g=clone(entity),face=g.faces[faceIndex];
+ if(!face||face.length<3)throw new RangeError('Face index does not exist');
+ const center=face.reduce((p,index)=>p.map((v,i)=>v+g.vertices[index][i]/face.length),[0,0,0]),centerIndex=g.vertices.length;
+ g.vertices.push(center);g.faces.splice(faceIndex,1);
+ for(let i=0;i<face.length;i++){const a=face[i],b=face[(i+1)%face.length];g.faces.push([a,b,centerIndex]);appendEdge(g,a,b);appendEdge(g,a,centerIndex)}
+ return {entity:g,centerVertex:centerIndex,validation:validate(g)};
+}
+
 function validateHierarchy(nodes){
  const ids=new Set(),errors=[];
  nodes.forEach(n=>{if(ids.has(n.id))errors.push('duplicate:'+n.id);ids.add(n.id)});
@@ -170,5 +214,5 @@ function validateHierarchy(nodes){
  return{valid:errors.length===0,nodeCount:nodes.length,errors};
 }
 function serialize(entity){return JSON.stringify({schema:'NUSpatialDocument/1',engineVersion:VERSION,entity:clone(entity)},null,2)}
-global.NUSpatialCore=Object.freeze({version:VERSION,create,validate,validateHierarchy,serialize,distance,createPrimitive,pointAt,validatePrimitive,orientation2D,angleBetween2D,classifyLineRelation2D,intersectSegments2D,polygonSignedArea,buildPolygon,validatePolygon});
+global.NUSpatialCore=Object.freeze({version:VERSION,create,validate,validateHierarchy,serialize,distance,createPrimitive,pointAt,validatePrimitive,extrudeFace,moveVertex,translateMesh,subdivideFace,orientation2D,angleBetween2D,classifyLineRelation2D,intersectSegments2D,polygonSignedArea,buildPolygon,validatePolygon});
 })(window);
