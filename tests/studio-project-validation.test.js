@@ -278,6 +278,15 @@ assert.match(html, /\[palette,'cat2D'\]/, 'palette controls must survive final d
 assert.match(html, /\[codeWorkbench,'catProject'\]/, 'code export workbench must survive final drawer reconstruction');
 assert.match(html, /\[audioWorkbench,'catAudio'\]/, 'audio workbench must survive final drawer reconstruction');
 assert.match(html, /id:'catAudio',title:'صدا و رسانه'/, 'audio must have a discoverable top-level drawer category');
+assert.match(html, /drawer.setAttribute\('dir','rtl'\)/, 'the drawer must use real RTL direction');
+assert.match(html, /const rootPanels=buckets.map\(bucket=>bucket.node\)/, 'all primary tool categories must remain visible in the unified drawer');
+assert.match(html, /const activateRoot=root=>/, 'hovering a primary category must reveal its own tool groups');
+assert.match(html, /panel.classList.toggle\('active-section',active\)/, 'active drawer category must be explicitly tracked');
+assert.match(html, /#unifiedDrawer>details\{display:block!important;visibility:visible!important\}/, 'primary drawer categories must never be hidden');
+assert.match(html, /#unifiedDrawer>details\[open\]>.drawer-content\{display:flex!important\}/, 'opening a category must reveal its actual controls');
+assert.match(html, /#nugsDrawerToggle:before\{width:2px!important;min-width:2px!important\}/, 'drawer edge indicator must remain at least 2px while the handle remains usable');
+assert.match(html, /#unifiedDrawer\{direction:rtl!important;text-align:right!important;right:0!important/, 'drawer must overlay the canvas on the right in RTL');
+
 assert.match(html, /body>#studioCommandBar,body>#sessionInfo\{display:none!important\}/, 'project commands must be hidden only while they are direct body children, then remain visible after drawer routing');
 assert.doesNotMatch(html, /#studioCommandBar,#sessionInfo\{display:none!important\}/, 'drawer-routed project commands must not remain globally hidden');
 assert.match(html, /body>#studioCommandBar\{display:none!important\}/, 'project command bar is hidden only before it is moved into the drawer');
