@@ -183,6 +183,20 @@ assert.match(html, /e\.clientX-rect\.left/, "color sampling must follow the visi
 
 assert.match(html, /نمایش پیکسل‌آرت با کاهش وضوح و کوانتیزه‌کردن رنگ فعال شد/, "pixel-art conversion must report its active processing mode");
 
+
+assert.match(html, /id="brushBlend"/, "brush and layer blend mode must be configurable");
+assert.match(html, /id="brushStabilizer"/, "freehand brush stabilizer must be configurable");
+assert.match(html, /ctx\.globalCompositeOperation=o\.blendMode/, "selected blend mode must affect layer rendering");
+assert.match(html, /p=stabilizeStrokePoint\(p\)/, "freehand strokes must pass through the stabilizer");
+const stabilizerStart = html.indexOf("function stabilizeStrokePoint(p){");
+const stabilizerEnd = html.indexOf("\\n$('importImage')", stabilizerStart);
+assert(stabilizerStart >= 0 && stabilizerEnd > stabilizerStart, "stabilizer helper must remain isolated");
+const stabilizerContext = { draw: { last: { x: 0, y: 0 } }, $: id => ({ value: id === 'brushStabilizer' ? 3 : 0 }) };
+vm.createContext(stabilizerContext);
+vm.runInContext(html.slice(stabilizerStart, stabilizerEnd), stabilizerContext);
+assert.deepEqual(JSON.parse(JSON.stringify(stabilizerContext.stabilizeStrokePoint({ x: 8, y: 4 }))), { x: 2, y: 1 },
+  "stabilizer must dampen pointer movement using the configured strength");
+
 const pixelStart = html.indexOf("function pixelPoint(p){");
 const pixelEnd = html.indexOf("\n$('importImage')", pixelStart);
 assert(pixelStart >= 0 && pixelEnd > pixelStart, "pixel snapping helper must remain isolated");
