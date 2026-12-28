@@ -1,12 +1,12 @@
 # N.U Game Studio — Studio UX implementation record (2026-12-28)
 
 - Canonical Studio source: `studio/index.html`; public entry: https://mobinabinshun-beep.github.io/NUGS/studio/
-- Mainline code commit: `db0261186b6df51047305f38f7652bcbf2d01c3f`.
+- Mainline code commit: `136a6009310823f94183b36af224bc0dd6455193`.
 - RTL workspace shell consolidated to one dominant canvas and a floating right-side drawer.
 - Drawer edge indicator: 2px visual rail; attached pointer/touch pull-tab has a separate 36px hit area.
 - Desktop hover/focus opens and pointer exit closes; click toggles pinned state; touch uses click/tap.
 - Interactive drawer hierarchy is capped at two levels. Tool categories remain inside the single workspace; no parallel workspace or project was added.
-- Obsolete category-rail generation and its duplicate search listener were removed; one drawer navigation path remains.
+- Obsolete category-rail generation, backdrop, and duplicate search listener scaffolding were removed; one drawer navigation path remains.
 - Inline JavaScript syntax check: PASS (V8 compile only).
 - Browser/device interaction, Pages-served commit identity, full feature QA and owner acceptance: NOT VERIFIED / PENDING.
 - Professional 3D mesh/sculpt/rig, live motion capture, video editing/encoding, audio synthesis/TTS, game-engine adapters and complete export graph remain staged work; visible menu presence is not proof of implementation.
