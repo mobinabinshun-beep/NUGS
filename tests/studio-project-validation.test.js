@@ -144,6 +144,8 @@ assert.match(html, /data-group="motion"/, "motion exports must be grouped togeth
 assert.match(html, /data-group="code"/, "code exports must be grouped together");
 assert.match(html, /categoryNames=\{[\s\S]*?'لایه‌ها':'لایه'[\s\S]*?'بازبینی و استخراج کد':'کد'/, "category rail must use short, consistent Persian labels");
 assert.match(html, /btn\.textContent=categoryNames\[title\]\|\|title\.slice\(0,5\)/, "the final rebuilt category rail must use the short labels");
+assert.match(html, /option value="en" disabled>English — در دست توسعه/ , "incomplete English localization must not be selectable");
+assert.match(html, /option value="nl" disabled>Nederlands — در دست توسعه/, "incomplete Dutch localization must not be selectable");
 assert.match(html, /aria-pressed/, "category navigation must expose its active state");
 assert.match(html, /id="sessionInfo"/, "session and privacy guidance must be collapsible");
 assert.doesNotMatch(html, /const sound=document\.createElement/, "non-operational sound roadmap must not appear as an interactive tool");
