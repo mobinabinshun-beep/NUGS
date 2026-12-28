@@ -584,7 +584,7 @@ document.addEventListener('keydown',e=>{
  const timeline=stage.querySelector(':scope > .timeline');
  if(timeline){timeline.id='studioTimeline';const d=document.createElement('details');d.id='drawerTimeline';d.innerHTML='<summary>تایم‌لاین و ویرایش فریم‌ها</summary><div class="drawer-content"></div>';d.querySelector('.drawer-content').append(timeline);drawer.append(d)}
  // The canvas is the only persistent work surface; all surrounding controls live in drawers.
- const status=document.getElementById('status');if(status){const holder=document.createElement('div');holder.id='nugsWorkspaceStatus';holder.append(status);stage.append(holder)}
+ const status=document.getElementById('status');if(status){const holder=drawer.querySelector('#nugsWorkspaceStatus')||document.createElement('div');holder.id='nugsWorkspaceStatus';holder.append(status);if(!holder.isConnected)stage.append(holder)}
  // Remove the obsolete vertical category list and keep only the 2px edge tab.
  rail.textContent='';rail.setAttribute('aria-label','باز کردن کشوی اصلی');rail.setAttribute('aria-expanded','false');
  rail.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')setOpen(true)});
@@ -603,6 +603,19 @@ document.addEventListener('keydown',e=>{
   let depth=0,p=d.parentElement;while(p&&p!==drawer){if(p instanceof HTMLDetailsElement)depth++;p=p.parentElement}
   if(depth>1)d.open=false;
  },true);
+ // Hover opens each drawer level; leaving that drawer closes it unless keyboard focus remains inside.
+ drawer.addEventListener('pointerover',e=>{
+  if(e.pointerType==='touch')return;
+  const summary=e.target.closest('summary');if(!summary||!drawer.contains(summary))return;
+  const d=summary.parentElement;if(!(d instanceof HTMLDetailsElement))return;
+  let p=d.parentElement;while(p&&p!==drawer){if(p instanceof HTMLDetailsElement)p.open=true;p=p.parentElement}
+  d.open=true;[...d.parentElement.children].forEach(x=>{if(x!==d&&x instanceof HTMLDetailsElement)x.open=false});
+ });
+ drawer.addEventListener('pointerout',e=>{
+  if(e.pointerType==='touch')return;
+  const d=e.target.closest('details');if(!d||!drawer.contains(d)||d.contains(e.relatedTarget))return;
+  if(!d.contains(document.activeElement))d.open=false;
+ });
  // Search opens the containing root and matching second-level section only.
  const search=document.getElementById('toolSearch');
  if(search)search.addEventListener('input',()=>{
