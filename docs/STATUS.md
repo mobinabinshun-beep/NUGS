@@ -1245,3 +1245,10 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - Passed steps: JavaScript runtime syntax, Studio inline JavaScript/persistence contract, Studio project validation, celestial preview XML, native core tests and release build.
 - The successful run includes the final source blob `4d1acd2e21f73b991cb0570cd6c20f6fd50288b8` and test blob `31ada4ee79254ce1a538a3f94683cd7469c13d27`.
 - GitHub Pages deployment and visual browser acceptance were not confirmed by this workflow result.
+
+## Studio drawer visibility correction — 2026-12-28
+
+- علت پنهان‌شدن فرمان‌های پروژه پس از انتقال به کشو، selector سراسری `#studioCommandBar,#sessionInfo` بود.
+- مخفی‌سازی به عناصر مستقیم `body` محدود شد تا نوار فرمان پس از route شدن به دستهٔ «پروژه و خروجی» قابل مشاهده بماند.
+- آزمون regression موجود برای این قرارداد گسترش یافت؛ source و test روی `main` موجود ثبت شدند.
+- کد و آزمون از GitHub دوباره‌خوانی شدند. اجرای CI پس از این اصلاح، مشاهدهٔ Pages در مرورگر واقعی و پذیرش مالک هنوز `PENDING / NOT-VERIFIED` است.
