@@ -290,6 +290,19 @@ body.nugs-drawer-open #nugsDrawerToggle:after{content:'›'}
 @media(max-width:850px){.layout>.stage{min-height:calc(100dvh - 50px)!important;padding:4px!important}#unifiedDrawer{top:50px!important;height:calc(100dvh - 50px)!important;width:min(410px,calc(100vw - 18px))!important}#nugsDrawerToggle{height:68px!important}#unifiedDrawer .drawer-content .tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(prefers-reduced-motion:reduce){#unifiedDrawer{transition:none!important}}
 
+
+/* NUGS-DRAWER-EDGE-TAB-ACCESSIBILITY-V1: two-pixel visual rail, usable pull tab. */
+#nugsDrawerToggle{width:18px!important;min-width:18px!important;min-height:76px!important;touch-action:pan-y!important;cursor:ew-resize!important}
+#nugsDrawerToggle:before{width:2px!important;min-width:2px!important;right:0!important}
+#nugsDrawerToggle:after{content:'‹';position:absolute;right:2px;top:50%;transform:translateY(-50%);width:28px;height:44px;display:grid;place-items:center;border:1px solid #506987;border-right:0;border-radius:9px 0 0 9px;background:#1b2b42;color:var(--cyan);font-size:17px;box-shadow:-5px 3px 14px #0007}
+body.nugs-drawer-open #nugsDrawerToggle:after{content:'›'}
+#unifiedDrawer{right:0!important;left:auto!important;direction:rtl!important;text-align:right!important}
+#unifiedDrawer>.workspace-brand{direction:rtl!important;text-align:right!important}
+#unifiedDrawer>details>summary{direction:rtl!important;text-align:right!important}
+#unifiedDrawer .drawer-content>details>summary{direction:rtl!important;text-align:right!important}
+#unifiedDrawer .drawer-content{overscroll-behavior:contain!important}
+@media(prefers-reduced-motion:reduce){#unifiedDrawer{transition:none!important}}
+
 </style></head><body>
 <header class="studio-header">
  <div class="studio-brand"><strong>N.U Game Studio</strong><span class="pill">میزکار تولید</span></div>
@@ -728,26 +741,47 @@ document.addEventListener('keydown',e=>{
   const p=addPanel(buckets.find(x=>x.id==='catView'),'liveStatusPanel','وضعیت میزکار',[status]);
  }
  const search=document.getElementById('toolSearch');
+ let pinned=false;
  const setOpen=value=>{
-  document.body.classList.toggle('nugs-drawer-open',!!value);
-  rail.setAttribute('aria-expanded',value?'true':'false');
+  const next=!!value;
+  if(next){
+   const roots=[...drawer.children].filter(x=>x instanceof HTMLDetailsElement);
+   let active=roots.find(x=>x.open)||buckets.find(x=>x.id==='cat2D')?.node||roots[0];
+   if(active){
+    active.open=true;
+    const children=[...active.querySelectorAll(':scope > .drawer-content > details')];
+    if(children.length&&!children.some(x=>x.open))children[0].open=true;
+   }
+  }
+  document.body.classList.toggle('nugs-drawer-open',next);
+  rail.setAttribute('aria-expanded',next?'true':'false');
+  rail.setAttribute('aria-label',next?'بستن کشوی ابزارها':'باز کردن کشوی ابزارها');
  };
  rail.textContent='';
  rail.onclick=null;
+ rail.setAttribute('aria-controls','unifiedDrawer');
  rail.setAttribute('aria-label','باز کردن کشوی ابزارها');
  rail.setAttribute('aria-expanded','false');
  rail.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')setOpen(true)});
- rail.addEventListener('click',()=>setOpen(!document.body.classList.contains('nugs-drawer-open')));
+ rail.addEventListener('click',e=>{
+  pinned=!pinned;
+  setOpen(pinned||e.pointerType!=='touch');
+ });
  drawer.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')setOpen(true)});
  drawer.addEventListener('pointerleave',e=>{
-  if(e.pointerType==='touch'||drawer.contains(document.activeElement))return;
+  if(e.pointerType==='touch'||pinned||drawer.contains(document.activeElement))return;
   if(e.relatedTarget===rail||rail.contains(e.relatedTarget))return;
   setOpen(false);
  });
  rail.addEventListener('pointerleave',e=>{
-  if(e.pointerType==='touch')return;
+  if(e.pointerType==='touch'||pinned)return;
   if(e.relatedTarget&&drawer.contains(e.relatedTarget))setOpen(true);
   else if(!drawer.contains(document.activeElement))setOpen(false);
+ });
+ stage.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button,input,select,textarea,a,[contenteditable="true"]'))return;
+  pinned=false;
+  setOpen(false);
  });
  drawer.addEventListener('pointerover',e=>{
   if(e.pointerType==='touch')return;
