@@ -234,6 +234,15 @@ body.nugs-drawer-open #unifiedDrawer{transform:translateX(0);visibility:visible;
 #nugsWorkspaceStatus .pill{background:#101a2acc}
 @media(max-width:700px){#unifiedDrawer{width:min(92vw,430px)!important}.stage>.viewport{height:calc(100dvh - 42px);min-height:240px!important}}
 @media(prefers-reduced-motion:reduce){#unifiedDrawer{transition:none}}
+
+/* Visibility fix: an older high-specificity rule hid every drawer summary. */
+#unifiedDrawer details>summary{display:flex!important;visibility:visible!important;position:relative!important;opacity:1!important;pointer-events:auto!important}
+#unifiedDrawer>details,#unifiedDrawer .drawer-content>details{display:block!important;visibility:visible!important}
+#unifiedDrawer>details>summary{min-height:42px!important}
+#unifiedDrawer .drawer-content>details>summary{min-height:38px!important}
+#unifiedDrawer details[open]>.drawer-content{display:flex!important;visibility:visible!important}
+#unifiedDrawer .drawer-content{color:var(--ink)}
+
 </style></head><body>
 <header class="studio-header">
  <div class="studio-brand"><strong>N.U Game Studio</strong><span class="pill">میزکار تولید</span></div>
@@ -581,7 +590,12 @@ document.addEventListener('keydown',e=>{
  ];
  const buckets=groups.map(g=>{const d=document.createElement('details');d.id=g.id;const s=document.createElement('summary');s.textContent=g.title;const b=document.createElement('div');b.className='drawer-content';d.append(s,b);return {g,d,b}});
  roots.forEach(section=>{const title=section.querySelector(':scope > summary')?.textContent.trim()||'';const bucket=buckets.find(x=>x.g.test(title));bucket.b.append(section)});
- buckets.forEach(x=>{if(x.b.children.length)drawer.append(x.d)});
+ 
+buckets.forEach(x=>{if(x.b.children.length)drawer.append(x.d)});
+/* Keep the primary 2D workspace immediately discoverable when the overlay opens. */
+const primary2D=buckets.find(x=>x.g.id==='drawer2D');
+if(primary2D&&primary2D.b.children.length){primary2D.d.open=true;const first=primary2D.b.querySelector(':scope > details');if(first)first.open=true}
+
  const camera=document.getElementById('cameraDock');
  if(camera){const d=document.createElement('details');d.id='drawerViewControls';d.innerHTML='<summary>نمایش، دوربین و پیمایش</summary><div class="drawer-content"></div>';d.querySelector('.drawer-content').append(camera);drawer.append(d)}
  const stageToolbar=stage.querySelector(':scope > .panel.toolbar');
