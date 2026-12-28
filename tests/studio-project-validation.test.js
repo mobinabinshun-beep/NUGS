@@ -262,3 +262,17 @@ assert.match(html,/function selectedHandleAt\(p,o\)/);
 assert.match(html,/function drawSelectionOverlay\(\)/);
 assert.match(html,/kind:'rotate'/);
 assert.match(html,/draw\.transform/);
+
+const cropStart = html.indexOf('function normalizeImageCrop(crop){');
+const cropEnd = html.indexOf('\nfunction drawObject(', cropStart);
+assert(cropStart >= 0 && cropEnd > cropStart, 'image crop normalization must remain independently testable');
+const cropContext = {};
+vm.createContext(cropContext);
+vm.runInContext(html.slice(cropStart, cropEnd), cropContext);
+assert.deepEqual(JSON.parse(JSON.stringify(cropContext.normalizeImageCrop({left:.2,top:.1,right:.15,bottom:.05}))), {left:.2,top:.1,right:.15,bottom:.05});
+assert.deepEqual(JSON.parse(JSON.stringify(cropContext.normalizeImageCrop({left:1,top:-1,right:.8,bottom:.8}))), {left:.45,top:0,right:.45,bottom:.45});
+assert.match(html, /id="applyImageCrop"/, 'image crop must have an explicit apply action');
+assert.match(html, /id="resetImageCrop"/, 'image crop must be reversible');
+assert.match(html, /ctx\.clip\(\);ctx\.drawImage\(source,-s\.w\/2,-s\.h\/2,s\.w,s\.h\)/, 'image crop must clip the existing source without rewriting imageData');
+assert.match(html, /sel\.crop=crop/, 'crop settings must be persisted on the existing image layer');
+assert.match(html, /delete sel\.crop/, 'crop reset must remove only the crop metadata');
