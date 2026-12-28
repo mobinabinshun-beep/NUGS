@@ -117,7 +117,7 @@ const controlContracts = [
   ["CSS export", /\$\('exportCSS'\)\.onclick=/],
   ["JavaScript export", /\$\('exportJS'\)\.onclick=/],
   ["HTML export", /\$\('exportHTML'\)\.onclick=/],
-  ["tool search", /\$\('toolSearch'\)\.addEventListener\('input'/],
+  ["tool search", /if\(search\)search\.addEventListener\('input'/],
   ["project drag and drop", /projectDrop\.addEventListener\('drop'/],
   ["code preview refresh", /\$\('refreshCode'\)\.onclick=/],
   ["code copy", /\$\('copyCode'\)\.onclick=/]
