@@ -1189,3 +1189,10 @@ Strictly right-to-left relay: square A point A(right)â†’B(midpoint), square B Aâ
 - Moved session/privacy explanation and legacy-autosave cleanup into a collapsible section.
 - Corrected the Project Index export summary: GIF/video are disabled in the current source.
 - Static source-contract tests were added. Browser/device interaction, deployed visual inspection and owner acceptance remain pending until observed.
+
+
+### Read-back correction for navigation consolidation
+- Final Studio source blob after preserving the exact privacy notice and keeping unavailable GIF/video controls inside a collapsed disclosure: `2a6e13046647d8b7ac8f47195b5503f64da6a289`.
+- Updated project-validation test blob: `88710e224ae7129881b85a84c0179e51147e55f7`.
+- Source commit: `c6dae60078e5a24ae5171fb83aeaf3a51089cbf5`; test commit: `a2bbe9c0a0911cbe871ea6f88f5db9df4bddbf00`.
+- The first CI attempt exposed a stale assertion about the privacy wording; the copy was restored to the canonical phrase and the test was aligned with the shared save handler. The subsequent CI run #568 was in progress at this read-back; no PASS claim is made.
