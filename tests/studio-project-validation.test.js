@@ -271,6 +271,14 @@ assert.match(html, /function commitMesh\(/, 'mesh operations must update the act
 assert.match(html, /NUSpatialCore\.extrudeFace/, 'mesh extrusion must use the shared spatial core');
 assert.match(html, /NUSpatialCore\.subdivideFace/, 'mesh subdivision must use the shared spatial core');
 assert.match(html, /NUSpatialCore\.moveVertex/, 'vertex editing must use the shared spatial core');
+assert.match(html, /\[spatial,'cat3D'\]/, 'spatial editor must survive final drawer reconstruction');
+assert.match(html, /\[cameraTools,'cat3D'\]/, 'camera controls must survive final drawer reconstruction');
+assert.match(html, /\[layerTools,'catLayers'\]/, 'layer relationship controls must survive final drawer reconstruction');
+assert.match(html, /\[palette,'cat2D'\]/, 'palette controls must survive final drawer reconstruction');
+assert.match(html, /\[codeWorkbench,'catProject'\]/, 'code export workbench must survive final drawer reconstruction');
+assert.match(html, /\[audioWorkbench,'catAudio'\]/, 'audio workbench must survive final drawer reconstruction');
+assert.match(html, /id:'catAudio',title:'صدا و رسانه'/, 'audio must have a discoverable top-level drawer category');
+
 
 const spatialSource = fs.readFileSync('src/spatial/nu-spatial-core.js', 'utf8');
 const spatialContext = { window: {} };
