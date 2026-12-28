@@ -365,6 +365,23 @@ body.nugs-drawer-open #nugsDrawerToggle:after{content:"›"}
 }
 @media(prefers-reduced-motion:reduce){#unifiedDrawer{transition:none!important}}
 
+
+/* Canonical NUGS drawer geometry and visible hierarchy: one canvas, right overlay, two open levels maximum. */
+#unifiedDrawer{direction:rtl!important;text-align:right!important;right:0!important;left:auto!important;inset-inline-start:auto!important;inset-inline-end:0!important;z-index:1002!important;transform:translateX(110%)!important;transition:transform .24s ease!important}
+body.nugs-drawer-open #unifiedDrawer{transform:translateX(0)!important}
+#unifiedDrawer>details{display:block!important;visibility:visible!important}
+#unifiedDrawer>details>summary{display:flex!important;direction:rtl!important;text-align:right!important}
+#unifiedDrawer>details>.drawer-content{display:none!important}
+#unifiedDrawer>details[open]>.drawer-content{display:flex!important}
+#unifiedDrawer .drawer-content>details{display:block!important;visibility:visible!important}
+#unifiedDrawer .drawer-content>details>.drawer-content{display:none!important}
+#unifiedDrawer .drawer-content>details[open]>.drawer-content{display:flex!important}
+#unifiedDrawer .drawer-subgroup{direction:rtl!important;text-align:right!important}
+#nugsDrawerToggle{width:36px!important;min-width:36px!important;min-height:68px!important;right:0!important;left:auto!important;z-index:1004!important}
+#nugsDrawerToggle:before{width:2px!important;min-width:2px!important}
+#studioCommandBar,#sessionInfo{direction:rtl!important;text-align:right!important}
+@media(max-width:700px){#unifiedDrawer{inset-inline-end:0!important;width:min(410px,calc(100vw - 38px))!important}}
+@media(prefers-reduced-motion:reduce){#unifiedDrawer{transition:none!important}}
 </style></head><body>
 <header class="studio-header">
  <div class="studio-brand"><strong>N.U Game Studio</strong><span class="pill">میزکار تولید</span></div>
@@ -789,6 +806,19 @@ document.addEventListener('keydown',e=>{
   [audioWorkbench,'catAudio']
  ].forEach(([panel,category])=>{if(panel)buckets.find(x=>x.id===category).body.append(panel)});
  buckets.forEach(bucket=>drawer.append(bucket.node));
+ drawer.setAttribute('dir','rtl');
+ drawer.setAttribute('aria-label','کشوی ابزارهای میزکار');
+ const rootPanels=buckets.map(bucket=>bucket.node);
+ const activateRoot=root=>{
+  if(!root)return;
+  rootPanels.forEach(panel=>{
+   const active=panel===root;
+   panel.classList.toggle('active-section',active);
+   panel.open=active;
+  });
+  const children=[...root.querySelectorAll(':scope > .drawer-content > details')];
+  if(children.length&&!children.some(child=>child.open))children[0].open=true;
+ };
  const cameraDock=document.getElementById('cameraDock');
  if(cameraDock){
   const p=addPanel(buckets.find(x=>x.id==='cat3D'),'cameraDockPanel','دوربین و پیمایش',[cameraDock]);
@@ -818,13 +848,8 @@ document.addEventListener('keydown',e=>{
  const setOpen=value=>{
   const next=!!value;
   if(next){
-   const roots=[...drawer.children].filter(x=>x instanceof HTMLDetailsElement);
-   let active=roots.find(x=>x.open)||buckets.find(x=>x.id==='cat2D')?.node||roots[0];
-   if(active){
-    active.open=true;
-    const children=[...active.querySelectorAll(':scope > .drawer-content > details')];
-    if(children.length&&!children.some(x=>x.open))children[0].open=true;
-   }
+   const active=rootPanels.find(x=>x.open)||buckets.find(x=>x.id==='cat2D')?.node||rootPanels[0];
+   activateRoot(active);
   }
   document.body.classList.toggle('nugs-drawer-open',next);
   rail.setAttribute('aria-expanded',next?'true':'false');
@@ -862,8 +887,7 @@ document.addEventListener('keydown',e=>{
   const current=summary.parentElement;if(!(current instanceof HTMLDetailsElement))return;
   const parent=current.parentElement;
   if(parent===drawer){
-   current.open=true;
-   [...drawer.children].filter(x=>x instanceof HTMLDetailsElement&&x!==current).forEach(x=>x.open=false);
+   activateRoot(current);
   }else if(parent.classList.contains('drawer-content')){
    const root=parent.parentElement;
    if(root instanceof HTMLDetailsElement)root.open=true;
@@ -902,7 +926,7 @@ document.addEventListener('keydown',e=>{
   if(found){setOpen(true);found.root.open=true;if(found.child)found.child.open=true}
  });
  const primary=buckets.find(x=>x.id==='cat2D');
- if(primary){primary.node.open=true;const first=primary.body.querySelector(':scope > details');if(first)first.open=true}
+ if(primary)activateRoot(primary.node);
  setOpen(false);
 })();
 
