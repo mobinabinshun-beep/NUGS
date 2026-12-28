@@ -147,22 +147,22 @@ assert.match(html, /NUGS-STUDIO-DRAWER-V2/, "workspace must use the final two-le
 assert.match(html, /getElementById\(['"]nugsCategoryRail['"]\)\?\.remove\(\)/, "obsolete vertical category rail must be removed from the live DOM");
 assert.match(html, /id:'catProject',title:'پروژه و خروجی',match:t=>\/بازبینی و استخراج کد\//, "code export panel must be grouped with project outputs");
 
-assert.match(html, /#unifiedDrawer\\{direction:rtl!important;text-align:right!important;right:0!important[\\s\\S]*?transform:translateX\\(110%\\)!important/, "closed drawer must slide off-canvas from the RTL right edge");
-assert.match(html, /#nugsDrawerToggle\\{width:36px!important;min-width:36px!important/, "drawer tab must retain a usable 36px pointer target");
-assert.match(html, /#nugsDrawerToggle:before\\{width:2px!important;min-width:2px!important\\}/, "visible drawer edge must be at least two pixels wide");
+assert.match(html, /#unifiedDrawer\{direction:rtl!important;text-align:right!important;right:0!important[\s\S]*?transform:translateX\(110%\)!important/, "closed drawer must slide off-canvas from the RTL right edge");
+assert.match(html, /#nugsDrawerToggle\{width:36px!important;min-width:36px!important/, "drawer tab must retain a usable 36px pointer target");
+assert.match(html, /#nugsDrawerToggle:before\{width:2px!important;min-width:2px!important\}/, "visible drawer edge must be at least two pixels wide");
 assert.match(html, /#unifiedDrawer\{direction:rtl!important;position:fixed!important/, "drawer must overlay the canvas from the right in RTL");
 assert.match(html, /#unifiedDrawer>details>\.drawer-content/, "first drawer level must contain its child panels");
 assert.match(html, /#unifiedDrawer \.drawer-content>details>summary/, "second drawer level must expose its panel headings");
 assert.match(html, /const categories=\[/, "drawer categories must be built from one category registry");
 assert.match(html, /const buckets=categories\.map/, "all drawer categories must use the same two-level container");
 assert.match(html, /drawer\.addEventListener\('pointerover'/, "drawer categories and panels must open on hover");
-assert.match(html, /drawer\.addEventListener\('click',e=>\{[\\s\\S]*?e\.preventDefault\(\)[\\s\\S]*?activateRoot\(current\)/, "click, touch and keyboard activation must open the selected drawer level without native accidental collapse");
-assert.match(html, /#unifiedDrawer>details:not\(\.active-section\)>summary,[\\s\\S]*?display:flex!important;visibility:visible!important/, "all top-level workspace categories must remain visible and discoverable");
+assert.match(html, /drawer\.addEventListener\('click',e=>\{[\s\S]*?e\.preventDefault\(\)[\s\S]*?activateRoot\(current\)/, "click, touch and keyboard activation must open the selected drawer level without native accidental collapse");
+assert.match(html, /#unifiedDrawer>details:not\(\.active-section\)>summary,[\s\S]*?display:flex!important;visibility:visible!important/, "all top-level workspace categories must remain visible and discoverable");
 assert.match(html, /let pinned=false/, "drawer can be pinned open independently from hover");
 assert.match(html, /rail\.setAttribute\('aria-controls','unifiedDrawer'\)/, "drawer handle must expose its controlled panel");
 assert.match(html, /const children=\[\.\.\.root\.querySelectorAll\(':scope > \.drawer-content > details'\)\]/, "opening a category must restore its first visible child panel");
 assert.match(html, /stage\.addEventListener\('pointerdown'/, "neutral canvas interaction must close unpinned navigation");
-assert.match(html, /#nugsDrawerToggle:after[\\s\\S]*?width:32px;height:44px;display:grid;place-items:center/, "two-pixel edge rail must include a visible pull tab");
+assert.match(html, /#nugsDrawerToggle:after[\s\S]*?width:32px;height:44px;display:grid;place-items:center/, "two-pixel edge rail must include a visible pull tab");
 assert.match(html, /drawer\.addEventListener\('pointerout'/, "drawer categories and panels must close on pointer exit");
 assert.match(html, /const primary=buckets\.find\(x=>x\.id==='cat2D'\)/, "2D tools must be immediately discoverable");
 assert.match(html, /if\(primary\)activateRoot\(primary\.node\)/, "the 2D category must activate by default");
