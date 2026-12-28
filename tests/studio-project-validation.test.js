@@ -177,6 +177,10 @@ assert.match(html, /image-rendering=\"pixelated\"/, "SVG export must preserve pi
 assert.match(html, /پیکسل‌آرت و تصویر/, "pixel-art and image tools must have a dedicated drawer section");
 assert.match(html, /پیکسل‌آرت و تصویر/.test(html) ? /drawer2D/ : /$^/, "pixel-art section must be grouped under the 2D workspace");
 assert.match(html, /تصویر وارد شد/, "image import must report its actual result");
+
+assert.match(html, /im\.naturalWidth\*im\.naturalHeight>40000000/, "image import must bound decoded pixel dimensions");
+assert.match(html, /e\.clientX-rect\.left/, "color sampling must follow the visible canvas coordinate, including camera transforms");
+
 assert.match(html, /نمایش پیکسل‌آرت با کاهش وضوح و کوانتیزه‌کردن رنگ فعال شد/, "pixel-art conversion must report its active processing mode");
 
 const pixelStart = html.indexOf("function pixelPoint(p){");
