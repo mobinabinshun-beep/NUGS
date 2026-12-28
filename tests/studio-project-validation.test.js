@@ -241,5 +241,6 @@ assert.match(html, /o\\.mirrorX=!!\\$\\('brushMirrorX'\\)\\?\\.checked/);
 assert.match(html, /o\\.mirrorY=!!\\$\\('brushMirrorY'\\)\\?\\.checked/);
 assert.match(html, /id="brushMirrorX"/);
 assert.match(html, /id="brushMirrorY"/);
+assert.match(html, /mirroredStrokePaths\(draw\.points,c\.width,c\.height/, 'brush and pixel symmetry must be visible during live drawing preview');
 
 console.log('Studio project restore/import/session privacy validation: PASS');
