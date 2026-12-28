@@ -235,7 +235,8 @@ let items=[],sel=null,tool='select',frame=0,duration=180,fps=30,playing=false,pa
 const clone=x=>JSON.parse(JSON.stringify(x)),uid=()=>Math.random().toString(36).slice(2,10),msg=s=>$('status').textContent=s;
 function obj(type,x,y,w=60,h=60){return{id:uid(),name:type+' '+(items.length+1),type,x,y,w,h,rot:0,opacity:1,color:$('color').value,fill:$('usefill').checked?$('fill').value:'none',stroke:+$('size').value,visible:true,locked:false,points:[],keys:[],path:[],repeat:'loop',start:0,end:90,mask:1,z:0,parentId:null,brushMode:$('brushMode')?.value||'normal'}}
 
-function snap(){history.push(clone(items));if(history.length>60)history.shift();future=[]}\nfunction restoreHistory(from,to,label){if(!from.length)return msg('مرحله‌ای برای '+label+' وجود ندارد');to.push(clone(items));items=from.pop();sel=items.find(o=>o.id===sel?.id)||items[0]||null;renderLayers();if(sel)props();render();msg(label+' انجام شد')}\nfunction undo(){restoreHistory(history,future,'برگشت')}\nfunction redo(){restoreHistory(future,history,'دوباره')}
+function snap(){history.push(clone(items));if(history.length>60)history.shift();future=[]}
+function restoreHistory(from,to,label){if(!from.length)return msg('مرحله‌ای برای '+label+' وجود ندارد');to.push(clone(items));items=from.pop();sel=items.find(o=>o.id===sel?.id)||items[0]||null;renderLayers();if(sel)props();render();msg(label+' انجام شد')}\nfunction undo(){restoreHistory(history,future,'برگشت')}\nfunction redo(){restoreHistory(future,history,'دوباره')}
 const AUTOSAVE_KEY='NUGS_STUDIO_SESSION_V1',LEGACY_AUTOSAVE_KEY='NUGS_STUDIO_AUTOSAVE_V1';let autosaveTimer=0;
 function projectSnapshot(){return{format:'NUGS-PROJECT',version:2,width:c.width,height:c.height,fps,duration,frame,selectedId:sel?.id||null,camera:clone(camera),items:clone(items),bvh:window._bvh||null,savedAt:new Date().toISOString()}}
 function autosaveLocal(){if(!items.length){try{sessionStorage.removeItem(AUTOSAVE_KEY)}catch(err){}return}if(autosaveTimer)return;autosaveTimer=setTimeout(()=>{autosaveTimer=0;try{sessionStorage.setItem(AUTOSAVE_KEY,JSON.stringify(projectSnapshot()));if($('autosaveStatus'))$('autosaveStatus').textContent='ذخیرهٔ موقت این نشست انجام شد'}catch(err){if($('autosaveStatus'))$('autosaveStatus').textContent='ذخیرهٔ موقت در دسترس نیست'}},600)}
@@ -322,20 +323,20 @@ function exportCanvasImage(mime,extension){
 function xmlEscape(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[ch]))}
 function projectXml(){
  const json=JSON.stringify(projectSnapshot(),null,2);
- return '<?xml version="1.0" encoding="UTF-8"?>\\n<nugs-project format="NUGS-PROJECT" version="2"><json>'+xmlEscape(json)+'</json></nugs-project>';
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<nugs-project format="NUGS-PROJECT" version="2"><json>'+xmlEscape(json)+'</json></nugs-project>';
 }
 function projectCss(){
  const rules=items.map((o,i)=>{
   const selector='.nugs-layer-'+(i+1);
   const base=selector+' { position:absolute; left:'+o.x+'px; top:'+o.y+'px; width:'+o.w+'px; height:'+o.h+'px; opacity:'+Math.max(0,Math.min(1,+o.opacity||0))+'; transform:rotate('+(+o.rot||0)+'deg); }';
   if(!o.keys?.length)return base;
-  const frames=o.keys.slice().sort((a,b)=>a.f-b.f).map(k=>((k.f/Math.max(1,duration))*100).toFixed(3)+'% { transform:translate('+(k.x-o.x)+'px,'+(k.y-o.y)+'px) rotate('+(+k.rot||0)+'deg); opacity:'+Math.max(0,Math.min(1,+k.opacity||0))+'; }').join('\\n');
-  return base+'\\n@keyframes nugs-layer-'+(i+1)+'-motion {\\n'+frames+'\\n}';
- }).join('\\n\\n');
- return '/* NUGS Studio CSS snapshot. Geometry is exported as editable style data. */\\n'+rules+'\\n';
+  const frames=o.keys.slice().sort((a,b)=>a.f-b.f).map(k=>((k.f/Math.max(1,duration))*100).toFixed(3)+'% { transform:translate('+(k.x-o.x)+'px,'+(k.y-o.y)+'px) rotate('+(+k.rot||0)+'deg); opacity:'+Math.max(0,Math.min(1,+k.opacity||0))+'; }').join('\n');
+  return base+'\n@keyframes nugs-layer-'+(i+1)+'-motion {\n'+frames+'\n}';
+ }).join('\n\n');
+ return '/* NUGS Studio CSS snapshot. Geometry is exported as editable style data. */\n'+rules+'\n';
 }
 function projectJs(){
- return '// NUGS Studio scene data snapshot\\nconst project = '+JSON.stringify(projectSnapshot(),null,2)+';\\nexport default project;\\n';
+ return '// NUGS Studio scene data snapshot\nconst project = '+JSON.stringify(projectSnapshot(),null,2)+';\nexport default project;\n';
 }
 function projectHtml(){
  return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NUGS Studio export</title><body style="margin:0;background:#080e19">'+svgOut()+'</body></html>';
