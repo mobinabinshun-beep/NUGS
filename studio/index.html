@@ -193,6 +193,8 @@ header{padding-right:58px!important}
  #nugsCategoryRail{right:4px!important;width:48px!important}
  #nugsCategoryRail .drawer-category{width:46px!important;min-height:38px!important;max-height:38px!important}
 }
+
+.unavailable-exports{position:relative;display:flex;align-items:center;gap:4px}.unavailable-exports>summary{cursor:pointer;color:var(--muted);font-size:11px;white-space:nowrap}.unavailable-exports:not([open])>button{display:none}.unavailable-exports[open]{padding:4px 6px;border:1px solid var(--line);border-radius:7px}.unavailable-exports button:disabled{opacity:.55;cursor:not-allowed}
 </style></head><body>
 <header class="studio-header">
  <div class="studio-brand"><strong>N.U Game Studio</strong><span class="pill">میزکار تولید</span></div>
@@ -211,7 +213,7 @@ header{padding-right:58px!important}
 <section id="studioCommandBar" aria-label="مدیریت پروژه و خروجی">
  <div class="command-group" data-group="project"><span class="command-label">پروژه</span><button id="saveProjectFile">ذخیرهٔ فایل</button><button id="restoreLocal">بازیابی نشست</button><button id="importProject">بازکردن فایل</button><button id="newProject">پروژهٔ تازه</button></div>
  <div class="command-group" data-group="image"><span class="command-label">تصویر</span><button id="exportPNG">PNG</button><button id="exportJPG">JPG</button><button id="exportWEBP">WebP</button></div>
- <div class="command-group" data-group="motion"><span class="command-label">متحرک</span><button id="exportAnimatedSVG">SVG متحرک</button><span class="small">GIF و ویدیو هنوز فعال نیستند</span></div>
+ <div class="command-group" data-group="motion"><span class="command-label">متحرک</span><button id="exportAnimatedSVG">SVG متحرک</button><details class="unavailable-exports"><summary>در دست توسعه</summary><button id="exportGIF" disabled title="خروجی GIF هنوز پیاده‌سازی نشده است">GIF</button><button id="exportVideo" disabled title="خروجی ویدیو هنوز پیاده‌سازی نشده است">ویدیو</button></details></div>
  <div class="command-group" data-group="code"><span class="command-label">کد</span><button id="exportXML">XML</button><button id="exportCSS">CSS</button><button id="exportJS">JavaScript</button><button id="exportHTML">HTML</button></div>
  <span class="grow"></span><span id="autosaveStatus" class="pill" role="status" aria-live="polite">ذخیرهٔ نشست آماده</span><span class="small" id="shortcutHint">Ctrl/⌘+S ذخیره · Ctrl/⌘+Z برگشت · Ctrl/⌘+Shift+Z دوباره</span>
  <input id="projectImportFile" type="file" accept=".nugs,.json,application/json" hidden>
