@@ -220,7 +220,7 @@ assert.deepEqual(JSON.parse(JSON.stringify(pixelContext.pixelPoint({ x: 17, y: 2
 
 
 const symmetryStart = html.indexOf('function mirroredStrokePaths(');
-const symmetryEnd = html.indexOf("\\nfunction drawObject(", symmetryStart);
+const symmetryEnd = html.indexOf("\nfunction drawObject(", symmetryStart);
 assert(symmetryStart >= 0 && symmetryEnd > symmetryStart, 'mirroredStrokePaths must remain a standalone geometry helper');
 const symmetryContext = {};
 vm.createContext(symmetryContext);
