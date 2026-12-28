@@ -482,7 +482,7 @@ $('resetImageAdjustments')?.addEventListener('click',()=>{if(!sel||sel.type!=='i
 
 
 function snap(){history.push(clone(items));if(history.length>60)history.shift();future=[]}
-function restoreHistory(from,to,label){if(!from.length)return msg('مرحله‌ای برای '+label+' وجود ندارد');to.push(clone(items));items=from.pop();sel=items.find(o=>o.id===sel?.id)||items[0]||null;renderLayers();if(sel)props();render();msg(label+' انجام شد')}
+function restoreHistory(from,to,label){if(!from.length)return msg('مرحله‌ای برای '+label+' وجود ندارد');to.push(clone(items));items=from.pop();sel=items.find(o=>o.id===sel?.id)||items[0]||null;renderLayers();if(sel)props();syncLayerControls();syncMeshEditor();if(sel?.type==='image')syncImageCropControls();render();msg(label+' انجام شد')}
 function undo(){restoreHistory(history,future,'برگشت')}
 function redo(){restoreHistory(future,history,'دوباره')}
 const AUTOSAVE_KEY='NUGS_STUDIO_SESSION_V1',LEGACY_AUTOSAVE_KEY='NUGS_STUDIO_AUTOSAVE_V1';let autosaveTimer=0;
@@ -521,9 +521,10 @@ if(layerHome){
  controls.innerHTML='<div class="drawer-subtitle">ویژگی و ترتیب لایهٔ انتخابی</div><label>نام لایه <input id="layerName" type="text" maxlength="80"></label><label>شفافیت لایه <input id="layerOpacity" type="range" min="0" max="1" step=".01" value="1"></label><label>حالت ترکیب <select id="layerBlend"><option value="source-over">عادی</option><option value="multiply">ضرب</option><option value="screen">روشن‌سازی</option><option value="overlay">پوششی</option><option value="soft-light">نور نرم</option><option value="darken">تیره‌سازی</option><option value="lighten">روشن‌سازی</option><option value="difference">تفاضل</option><option value="color-dodge">افزایش نور</option><option value="color-burn">سوختگی رنگ</option></select></label><div class="row"><button id="renameLayer" type="button">ثبت نام</button><button id="moveLayerUp" type="button">یک پله جلو</button><button id="moveLayerDown" type="button">یک پله عقب</button></div><p class="small" id="layerProStatus">لایه‌ای را انتخاب کنید.</p>';
  host.prepend(controls);
 }
-function syncLayerControls(){if(!$('layerName'))return;const active=!!sel;$('layerName').disabled=!active;$('layerOpacity').disabled=!active;$('layerBlend').disabled=!active;$('renameLayer').disabled=!active;$('moveLayerUp').disabled=!active;$('moveLayerDown').disabled=!active;if(!active){$('layerName').value='';$('layerOpacity').value=1;$('layerBlend').value='source-over';return}$('layerName').value=sel.name||sel.type;$('layerOpacity').value=Number.isFinite(+sel.opacity)?sel.opacity:1;$('layerBlend').value=sel.blendMode||'source-over'}
+function syncLayerControls(){if(!$('layerName'))return;const active=!!sel;$('layerName').disabled=!active;$('layerOpacity').disabled=!active;$('layerBlend').disabled=!active;$('renameLayer').disabled=!active;$('moveLayerUp').disabled=!active;$('moveLayerDown').disabled=!active;if(!active){$('layerName').value='';$('layerOpacity').value=1;$('layerBlend').value='source-over';return}$('layerName').value=sel.name||sel.type;$('layerOpacity').value=stateAt(sel,frame).opacity??sel.opacity??1;$('layerBlend').value=sel.blendMode||'source-over'}
 $('renameLayer')?.addEventListener('click',()=>{if(!sel)return;const name=$('layerName').value.trim().slice(0,80);if(!name)return msg('نام لایه نمی‌تواند خالی باشد');snap();sel.name=name;renderLayers();render();$('layerProStatus').textContent='نام لایه ذخیره شد'});
-$('layerOpacity')?.addEventListener('input',e=>{if(!sel)return;snapOnceLayer();sel.opacity=+e.target.value;render()});
+function setSelectedLayerOpacity(value){if(!sel)return;const opacity=Math.max(0,Math.min(1,Number(value)));if(sel.keys?.length){const current=stateAt(sel,frame),key={...current,f:frame,ease:$('easing')?.value||'linear',opacity};sel.keys=sel.keys.filter(k=>k.f!==frame);sel.keys.push(key);sel.keys.sort((a,b)=>a.f-b.f)}else sel.opacity=opacity}
+$('layerOpacity')?.addEventListener('input',e=>{if(!sel)return;snapOnceLayer();setSelectedLayerOpacity(e.target.value);render()});
 $('layerBlend')?.addEventListener('change',e=>{if(!sel)return;snap();sel.blendMode=e.target.value;render()});
 let layerGestureSnapshot=null;function snapOnceLayer(){if(!layerGestureSnapshot){snap();layerGestureSnapshot=sel?.id||null}}
 $('layerOpacity')?.addEventListener('change',()=>{layerGestureSnapshot=null});
