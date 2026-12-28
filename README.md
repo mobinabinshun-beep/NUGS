@@ -51,4 +51,4 @@ This public repository contains only public product information and local projec
 
 ## مرجع یگانهٔ مستندات NUGS
 
-تمام مستندات NUGS فقط در [مخزن Documentation](https://github.com/mobinabinshun-beep/Documentation) نگهداری و اصلاح می‌شوند. پیش از هر کار مستنداتی، [NUGS-DOCUMENTATION-SINGLE-SOURCE-001](https://github.com/mobinabinshun-beep/Documentation/blob/main/00-START-HERE/NUGS-DOCUMENTATION-SINGLE-SOURCE-001-fa.md) و [دستورالعمل عامل‌ها](https://github.com/mobinabinshun-beep/Documentation/blob/main/AGENTS.md) را بخوانید. این مخزن فقط می‌تواند به سند canonical ارجاع دهد؛ نسخهٔ کامل موازی نسازید. تغییرات فقط روی `main` موجود و بدون branch/PR موازی انجام می‌شوند.
+مستندات عمومی محصول در همین مخزن نگهداری می‌شوند. اسناد عملیاتی، زیرساختی، امنیتی و جزئیات شبکهٔ داخلی در مخازن عمومی منتشر یا به آن‌ها پیوند داده نمی‌شوند. هر سند canonical در محل مجاز و خصوصی خود نگهداری می‌شود و در این مخزن نسخهٔ کامل موازی از آن ساخته نمی‌شود. تغییرات سورس فقط روی `main` موجود و بدون branch/PR موازی انجام می‌شوند.
