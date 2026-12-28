@@ -1196,3 +1196,11 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - Updated project-validation test blob: `88710e224ae7129881b85a84c0179e51147e55f7`.
 - Source commit: `c6dae60078e5a24ae5171fb83aeaf3a51089cbf5`; test commit: `a2bbe9c0a0911cbe871ea6f88f5db9df4bddbf00`.
 - The first CI attempt exposed a stale assertion about the privacy wording; the copy was restored to the canonical phrase and the test was aligned with the shared save handler. The subsequent CI run #568 was in progress at this read-back; no PASS claim is made.
+
+
+### Final UI wording and localization boundary
+- Final source blob: `4d1acd2e21f73b991cb0570cd6c20f6fd50288b8`; final test blob: `31ada4ee79254ce1a538a3f94683cd7469c13d27`.
+- The final category-rail rebuild now uses the short-label dictionary, not the full section titles. Regression coverage asserts this exact final rebuild path.
+- English and Dutch choices are disabled until complete localization exists; the Studio remains Persian-first instead of exposing a mixed-language interface.
+- GIF/video remain available only in the collapsed disabled “در دست توسعه” disclosure.
+- Latest CI for test commit `be7a979b9f632002f8e68f7452a0a3deffb724a7` had not yet appeared in the workflow query at the time of this record; do not infer PASS from the earlier successful run #568.
