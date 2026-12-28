@@ -189,7 +189,7 @@ assert.match(html, /id="brushStabilizer"/, "freehand brush stabilizer must be co
 assert.match(html, /ctx\.globalCompositeOperation=o\.blendMode/, "selected blend mode must affect layer rendering");
 assert.match(html, /p=stabilizeStrokePoint\(p\)/, "freehand strokes must pass through the stabilizer");
 const stabilizerStart = html.indexOf("function stabilizeStrokePoint(p){");
-const stabilizerEnd = html.indexOf("\\n$('importImage')", stabilizerStart);
+const stabilizerEnd = html.indexOf("\n$('importImage')", stabilizerStart);
 assert(stabilizerStart >= 0 && stabilizerEnd > stabilizerStart, "stabilizer helper must remain isolated");
 const stabilizerContext = { draw: { last: { x: 0, y: 0 } }, $: id => ({ value: id === 'brushStabilizer' ? 3 : 0 }) };
 vm.createContext(stabilizerContext);
