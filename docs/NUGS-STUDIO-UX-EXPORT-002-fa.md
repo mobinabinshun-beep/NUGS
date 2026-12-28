@@ -255,6 +255,7 @@ Studio باید ابزارهایش را واضح، قابل کشف و بدون �
 ### شواهد و مرز آزمون
 - [x] سورس inline JavaScript با V8 از نظر نحو بررسی شد.
 - [x] تغییر روی `main` موجود ثبت شد؛ هیچ branch/PR/clone/worktree یا میزکار موازی ایجاد نشد.
+- [x] فایل `studio/index.html` پس از commit دوباره از GitHub خوانده شد؛ blob SHA: `710e21670ca7e6e27f2bc48e96e8a49dcd8eb476`.
 - [ ] بازبینی واقعی Chromium/Firefox/Safari، لمس، قلم و اندازه‌های نمایشگر.
 - [ ] تأیید بارگذاری GitHub Pages و تطبیق نسخهٔ سرو‌شده با commit.
 - [ ] پذیرش دیداری/عملی مالک.
