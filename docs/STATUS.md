@@ -1248,7 +1248,7 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 
 ## Studio drawer visibility correction — 2026-12-28
 
-- علت پنهان‌شدن فرمان‌های پروژه پس از انتقال به کشو، selector سراسری `#studioCommandBar,#sessionInfo` بود.
+- چند selector مخفی‌سازی سراسری روی containerهای اولیهٔ فرمان/نشست وجود داشت؛ آن‌ها به فرزندان مستقیم `body` محدود شدند. چون router کنترل‌های فرزند را منتقل و container اولیه را حذف می‌کند، این guard به‌تنهایی علت خالی‌بودن کل کشو را ثابت نمی‌کند.
 - مخفی‌سازی به عناصر مستقیم `body` محدود شد تا نوار فرمان پس از route شدن به دستهٔ «پروژه و خروجی» قابل مشاهده بماند.
 - آزمون regression موجود برای این قرارداد گسترش یافت؛ source و test روی `main` موجود ثبت شدند.
-- کد و آزمون از GitHub دوباره‌خوانی شدند. GitHub Actions run `52352893610` روی commit `50e26a8917730ae969d56e44f5f42b7c22421ff7` موفق شد: syntax، قرارداد Studio/persistence، regression، XML، native tests و release build همگی PASS. GitHub Pages run `52353115149` برای commit `2ca886b9bee15be729e02aff70f94088c01f2042` با موفقیت deploy شد؛ آزمون مرورگر واقعی و پذیرش مالک هنوز `PENDING / NOT-VERIFIED` هستند.
+- سورس `studio/index.html` و آزمون regression از GitHub دوباره‌خوانی شدند. GitHub Actions run `52353489078` روی test commit `860ce20755286191bc6e93cd412f0c8f1ef6c0c9` موفق شد: syntax، قرارداد Studio/persistence، regression، XML، native tests و release build همگی PASS. GitHub Pages run `52353486984` برای همان commit با موفقیت build و deploy شد؛ آزمون مرورگر واقعی، بررسی نمایش محتوای همهٔ دسته‌ها و پذیرش مالک هنوز `PENDING / NOT-VERIFIED` هستند.
