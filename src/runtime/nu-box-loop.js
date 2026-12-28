@@ -106,19 +106,21 @@
     pixelRect(Math.round(x-s/2),Math.round(base-s),s,s,progress);
   }
   function rearLidFlange(x,y,size,angle,progress){
+    const width=Math.round(size);
     const thickness=Math.max(2,Math.round(size*.075));
     const flangeLength=Math.max(4,Math.round(size*.18));
-    // The short return is integral to the lid: it points into the box
-    // while closed and turns upward as the lid reaches its final pose.
-    // Draw it behind the body so the portion still inside stays occluded.
+    // Matching L-shaped returns are attached at both ends of the lid.
+    // Their long-axis footprint stays within the square's exact width.
+    // Draw behind the body so the inner portions remain naturally occluded.
     ctx.save();
     ctx.translate(Math.round(x+size/2),Math.round(y));
     ctx.rotate(angle);
     pixelRect(-thickness,0,thickness,flangeLength,progress);
+    pixelRect(-width,0,thickness,flangeLength,progress);
     ctx.restore();
   }
   function rearLid(x,y,size,angle,progress){
-    const width=Math.round(size*1.08);
+    const width=Math.round(size);
     const thickness=Math.max(2,Math.round(size*.075));
     ctx.save();
     ctx.translate(Math.round(x+size/2),Math.round(y));
