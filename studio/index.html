@@ -722,6 +722,7 @@ document.addEventListener('keydown',e=>{
  rail.addEventListener('pointerleave',e=>{
   if(e.pointerType==='touch')return;
   if(e.relatedTarget&&drawer.contains(e.relatedTarget))setOpen(true);
+  else if(!drawer.contains(document.activeElement))setOpen(false);
  });
  drawer.addEventListener('pointerover',e=>{
   if(e.pointerType==='touch')return;
