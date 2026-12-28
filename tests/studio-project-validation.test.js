@@ -16,7 +16,8 @@ const context = {
   history: ['old'], future: ['old'],
   clone: value => JSON.parse(JSON.stringify(value)),
   renderLayers() {}, props() {}, render() {},
-  window: {}
+  window: {},
+  imageCache: new Map(), pixelImageCache: new Map()
 };
 vm.createContext(context);
 vm.runInContext(implementation, context);
