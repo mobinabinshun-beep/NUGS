@@ -751,15 +751,15 @@ document.addEventListener('keydown',e=>{
  document.getElementById('nugsCategoryRail')?.remove();
  document.getElementById('nugsDrawerBackdrop')?.remove();
  const brand=drawer.querySelector('.workspace-brand');
- const sourceSections=[...drawer.querySelectorAll(':scope > details')];
+ const sourceSections=Array.from(drawer.children).filter(node=>node.tagName==='DETAILS');
  const categories=[
-  {id:'catProject',title:'پروژه و خروجی',match:t=>/بازبینی و استخراج کد/.test(t)},
   {id:'cat2D',title:'نقاشی و طراحی دوبعدی',match:t=>/ابزارهای طراحی|قلم و ظاهر|کتابخانهٔ نمونه‌ها|پیکسل‌آرت و تصویر|پالت رنگ/.test(t)},
   {id:'catLayers',title:'لایه‌ها و ویژگی‌ها',match:t=>/لایه‌ها|ویژگی‌های انتخاب‌شده|عمق، فاصله و اتصال لایه‌ها/.test(t)},
   {id:'catMotion',title:'انیمیشن و حرکت',match:t=>/مسیر حرکت|موشن‌کپچر|تایم‌لاین|کلیدفریم/.test(t)},
   {id:'cat3D',title:'سه‌بعدی و فضا',match:t=>/ابزارهای 3D|سه‌بعدی|هندسه، توپولوژی|دوربین و محورهای سه‌بعدی/.test(t)},
-  {id:'catView',title:'نمایش و تنظیمات',match:t=>/زبان میزکار/.test(t)},
-  {id:'catAudio',title:'صدا و رسانه',match:t=>/تولید صدا و آکوستیک/.test(t)}
+  {id:'catAudio',title:'صدا و رسانه',match:t=>/تولید صدا و آکوستیک/.test(t)},
+  {id:'catProject',title:'پروژه و خروجی',match:t=>/بازبینی و استخراج کد/.test(t)},
+  {id:'catView',title:'نمایش و تنظیمات',match:t=>/زبان میزکار/.test(t)}
  ];
  const makeDetails=(id,title)=>{
   const d=document.createElement('details');d.id=id;
@@ -834,9 +834,17 @@ document.addEventListener('keydown',e=>{
    const active=panel===root;
    panel.classList.toggle('active-section',active);
    panel.open=active;
+   panel.setAttribute('aria-expanded',active?'true':'false');
   });
-  const children=[...root.querySelectorAll(':scope > .drawer-content > details')];
-  if(children.length&&!children.some(child=>child.open))children[0].open=true;
+  const body=root.querySelector(':scope > .drawer-content');
+  const children=body?Array.from(body.children).filter(node=>node.tagName==='DETAILS'):[];
+  if(children.length){
+   const selected=children.find(child=>child.open)||children[0];
+   children.forEach(child=>{
+    child.open=child===selected;
+    child.setAttribute('aria-expanded',child===selected?'true':'false');
+   });
+  }
  };
  const cameraDock=document.getElementById('cameraDock');
  if(cameraDock){
@@ -867,7 +875,7 @@ document.addEventListener('keydown',e=>{
  const setOpen=value=>{
   const next=!!value;
   if(next){
-   const active=rootPanels.find(x=>x.open)||buckets.find(x=>x.id==='cat2D')?.node||rootPanels[0];
+   const active=rootPanels.find(x=>x.classList.contains('active-section'))||buckets.find(x=>x.id==='cat2D')?.node||rootPanels[0];
    activateRoot(active);
   }
   document.body.classList.toggle('nugs-drawer-open',next);
@@ -965,7 +973,14 @@ document.addEventListener('keydown',e=>{
   if(found){setOpen(true);found.root.open=true;if(found.child)found.child.open=true}
  });
  const primary=buckets.find(x=>x.id==='cat2D');
- if(primary)activateRoot(primary.node);
+ if(primary){
+  activateRoot(primary.node);
+  const firstGroup=primary.body.querySelector(':scope > details');
+  if(firstGroup){firstGroup.open=true;firstGroup.setAttribute('aria-expanded','true')}
+ }
+ drawer.dataset.primaryCategory='cat2D';
+ drawer.dataset.categoryCount=String(rootPanels.length);
+ drawer.dataset.visibleToolCount=String(drawer.querySelectorAll('.drawer-content button[data-tool]').length);
  setOpen(false);
 })();
 
