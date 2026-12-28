@@ -584,7 +584,7 @@ document.addEventListener('keydown',e=>{
  const timeline=stage.querySelector(':scope > .timeline');
  if(timeline){timeline.id='studioTimeline';const d=document.createElement('details');d.id='drawerTimeline';d.innerHTML='<summary>تایم‌لاین و ویرایش فریم‌ها</summary><div class="drawer-content"></div>';d.querySelector('.drawer-content').append(timeline);drawer.append(d)}
  // The canvas is the only persistent work surface; all surrounding controls live in drawers.
- const status=document.getElementById('status');if(status){const holder=drawer.querySelector('#nugsWorkspaceStatus')||document.createElement('div');holder.id='nugsWorkspaceStatus';holder.append(status);if(!holder.isConnected)stage.append(holder)}
+ const status=document.getElementById('status');if(status){const holder=drawer.querySelector('#nugsWorkspaceStatus');if(holder)holder.append(status)}
  // Remove the obsolete vertical category list and keep only the 2px edge tab.
  rail.textContent='';rail.setAttribute('aria-label','باز کردن کشوی اصلی');rail.setAttribute('aria-expanded','false');
  rail.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')setOpen(true)});
