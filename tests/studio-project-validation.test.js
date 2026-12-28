@@ -248,6 +248,51 @@ assert.match(html, /id="brushMirrorX"/);
 assert.match(html, /id="brushMirrorY"/);
 assert.match(html, /mirroredStrokePaths\(draw\.points,c\.width,c\.height/, 'brush and pixel symmetry must be visible during live drawing preview');
 
+assert.match(html, /id="brushPressure"/, 'pressure-sensitive stylus input must be configurable');
+assert.match(html, /p\.pressure=e\.pressure>0\?e\.pressure:\.5/, 'pointer pressure must be retained for editable strokes');
+assert.match(html, /function drawPressureStroke\(/, 'variable-width pressure stroke renderer must exist');
+assert.match(html, /o\.pressureEnabled!==false/, 'pressure behavior must be persisted per stroke');
+assert.match(html, /id="layerOpacity"/, 'selected layer opacity must be editable');
+assert.match(html, /id="layerBlend"/, 'selected layer blend mode must be editable');
+assert.match(html, /id="renameLayer"/, 'layer renaming must be wired');
+assert.match(html, /id="moveLayerUp"/, 'layer ordering controls must be wired');
+assert.match(html, /id="imageAdjustments"/, 'non-destructive image adjustments must be exposed');
+assert.match(html, /ctx\.filter='brightness\('/, 'image adjustment values must affect the rendered image');
+assert.match(html, /id="resetImageAdjustments"/, 'image adjustments must be reversible');
+assert.match(html, /id="audioWorkbench"/, 'audio generation must be an operational workbench');
+assert.match(html, /function scheduleTone\(/, 'procedural audio synthesis must have an executable tone scheduler');
+assert.match(html, /function wavBlob\(/, 'audio export must encode a WAV file');
+assert.match(html, /id="audioExport"/, 'WAV export control must be connected');
+assert.match(html, /id="ttsSpeak"/, 'speech preview must be connected');
+assert.match(html, /id="meshExtrude"/, 'mesh face extrusion must be exposed');
+assert.match(html, /id="meshSubdivide"/, 'mesh face subdivision must be exposed');
+assert.match(html, /id="meshMoveVertex"/, 'mesh vertex editing must be exposed');
+assert.match(html, /function commitMesh\(/, 'mesh operations must update the active project layer');
+assert.match(html, /NUSpatialCore\.extrudeFace/, 'mesh extrusion must use the shared spatial core');
+assert.match(html, /NUSpatialCore\.subdivideFace/, 'mesh subdivision must use the shared spatial core');
+assert.match(html, /NUSpatialCore\.moveVertex/, 'vertex editing must use the shared spatial core');
+
+const spatialSource = fs.readFileSync('src/spatial/nu-spatial-core.js', 'utf8');
+const spatialContext = { window: {} };
+vm.createContext(spatialContext);
+vm.runInContext(spatialSource, spatialContext);
+const spatial = spatialContext.window.NUSpatialCore;
+const volume = spatial.create('volume');
+assert.equal(volume.faces.length, 6, 'volume primitive must be a closed six-face mesh');
+assert.equal(spatial.validate(volume).valid, true, 'base volume topology must validate');
+const extruded = spatial.extrudeFace(volume, 1, 1.25);
+assert.equal(extruded.validation.valid, true, 'extruded mesh must validate');
+assert.equal(extruded.entity.vertices.length, 12, 'extrusion must duplicate the selected face vertices');
+assert.equal(extruded.entity.faces.length, 11, 'extrusion must create side faces and a cap');
+const subdivided = spatial.subdivideFace(extruded.entity, 0);
+assert.equal(subdivided.validation.valid, true, 'subdivided mesh must validate');
+assert.equal(subdivided.entity.vertices.length, 13, 'subdivision must add a center vertex');
+const moved = spatial.moveVertex(subdivided.entity, 0, [-1.2, -1, -1]);
+assert.equal(moved.validation.valid, true, 'vertex movement must preserve valid indices');
+assert.throws(() => spatial.extrudeFace(volume, 99, 1), /Face index does not exist/);
+assert.throws(() => spatial.moveVertex(volume, 99, [0, 0, 0]), /Vertex index does not exist/);
+
+
 console.log('Studio project restore/import/session privacy validation: PASS');
 
 const resizeStart = html.indexOf('function selectionResizeState(');
