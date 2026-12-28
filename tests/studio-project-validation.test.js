@@ -218,4 +218,28 @@ vm.runInContext(html.slice(pixelStart, pixelEnd), pixelContext);
 assert.deepEqual(JSON.parse(JSON.stringify(pixelContext.pixelPoint({ x: 17, y: 25 }))), { x: 20, y: 28 },
   "pixel coordinates must snap to the center of the configured cell");
 
+
+const symmetryStart = html.indexOf('function mirroredStrokePaths(');
+const symmetryEnd = html.indexOf("\\nfunction drawObject(", symmetryStart);
+assert(symmetryStart >= 0 && symmetryEnd > symmetryStart, 'mirroredStrokePaths must remain a standalone geometry helper');
+const symmetryContext = {};
+vm.createContext(symmetryContext);
+vm.runInContext(html.slice(symmetryStart, symmetryEnd), symmetryContext);
+const stroke = [{ x: 100, y: 50 }, { x: 120, y: 80 }];
+const noMirror = symmetryContext.mirroredStrokePaths(stroke, 1000, 500, false, false);
+const mirrorX = symmetryContext.mirroredStrokePaths(stroke, 1000, 500, true, false);
+const mirrorY = symmetryContext.mirroredStrokePaths(stroke, 1000, 500, false, true);
+const mirrorBoth = symmetryContext.mirroredStrokePaths(stroke, 1000, 500, true, true);
+assert.equal(noMirror.length, 1, 'symmetry disabled must preserve one stroke');
+assert.equal(mirrorX.length, 2, 'horizontal symmetry must create two strokes');
+assert.equal(mirrorY.length, 2, 'vertical symmetry must create two strokes');
+assert.equal(mirrorBoth.length, 4, 'dual-axis symmetry must create four strokes');
+assert.deepEqual(JSON.parse(JSON.stringify(mirrorX[1][0])), { x: 900, y: 50 });
+assert.deepEqual(JSON.parse(JSON.stringify(mirrorY[1][0])), { x: 100, y: 450 });
+assert.deepEqual(JSON.parse(JSON.stringify(mirrorBoth[3][0])), { x: 900, y: 450 });
+assert.match(html, /o\\.mirrorX=!!\\$\\('brushMirrorX'\\)\\?\\.checked/);
+assert.match(html, /o\\.mirrorY=!!\\$\\('brushMirrorY'\\)\\?\\.checked/);
+assert.match(html, /id="brushMirrorX"/);
+assert.match(html, /id="brushMirrorY"/);
+
 console.log('Studio project restore/import/session privacy validation: PASS');
