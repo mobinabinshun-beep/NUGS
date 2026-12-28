@@ -109,13 +109,11 @@
     const width=Math.round(size);
     const thickness=Math.max(2,Math.round(size*.075));
     const flangeLength=Math.max(4,Math.round(size*.18));
-    // Matching L-shaped returns are attached at both ends of the lid.
-    // Their long-axis footprint stays within the square's exact width.
-    // Draw behind the body so the inner portions remain naturally occluded.
+    // Keep only the second L-shaped return at the far end of the lid.
+    // Draw behind the body so its inner portion remains naturally occluded.
     ctx.save();
     ctx.translate(Math.round(x+size/2),Math.round(y));
     ctx.rotate(angle);
-    pixelRect(-thickness,0,thickness,flangeLength,progress);
     pixelRect(-width,0,thickness,flangeLength,progress);
     ctx.restore();
   }
