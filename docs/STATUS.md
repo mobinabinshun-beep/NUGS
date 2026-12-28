@@ -1171,10 +1171,21 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 
 ## Studio operational hardening — 2026-12-28
 
-- Source reviewed on `main`: `studio/index.html` (pre-change blob SHA `635cb7c2ea35c878728a943d8201edebf3e53ce5`).
+- Source reviewed on `main`: `studio/index.html` (pre-change blob SHA `3ee36e360287d4b789cd5207509a0264f5846dc0`).
 - Added keyboard shortcuts: Ctrl/⌘+S saves the canonical NUGS v2 file; Ctrl/⌘+Z undo; Ctrl/⌘+Shift+Z and Ctrl/⌘+Y redo. Shortcuts are ignored while focus is in input, textarea, select or editable content.
 - Main operation and autosave status outputs now use accessible live-region semantics; keyboard focus styling and a compact shortcut hint were added.
 - Both visible project-save controls share one canonical save handler.
 - Documentation corrected against executable source: GIF/video are disabled; XML is a JSON-in-XML envelope; JavaScript is a data module without frame evaluator; CSS is a limited snapshot; undo/redo tracks layer-array snapshots only.
 - Automated source-contract checks were added for keyboard shortcuts and accessible status announcements.
 - Verification boundary: this entry records implementation intent only. Do not mark CI, Pages deployment, browser/device acceptance or owner acceptance successful until independently observed for the resulting commit.
+
+
+## Studio navigation and terminology consolidation — 2026-12-28
+- Current source reviewed on `main`: `studio/index.html`, pre-change blob SHA `3ee36e360287d4b789cd5207509a0264f5846dc0`.
+- Removed roadmap-only panels and inactive placeholder controls from primary navigation; did not claim or add their backend functionality.
+- Merged brush-mode settings into the existing brush/appearance group.
+- Reorganized project actions and exports into a compact command hierarchy; removed repeated visible aliases from the header.
+- Shortened category-rail labels, exposed the active section title, and added accessible active-state semantics.
+- Moved session/privacy explanation and legacy-autosave cleanup into a collapsible section.
+- Corrected the Project Index export summary: GIF/video are disabled in the current source.
+- Static source-contract tests were added. Browser/device interaction, deployed visual inspection and owner acceptance remain pending until observed.
