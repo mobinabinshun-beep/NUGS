@@ -330,7 +330,8 @@ function projectXml(){
 function projectCss(){
  const rules=items.map((o,i)=>{
   const selector='.nugs-layer-'+(i+1);
-  const animation=o.keys?.length?' animation:nugs-layer-'+(i+1)+'-motion '+(Math.max(1,duration)/Math.max(1,fps))+'s linear '+(o.repeat==='once'?'1':'infinite')+(o.repeat==='pingpong'?' alternate':'')+'; animation-fill-mode:both;':'';\n  const base=selector+' { position:absolute; left:'+o.x+'px; top:'+o.y+'px; width:'+o.w+'px; height:'+o.h+'px; opacity:'+Math.max(0,Math.min(1,+o.opacity||0))+'; transform:rotate('+(+o.rot||0)+'deg);'+animation+' }';
+  const animation=o.keys?.length?' animation:nugs-layer-'+(i+1)+'-motion '+(Math.max(1,duration)/Math.max(1,fps))+'s linear '+(o.repeat==='once'?'1':'infinite')+(o.repeat==='pingpong'?' alternate':'')+'; animation-fill-mode:both;':'';
+  const base=selector+' { position:absolute; left:'+o.x+'px; top:'+o.y+'px; width:'+o.w+'px; height:'+o.h+'px; opacity:'+Math.max(0,Math.min(1,+o.opacity||0))+'; transform:rotate('+(+o.rot||0)+'deg);'+animation+' }';
   if(!o.keys?.length)return base;
   const frames=o.keys.slice().sort((a,b)=>a.f-b.f).map(k=>((k.f/Math.max(1,duration))*100).toFixed(3)+'% { transform:translate('+(k.x-o.x)+'px,'+(k.y-o.y)+'px) rotate('+(+k.rot||0)+'deg); opacity:'+Math.max(0,Math.min(1,+k.opacity||0))+'; }').join('\n');
   return base+'\n@keyframes nugs-layer-'+(i+1)+'-motion {\n'+frames+'\n}';
