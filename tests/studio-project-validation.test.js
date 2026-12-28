@@ -167,7 +167,7 @@ assert.match(html, /primary\.node\.open=true/, "the 2D category must open by def
 assert.match(html, /addPanel\(buckets\.find\(x=>x\.id==='catMotion'\),'timelinePanel'/, "timeline controls must be moved into the motion drawer");
 assert.match(html, /addPanel\(project,'projectSession','نشست و حریم خصوصی'/, "session guidance must be inside the project drawer");
 assert.match(html, /#nugsCategoryRail,#nugsDrawerBackdrop,#nugsDrawerClose\{display:none!important\}/, "the vertical category rail must not appear in the workspace");
-assert.match(html, /#studioCommandBar,#sessionInfo\{display:none!important\}/, "legacy command rows must not remain above the canvas");
+assert.match(html, /body>#studioCommandBar,body>#sessionInfo\{display:none!important\}/, "command rows are hidden only at their original top-level location");
 
 assert.match(html, /option value="en" disabled>English — در دست توسعه/ , "incomplete English localization must not be selectable");
 assert.match(html, /option value="nl" disabled>Nederlands — در دست توسعه/, "incomplete Dutch localization must not be selectable");
