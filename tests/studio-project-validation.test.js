@@ -146,6 +146,11 @@ assert.match(html, /data-group="code"/, "code exports must be grouped together")
 assert.match(html, /NUGS-HIERARCHICAL-RTL-DRAWER-V1/, "workspace must use the hierarchical RTL drawer shell");
 assert.match(html, /width:2px!important/, "collapsed drawer access rail must remain two pixels wide");
 assert.match(html, /right:0!important[\s\S]*?transform:translateX\(105%\)/, "drawer must enter from the right edge");
+
+assert.match(html, /#unifiedDrawer\{position:fixed!important/, "drawer must overlay the canvas instead of reserving workspace columns");
+assert.match(html, /\.stage>\.viewport\{width:100%;height:calc\(100dvh - 46px\)/, "canvas viewport must retain the full workspace surface beneath the drawer");
+assert.match(html, /#nugsDrawerToggle\{position:fixed!important[\s\S]*?width:2px!important/, "overlay drawer access must keep the two-pixel edge rail");
+
 assert.match(html, /direction:rtl!important/, "drawer content must use RTL layout");
 assert.match(html, /Hover opens each drawer level/, "drawer levels must support hover opening");
 assert.match(html, /Exclusive siblings at each level/, "only one drawer path may remain open at each level");
