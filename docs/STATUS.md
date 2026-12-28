@@ -11,7 +11,7 @@
 - GitHub Pages deployment run `52345994478`: SUCCESS. Live browser inspection and owner acceptance remain pending.
 - Browser QA for stylus pressure, blend modes, AudioContext, WAV download, mesh manipulation and undo/redo remains pending.
 - Not yet complete: full professional painting engine/color management, full 3D renderer/sculpt/UV/rig/IK, live mocap, multitrack video editing, physical audio engine/mixer, exported TTS assets, Unity/Godot end-to-end build adapters.
-- Private implementation/architecture record: Documentation `05-PROJECT-SPECIFICATIONS/NUGS-INTEGRATED-STUDIO-ARCHITECTURE-001-fa.md`.
+- Detailed implementation and architecture records are maintained in an authorized private documentation area; public status intentionally omits its location and internal paths.
 
 ---
 
@@ -28,7 +28,7 @@
 - Browser/device interaction, Pages-served commit identity, full feature QA and owner acceptance: NOT VERIFIED / PENDING.
 - Professional 3D mesh/sculpt/rig, live motion capture, video editing/encoding, audio synthesis/TTS, game-engine adapters and complete export graph remain staged work; visible menu presence is not proof of implementation.
 - Product UX details: `docs/NUGS-STUDIO-UX-EXPORT-002-fa.md`.
-- Private integrated architecture and execution gates remain in the canonical Documentation repository; no operational infrastructure details are copied here.
+- Integrated architecture and execution gates remain in private canonical records; public status contains no internal infrastructure map or private repository path.
 
 ---
 
@@ -674,7 +674,7 @@ Decision record: docs/architecture/NU-ADR-003-engine-domain-and-budget-architect
 - The owner directly instructed that the animation be implemented in the real Entry Gate and published for review; the former document-only/no-implementation gate is superseded.
 - First source correction: removed the reduced-motion rule's forced `.nu-box` opacity of `1!important`, which blocked the outgoing box's fade keyframes. The relay animation itself remains active for reduced-motion users.
 - No keyframe timing, box geometry, markup, entry lifecycle, black-void stage, camera/runtime modules or unrelated styles were changed in this correction.
-- Documentation baseline: `Documentation/05-PROJECT-SPECIFICATIONS/NUGS-ANIMATION-LOADER-MOTION-SPEC-001-fa.md` v1.1.0. Iterative review authorized; visual acceptance pending.
+- Detailed motion baseline and revision history are retained in the private canonical motion record. Iterative review is authorized; visual acceptance remains pending.
 - Real-browser and deployed Pages verification remain required before claiming the visible result is correct.
 
 
@@ -966,7 +966,7 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 
 ## Motion authority reconciliation — NUGS-ENTRY-DEBUG-005
 
-- The Documentation repository's motion specification contains historical revision 1.9.0 (Step–Stop A→B→C, 7.2s). The newer 2026-12-24 owner-defined `NUGS-BOX-LOOP-MASTER-001` is the current behavior authority where the sequences conflict.
+- Historical motion revisions remain in the private canonical record. Where sequences conflict, the owner-defined `NUGS-BOX-LOOP-MASTER-001` remains the current behavior authority.
 - The final CSS zone-tracking block is not the newer Master alternating behind-to-front handoff. The older Step–Stop block in the same CSS file is overridden and must not be reactivated by assumption.
 - Ground contact meaning is independently fixed by `NUGS-GROUND-BASELINE-001` v1.0.0: square support edge meets the fixed baseline. Geometry and visual acceptance remain pending.
 
@@ -1251,4 +1251,4 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - علت پنهان‌شدن فرمان‌های پروژه پس از انتقال به کشو، selector سراسری `#studioCommandBar,#sessionInfo` بود.
 - مخفی‌سازی به عناصر مستقیم `body` محدود شد تا نوار فرمان پس از route شدن به دستهٔ «پروژه و خروجی» قابل مشاهده بماند.
 - آزمون regression موجود برای این قرارداد گسترش یافت؛ source و test روی `main` موجود ثبت شدند.
-- کد و آزمون از GitHub دوباره‌خوانی شدند. اجرای CI پس از این اصلاح، مشاهدهٔ Pages در مرورگر واقعی و پذیرش مالک هنوز `PENDING / NOT-VERIFIED` است.
+- کد و آزمون از GitHub دوباره‌خوانی شدند. GitHub Actions run `52352893610` روی commit `50e26a8917730ae969d56e44f5f42b7c22421ff7` موفق شد: syntax، قرارداد Studio/persistence، آزمون regression، XML، native tests و release build همگی PASS. Pages run آخرین commit عمومی پس از ثبت این اصلاح باید تکمیل شود؛ مشاهدهٔ مرورگر واقعی و پذیرش مالک `PENDING / NOT-VERIFIED` است.
