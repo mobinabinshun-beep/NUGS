@@ -109,6 +109,7 @@ const controlContracts = [
   ["undo control", /\$\('undo'\)\.onclick=undo/],
   ["redo control", /\$\('redo'\)\.onclick=redo/],
   ["help control", /\$\('help'\)\.onclick=/],
+  ["SVG vector export", /\$\('exportSVG'\)\.onclick=/],
   ["PNG export", /\$\('exportPNG'\)\.onclick=/],
   ["JPG export", /\$\('exportJPG'\)\.onclick=/],
   ["WebP export", /\$\('exportWEBP'\)\.onclick=/],
@@ -128,6 +129,9 @@ assert.match(html, /id="exportVideo" disabled/, "video must not be advertised as
 assert.match(html, /function downloadProjectFile\(\)/, "canonical project download handler must remain available");
 assert.match(html, /\$\('save'\)\.onclick=downloadProjectFile/, "legacy save alias must use the canonical download handler");
 assert.match(html, /\$\('saveProjectFile'\)\.onclick=downloadProjectFile/, "visible save action must use the canonical download handler");
+assert.match(html, /function svgOut\(animated=true\)/, "SVG export must support a static vector snapshot");
+assert.match(html, /if\(animated&&keys.length>1\)/, "static SVG must omit keyframe animation");
+assert.match(html, /if\(animated&&o\.path&&o\.path\.length>1\)/, "static SVG must omit path animation");
 assert.match(html, /function projectXml\(/);
 assert.match(html, /function projectCss\(/);
 assert.match(html, /function projectJs\(/);
