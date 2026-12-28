@@ -577,3 +577,6 @@ The two square elements are persistent scene content. A request to animate the b
 - Repeated project controls and roadmap-only placeholder panels were removed from the primary navigation. Implemented tools and their existing control IDs remain in place.
 - Session/privacy guidance is collapsible; legacy autosave cleanup is no longer a primary action.
 - Real-browser and owner visual acceptance remain pending.
+
+
+- Localization boundary: Studio currently exposes Persian as the active interface language. English and Dutch remain disabled until complete localization is verified; standard technical format names remain unchanged.
