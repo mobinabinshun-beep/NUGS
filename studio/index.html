@@ -147,17 +147,82 @@ header{padding-right:58px!important}
 @media(max-width:850px){#unifiedDrawer{top:50px!important;width:min(380px,calc(100vw - 58px))!important}#nugsDrawerToggle{top:56px!important}#nugsCategoryRail{top:106px!important;bottom:8px!important}.layout{padding:0!important}.layout>.stage{min-height:calc(100dvh - 70px)!important}}
 @media(max-width:480px){#unifiedDrawer .drawer-content .tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}#studioCommandBar{margin-right:54px!important;max-height:58px!important}#nugsCategoryRail{right:5px!important;width:38px!important}#nugsCategoryRail .drawer-category{width:38px!important;min-height:38px!important;max-height:38px!important}}
 :focus-visible{outline:2px solid var(--cyan)!important;outline-offset:2px}#shortcutHint{white-space:nowrap}#studioCommandBar{align-items:center}#autosaveStatus{min-width:145px;text-align:center}@media(max-width:850px){#shortcutHint{display:none}#studioCommandBar{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}#studioCommandBar .command-group{flex:0 0 auto}}
+
+/* Studio interface consolidation: one command hierarchy, short category labels, no roadmap-only panels. */
+.studio-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;background:#101a2a;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.studio-brand,.studio-header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.studio-brand strong{font-size:16px;color:var(--cyan)}
+.studio-header-actions button{min-height:34px;padding:6px 10px}
+.studio-header .legacy-command{display:none!important}
+#studioCommandBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-height:none!important;overflow:visible!important;margin:8px 12px!important;padding:8px 10px!important;border-radius:10px;background:#101a2a;border:1px solid var(--line)}
+#studioCommandBar .command-group{display:flex;align-items:center;gap:5px;padding-inline-end:8px;border-inline-end:1px solid var(--line)}
+#studioCommandBar .command-label{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
+#studioCommandBar button{min-height:34px;padding:6px 9px;font-size:12px;white-space:nowrap}
+#studioCommandBar .grow{flex:1}
+#shortcutHint{font-size:10px;white-space:nowrap}
+#autosaveStatus{min-width:120px;text-align:center}
+.session-info{margin:0 12px 8px;border:1px solid var(--line);border-radius:8px;background:#0d1828}
+.session-info>summary{cursor:pointer;padding:8px 11px;color:var(--muted);font-size:12px}
+.session-info-content{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 11px 10px}
+.session-info-content p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+#unifiedDrawer{width:min(420px,calc(100vw - 72px))!important;padding:12px!important}
+#unifiedDrawer .workspace-brand span{display:block!important;font-size:11px!important}
+#unifiedDrawer details.active-section>summary{display:flex!important;position:sticky;top:0;z-index:5;padding:10px 4px!important;border-bottom:1px solid var(--line);background:#101b2c;color:var(--cyan);font-size:15px;font-weight:700}
+#unifiedDrawer details.active-section>summary:after{content:''}
+#nugsCategoryRail{width:54px!important;right:6px!important;gap:6px!important}
+#nugsCategoryRail .drawer-category{width:52px!important;min-height:40px!important;max-height:40px!important;padding:4px 2px!important;font-size:10px!important;line-height:1.2!important;writing-mode:horizontal-tb!important;white-space:nowrap!important}
+#nugsCategoryRail .drawer-category:before{content:none!important}
+#nugsCategoryRail .drawer-category[aria-pressed="true"]{border-color:var(--cyan)!important;background:#1c3c55!important;color:#fff!important}
+#unifiedDrawer .drawer-content{gap:10px!important}
+#unifiedDrawer .drawer-content label{display:flex;flex-direction:column;gap:4px;line-height:1.5}
+#unifiedDrawer .drawer-content .row label{min-width:0}
+#unifiedDrawer .workspace-hint{font-size:11px;line-height:1.65}
+@media(max-width:850px){
+ .studio-header{align-items:flex-start;flex-direction:column;position:relative}
+ .studio-header-actions{width:100%;overflow-x:auto;flex-wrap:nowrap}
+ #studioCommandBar{margin:6px!important;overflow-x:auto!important;flex-wrap:nowrap!important;scrollbar-width:thin}
+ #studioCommandBar .command-group{flex:0 0 auto}
+ #shortcutHint{display:none}
+ .session-info{margin:6px}
+ #unifiedDrawer{width:min(420px,calc(100vw - 66px))!important}
+}
+@media(max-width:480px){
+ .studio-brand strong{font-size:14px}
+ .studio-header-actions button{flex:0 0 auto}
+ .session-info-content{align-items:flex-start;flex-direction:column}
+ #nugsCategoryRail{right:4px!important;width:48px!important}
+ #nugsCategoryRail .drawer-category{width:46px!important;min-height:38px!important;max-height:38px!important}
+}
 </style></head><body>
-<header><strong>N.U Game Studio</strong><span class="pill">نسخهٔ آزمایشی · ابزارهای فعال و محدودیت‌ها مشخص‌اند</span><button id="new">پروژهٔ نو</button><button id="undo">برگشت</button><button id="redo">دوباره</button><button id="play">▶ پخش</button><button id="stop">■ توقف</button><button id="save">ذخیرهٔ پروژه</button><button id="load">بازکردن پروژه</button><button id="svg">خروجی SVG</button><button id="htmlout">خروجی HTML</button><button id="help">راهنما</button><span style="color:var(--muted);margin-inline-start:auto;font-size:11px">یک میز کار · همه ابزارها در کشوهای سمت راست</span><input id="file" type="file" accept=".nugs,.json,application/json" hidden></header>
-<section id="studioCommandBar" aria-label="خروجی و مدیریت پروژه">
- <div class="command-group"><span class="command-label">پروژهٔ فعال</span><button id="saveProjectFile">ذخیرهٔ فایل NUGS</button><button id="restoreLocal">بازیابی نشست</button><button id="importProject">جایگزینی با پروژه</button><button id="newProject">پروژهٔ تازه</button><button id="clearOldAutosave">پاک‌سازی ذخیرهٔ قدیمی</button></div>
- <div class="command-group"><span class="command-label">تصویر</span><button id="exportPNG">PNG</button><button id="exportJPG">JPG</button><button id="exportWEBP">WebP</button></div>
- <div class="command-group"><span class="command-label">انیمیشن</span><button id="exportGIF" disabled title="خروجی GIF هنوز پیاده‌سازی نشده است">GIF · در دست توسعه</button><button id="exportVideo" disabled title="خروجی ویدیو هنوز پیاده‌سازی نشده است">ویدیو · در دست توسعه</button><button id="exportAnimatedSVG">SVG متحرک</button></div>
- <div class="command-group"><span class="command-label">کد</span><button id="exportXML">XML</button><button id="exportCSS">CSS</button><button id="exportJS">JavaScript</button><button id="exportHTML">HTML</button></div>
- <span class="grow"></span><span id="autosaveStatus" class="pill" role="status" aria-live="polite">ذخیرهٔ نشست آماده</span><span class="small" id="shortcutHint">میان‌برها: Ctrl/⌘+S ذخیره · Ctrl/⌘+Z برگشت · Ctrl/⌘+Shift+Z دوباره</span>
+<header class="studio-header">
+ <div class="studio-brand"><strong>N.U Game Studio</strong><span class="pill">میزکار تولید</span></div>
+ <nav class="studio-header-actions" aria-label="فرمان‌های اصلی">
+  <button id="new" class="legacy-command" aria-hidden="true" tabindex="-1">پروژهٔ نو</button>
+  <button id="undo" title="برگشت">↶ برگشت</button><button id="redo" title="دوباره">↷ دوباره</button>
+  <button id="play">▶ پخش</button><button id="stop">■ توقف</button>
+  <button id="save" class="legacy-command" aria-hidden="true" tabindex="-1">ذخیره</button>
+  <button id="load" class="legacy-command" aria-hidden="true" tabindex="-1">بازکردن</button>
+  <button id="svg" class="legacy-command" aria-hidden="true" tabindex="-1">SVG</button>
+  <button id="htmlout" class="legacy-command" aria-hidden="true" tabindex="-1">HTML</button>
+  <button id="help">راهنما</button>
+ </nav>
+ <input id="file" type="file" accept=".nugs,.json,application/json" hidden>
+</header>
+<section id="studioCommandBar" aria-label="مدیریت پروژه و خروجی">
+ <div class="command-group" data-group="project"><span class="command-label">پروژه</span><button id="saveProjectFile">ذخیرهٔ فایل</button><button id="restoreLocal">بازیابی نشست</button><button id="importProject">بازکردن فایل</button><button id="newProject">پروژهٔ تازه</button></div>
+ <div class="command-group" data-group="image"><span class="command-label">تصویر</span><button id="exportPNG">PNG</button><button id="exportJPG">JPG</button><button id="exportWEBP">WebP</button></div>
+ <div class="command-group" data-group="motion"><span class="command-label">متحرک</span><button id="exportAnimatedSVG">SVG متحرک</button><span class="small">GIF و ویدیو هنوز فعال نیستند</span></div>
+ <div class="command-group" data-group="code"><span class="command-label">کد</span><button id="exportXML">XML</button><button id="exportCSS">CSS</button><button id="exportJS">JavaScript</button><button id="exportHTML">HTML</button></div>
+ <span class="grow"></span><span id="autosaveStatus" class="pill" role="status" aria-live="polite">ذخیرهٔ نشست آماده</span><span class="small" id="shortcutHint">Ctrl/⌘+S ذخیره · Ctrl/⌘+Z برگشت · Ctrl/⌘+Shift+Z دوباره</span>
  <input id="projectImportFile" type="file" accept=".nugs,.json,application/json" hidden>
 </section>
-<p role="note" style="margin:6px 12px;color:#9eafc5;font-size:12px">در هر نشست فقط یک پروژه فعال است. پروژه‌های دیگر فقط به‌صورت فایل وارد می‌شوند و تا زمان جایگزینی، بارگذاری یا رندر نمی‌شوند. ذخیرهٔ موقت فقط در نشست همین زبانه انجام می‌شود؛ برای ادامه در نشست یا دستگاه دیگر، فایل NUGS را ذخیره و نزد خود نگه دارید. فایل خروجی رمزگذاری‌شده نیست؛ گذرواژه و کلیدهای محرمانه را در پروژه قرار ندهید.</p>
+<details id="sessionInfo" class="session-info">
+ <summary>مدیریت نشست و حریم خصوصی</summary>
+ <div class="session-info-content">
+  <p>در هر نشست فقط یک پروژه فعال است. ذخیرهٔ موقت به همین زبانه محدود است. برای ادامه در نشست یا دستگاه دیگر، فایل NUGS را ذخیره کنید. فایل پروژه رمزگذاری نشده است؛ گذرواژه و کلیدهای محرمانه را در آن قرار ندهید.</p>
+  <button id="clearOldAutosave">پاک‌سازی ذخیرهٔ قدیمی</button>
+ </div>
+</details>
 <div class="layout">
 <aside class="panel"><h3>ابزارهای طراحی</h3><div class="tools" id="tools">
 <button data-tool="select" class="active">↖ انتخاب</button><button data-tool="brush">✎ قلم‌مو</button><button data-tool="eraser">⌫ پاک‌کن</button><button data-tool="line">／ خط</button><button data-tool="rect">□ مستطیل</button><button data-tool="ellipse">◯ بیضی</button><button data-tool="circle">○ دایره</button><button data-tool="polygon">⬡ چندضلعی</button><button data-tool="text">T نوشته</button><button data-tool="bone">🦴 استخوان</button><button data-tool="cube">◇ حجم 3D</button><button data-tool="camera">◎ دوربین</button></div><hr><h3>قلم و ظاهر</h3><label>رنگ</label><input id="color" type="color" value="#42e7ee" style="width:100%"><div class="row"><label>ضخامت<input id="size" type="range" min="1" max="60" value="6"></label><label>شفافیت<input id="alpha" type="range" min="0.05" max="1" step=".05" value="1"></label></div><label>رنگ داخل</label><input id="fill" type="color" value="#42e7ee" style="width:100%"><label><input id="usefill" type="checkbox"> پرکردن شکل</label><hr><h3>کتابخانهٔ نمونه‌ها</h3><select id="preset" style="width:100%"><option value="nugs">NUGS — مرجع A/B/C و محوشدن</option><option value="bounce">پرش و برخورد نمایشی</option><option value="walk">اسکلت راه‌رونده 2D</option><option value="cube">مکعب ایزومتریک</option><option value="title">موشن‌گرافیک عنوان</option><option value="orbit">مدار سیاره‌ای 2D</option></select><button id="addpreset" style="width:100%;margin-top:6px">بارگذاری نمونه</button><p class="small">نمونه‌ها قابل ویرایش و ذخیره‌اند؛ هر نمونه یک نقطهٔ شروع است.</p></aside>
@@ -191,12 +256,7 @@ const priority=['لایه‌ها','ابزارهای طراحی','قلم و ظا�
 const sections=[...drawer.querySelectorAll(':scope > details')];
 sections.sort((a,b)=>{const label=x=>x.querySelector(':scope > summary')?.textContent.trim()||'';const ai=priority.findIndex(x=>label(a).includes(x)),bi=priority.findIndex(x=>label(b).includes(x));return (ai<0?999:ai)-(bi<0?999:bi)});
 sections.forEach(section=>{section.open=false;drawer.append(section)});
-const advanced=document.createElement('details');advanced.innerHTML='<summary>مدل‌سازی، مجسمه‌سازی و مواد</summary><div class="drawer-content"><div class="workspace-hint">قفسهٔ یکپارچهٔ ابزارهای مدل‌سازی در برنامهٔ توسعه: حجم‌سازی و تراش، توپولوژی، UV، رنگ‌آمیزی سطح، قلم‌موهای حجمی، پارچه و لباس، مو و متریال. این بخش هنوز موتور واقعی مدل‌سازی سه‌بعدی ندارد.</div><label>نمایش مدل <select><option>نمایش سه‌بعدی — در حال توسعه</option><option>نمای روبه‌رو</option><option>نمای بالا</option><option>نمای جانبی</option></select></label><label>جهت دوربین <select><option>آزاد — در حال توسعه</option><option>بالا</option><option>پایین</option><option>چپ</option><option>راست</option></select></label></div>';drawer.append(advanced);
 const spatial=document.createElement('details');spatial.id='spatialWorkbench';spatial.innerHTML='<summary>هندسه، توپولوژی و مقیاس‌های جهان</summary><div class="drawer-content"><div class="workspace-hint">هستهٔ فضایی مشترک: نقطه، خط راست، نیم‌خط و پاره‌خط به‌صورت primitives ریاضی مستقل از رندر ذخیره می‌شوند. داده‌ها در XYZ محلی‌اند؛ پیش‌نمایش فعلی شماتیک است.</div><div class="tools spatial-tools"><button data-spatial="point">نقطه</button><button data-spatial="line">خط راست</button><button data-spatial="ray">نیم‌خط</button><button data-spatial="segment">پاره‌خط</button><button data-spatial="surface">سطح</button><button data-spatial="volume">حجم</button><button data-spatial="topology">توپولوژی مش</button><button data-spatial="atom">اتم</button><button data-spatial="atmosphere">اتمسفر</button><button data-spatial="universe">یونیورس</button></div><p class="small" id="spatialInfo">هر عنصر به‌صورت موجودیت داده‌ای با مختصات محلی XYZ ساخته می‌شود. توپولوژی دارای رأس/یال/وجه و اعتبارسنجی اتصال است؛ اتم، اتمسفر و یونیورس نیز دادهٔ سلسله‌مراتبی دارند.</p></div>';drawer.append(spatial);
-const animation=document.createElement('details');animation.innerHTML='<summary>حرکت، ریگ و موشن‌کپچر</summary><div class="drawer-content"><div class="workspace-hint">تایم‌لاین و کلیدفریم دوبعدی و ورود BVH در ابزار فعلی فعال است. ریگ سه‌بعدی، ضبط زندهٔ دوربین، رهگیری بدن/دست/چهره و انتقال حرکت به مدل هنوز پیاده‌سازی نشده‌اند.</div></div>';drawer.append(animation);
-const sound=document.createElement('details');sound.innerHTML='<summary>صدا از رنگ، حجم و حرکت</summary><div class="drawer-content"><div class="workspace-hint">طرح موتور هم‌نگاشت: رنگ و گرمی، روشنایی، اشباع، حجم، ارتفاع، تیزی لبه، سرعت و شدت حرکت به پارامترهای زیر و بمی، بلندی، طیف و بافت صدا متصل می‌شوند. تولید و استخراج صوت هنوز پیاده‌سازی نشده است.</div><label>شدت رنگ / شدت صدا <input type="range" min="0" max="100" value="60" disabled></label><label>گرمی رنگ / گرمی صدا <input type="range" min="0" max="100" value="50" disabled></label></div>';drawer.append(sound);
-const exportBox=document.createElement('details');exportBox.innerHTML='<summary>ساخت، بسته‌بندی و خروجی</summary><div class="drawer-content"><div class="workspace-hint">خروجی‌های فعال: فایل پروژهٔ NUGS، PNG/JPG/WebP، SVG متحرک، HTML، XML داده و فایل‌های CSS/JavaScript. GIF و ویدیو در این نسخه غیرفعال‌اند. خروجی صدا، مش سه‌بعدی و بستهٔ نصب هنوز پیاده‌سازی نشده‌اند؛ EXE و APK به زنجیرهٔ ساخت و امضای مخصوص هر سیستم‌عامل نیاز دارند.</div></div>';drawer.append(exportBox);
-const blueprint=document.createElement('details');blueprint.innerHTML='<summary>بلوپرینت، راهنما و کنترل دقت</summary><div class="drawer-content"><div class="workspace-hint">بلوپرینت سه‌پیکسلی آبی نئونی، راهنماهای هندسی، اسنپ، تثبیت خط، لرزش‌گیری قلم و کپچر موقعیت در نقشهٔ توسعهٔ میز کار ثبت شدند؛ هنوز همهٔ این کنترل‌ها به ابزارهای عملیاتی متصل نیستند.</div></div>';drawer.append(blueprint);
 const codeWorkbench=document.createElement('details');codeWorkbench.id='codeWorkbench';codeWorkbench.innerHTML='<summary>بازبینی و استخراج کد</summary><div class="drawer-content"><label>نوع کد <select id="codeKind"><option value="html">HTML کامل</option><option value="xml">XML پروژه</option><option value="css">CSS حرکت</option><option value="js">JavaScript صحنه</option><option value="svg">SVG</option></select></label><textarea id="codePreview" spellcheck="false" readonly placeholder="پیش‌نمایش کد تولیدشده"></textarea><div class="code-actions"><button id="refreshCode">به‌روزرسانی کد</button><button id="copyCode">کپی کد</button></div><p class="small">کدها از وضعیت جاری پروژه تولید می‌شوند؛ فایل‌های جداگانه نیز از نوار خروجی قابل دریافت‌اند.</p></div>';drawer.append(codeWorkbench);
 
 /* Compact category rail + one focused slide-over drawer. */
@@ -205,7 +265,25 @@ drawerToggle.onclick=()=>{document.body.classList.toggle('nugs-drawer-open');dra
 const drawerBackdrop=document.createElement('button');drawerBackdrop.id='nugsDrawerBackdrop';drawerBackdrop.type='button';drawerBackdrop.setAttribute('aria-label','بستن کشوی ابزارها');drawerBackdrop.onclick=()=>document.body.classList.remove('nugs-drawer-open');document.body.append(drawerBackdrop);
 const categoryRail=document.createElement('nav');categoryRail.id='nugsCategoryRail';categoryRail.setAttribute('aria-label','دسته‌بندی ابزارها');
 let drawerSections=[...drawer.querySelectorAll(':scope > details')];
-drawerSections.forEach((section,index)=>{const title=section.querySelector(':scope > summary')?.textContent.trim()||'ابزارها';const btn=document.createElement('button');btn.type='button';btn.className='drawer-category';btn.textContent=title;btn.title=title;btn.onclick=()=>{drawerSections.forEach(x=>x.classList.remove('active-section'));drawerSections[index].classList.add('active-section');drawerSections[index].open=true;document.body.classList.add('nugs-drawer-open');drawerToggle.setAttribute('aria-expanded','true');};categoryRail.append(btn)});
+const categoryNames={
+ 'لایه‌ها':'لایه','ابزارهای طراحی':'ابزار','قلم و ظاهر':'قلم','ویژگی‌های انتخاب‌شده':'ویژگی','کتابخانهٔ نمونه‌ها':'نمونه',
+ 'مسیر حرکت':'حرکت','ابزارهای 3D و ریگ':'ریگ','موشن‌کپچر':'موشن','هندسه، توپولوژی و مقیاس‌های جهان':'فضا',
+ 'دوربین و محورهای سه‌بعدی':'دوربین','عمق، فاصله و اتصال لایه‌ها':'اتصال','پالت رنگ سه‌سطحی':'رنگ','زبان میزکار':'زبان',
+ 'بازبینی و استخراج کد':'کد'
+};
+drawerSections.forEach((section,index)=>{
+ const title=section.querySelector(':scope > summary')?.textContent.trim()||'ابزارها';
+ if(!section.id)section.id='nugs-panel-'+(index+1);
+ const btn=document.createElement('button');btn.type='button';btn.className='drawer-category';
+ btn.textContent=categoryNames[title]||title.slice(0,5);btn.title=title;
+ btn.setAttribute('aria-label','باز کردن بخش '+title);btn.setAttribute('aria-controls',section.id);
+ btn.setAttribute('aria-pressed',index===0?'true':'false');
+ btn.onclick=()=>{
+  drawerSections.forEach((x,i)=>{x.classList.toggle('active-section',i===index);x.open=i===index;categoryRail.children[i].setAttribute('aria-pressed',i===index?'true':'false')});
+  document.body.classList.add('nugs-drawer-open');drawerToggle.setAttribute('aria-expanded','true');
+ };
+ categoryRail.append(btn);
+});
 document.body.append(categoryRail);
 if(drawerSections.length){drawerSections.forEach(x=>{x.open=false;x.classList.remove('active-section')});drawerSections[0].classList.add('active-section');drawerSections[0].open=true}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.body.classList.remove('nugs-drawer-open');drawerToggle.setAttribute('aria-expanded','false')}});
@@ -221,7 +299,9 @@ $('layerZ').oninput=e=>{if(sel){sel.z=+e.target.value;render()}};
 $('layerSpacing').onchange=e=>{let gap=+e.target.value;items.forEach((o,i)=>{if(o!==sel)o.z=(i-(items.length-1)/2)*gap});renderLayers();render()};
 $('applyLayerRelation').onclick=()=>{if(!sel)return;snap();let id=$('layerParent').value;if(id===sel.id)return;let p=items.find(o=>o.id===id);if(p){let cur=p,seen=new Set([sel.id]);while(cur){if(seen.has(cur.id)){msg('اتصال حلقه‌ای مجاز نیست');return}seen.add(cur.id);cur=items.find(o=>o.id===cur.parentId)}}if(p){let ps=stateAt(p,frame);sel.x-=ps.x;sel.y-=ps.y;sel.z=(+sel.z||0)-(+p.z||0)}sel.parentId=id||null;renderLayers();render();msg('اتصال لایه ثبت شد')};
 $('clearLayerRelation').onclick=()=>{if(sel){snap();sel.parentId=null;renderLayers();render();msg('اتصال لایه قطع شد')}};
-const brushTools=document.createElement('details');brushTools.id='brushWorkbench';brushTools.innerHTML='<summary>قلم، فیدینگ، هایلایت و محوکن</summary><div class="drawer-content"><label>حالت قلم <select id="brushMode"><option value="normal">قلم معمولی</option><option value="soft">قلم نرم / فیدینگ</option><option value="highlighter">هایلایتر</option><option value="blur">محوکن</option></select></label><p class="small">فیدینگ و قلم نرم در این رابط یک گروه‌اند؛ هایلایتر نیمه‌شفاف و محوکن با پخش لبه نمایش داده می‌شوند.</p></div>';drawer.append(brushTools);
+const brushTools=document.createElement('details');brushTools.id='brushWorkbench';brushTools.innerHTML='<summary>قلم، فیدینگ، هایلایت و محوکن</summary><div class="drawer-content"><label>حالت قلم <select id="brushMode"><option value="normal">قلم معمولی</option><option value="soft">قلم نرم</option><option value="highlighter">هایلایتر</option><option value="blur">محوکن</option></select></label><p class="small">قلم نرم و محوکن با پخش لبه کار می‌کنند؛ هایلایتر نیمه‌شفاف است.</p></div>';
+const brushHome=[...drawer.querySelectorAll(':scope > details')].find(x=>x.querySelector(':scope > summary')?.textContent.trim()==='قلم و ظاهر');
+if(brushHome){brushHome.querySelector('.drawer-content').append(...brushTools.querySelector('.drawer-content').childNodes);brushTools.remove()}else drawer.append(brushTools);
 const palette=document.createElement('details');palette.id='paletteWorkbench';palette.innerHTML='<summary>پالت رنگ سه‌سطحی</summary><div class="drawer-content"><label>منبع پالت <select id="paletteMode"><option value="default">پالت پایه</option><option value="image">استخراج از تصویر</option><option value="custom">پالت شخصی</option></select></label><div class="nugs-palette" id="paletteSwatches"></div><label>بارگذاری تصویر برای استخراج رنگ <input id="paletteImage" type="file" accept="image/*"></label><label>افزودن رنگ جاری به پالت شخصی <button id="addCustomColor">افزودن رنگ</button></label><p class="small" id="paletteStatus">پالت پایه فعال است.</p></div>';drawer.append(palette);
 const basePalette=['#ff435e','#42e7ee','#a4ff45','#ffffff','#000000','#ffb020','#7b61ff','#273b57','#f2d6b3','#e879f9','#22c55e','#64748b'];let customPalette=[];try{customPalette=JSON.parse(localStorage.getItem('NUGS_CUSTOM_PALETTE')||'[]').filter(x=>/^#[0-9a-f]{6}$/i.test(x))}catch(e){}let imagePalette=[];
 function paintPalette(){if(!$('paletteMode'))return;let mode=$('paletteMode').value,colors=mode==='image'?imagePalette:mode==='custom'?customPalette:basePalette;let host=$('paletteSwatches');host.innerHTML='';colors.forEach(col=>{let b=document.createElement('button');b.className='nugs-swatch';b.style.background=col;b.title=col;b.onclick=()=>{$('color').value=col;$('fill').value=col};host.append(b)})}
@@ -387,7 +467,7 @@ $('toolSearch').addEventListener('input',e=>{
  const buttons=[...categoryRail.children];
  const matches=drawerSections.map(section=>!query||section.textContent.toLocaleLowerCase().includes(query));
  buttons.forEach((button,index)=>button.hidden=!matches[index]);
- if(query){const first=matches.findIndex(Boolean);if(first>=0){drawerSections.forEach(x=>x.classList.remove('active-section'));drawerSections[first].classList.add('active-section');drawerSections[first].open=true;document.body.classList.add('nugs-drawer-open');drawerToggle.setAttribute('aria-expanded','true')}}
+ if(query){const first=matches.findIndex(Boolean);if(first>=0){drawerSections.forEach((x,i)=>{x.classList.toggle('active-section',i===first);x.open=i===first;categoryRail.children[i].setAttribute('aria-pressed',i===first?'true':'false')});document.body.classList.add('nugs-drawer-open');drawerToggle.setAttribute('aria-expanded','true')}}
 });
 const projectDrop=$('projectDrop');
 if(projectDrop){
