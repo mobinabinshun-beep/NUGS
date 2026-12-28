@@ -157,4 +157,34 @@ assert.match(html, /aria-expanded/, "the drawer toggle must expose its expanded 
 assert.match(html, /id="sessionInfo"/, "session and privacy guidance must be collapsible");
 assert.doesNotMatch(html, /const sound=document\.createElement/, "non-operational sound roadmap must not appear as an interactive tool");
 assert.doesNotMatch(html, /const advanced=document\.createElement/, "placeholder 3D model panel must not appear as an operational tool");
+
+assert.match(html, /data-tool="pixel"/, "pixel pencil must be exposed as a real canvas tool");
+assert.match(html, /data-tool="pixel-eraser"/, "pixel eraser must be exposed as a real canvas tool");
+assert.match(html, /data-tool="fill"/, "shape fill tool must be wired");
+assert.match(html, /data-tool="picker"/, "canvas color sampler must be wired");
+assert.match(html, /function pixelPoint\(p\)/, "pixel tools must snap to a configurable pixel grid");
+assert.match(html, /id="pixelSize"/, "pixel cell size must be configurable");
+assert.match(html, /id="pixelGrid"/, "pixel grid overlay must be user-controlled");
+assert.match(html, /id="importImage"/, "local raster image import must be available");
+assert.match(html, /file\.size>12\*1024\*1024/, "raster import must enforce a bounded file size");
+assert.match(html, /id="pixelizeImage"/, "selected image must support pixel-art conversion");
+assert.match(html, /id="restoreImage"/, "pixel-art preview must be reversible to the source image");
+assert.match(html, /colorLevels/, "pixel-art image conversion must expose color quantization");
+assert.match(html, /o\.type==='pixel'\|\|o\.type==='pixel-eraser'/, "pixel strokes must be rendered from editable project data");
+assert.match(html, /o\.type==='image'&&o\.imageData/, "imported images must remain editable project layers");
+assert.match(html, /image-rendering=\"pixelated\"/, "SVG export must preserve pixel-art rendering intent");
+assert.match(html, /پیکسل‌آرت و تصویر/, "pixel-art and image tools must have a dedicated drawer section");
+assert.match(html, /پیکسل‌آرت و تصویر/.test(html) ? /drawer2D/ : /$^/, "pixel-art section must be grouped under the 2D workspace");
+assert.match(html, /تصویر وارد شد/, "image import must report its actual result");
+assert.match(html, /نمایش پیکسل‌آرت با کاهش وضوح و کوانتیزه‌کردن رنگ فعال شد/, "pixel-art conversion must report its active processing mode");
+
+const pixelStart = html.indexOf("function pixelPoint(p){");
+const pixelEnd = html.indexOf("\\n$('importImage')", pixelStart);
+assert(pixelStart >= 0 && pixelEnd > pixelStart, "pixel snapping helper must remain isolated");
+const pixelContext = { $: id => ({ value: id === 'pixelSize' ? 8 : 1 }) };
+vm.createContext(pixelContext);
+vm.runInContext(html.slice(pixelStart, pixelEnd), pixelContext);
+assert.deepEqual(JSON.parse(JSON.stringify(pixelContext.pixelPoint({ x: 17, y: 25 }))), { x: 20, y: 28 },
+  "pixel coordinates must snap to the center of the configured cell");
+
 console.log('Studio project restore/import/session privacy validation: PASS');
