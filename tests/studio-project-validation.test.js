@@ -136,4 +136,14 @@ assert.match(html, /function downloadProjectFile\(\)/, "canonical project downlo
 assert.match(html, /document\.addEventListener\('keydown',e=>\{[\s\S]*?e\.key\.toLowerCase\(\)==='s'[\s\S]*?e\.key\.toLowerCase\(\)==='z'[\s\S]*?e\.key\.toLowerCase\(\)==='y'/, "save, undo and redo keyboard shortcuts must be wired");
 assert.match(html, /if\(editing\)return/, "keyboard shortcuts must not hijack text editing controls");
 
+assert.match(html, /class="studio-header"/, "Studio must have one compact primary header");
+assert.match(html, /data-group="project"/, "project actions must be grouped together");
+assert.match(html, /data-group="image"/, "image exports must be grouped together");
+assert.match(html, /data-group="motion"/, "motion exports must be grouped together");
+assert.match(html, /data-group="code"/, "code exports must be grouped together");
+assert.match(html, /categoryNames=\{[\s\S]*?'لایه‌ها':'لایه'[\s\S]*?'بازبینی و استخراج کد':'کد'/, "category rail must use short, consistent Persian labels");
+assert.match(html, /aria-pressed/, "category navigation must expose its active state");
+assert.match(html, /id="sessionInfo"/, "session and privacy guidance must be collapsible");
+assert.doesNotMatch(html, /const sound=document\.createElement/, "non-operational sound roadmap must not appear as an interactive tool");
+assert.doesNotMatch(html, /const advanced=document\.createElement/, "placeholder 3D model panel must not appear as an operational tool");
 console.log('Studio project restore/import/session privacy validation: PASS');
