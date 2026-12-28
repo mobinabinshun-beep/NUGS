@@ -148,6 +148,11 @@ assert.match(html, /width:2px!important/, "collapsed drawer access rail must rem
 assert.match(html, /right:0!important[\s\S]*?transform:translateX\(105%\)/, "drawer must enter from the right edge");
 
 assert.match(html, /#unifiedDrawer\{position:fixed!important/, "drawer must overlay the canvas instead of reserving workspace columns");
+
+assert.match(html, /#unifiedDrawer details>summary\{display:flex!important;visibility:visible!important/, "drawer section headings must override the legacy hidden-summary rule");
+assert.match(html, /const primary2D=buckets\.find\(x=>x\.g\.id==='drawer2D'\)/, "the 2D workspace must be immediately discoverable in the drawer");
+assert.match(html, /primary2D\.d\.open=true/, "the primary 2D drawer section must open by default");
+
 assert.match(html, /\.stage>\.viewport\{width:100%;height:calc\(100dvh - 46px\)/, "canvas viewport must retain the full workspace surface beneath the drawer");
 assert.match(html, /#nugsDrawerToggle\{position:fixed!important[\s\S]*?width:2px!important/, "overlay drawer access must keep the two-pixel edge rail");
 
