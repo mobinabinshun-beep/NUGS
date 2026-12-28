@@ -130,4 +130,10 @@ assert.match(html, /function projectXml\(/);
 assert.match(html, /function projectCss\(/);
 assert.match(html, /function projectJs\(/);
 
+assert.match(html, /id="status" role="status" aria-live="polite"/, "main status must be announced to assistive technology");
+assert.match(html, /id="autosaveStatus" class="pill" role="status" aria-live="polite"/, "autosave status must be announced to assistive technology");
+assert.match(html, /function downloadProjectFile\(\)/, "canonical project download must have one shared handler");
+assert.match(html, /document\.addEventListener\('keydown',e=>\{[\s\S]*?e\.key\.toLowerCase\(\)==='s'[\s\S]*?e\.key\.toLowerCase\(\)==='z'[\s\S]*?e\.key\.toLowerCase\(\)==='y'/, "save, undo and redo keyboard shortcuts must be wired");
+assert.match(html, /if\(editing\)return/, "keyboard shortcuts must not hijack text editing controls");
+
 console.log('Studio project restore/import/session privacy validation: PASS');
