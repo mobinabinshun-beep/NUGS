@@ -158,12 +158,12 @@ assert.match(html, /const buckets=categories\.map/, "all drawer categories must 
 assert.match(html, /drawer\.addEventListener\('pointerover'/, "drawer categories and panels must open on hover");
 assert.match(html, /let pinned=false/, "drawer can be pinned open independently from hover");
 assert.match(html, /rail\.setAttribute\('aria-controls','unifiedDrawer'\)/, "drawer handle must expose its controlled panel");
-assert.match(html, /const children=\[\.\.\.active\.querySelectorAll\(':scope > \.drawer-content > details'\)\]/, "opening the drawer must restore a visible first child panel");
+assert.match(html, /const children=\[\.\.\.root\.querySelectorAll\(':scope > \.drawer-content > details'\)\]/, "opening a category must restore its first visible child panel");
 assert.match(html, /stage\.addEventListener\('pointerdown'/, "neutral canvas interaction must close unpinned navigation");
 assert.match(html, /width:28px;height:44px;display:grid;place-items:center/, "two-pixel edge rail must include a visible pull tab");
 assert.match(html, /drawer\.addEventListener\('pointerout'/, "drawer categories and panels must close on pointer exit");
 assert.match(html, /const primary=buckets\.find\(x=>x\.id==='cat2D'\)/, "2D tools must be immediately discoverable");
-assert.match(html, /primary\.node\.open=true/, "the 2D category must open by default");
+assert.match(html, /if\(primary\)activateRoot\(primary\.node\)/, "the 2D category must activate by default");
 assert.match(html, /addPanel\(buckets\.find\(x=>x\.id==='catMotion'\),'timelinePanel'/, "timeline controls must be moved into the motion drawer");
 assert.match(html, /addPanel\(project,'projectSession','نشست و حریم خصوصی'/, "session guidance must be inside the project drawer");
 assert.match(html, /#nugsCategoryRail,#nugsDrawerBackdrop,#nugsDrawerClose\{display:none!important\}/, "the vertical category rail must not appear in the workspace");
