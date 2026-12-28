@@ -537,7 +537,7 @@ The two square elements are persistent scene content. A request to animate the b
 - Drawer: persistent 320px desktop panel, tool search, expandable groups, responsive full-width mobile layout; removed hover-only 56px collapse.
 - Canvas/animation: corrected shape placement, line direction, circle constraint, destination-out eraser, scaled camera pan, current-frame key editing and easing presets.
 - Project portability: `.nugs` v2 JSON package, `.nugs/.json` import, drag/drop, local autosave, startup auto-restore and manual restore.
-- Exports: PNG/JPG/WebP, animated SVG, GIF, MP4/WebM according to MediaRecorder support, XML, CSS, JavaScript and HTML.
+- Exports currently active in source: PNG/JPG/WebP, animated SVG, XML envelope, CSS snapshot, JavaScript data module and HTML/SVG document. GIF and video controls are disabled.
 - Canonical specification, limits and acceptance checklist: `docs/NUGS-STUDIO-UX-EXPORT-002-fa.md`.
 - V8 syntax and a two-frame GIF encoder smoke test passed; real browser/Pages and owner acceptance remain pending.
 
@@ -569,3 +569,11 @@ The two square elements are persistent scene content. A request to animate the b
 - پیاده‌سازی: `studio/index.html`; آزمون: `tests/studio-project-validation.test.js`.
 - سند مرجع، راهنمای کاربر، معیارهای پذیرش و محدودیت‌ها: [NUGS-STUDIO-SESSION-PRIVACY-001](NUGS-STUDIO-SESSION-PRIVACY-001-fa.md).
 - آزمون lifecycle واقعی مرورگر و benchmark حافظه هنوز باز است.
+
+## Studio navigation consolidation — 2026-12-28
+- The single Studio entry remains `studio/index.html`; no alternate workbench or duplicate project surface was introduced.
+- Primary actions and export actions are separated into one compact header and four named command groups.
+- Category rail labels are short Persian terms; the full section title is visible in the selected panel.
+- Repeated project controls and roadmap-only placeholder panels were removed from the primary navigation. Implemented tools and their existing control IDs remain in place.
+- Session/privacy guidance is collapsible; legacy autosave cleanup is no longer a primary action.
+- Real-browser and owner visual acceptance remain pending.
