@@ -1204,3 +1204,10 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - English and Dutch choices are disabled until complete localization exists; the Studio remains Persian-first instead of exposing a mixed-language interface.
 - GIF/video remain available only in the collapsed disabled “در دست توسعه” disclosure.
 - Latest CI for test commit `be7a979b9f632002f8e68f7452a0a3deffb724a7` had not yet appeared in the workflow query at the time of this record; do not infer PASS from the earlier successful run #568.
+
+
+### CI verification — navigation consolidation
+- [x] GitHub Actions run #572 succeeded for test commit `be7a979b9f632002f8e68f7452a0a3deffb724a7`: [run #572](https://github.com/mobinabinshun-beep/NUGS/actions/runs/52218414391).
+- Passed steps: JavaScript runtime syntax, Studio inline JavaScript/persistence contract, Studio project validation, celestial preview XML, native core tests and release build.
+- The successful run includes the final source blob `4d1acd2e21f73b991cb0570cd6c20f6fd50288b8` and test blob `31ada4ee79254ce1a538a3f94683cd7469c13d27`.
+- GitHub Pages deployment and visual browser acceptance were not confirmed by this workflow result.
