@@ -280,6 +280,10 @@ assert.match(html, /\[audioWorkbench,'catAudio'\]/, 'audio workbench must surviv
 assert.match(html, /id:'catAudio',title:'صدا و رسانه'/, 'audio must have a discoverable top-level drawer category');
 assert.match(html, /body>#studioCommandBar,body>#sessionInfo\{display:none!important\}/, 'project commands must be hidden only while they are direct body children, then remain visible after drawer routing');
 assert.doesNotMatch(html, /#studioCommandBar,#sessionInfo\{display:none!important\}/, 'drawer-routed project commands must not remain globally hidden');
+assert.match(html, /body>#studioCommandBar\{display:none!important\}/, 'project command bar is hidden only before it is moved into the drawer');
+assert.match(html, /body>#sessionInfo\{display:none!important\}/, 'session information is hidden only at its original top-level location');
+assert.doesNotMatch(html, /\n#studioCommandBar\{display:none!important\}/, 'project command bar must not have a global hidden rule');
+assert.doesNotMatch(html, /\n#sessionInfo\{display:none!important\}/, 'session information must not have a global hidden rule');
 
 
 const spatialSource = fs.readFileSync('src/spatial/nu-spatial-core.js', 'utf8');
