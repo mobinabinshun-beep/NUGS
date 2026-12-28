@@ -1,3 +1,18 @@
+# NUGS Studio production-capability implementation — 2026-12-28
+
+- Studio source changes: pressure-aware editable strokes, ink/airbrush presets, selected-layer rename/opacity/blend/reorder, non-destructive image brightness/contrast/saturation/hue.
+- Shared spatial core: closed cube mesh plus validated face extrusion, face subdivision and vertex movement; controls are connected in the existing unified spatial drawer.
+- Audio: browser oscillator synthesis with material/impact profiles and optional color-to-pitch mapping; PCM16 mono WAV export; browser speech preview.
+- Existing canonical files only; no new workspace, parallel engine, branch or repository.
+- Regression tests expanded in `tests/studio-project-validation.test.js`; spatial core operations passed isolated V8 tests.
+- Studio inline JavaScript syntax: PASS.
+- CI for test commit `692fdbd2969ba5b2c882874f90524123e1269c7a`: pending; no PASS claim.
+- Browser QA for stylus pressure, blend modes, AudioContext, WAV download, mesh manipulation and undo/redo remains pending.
+- Not yet complete: full professional painting engine/color management, full 3D renderer/sculpt/UV/rig/IK, live mocap, multitrack video editing, physical audio engine/mixer, exported TTS assets, Unity/Godot end-to-end build adapters.
+- Private implementation/architecture record: Documentation `05-PROJECT-SPECIFICATIONS/NUGS-INTEGRATED-STUDIO-ARCHITECTURE-001-fa.md`.
+
+---
+
 # N.U Game Studio — Studio UX implementation record (2026-12-28)
 
 - Canonical Studio source: `studio/index.html`; public entry: https://mobinabinshun-beep.github.io/NUGS/studio/
