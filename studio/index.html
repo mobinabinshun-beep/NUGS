@@ -459,8 +459,15 @@ drawerSections=[...drawer.querySelectorAll(':scope > details')];
 categoryRail.innerHTML='';
 drawerSections.forEach((section,index)=>{
  const title=section.querySelector(':scope > summary')?.textContent.trim()||'ابزارها';
- const btn=document.createElement('button');btn.type='button';btn.className='drawer-category';btn.textContent=title;btn.title=title;
- btn.onclick=()=>{drawerSections.forEach(x=>x.classList.remove('active-section'));section.classList.add('active-section');section.open=true;document.body.classList.add('nugs-drawer-open');drawerToggle.setAttribute('aria-expanded','true')};
+ if(!section.id)section.id='nugs-panel-'+(index+1);
+ const btn=document.createElement('button');btn.type='button';btn.className='drawer-category';
+ btn.textContent=categoryNames[title]||title.slice(0,5);btn.title=title;
+ btn.setAttribute('aria-label','باز کردن بخش '+title);btn.setAttribute('aria-controls',section.id);
+ btn.setAttribute('aria-pressed',index===0?'true':'false');
+ btn.onclick=()=>{
+  drawerSections.forEach((x,i)=>{x.classList.toggle('active-section',i===index);x.open=i===index;categoryRail.children[i].setAttribute('aria-pressed',i===index?'true':'false')});
+  document.body.classList.add('nugs-drawer-open');drawerToggle.setAttribute('aria-expanded','true');
+ };
  categoryRail.append(btn);
 });
 drawerSections.forEach((section,index)=>{section.open=index===0;section.classList.toggle('active-section',index===0)});
