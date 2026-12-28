@@ -158,13 +158,18 @@ assert.match(html, /#unifiedDrawer\{direction:rtl!important;position:fixed!impor
 assert.match(html, /#unifiedDrawer>details>\.drawer-content/, "first drawer level must contain its child panels");
 assert.match(html, /#unifiedDrawer \.drawer-content>details>summary/, "second drawer level must expose its panel headings");
 assert.match(html, /const categories=\[/, "drawer categories must be built from one category registry");
+assert.match(html, /const sourceSections=Array\.from\(drawer\.children\)\.filter\(node=>node\.tagName==='DETAILS'\)/, "existing tool panels must be collected directly from the drawer DOM");
+assert.match(html, /\{id:'cat2D',title:'نقاشی و طراحی دوبعدی'/, "2D production tools must be the first visible workspace category");
+assert.match(html, /drawer\.dataset\.visibleToolCount=String\(drawer\.querySelectorAll\('\.drawer-content button\[data-tool\]'\)\.length\)/, "drawer boot must expose a measurable count of routed canvas tools");
+assert.match(html, /const active=rootPanels\.find\(x=>x\.classList\.contains\('active-section'\)\)/, "reopening the drawer must preserve the selected category");
+
 assert.match(html, /const buckets=categories\.map/, "all drawer categories must use the same two-level container");
 assert.match(html, /drawer\.addEventListener\('pointerover'/, "drawer categories and panels must open on hover");
 assert.match(html, /drawer\.addEventListener\('click',e=>\{[\s\S]*?e\.preventDefault\(\)[\s\S]*?activateRoot\(current\)/, "click, touch and keyboard activation must open the selected drawer level without native accidental collapse");
 assert.match(html, /#unifiedDrawer>details:not\(\.active-section\)>summary,[\s\S]*?display:flex!important;visibility:visible!important/, "all top-level workspace categories must remain visible and discoverable");
 assert.match(html, /let pinned=false/, "drawer can be pinned open independently from hover");
 assert.match(html, /rail\.setAttribute\('aria-controls','unifiedDrawer'\)/, "drawer handle must expose its controlled panel");
-assert.match(html, /const children=\[\.\.\.root\.querySelectorAll\(':scope > \.drawer-content > details'\)\]/, "opening a category must restore its first visible child panel");
+assert.match(html, /const children=body\?Array\.from\(body\.children\)\.filter\(node=>node\.tagName==='DETAILS'\):\[\]/, "opening a category must discover its direct second-level groups without selector-scope ambiguity");
 assert.match(html, /stage\.addEventListener\('pointerdown'/, "neutral canvas interaction must close unpinned navigation");
 assert.match(html, /#nugsDrawerToggle:after[\s\S]*?width:32px;height:44px;display:grid;place-items:center/, "two-pixel edge rail must include a visible pull tab");
 assert.match(html, /drawer\.addEventListener\('pointerout'/, "drawer categories and panels must close on pointer exit");
