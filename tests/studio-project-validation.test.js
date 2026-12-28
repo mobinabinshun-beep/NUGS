@@ -102,4 +102,32 @@ importContext.restoreProjectData = () => { restored = true; };
 assert.equal(importContext.importProjectData({ items: [] }), true);
 assert.equal(restored, true);
 
+
+const controlContracts = [
+  ["new project control", /\$\('new'\)\.onclick=/],
+  ["undo control", /\$\('undo'\)\.onclick=undo/],
+  ["redo control", /\$\('redo'\)\.onclick=redo/],
+  ["help control", /\$\('help'\)\.onclick=/],
+  ["PNG export", /\$\('exportPNG'\)\.onclick=/],
+  ["JPG export", /\$\('exportJPG'\)\.onclick=/],
+  ["WebP export", /\$\('exportWEBP'\)\.onclick=/],
+  ["animated SVG export", /\$\('exportAnimatedSVG'\)\.onclick=/],
+  ["XML export", /\$\('exportXML'\)\.onclick=/],
+  ["CSS export", /\$\('exportCSS'\)\.onclick=/],
+  ["JavaScript export", /\$\('exportJS'\)\.onclick=/],
+  ["HTML export", /\$\('exportHTML'\)\.onclick=/],
+  ["tool search", /\$\('toolSearch'\)\.addEventListener\('input'/],
+  ["project drag and drop", /projectDrop\.addEventListener\('drop'/],
+  ["code preview refresh", /\$\('refreshCode'\)\.onclick=/],
+  ["code copy", /\$\('copyCode'\)\.onclick=/]
+];
+for (const [label, pattern] of controlContracts) assert.match(html, pattern, label + " must be wired");
+assert.match(html, /id="exportGIF" disabled/, "GIF must not be advertised as active before an encoder exists");
+assert.match(html, /id="exportVideo" disabled/, "video must not be advertised as active before a recorder exists");
+assert.match(html, /\$\('save'\)\.onclick=\(\)=>download\('nugs-studio\.nugs',JSON\.stringify\(projectSnapshot\(\)/,
+  "the primary Save button must emit the canonical NUGS v2 project");
+assert.match(html, /function projectXml\(/);
+assert.match(html, /function projectCss\(/);
+assert.match(html, /function projectJs\(/);
+
 console.log('Studio project restore/import/session privacy validation: PASS');
