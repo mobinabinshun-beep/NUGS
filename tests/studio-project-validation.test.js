@@ -256,10 +256,10 @@ assert.match(html, /id="layerOpacity"/, 'selected layer opacity must be editable
 assert.match(html, /id="layerBlend"/, 'selected layer blend mode must be editable');
 assert.match(html, /id="renameLayer"/, 'layer renaming must be wired');
 assert.match(html, /id="moveLayerUp"/, 'layer ordering controls must be wired');
-assert.match(html, /id="imageAdjustments"/, 'non-destructive image adjustments must be exposed');
+assert.match(html, /imageAdjustGroup\.id='imageAdjustments'/, 'non-destructive image adjustments must be exposed');
 assert.match(html, /ctx\.filter='brightness\('/, 'image adjustment values must affect the rendered image');
 assert.match(html, /id="resetImageAdjustments"/, 'image adjustments must be reversible');
-assert.match(html, /id="audioWorkbench"/, 'audio generation must be an operational workbench');
+assert.match(html, /audioWorkbench\.id='audioWorkbench'/, 'audio generation must be an operational workbench');
 assert.match(html, /function scheduleTone\(/, 'procedural audio synthesis must have an executable tone scheduler');
 assert.match(html, /function wavBlob\(/, 'audio export must encode a WAV file');
 assert.match(html, /id="audioExport"/, 'WAV export control must be connected');
