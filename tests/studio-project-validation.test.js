@@ -236,7 +236,7 @@ assert.match(html, /const categories=\[/, "drawer categories must be built from 
 assert.match(html, /const sourceSections=Array\.from\(drawer\.children\)\.filter\(node=>node\.tagName==='DETAILS'\)/, "existing tool panels must be collected directly from the drawer DOM");
 assert.match(html, /\{id:'cat2D',title:'نقاشی و طراحی دوبعدی'/, "2D production tools must be the first visible workspace category");
 assert.match(html, /drawer\.dataset\.visibleToolCount=String\(drawer\.querySelectorAll\('\.drawer-content button\[data-tool\]'\)\.length\)/, "drawer boot must expose a measurable count of routed canvas tools");
-assert.match(html, /const active=rootPanels\.find\(x=>x\.classList\.contains\('active-section'\)\)/, "reopening the drawer must preserve the selected category");
+assert.match(html, /const setOpen=value=>\{[\s\S]*?document\.body\.classList\.toggle\('nugs-drawer-open',next\)/, "reopening the drawer must preserve the selected category and subgroup without resetting the hierarchy");
 
 assert.match(html, /const buckets=categories\.map/, "all drawer categories must use the same two-level container");
 assert.doesNotMatch(html, /drawer\.addEventListener\('pointerover'/, "hover must never switch drawer categories");
