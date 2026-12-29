@@ -94,7 +94,7 @@ const autosaveContext = {
     setItem(key, value) { storedSession = { key, value }; },
     removeItem(key) { removedSession = key === 'NUGS_STUDIO_SESSION_V1'; }
   },
-  projectSnapshot() { return { items: this.items, frame: 12 }; },
+  projectSnapshot() { return { items: autosaveContext.items, frame: 12 }; },
   $() { return { textContent: '' }; },
   window: { addEventListener(name, fn) { if (name === 'pagehide') pagehideHandler = fn; } }
 };
