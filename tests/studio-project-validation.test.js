@@ -333,6 +333,31 @@ assert.throws(() => spatial.extrudeFace(volume, 99, 1), /Face index does not exi
 assert.throws(() => spatial.moveVertex(volume, 99, [0, 0, 0]), /Vertex index does not exist/);
 
 
+
+assert.match(html, /function zipCrc32\\(bytes\\)/, 'ZIP CRC-32 helper must be present');
+assert.match(html, /function zipBytes\\(entries\\)/, 'ZIP packaging must use a single archive builder');
+assert.match(html, /data-bundle-format="nugs"/, 'bundle must preserve the editable NUGS project');
+for (const format of ['svg','png','jpg','webp','animated-svg','xml','css','js','html']) {
+  assert(html.includes('data-bundle-format="'+format+'"'), 'bundle must expose '+format);
+}
+assert.match(html, /projectExportBundle/, 'multi-format export must live inside the existing project drawer');
+assert.match(html, /projectSnapshot\\(\\)/, 'editable project output must come from the authoritative project snapshot');
+
+const zipStart = html.indexOf('function zipCrc32(bytes){');
+const zipEnd = html.indexOf("\\nconst bundlePanel=", zipStart);
+assert(zipStart >= 0 && zipEnd > zipStart, 'ZIP helpers must remain independently testable');
+const zipContext = { TextEncoder, Uint8Array, DataView };
+vm.createContext(zipContext);
+vm.runInContext(html.slice(zipStart, zipEnd), zipContext);
+const sampleBytes = new TextEncoder().encode('123456789');
+assert.equal(zipContext.zipCrc32(sampleBytes), 0xcbf43926, 'CRC-32 must match the standard test vector');
+const archiveBytes = zipContext.zipBytes([{ name: 'sample.txt', data: sampleBytes }]);
+const archiveView = new DataView(archiveBytes.buffer, archiveBytes.byteOffset, archiveBytes.byteLength);
+assert.equal(archiveView.getUint32(0, true), 0x04034b50, 'ZIP local file header signature must be valid');
+const centralOffset = archiveView.getUint32(archiveBytes.length - 22 + 16, true);
+assert.equal(archiveView.getUint32(centralOffset, true), 0x02014b50, 'ZIP central directory signature must be valid');
+assert.equal(archiveView.getUint32(archiveBytes.length - 22, true), 0x06054b50, 'ZIP end-of-central-directory signature must be valid');
+
 console.log('Studio project restore/import/session privacy validation: PASS');
 
 const resizeStart = html.indexOf('function selectionResizeState(');
