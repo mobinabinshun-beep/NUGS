@@ -348,7 +348,7 @@ assert.throws(() => spatial.moveVertex(volume, 99, [0, 0, 0]), /Vertex index doe
 
 assert.match(html, /let timelineSignature=''/, 'timeline DOM must retain a structural render signature');
 assert.match(html, /if\(signature!==timelineSignature\)/, 'timeline tracks must rebuild only when layer/keyframe structure changes');
-assert.match(html, /data-role="playhead"/, 'timeline playhead must update independently of track reconstruction');
+assert.match(html, /dataset\.role='playhead'/, 'timeline playhead must update independently of track reconstruction');
 
 assert.match(html, /function zipCrc32\(bytes\)/, 'ZIP CRC-32 helper must be present');
 assert.match(html, /function zipBytes\(entries\)/, 'ZIP packaging must use a single archive builder');
