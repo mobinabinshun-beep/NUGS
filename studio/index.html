@@ -278,7 +278,7 @@ body.nugs-drawer-open #unifiedDrawer{transform:translateX(0)!important}
 #unifiedDrawer .timeline{display:block!important;min-width:0!important}
 #unifiedDrawer .timeline .track{grid-template-columns:minmax(72px,120px) minmax(0,1fr)!important}
 #unifiedDrawer .timeline .cells{min-width:80px!important}
-#nugsDrawerToggle{display:block!important;position:fixed!important;z-index:90!important;right:0!important;left:auto!important;top:50%!important;transform:translateY(-50%)!important;width:18px!important;min-width:18px!important;height:76px!important;min-height:76px!important;padding:0!important;margin:0!important;border:0!important;border-radius:8px 0 0 8px!important;background:transparent!important;box-shadow:none!important;font-size:0!important;cursor:ew-resize!important;touch-action:pan-y!important}
+#nugsDrawerToggle{display:block!important;position:fixed!important;z-index:90!important;right:0!important;left:auto!important;top:50%!important;transform:translateY(-50%)!important;width:18px!important;min-width:18px!important;height:76px!important;min-height:76px!important;padding:0!important;margin:0!important;border:0!important;border-radius:8px 0 0 8px!important;background:transparent!important;box-shadow:none!important;font-size:0!important;cursor:pointer!important;touch-action:pan-y!important}
 #nugsDrawerToggle:before{content:'';position:absolute;top:0;bottom:0;right:0;width:2px;min-width:2px;background:var(--cyan);border-radius:3px 0 0 3px;box-shadow:0 0 12px #42e7ee88}
 #nugsDrawerToggle:after{content:'‹';position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--cyan);opacity:.85}
 body.nugs-drawer-open #nugsDrawerToggle:after{content:'›'}
@@ -998,23 +998,7 @@ bundlePanel.body.querySelector('#buildExportBundle').onclick=async()=>{
  }
  const search=document.getElementById('toolSearch');
  let pinned=false;
- let closeTimer=0;
- let lastPointer={x:-1,y:-1,pointerType:'mouse'};
- const cancelHoverClose=()=>{if(closeTimer){clearTimeout(closeTimer);closeTimer=0}};
- const pointerOnDrawerOrHandle=()=>{
-  if(lastPointer.x<0||lastPointer.y<0)return false;
-  const hit=document.elementFromPoint(lastPointer.x,lastPointer.y);
-  return !!hit&&(drawer===hit||drawer.contains(hit)||rail===hit||rail.contains(hit));
- };
- const scheduleHoverClose=()=>{
-  if(closeTimer)return;
-  closeTimer=setTimeout(()=>{
-   closeTimer=0;
-   if(!pinned&&!drawer.contains(document.activeElement)&&!pointerOnDrawerOrHandle())setOpen(false);
-  },220);
- };
  const setOpen=value=>{
-  cancelHoverClose();
   const next=!!value;
   if(next){
    const active=rootPanels.find(x=>x.classList.contains('active-section'))||buckets.find(x=>x.id==='cat2D')?.node||rootPanels[0];
@@ -1029,40 +1013,17 @@ bundlePanel.body.querySelector('#buildExportBundle').onclick=async()=>{
  rail.setAttribute('aria-controls','unifiedDrawer');
  rail.setAttribute('aria-label','باز کردن کشوی ابزارها');
  rail.setAttribute('aria-expanded','false');
- rail.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){cancelHoverClose();setOpen(true)}});
+ /* Deliberate activation only: pointer movement never opens, closes, or changes categories. */
  rail.addEventListener('click',()=>{
-  pinned=!pinned;
+  pinned=!document.body.classList.contains('nugs-drawer-open');
   setOpen(pinned);
  });
- drawer.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){cancelHoverClose();setOpen(true)}});
- /* Track the actual hit target instead of closing on pointerleave: the panel itself animates under a stationary pointer. */
- document.addEventListener('pointermove',e=>{
-  if(e.pointerType==='touch')return;
-  lastPointer={x:e.clientX,y:e.clientY,pointerType:e.pointerType};
-  if(pointerOnDrawerOrHandle()){
-   cancelHoverClose();
-   if(!pinned)setOpen(true);
-  }else if(!pinned&&document.body.classList.contains('nugs-drawer-open'))scheduleHoverClose();
- },{passive:true});
  stage.addEventListener('pointerdown',e=>{
   if(e.target.closest('button,input,select,textarea,a,[contenteditable="true"]'))return;
   pinned=false;
   setOpen(false);
  });
- drawer.addEventListener('pointerover',e=>{
-  if(e.pointerType==='touch')return;
-  const summary=e.target.closest('summary');if(!summary||!drawer.contains(summary))return;
-  const current=summary.parentElement;if(!(current instanceof HTMLDetailsElement))return;
-  const parent=current.parentElement;
-  if(parent===drawer){
-   activateRoot(current);
-  }else if(parent.classList.contains('drawer-content')){
-   const root=parent.parentElement;
-   if(root instanceof HTMLDetailsElement)root.open=true;
-   current.open=true;
-   [...parent.children].filter(x=>x instanceof HTMLDetailsElement&&x!==current).forEach(x=>x.open=false);
-  }
- });
+ /* Category and subgroup selection is click/touch/keyboard only; hover cannot mutate the open hierarchy. */
  drawer.addEventListener('click',e=>{
   const summary=e.target.closest('summary');
   if(!summary||!drawer.contains(summary))return;
@@ -1083,11 +1044,7 @@ bundlePanel.body.querySelector('#buildExportBundle').onclick=async()=>{
    setOpen(true);
   }
  });
- drawer.addEventListener('pointerout',e=>{
-  if(e.pointerType==='touch')return;
-  const current=e.target.closest('details');if(!current||!drawer.contains(current)||current.contains(e.relatedTarget))return;
-  if(!current.contains(document.activeElement))current.open=false;
- });
+ /* No pointerout collapse: moving from a heading into its controls must keep the panel open. */
  drawer.addEventListener('toggle',e=>{
   const current=e.target;if(!(current instanceof HTMLDetailsElement)||!current.open)return;
   const parent=current.parentElement;
