@@ -10,9 +10,9 @@ assert(cacheStart >= 0 && cacheEnd > cacheStart, 'bounded image cache helpers mu
 const cacheSource = html.slice(cacheStart, cacheEnd);
 const cacheContext = { imageCache: new Map(), pixelImageCache: new Map() };
 vm.createContext(cacheContext);
-vm.runInContext(cacheSource, cacheContext);
-assert.equal(cacheContext.IMAGE_CACHE_LIMIT, 64);
-assert.equal(cacheContext.PIXEL_IMAGE_CACHE_LIMIT, 24);
+const cacheConfig = vm.runInContext(cacheSource + '\n({ IMAGE_CACHE_LIMIT, PIXEL_IMAGE_CACHE_LIMIT })', cacheContext);
+assert.equal(cacheConfig.IMAGE_CACHE_LIMIT, 64);
+assert.equal(cacheConfig.PIXEL_IMAGE_CACHE_LIMIT, 24);
 for (let i = 0; i < 70; i++) cacheContext.cacheImage('image-' + i, { id: i });
 assert.equal(cacheContext.imageCache.size, 64, 'source image cache must stay bounded');
 assert.equal(cacheContext.imageCache.has('image-0'), false, 'least recently used source image must be evicted');
