@@ -78,6 +78,43 @@ assert.match(html, /const AUTOSAVE_KEY='NUGS_STUDIO_SESSION_V1'/);
 assert.match(autoSource, /sessionStorage\.setItem\(AUTOSAVE_KEY/);
 assert.match(autoSource, /if\(!items\.length\).*sessionStorage\.removeItem\(AUTOSAVE_KEY\)/);
 assert.doesNotMatch(autoSource, /localStorage/);
+
+assert.match(autoSource, /if\(autosaveTimer\)clearTimeout\(autosaveTimer\)/, 'autosave must use trailing-edge debounce');
+assert.match(autoSource, /function flushAutosave\(\)/, 'session state must be flushable before page exit');
+assert.match(html, /window\.addEventListener\('pagehide',flushAutosave/, 'page exit must flush the current session');
+assert.match(html, /else\{playing=false;autosaveLocal\(\);return\}/, 'natural playback stop must persist the final frame');
+assert.match(html, /\$\('stop'\)\.onclick=\(\)=>\{playing=false;cancelAnimationFrame\(raf\);autosaveLocal\(\)\}/, 'manual playback stop must persist the final frame');
+
+let nextTimerId = 0, clearedTimers = [], scheduledTimers = new Map(), storedSession = null, removedSession = false, pagehideHandler = null;
+const autosaveContext = {
+  AUTOSAVE_KEY: 'NUGS_STUDIO_SESSION_V1', autosaveTimer: 0, items: [{ id: 'layer-a' }],
+  setTimeout(fn, delay) { const id = ++nextTimerId; scheduledTimers.set(id, { fn, delay }); return id; },
+  clearTimeout(id) { clearedTimers.push(id); scheduledTimers.delete(id); },
+  sessionStorage: {
+    setItem(key, value) { storedSession = { key, value }; },
+    removeItem(key) { removedSession = key === 'NUGS_STUDIO_SESSION_V1'; }
+  },
+  projectSnapshot() { return { items: this.items, frame: 12 }; },
+  $() { return { textContent: '' }; },
+  window: { addEventListener(name, fn) { if (name === 'pagehide') pagehideHandler = fn; } }
+};
+vm.createContext(autosaveContext);
+vm.runInContext(autoSource, autosaveContext);
+autosaveContext.autosaveLocal();
+const firstAutosaveTimer = autosaveContext.autosaveTimer;
+autosaveContext.autosaveLocal();
+assert(clearedTimers.includes(firstAutosaveTimer), 'new edits must reset the pending autosave timer');
+assert.equal(scheduledTimers.size, 1, 'continuous edits must retain one pending autosave');
+assert.equal([...scheduledTimers.values()][0].delay, 600, 'autosave debounce must remain 600ms');
+assert.equal(typeof pagehideHandler, 'function', 'pagehide flush handler must be registered');
+autosaveContext.flushAutosave();
+assert.equal(autosaveContext.autosaveTimer, 0, 'flush must clear the pending timer');
+assert.equal(storedSession.key, 'NUGS_STUDIO_SESSION_V1', 'flush must write only the session-scoped project');
+assert.equal(JSON.parse(storedSession.value).frame, 12, 'flush must preserve the latest project snapshot');
+autosaveContext.items = [];
+autosaveContext.autosaveLocal();
+assert.equal(removedSession, true, 'empty projects must clear the session autosave');
+
 assert.match(html, /sessionStorage\.getItem\(AUTOSAVE_KEY\)/);
 assert.match(html, /sessionStorage\.removeItem\(AUTOSAVE_KEY\)/);
 assert.match(html, /هر نشست فقط یک پروژه فعال است/);
