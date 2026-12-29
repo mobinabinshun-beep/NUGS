@@ -229,6 +229,9 @@ assert.match(html, /#unifiedDrawer\{direction:rtl!important;position:fixed!impor
 assert.match(html, /#unifiedDrawer>details>\.drawer-content/, "first drawer level must contain its child panels");
 assert.match(html, /#unifiedDrawer \.drawer-content>details>summary/, "second drawer level must expose its panel headings");
 assert.match(html, /@media\(max-width:700px\)\{#unifiedDrawer\{top:48px!important;width:min\(410px,calc\(100vw - 38px\)\)!important/, "drawer must resize to narrow viewports");
+assert.match(html, /--nugs-drawer-width:min\(420px,calc\(100vw - 42px\)\)/, "drawer width must be bounded by the available viewport");
+assert.match(html, /body\.nugs-drawer-open #nugsDrawerToggle\{right:var\(--nugs-drawer-width\)!important\}/, "open drawer pull tab must sit outside the tool surface");
+assert.match(html, /@media\(max-width:360px\)/, "very narrow phones must receive compact drawer controls");
 assert.match(html, /const categories=\[/, "drawer categories must be built from one category registry");
 assert.match(html, /const sourceSections=Array\.from\(drawer\.children\)\.filter\(node=>node\.tagName==='DETAILS'\)/, "existing tool panels must be collected directly from the drawer DOM");
 assert.match(html, /\{id:'cat2D',title:'نقاشی و طراحی دوبعدی'/, "2D production tools must be the first visible workspace category");
