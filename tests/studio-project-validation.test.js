@@ -336,6 +336,7 @@ for (let faceIndex = 0; faceIndex < volume.faces.length; faceIndex++) {
   }
   assert([...edgeUse.values()].every(count => count === 2), 'extrusion must leave a closed manifold cube for every face direction');
 }
+const extruded = spatial.extrudeFace(volume, 1, 1.25);
 const subdivided = spatial.subdivideFace(extruded.entity, 0);
 assert.equal(subdivided.validation.valid, true, 'subdivided mesh must validate');
 assert.equal(subdivided.entity.vertices.length, 13, 'subdivision must add a center vertex');
