@@ -185,6 +185,7 @@ function extrudeFace(entity,faceIndex,distanceValue){
  face.forEach(index=>{const p=g.vertices[index];newIndices.push(g.vertices.length);g.vertices.push(p.map((v,i)=>v+normal[i]*distanceValueNumber))});
  const sides=[];
  for(let i=0;i<face.length;i++){const j=(i+1)%face.length,a=face[i],b=face[j],na=newIndices[i],nb=newIndices[j];sides.push([a,b,nb,na]);appendEdge(g,a,b);appendEdge(g,a,na);appendEdge(g,na,nb)}
+ g.faces.splice(faceIndex,1);
  g.faces.push(...sides,newIndices.slice().reverse());
  return {entity:g,extrudedFaceIndex:g.faces.length-1,createdVertices:newIndices,normal,validation:validate(g)};
 }
