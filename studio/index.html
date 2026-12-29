@@ -384,6 +384,20 @@ body.nugs-drawer-open #unifiedDrawer{transform:translateX(0)!important}
 @media(prefers-reduced-motion:reduce){#unifiedDrawer{transition:none!important}}
 
 
+/* NUGS-DRAWER-RESPONSIVE-HANDLE-001: reserve the pull-tab outside the open drawer on every viewport. */
+:root{--nugs-drawer-width:min(420px,calc(100vw - 42px))}
+#unifiedDrawer{width:var(--nugs-drawer-width)!important}
+body.nugs-drawer-open #nugsDrawerToggle{right:var(--nugs-drawer-width)!important}
+#nugsDrawerToggle{cursor:pointer!important;touch-action:pan-y!important}
+@media(max-width:700px){
+ :root{--nugs-drawer-width:min(410px,calc(100vw - 38px))}
+ #unifiedDrawer{width:var(--nugs-drawer-width)!important}
+}
+@media(max-width:360px){
+ #unifiedDrawer{padding:8px!important}
+ #unifiedDrawer .drawer-content .tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #unifiedDrawer .drawer-content button{min-width:0!important;padding:7px 4px!important;font-size:11px!important}
+}
 /* NUGS drawer interaction parity: visible category headings, click/touch/keyboard activation, two levels only. */
 #unifiedDrawer>details:not(.active-section)>summary,
 #unifiedDrawer>details.active-section>summary{
