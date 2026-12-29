@@ -400,6 +400,26 @@ body.nugs-drawer-open #unifiedDrawer{transform:translateX(0)!important}
 #unifiedDrawer>details>.drawer-content>details[open]>.drawer-content{display:flex!important}
 #nugsDrawerToggle{width:36px!important;min-width:36px!important;right:0!important;left:auto!important}
 #nugsDrawerToggle:before{width:2px!important;min-width:2px!important}
+
+/* NUGS-DRAWER-HOVER-STABILITY-001: viewport-root overlay; no close while its animated surface crosses the pointer. */
+#unifiedDrawer{
+ position:fixed!important;top:54px!important;right:0!important;bottom:0!important;left:auto!important;
+ inset-inline-start:auto!important;inset-inline-end:0!important;
+ width:min(420px,calc(100vw - 42px))!important;height:auto!important;max-height:none!important;min-width:0!important;
+ margin:0!important;z-index:1002!important;display:flex!important;flex-direction:column!important;
+ overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+ transform:translate3d(100%,0,0)!important;transition:transform .24s cubic-bezier(.2,.8,.2,1)!important;
+ will-change:transform;backface-visibility:hidden;visibility:visible!important;pointer-events:auto!important;
+}
+body.nugs-drawer-open #unifiedDrawer{transform:translate3d(0,0,0)!important}
+#nugsDrawerToggle{
+ position:fixed!important;top:50%!important;right:0!important;left:auto!important;bottom:auto!important;
+ width:36px!important;min-width:36px!important;height:68px!important;min-height:68px!important;
+ transform:translate3d(0,-50%,0)!important;z-index:1004!important;pointer-events:auto!important;
+}
+#nugsDrawerToggle:before{content:"";position:absolute;top:0;bottom:0;right:0;width:2px!important;min-width:2px!important}
+@media(max-width:700px){#unifiedDrawer{top:48px!important;width:min(410px,calc(100vw - 38px))!important}}
+@media(prefers-reduced-motion:reduce){#unifiedDrawer{transition:none!important}}
 </style></head><body>
 <header class="studio-header">
  <div class="studio-brand"><strong>N.U Game Studio</strong><span class="pill">میزکار تولید</span></div>
@@ -748,6 +768,9 @@ document.addEventListener('keydown',e=>{
  const rail=document.getElementById('nugsDrawerToggle');
  const layout=document.querySelector('.layout');
  if(!drawer||!stage||!rail||!layout)return;
+ /* Keep the fixed drawer and its handle in the viewport root, outside transformed/grid ancestors. */
+ if(drawer.parentElement!==document.body)document.body.appendChild(drawer);
+ if(rail.parentElement!==document.body)document.body.appendChild(rail);
  document.getElementById('nugsCategoryRail')?.remove();
  document.getElementById('nugsDrawerBackdrop')?.remove();
  const brand=drawer.querySelector('.workspace-brand');
@@ -872,7 +895,23 @@ document.addEventListener('keydown',e=>{
  }
  const search=document.getElementById('toolSearch');
  let pinned=false;
+ let closeTimer=0;
+ let lastPointer={x:-1,y:-1,pointerType:'mouse'};
+ const cancelHoverClose=()=>{if(closeTimer){clearTimeout(closeTimer);closeTimer=0}};
+ const pointerOnDrawerOrHandle=()=>{
+  if(lastPointer.x<0||lastPointer.y<0)return false;
+  const hit=document.elementFromPoint(lastPointer.x,lastPointer.y);
+  return !!hit&&(drawer===hit||drawer.contains(hit)||rail===hit||rail.contains(hit));
+ };
+ const scheduleHoverClose=()=>{
+  if(closeTimer)return;
+  closeTimer=setTimeout(()=>{
+   closeTimer=0;
+   if(!pinned&&!drawer.contains(document.activeElement)&&!pointerOnDrawerOrHandle())setOpen(false);
+  },220);
+ };
  const setOpen=value=>{
+  cancelHoverClose();
   const next=!!value;
   if(next){
    const active=rootPanels.find(x=>x.classList.contains('active-section'))||buckets.find(x=>x.id==='cat2D')?.node||rootPanels[0];
@@ -887,22 +926,21 @@ document.addEventListener('keydown',e=>{
  rail.setAttribute('aria-controls','unifiedDrawer');
  rail.setAttribute('aria-label','باز کردن کشوی ابزارها');
  rail.setAttribute('aria-expanded','false');
- rail.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')setOpen(true)});
+ rail.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){cancelHoverClose();setOpen(true)}});
  rail.addEventListener('click',()=>{
   pinned=!pinned;
   setOpen(pinned);
  });
- drawer.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')setOpen(true)});
- drawer.addEventListener('pointerleave',e=>{
-  if(e.pointerType==='touch'||pinned||drawer.contains(document.activeElement))return;
-  if(e.relatedTarget===rail||rail.contains(e.relatedTarget))return;
-  setOpen(false);
- });
- rail.addEventListener('pointerleave',e=>{
-  if(e.pointerType==='touch'||pinned)return;
-  if(e.relatedTarget&&drawer.contains(e.relatedTarget))setOpen(true);
-  else if(!drawer.contains(document.activeElement))setOpen(false);
- });
+ drawer.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){cancelHoverClose();setOpen(true)}});
+ /* Track the actual hit target instead of closing on pointerleave: the panel itself animates under a stationary pointer. */
+ document.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch')return;
+  lastPointer={x:e.clientX,y:e.clientY,pointerType:e.pointerType};
+  if(pointerOnDrawerOrHandle()){
+   cancelHoverClose();
+   if(!pinned)setOpen(true);
+  }else if(!pinned&&document.body.classList.contains('nugs-drawer-open'))scheduleHoverClose();
+ },{passive:true});
  stage.addEventListener('pointerdown',e=>{
   if(e.target.closest('button,input,select,textarea,a,[contenteditable="true"]'))return;
   pinned=false;
