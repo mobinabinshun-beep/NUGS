@@ -244,10 +244,10 @@ assert.match(html, /rail\.addEventListener\('click'/, "drawer must open and clos
 assert.match(html, /Category and subgroup selection is click\/touch\/keyboard only/, "drawer hierarchy must remain stable while moving between controls");
 assert.match(html, /drawer\.addEventListener\('click',e=>\{[\s\S]*?e\.preventDefault\(\)[\s\S]*?activateRoot\(current\)/, "click, touch and keyboard activation must open the selected drawer level without native accidental collapse");
 assert.match(html, /#unifiedDrawer>details:not\(\.active-section\)>summary,[\s\S]*?display:flex!important;visibility:visible!important/, "all top-level workspace categories must remain visible and discoverable");
-assert.match(html, /let pinned=false/, "drawer can be pinned open independently from hover");
+assert.match(html, /let pinned=false/, "drawer visibility is controlled explicitly, never by hover");
 assert.match(html, /if\(drawer\.parentElement!==document\.body\)document\.body\.appendChild\(drawer\)/, "drawer must be portaled to the viewport root so grid and transformed ancestors cannot shift its fixed position");
 assert.match(html, /if\(rail\.parentElement!==document\.body\)document\.body\.appendChild\(rail\)/, "drawer handle must share the viewport-root coordinate system");
-assert.match(html, /document\.addEventListener\('pointermove',e=>\{[\s\S]*?pointerOnDrawerOrHandle\(\)[\s\S]*?scheduleHoverClose\(\)/, "hover close must track the actual pointer target instead of reacting to animated panel pointerleave");
+assert.doesNotMatch(html, /document\.addEventListener\('pointermove'/, "pointer movement must never drive drawer visibility or category state");
 assert.doesNotMatch(html, /drawer\.addEventListener\('pointerleave'/, "animated drawer must not close itself when it moves underneath a stationary pointer");
 assert.match(html, /transform:translate3d\(100%,0,0\)!important/, "closed drawer must move horizontally off the right viewport edge");
 assert.match(html, /body\.nugs-drawer-open #unifiedDrawer\{transform:translate3d\(0,0,0\)!important\}/, "open drawer must remain anchored flush to the right viewport edge");
@@ -255,7 +255,7 @@ assert.match(html, /rail\.setAttribute\('aria-controls','unifiedDrawer'\)/, "dra
 assert.match(html, /const children=body\?Array\.from\(body\.children\)\.filter\(node=>node\.tagName==='DETAILS'\):\[\]/, "opening a category must discover its direct second-level groups without selector-scope ambiguity");
 assert.match(html, /stage\.addEventListener\('pointerdown'/, "neutral canvas interaction must close unpinned navigation");
 assert.match(html, /#nugsDrawerToggle:after[\s\S]*?width:32px;height:44px;display:grid;place-items:center/, "two-pixel edge rail must include a visible pull tab");
-assert.match(html, /drawer\.addEventListener\('pointerout'/, "drawer categories and panels must close on pointer exit");
+assert.doesNotMatch(html, /drawer\.addEventListener\('pointerout'/, "moving from a category heading to its tools must not close the panel");
 assert.match(html, /const primary=buckets\.find\(x=>x\.id==='cat2D'\)/, "2D tools must be immediately discoverable");
 assert.match(html, /if\(primary\)\{[\s\S]*?activateRoot\(primary\.node\)[\s\S]*?firstGroup\.open=true/, "the 2D category and its first tool group must activate by default");
 assert.match(html, /addPanel\(buckets\.find\(x=>x\.id==='catMotion'\),'timelinePanel'/, "timeline controls must be moved into the motion drawer");
