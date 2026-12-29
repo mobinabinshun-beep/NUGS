@@ -440,6 +440,47 @@ body.nugs-drawer-open #unifiedDrawer{transform:translate3d(0,0,0)!important}
 #unifiedDrawer .bundle-option input{width:auto!important;flex:0 0 auto}
 #unifiedDrawer .bundle-actions{display:flex;gap:6px;flex-wrap:wrap}
 #unifiedDrawer .bundle-actions button{flex:1 1 110px}
+
+
+/* NUGS-OPERATIONAL-SHELL-002: canonical off-canvas RTL drawer; clean canvas; strict two-level navigation. */
+:root{--nugs-header-height:54px;--nugs-drawer-width:min(420px,calc(100vw - 42px))}
+html,body{width:100%;min-height:100%;overflow-x:hidden}
+.studio-header{position:relative!important;z-index:10!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;min-height:var(--nugs-header-height)!important;height:var(--nugs-header-height)!important;padding:5px 12px!important}
+.studio-header .studio-brand{margin-inline-end:auto!important}
+.studio-header-actions{display:none!important}
+.layout{display:block!important;position:relative!important;width:100%!important;min-height:calc(100dvh - var(--nugs-header-height))!important;margin:0!important;padding:0!important}
+.layout>.stage{display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;min-height:calc(100dvh - var(--nugs-header-height))!important;margin:0!important;padding:0!important;gap:0!important}
+.stage>.viewport{display:grid!important;place-items:center!important;width:100%!important;height:calc(100dvh - var(--nugs-header-height))!important;min-height:240px!important;max-height:none!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:#080e19!important}
+.stage>.viewport canvas,#view{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;touch-action:none!important}
+.stage>.panel:not(.viewport),.stage>.timeline{display:none!important}
+#unifiedDrawer{position:fixed!important;z-index:1002!important;top:var(--nugs-header-height)!important;right:0!important;left:auto!important;bottom:0!important;width:var(--nugs-drawer-width)!important;height:calc(100dvh - var(--nugs-header-height))!important;max-height:none!important;min-width:0!important;margin:0!important;padding:12px!important;display:flex!important;flex-direction:column!important;gap:8px!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;direction:rtl!important;text-align:right!important;background:#101b2c!important;border:1px solid #405878!important;border-right:0!important;border-radius:14px 0 0 14px!important;box-shadow:-18px 0 55px #0009!important;transform:translate3d(100%,0,0)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .24s cubic-bezier(.2,.8,.2,1),visibility 0s linear .24s!important;will-change:transform}
+body.nugs-drawer-open #unifiedDrawer{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important;transition:transform .24s cubic-bezier(.2,.8,.2,1),visibility 0s!important}
+#unifiedDrawer>.workspace-brand{position:sticky!important;top:-12px!important;z-index:5!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important;padding:8px 4px 12px!important;background:#101b2c!important;border-bottom:1px solid var(--line)!important}
+#toolSearch{width:100%!important;min-height:38px!important}
+#unifiedDrawer>details{display:block!important;flex:0 0 auto!important;width:100%!important;margin:0!important;border:1px solid #354b68!important;border-radius:9px!important;background:#0d1828!important;overflow:hidden!important}
+#unifiedDrawer>details>summary{display:flex!important;align-items:center!important;min-height:44px!important;padding:11px 12px!important;cursor:pointer!important;pointer-events:auto!important;list-style:none!important;color:var(--cyan)!important;font-size:14px!important;font-weight:700!important;background:#132238!important}
+#unifiedDrawer>details>summary::-webkit-details-marker,#unifiedDrawer .drawer-content>details>summary::-webkit-details-marker{display:none!important}
+#unifiedDrawer>details>.drawer-content{display:none!important;flex-direction:column!important;gap:8px!important;padding:8px!important}
+#unifiedDrawer>details.active-section>.drawer-content{display:flex!important;visibility:visible!important}
+#unifiedDrawer .drawer-content>details{display:block!important;flex:0 0 auto!important;width:100%!important;margin:0!important;border:1px solid #354b68!important;border-radius:8px!important;background:#101d30!important;overflow:hidden!important}
+#unifiedDrawer .drawer-content>details>summary{display:flex!important;align-items:center!important;min-height:40px!important;padding:9px 10px!important;cursor:pointer!important;pointer-events:auto!important;list-style:none!important;color:#d9e8fb!important;font-size:12px!important;font-weight:700!important;background:#14243a!important}
+#unifiedDrawer .drawer-content>details>.drawer-content{display:none!important;flex-direction:column!important;gap:8px!important;padding:9px!important;border-top:1px solid var(--line)!important}
+#unifiedDrawer .drawer-content>details[open]>.drawer-content{display:flex!important}
+#unifiedDrawer .drawer-subgroup{display:flex!important;flex-direction:column!important;gap:7px!important;padding:8px!important;border:1px solid #354b68!important;border-radius:7px!important;background:#0b1728!important}
+#unifiedDrawer .drawer-content .tools{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+#unifiedDrawer .drawer-content button{min-width:0!important;min-height:38px!important;white-space:normal!important}
+#unifiedDrawer .drawer-content input,#unifiedDrawer .drawer-content select,#unifiedDrawer .drawer-content textarea{width:100%!important;max-width:100%!important}
+#unifiedDrawer .layers{max-height:32vh!important;overflow:auto!important}
+#unifiedDrawer .timeline{display:block!important;min-width:0!important}
+#nugsDrawerToggle{display:block!important;position:fixed!important;z-index:1004!important;top:50%!important;right:0!important;left:auto!important;bottom:auto!important;width:36px!important;min-width:36px!important;height:68px!important;min-height:68px!important;padding:0!important;margin:0!important;transform:translate3d(0,-50%,0)!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:0!important;cursor:pointer!important;pointer-events:auto!important;touch-action:pan-y!important}
+#nugsDrawerToggle:before{content:"";position:absolute;top:0;bottom:0;right:0;width:2px!important;min-width:2px!important;background:var(--cyan)!important;border-radius:3px 0 0 3px;box-shadow:0 0 12px #42e7ee88}
+#nugsDrawerToggle:after{content:"‹";position:absolute;top:50%;right:2px;transform:translateY(-50%);width:32px;height:44px;display:grid;place-items:center;border:1px solid #506987;border-right:0;border-radius:9px 0 0 9px;background:#1b2b42;color:var(--cyan);font-size:18px;box-shadow:-5px 3px 14px #0007}
+body.nugs-drawer-open #nugsDrawerToggle{right:var(--nugs-drawer-width)!important}
+body.nugs-drawer-open #nugsDrawerToggle:after{content:"›"}
+#nugsCategoryRail,#nugsDrawerBackdrop,#nugsDrawerClose{display:none!important}
+@media(max-width:700px){:root{--nugs-header-height:48px;--nugs-drawer-width:min(410px,calc(100vw - 38px))}#unifiedDrawer{padding:9px!important}#unifiedDrawer .drawer-content .tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}#nugsDrawerToggle{height:62px!important}}
+@media(max-width:360px){:root{--nugs-drawer-width:calc(100vw - 34px)}#unifiedDrawer{padding:7px!important}#unifiedDrawer .drawer-content{padding:6px!important}#unifiedDrawer .drawer-content button{padding:7px 4px!important;font-size:11px!important}}
+@media(prefers-reduced-motion:reduce){#unifiedDrawer{transition:none!important}}
 </style></head><body>
 <header class="studio-header">
  <div class="studio-brand"><strong>N.U Game Studio</strong><span class="pill">میزکار تولید</span></div>
@@ -1014,10 +1055,6 @@ bundlePanel.body.querySelector('#buildExportBundle').onclick=async()=>{
  let pinned=false;
  const setOpen=value=>{
   const next=!!value;
-  if(next){
-   const active=rootPanels.find(x=>x.classList.contains('active-section'))||buckets.find(x=>x.id==='cat2D')?.node||rootPanels[0];
-   activateRoot(active);
-  }
   document.body.classList.toggle('nugs-drawer-open',next);
   rail.setAttribute('aria-expanded',next?'true':'false');
   rail.setAttribute('aria-label',next?'بستن کشوی ابزارها':'باز کردن کشوی ابزارها');
@@ -1068,10 +1105,7 @@ bundlePanel.body.querySelector('#buildExportBundle').onclick=async()=>{
    if(root instanceof HTMLDetailsElement)root.open=true;
   }
  },true);
- drawer.addEventListener('focusin',()=>setOpen(true));
- drawer.addEventListener('focusout',e=>{
-  if(!drawer.contains(e.relatedTarget)&&e.relatedTarget!==rail)setOpen(false);
- });
+ /* Keyboard focus alone never opens or closes the drawer; only explicit activation does. */
  document.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
   const opened=[...drawer.querySelectorAll('details[open]')];
@@ -1082,7 +1116,15 @@ bundlePanel.body.querySelector('#buildExportBundle').onclick=async()=>{
   const q=search.value.trim().toLocaleLowerCase();if(!q)return;
   const roots=buckets.map(x=>x.node);
   const found=roots.map(root=>({root,child:[...root.querySelectorAll(':scope > .drawer-content > details')].find(d=>d.textContent.toLocaleLowerCase().includes(q)),hit:root.textContent.toLocaleLowerCase().includes(q)})).find(x=>x.hit);
-  if(found){setOpen(true);found.root.open=true;if(found.child)found.child.open=true}
+  if(found){
+   activateRoot(found.root);
+   if(found.child){
+    const parent=found.child.parentElement;
+    [...parent.children].filter(node=>node.tagName==='DETAILS'&&node!==found.child).forEach(node=>node.open=false);
+    found.child.open=true;
+   }
+   setOpen(true);
+  }
  });
  const primary=buckets.find(x=>x.id==='cat2D');
  if(primary){
