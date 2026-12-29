@@ -320,10 +320,22 @@ const spatial = spatialContext.window.NUSpatialCore;
 const volume = spatial.create('volume');
 assert.equal(volume.faces.length, 6, 'volume primitive must be a closed six-face mesh');
 assert.equal(spatial.validate(volume).valid, true, 'base volume topology must validate');
-const extruded = spatial.extrudeFace(volume, 1, 1.25);
-assert.equal(extruded.validation.valid, true, 'extruded mesh must validate');
-assert.equal(extruded.entity.vertices.length, 12, 'extrusion must duplicate the selected face vertices');
-assert.equal(extruded.entity.faces.length, 11, 'extrusion must create side faces and a cap');
+for (let faceIndex = 0; faceIndex < volume.faces.length; faceIndex++) {
+  const extruded = spatial.extrudeFace(volume, faceIndex, 1.25);
+  assert.equal(extruded.validation.valid, true, 'extruded mesh must validate');
+  assert.equal(extruded.entity.vertices.length, 12, 'extrusion must duplicate the selected face vertices');
+  assert.equal(extruded.entity.faces.length, 10, 'extrusion must replace the selected face with side faces and a cap');
+  assert.equal(extruded.entity.faces[extruded.extrudedFaceIndex].length, 4, 'extrusion cap must remain addressable');
+  const edgeUse = new Map();
+  for (const face of extruded.entity.faces) {
+    for (let i = 0; i < face.length; i++) {
+      const a = face[i], b = face[(i + 1) % face.length];
+      const key = a < b ? a + ':' + b : b + ':' + a;
+      edgeUse.set(key, (edgeUse.get(key) || 0) + 1);
+    }
+  }
+  assert([...edgeUse.values()].every(count => count === 2), 'extrusion must leave a closed manifold cube for every face direction');
+}
 const subdivided = spatial.subdivideFace(extruded.entity, 0);
 assert.equal(subdivided.validation.valid, true, 'subdivided mesh must validate');
 assert.equal(subdivided.entity.vertices.length, 13, 'subdivision must add a center vertex');
@@ -333,6 +345,10 @@ assert.throws(() => spatial.extrudeFace(volume, 99, 1), /Face index does not exi
 assert.throws(() => spatial.moveVertex(volume, 99, [0, 0, 0]), /Vertex index does not exist/);
 
 
+
+assert.match(html, /let timelineSignature=''/, 'timeline DOM must retain a structural render signature');
+assert.match(html, /if\(signature!==timelineSignature\)/, 'timeline tracks must rebuild only when layer/keyframe structure changes');
+assert.match(html, /data-role='playhead'/, 'timeline playhead must update independently of track reconstruction');
 
 assert.match(html, /function zipCrc32\(bytes\)/, 'ZIP CRC-32 helper must be present');
 assert.match(html, /function zipBytes\(entries\)/, 'ZIP packaging must use a single archive builder');
