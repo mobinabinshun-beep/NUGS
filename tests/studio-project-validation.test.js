@@ -21,7 +21,7 @@ assert.equal(cacheContext.imageCache.has('image-0'), false, 'least recently used
 cacheContext.cacheImage('image-6', { id: 'refreshed' });
 assert.equal(cacheContext.imageCache.has('image-6'), true, 'recently used source image must be retained');
 cacheContext.imageCache.clear();
-for (let i = 0; i < 3; i++) cacheContext.cacheImage('large-' + i, { naturalWidth: 4000, naturalHeight: 4000 });
+for (let i = 0; i < 3; i++) cacheContext.cacheImage('large-' + i, { naturalWidth: 6000, naturalHeight: 6000 });
 assert.equal(cacheContext.imageCache.size, 1, 'decoded source images must be evicted to respect the pixel budget');
 assert.equal(cacheContext.imageCache.has('large-2'), true, 'the newest source image must survive pixel-budget eviction');
 for (let i = 0; i < 30; i++) cacheContext.cachePixelImage('pixel-' + i, { id: i });
