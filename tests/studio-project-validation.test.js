@@ -228,6 +228,7 @@ assert.match(html, /#nugsDrawerToggle:before\{width:2px!important;min-width:2px!
 assert.match(html, /#unifiedDrawer\{direction:rtl!important;position:fixed!important/, "drawer must overlay the canvas from the right in RTL");
 assert.match(html, /#unifiedDrawer>details>\.drawer-content/, "first drawer level must contain its child panels");
 assert.match(html, /#unifiedDrawer \.drawer-content>details>summary/, "second drawer level must expose its panel headings");
+assert.match(html, /@media\(max-width:700px\)\{#unifiedDrawer\{top:48px!important;width:min\(410px,calc\(100vw - 38px\)\)!important/, "drawer must resize to narrow viewports");
 assert.match(html, /const categories=\[/, "drawer categories must be built from one category registry");
 assert.match(html, /const sourceSections=Array\.from\(drawer\.children\)\.filter\(node=>node\.tagName==='DETAILS'\)/, "existing tool panels must be collected directly from the drawer DOM");
 assert.match(html, /\{id:'cat2D',title:'نقاشی و طراحی دوبعدی'/, "2D production tools must be the first visible workspace category");
@@ -235,7 +236,12 @@ assert.match(html, /drawer\.dataset\.visibleToolCount=String\(drawer\.querySelec
 assert.match(html, /const active=rootPanels\.find\(x=>x\.classList\.contains\('active-section'\)\)/, "reopening the drawer must preserve the selected category");
 
 assert.match(html, /const buckets=categories\.map/, "all drawer categories must use the same two-level container");
-assert.match(html, /drawer\.addEventListener\('pointerover'/, "drawer categories and panels must open on hover");
+assert.doesNotMatch(html, /drawer\.addEventListener\('pointerover'/, "hover must never switch drawer categories");
+assert.doesNotMatch(html, /drawer\.addEventListener\('pointerout'/, "pointer exit must never collapse a tool panel");
+assert.doesNotMatch(html, /rail\.addEventListener\('pointerenter'/, "drawer must not open unexpectedly on hover");
+assert.doesNotMatch(html, /document\.addEventListener\('pointermove'/, "pointer movement must not drive drawer visibility");
+assert.match(html, /rail\.addEventListener\('click'/, "drawer must open and close through deliberate handle activation");
+assert.match(html, /Category and subgroup selection is click\/touch\/keyboard only/, "drawer hierarchy must remain stable while moving between controls");
 assert.match(html, /drawer\.addEventListener\('click',e=>\{[\s\S]*?e\.preventDefault\(\)[\s\S]*?activateRoot\(current\)/, "click, touch and keyboard activation must open the selected drawer level without native accidental collapse");
 assert.match(html, /#unifiedDrawer>details:not\(\.active-section\)>summary,[\s\S]*?display:flex!important;visibility:visible!important/, "all top-level workspace categories must remain visible and discoverable");
 assert.match(html, /let pinned=false/, "drawer can be pinned open independently from hover");
