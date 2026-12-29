@@ -420,6 +420,12 @@ body.nugs-drawer-open #unifiedDrawer{transform:translate3d(0,0,0)!important}
 #nugsDrawerToggle:before{content:"";position:absolute;top:0;bottom:0;right:0;width:2px!important;min-width:2px!important}
 @media(max-width:700px){#unifiedDrawer{top:48px!important;width:min(410px,calc(100vw - 38px))!important}}
 @media(prefers-reduced-motion:reduce){#unifiedDrawer{transition:none!important}}
+/* Selected multi-format package UI; all artifacts are generated from the active canonical project. */
+#unifiedDrawer .bundle-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#unifiedDrawer .bundle-option{display:flex!important;flex-direction:row!important;align-items:center;gap:7px;padding:7px;border:1px solid var(--line);border-radius:7px;background:#0b1728;font-size:12px}
+#unifiedDrawer .bundle-option input{width:auto!important;flex:0 0 auto}
+#unifiedDrawer .bundle-actions{display:flex;gap:6px;flex-wrap:wrap}
+#unifiedDrawer .bundle-actions button{flex:1 1 110px}
 </style></head><body>
 <header class="studio-header">
  <div class="studio-brand"><strong>N.U Game Studio</strong><span class="pill">میزکار تولید</span></div>
@@ -847,6 +853,95 @@ document.addEventListener('keydown',e=>{
   [palette,'cat2D'],[language,'catView'],[codeWorkbench,'catProject'],
   [audioWorkbench,'catAudio']
  ].forEach(([panel,category])=>{if(panel)buckets.find(x=>x.id===category).body.append(panel)});
+
+/* One package wrapper over the existing canonical project/image/code generators. */
+function zipCrc32(bytes){
+ let crc=0xffffffff;
+ for(let i=0;i<bytes.length;i++){
+  crc^=bytes[i];
+  for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);
+ }
+ return(crc^0xffffffff)>>>0;
+}
+function zipBytes(entries){
+ const encoder=new TextEncoder(),localParts=[],centralParts=[];
+ let offset=0;
+ if(entries.length>65535)throw new Error('تعداد فایل‌های بسته از حد ZIP بیشتر است');
+ for(const entry of entries){
+  const name=encoder.encode(entry.name);
+  const data=entry.data instanceof Uint8Array?entry.data:encoder.encode(String(entry.data));
+  if(name.length>65535||data.length>0xffffffff||offset>0xffffffff)throw new Error('اندازهٔ فایل برای قالب ZIP پشتیبانی نمی‌شود');
+  const crc=zipCrc32(data);
+  const local=new Uint8Array(30+name.length),lv=new DataView(local.buffer);
+  lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x0800,true);
+  lv.setUint16(8,0,true);lv.setUint16(10,0,true);lv.setUint16(12,0x21,true);
+  lv.setUint32(14,crc,true);lv.setUint32(18,data.length,true);lv.setUint32(22,data.length,true);
+  lv.setUint16(26,name.length,true);lv.setUint16(28,0,true);local.set(name,30);
+  localParts.push(local,data);
+  const central=new Uint8Array(46+name.length),cv=new DataView(central.buffer);
+  cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);
+  cv.setUint16(8,0x0800,true);cv.setUint16(10,0,true);cv.setUint16(12,0,true);cv.setUint16(14,0x21,true);
+  cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);
+  cv.setUint16(28,name.length,true);cv.setUint16(30,0,true);cv.setUint16(32,0,true);
+  cv.setUint16(34,0,true);cv.setUint16(36,0,true);cv.setUint32(38,0,true);cv.setUint32(42,offset,true);
+  central.set(name,46);centralParts.push(central);
+  offset+=local.length+data.length;
+ }
+ const centralSize=centralParts.reduce((sum,part)=>sum+part.length,0);
+ if(offset+centralSize+22>0xffffffff)throw new Error('حجم بسته از حد ZIP کلاسیک بیشتر است');
+ const end=new Uint8Array(22),ev=new DataView(end.buffer);
+ ev.setUint32(0,0x06054b50,true);ev.setUint16(4,0,true);ev.setUint16(6,0,true);
+ ev.setUint16(8,entries.length,true);ev.setUint16(10,entries.length,true);
+ ev.setUint32(12,centralSize,true);ev.setUint32(16,offset,true);ev.setUint16(20,0,true);
+ const output=new Uint8Array(offset+centralSize+end.length);let cursor=0;
+ for(const part of localParts){output.set(part,cursor);cursor+=part.length}
+ for(const part of centralParts){output.set(part,cursor);cursor+=part.length}
+ output.set(end,cursor);
+ return output;
+}
+const bundlePanel=makeDetails('projectExportBundle','بستهٔ خروجی چندقالبی');
+bundlePanel.body.innerHTML='<p class="small">قالب‌ها از همان پروژهٔ فعال ساخته می‌شوند و در یک فایل ZIP قرار می‌گیرند؛ پروژه یا مدل دادهٔ جداگانه‌ای ساخته نمی‌شود.</p><div class="bundle-options"><label class="bundle-option"><input type="checkbox" data-bundle-format="nugs" checked>پروژهٔ قابل‌بازیابی NUGS</label><label class="bundle-option"><input type="checkbox" data-bundle-format="svg" checked>SVG برداری ایستا</label><label class="bundle-option"><input type="checkbox" data-bundle-format="png">PNG</label><label class="bundle-option"><input type="checkbox" data-bundle-format="jpg">JPG</label><label class="bundle-option"><input type="checkbox" data-bundle-format="webp">WebP</label><label class="bundle-option"><input type="checkbox" data-bundle-format="animated-svg">SVG متحرک</label><label class="bundle-option"><input type="checkbox" data-bundle-format="xml">XML</label><label class="bundle-option"><input type="checkbox" data-bundle-format="css">CSS</label><label class="bundle-option"><input type="checkbox" data-bundle-format="js">JavaScript</label><label class="bundle-option"><input type="checkbox" data-bundle-format="html">HTML</label></div><div class="bundle-actions"><button id="bundleSelectAll" type="button">انتخاب همه</button><button id="bundleClear" type="button">پاک‌کردن انتخاب</button></div><button id="buildExportBundle" type="button">ساخت و ذخیرهٔ بستهٔ ZIP</button><p class="small" id="bundleExportStatus" role="status" aria-live="polite">پروژهٔ NUGS و SVG از پیش انتخاب شده‌اند؛ قالب‌های دیگر اختیاری‌اند.</p>';
+project.body.append(bundlePanel.node);
+const bundleOptions=[...bundlePanel.body.querySelectorAll('[data-bundle-format]')];
+bundlePanel.body.querySelector('#bundleSelectAll').onclick=()=>bundleOptions.forEach(input=>input.checked=true);
+bundlePanel.body.querySelector('#bundleClear').onclick=()=>bundleOptions.forEach(input=>input.checked=false);
+async function canvasBundleBytes(mime){
+ const blob=await new Promise(resolve=>c.toBlob(resolve,mime,mime==='image/jpeg'?.92:undefined));
+ if(!blob||blob.type!==mime)throw new Error('مرورگر قالب تصویر '+mime+' را پشتیبانی نمی‌کند');
+ return new Uint8Array(await blob.arrayBuffer());
+}
+bundlePanel.body.querySelector('#buildExportBundle').onclick=async()=>{
+ const button=bundlePanel.body.querySelector('#buildExportBundle'),status=bundlePanel.body.querySelector('#bundleExportStatus');
+ const selected=bundleOptions.filter(input=>input.checked).map(input=>input.dataset.bundleFormat);
+ if(!selected.length){status.textContent='حداقل یک قالب خروجی انتخاب کنید.';return}
+ button.disabled=true;status.textContent='در حال تولید فایل‌ها از پروژهٔ فعال…';
+ try{
+  const encoder=new TextEncoder(),entries=[];
+  for(const kind of selected){
+   let name,data;
+   if(kind==='nugs'){name='project.nugs';data=encoder.encode(JSON.stringify(projectSnapshot(),null,2))}
+   else if(kind==='svg'){name='artwork.svg';data=encoder.encode(svgOut(false))}
+   else if(kind==='png'){name='artwork.png';data=await canvasBundleBytes('image/png')}
+   else if(kind==='jpg'){name='artwork.jpg';data=await canvasBundleBytes('image/jpeg')}
+   else if(kind==='webp'){name='artwork.webp';data=await canvasBundleBytes('image/webp')}
+   else if(kind==='animated-svg'){name='animation.svg';data=encoder.encode(svgOut())}
+   else if(kind==='xml'){name='project.xml';data=encoder.encode(projectXml())}
+   else if(kind==='css'){name='scene.css';data=encoder.encode(projectCss())}
+   else if(kind==='js'){name='scene.js';data=encoder.encode(projectJs())}
+   else if(kind==='html'){name='scene.html';data=encoder.encode(projectHtml())}
+   if(name&&data)entries.push({name,data});
+  }
+  const manifest='N.U Game Studio — Export Bundle\nGenerated: '+new Date().toISOString()+'\nSource: one active NUGS project snapshot.\nPackaging: ZIP Store (files are not compressed).\nFiles:\n'+entries.map(entry=>'- '+entry.name).join('\n')+'\n';
+  entries.unshift({name:'README.txt',data:encoder.encode(manifest)});
+  const archive=new Blob([zipBytes(entries)],{type:'application/zip'});
+  download('NUGS-Studio-export.zip',archive,'application/zip');
+  status.textContent=entries.length+' فایل در بستهٔ ZIP آماده شد.';
+  msg('بستهٔ خروجی چندقالبی آماده شد');
+ }catch(err){
+  status.textContent='ساخت بسته ناموفق بود: '+(err?.message||String(err));
+  msg('ساخت بستهٔ خروجی ناموفق بود');
+ }finally{button.disabled=false}
+};
  buckets.forEach(bucket=>drawer.append(bucket.node));
  drawer.setAttribute('dir','rtl');
  drawer.setAttribute('aria-label','کشوی ابزارهای میزکار');
