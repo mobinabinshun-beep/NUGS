@@ -4,6 +4,24 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const html = fs.readFileSync('studio/index.html', 'utf8');
+const cacheStart = html.indexOf('const IMAGE_CACHE_LIMIT=64,PIXEL_IMAGE_CACHE_LIMIT=24;');
+const cacheEnd = html.indexOf('const clone=', cacheStart);
+assert(cacheStart >= 0 && cacheEnd > cacheStart, 'bounded image cache helpers must remain isolated');
+const cacheSource = html.slice(cacheStart, cacheEnd);
+const cacheContext = { imageCache: new Map(), pixelImageCache: new Map() };
+vm.createContext(cacheContext);
+vm.runInContext(cacheSource, cacheContext);
+assert.equal(cacheContext.IMAGE_CACHE_LIMIT, 64);
+assert.equal(cacheContext.PIXEL_IMAGE_CACHE_LIMIT, 24);
+for (let i = 0; i < 70; i++) cacheContext.cacheImage('image-' + i, { id: i });
+assert.equal(cacheContext.imageCache.size, 64, 'source image cache must stay bounded');
+assert.equal(cacheContext.imageCache.has('image-0'), false, 'least recently used source image must be evicted');
+cacheContext.cacheImage('image-6', { id: 'refreshed' });
+assert.equal(cacheContext.imageCache.has('image-6'), true, 'recently used source image must be retained');
+for (let i = 0; i < 30; i++) cacheContext.cachePixelImage('pixel-' + i, { id: i });
+assert.equal(cacheContext.pixelImageCache.size, 24, 'pixel preview canvases must stay bounded');
+assert.equal(cacheContext.pixelImageCache.has('pixel-0'), false, 'old pixel preview canvases must be evicted');
+
 const start = html.indexOf('function restoreProjectData(data){');
 const end = html.indexOf('\n\nfunction choose', start);
 assert(start >= 0 && end > start, 'restoreProjectData must remain an extractable, isolated function');
