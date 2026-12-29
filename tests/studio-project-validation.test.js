@@ -334,17 +334,17 @@ assert.throws(() => spatial.moveVertex(volume, 99, [0, 0, 0]), /Vertex index doe
 
 
 
-assert.match(html, /function zipCrc32\\(bytes\\)/, 'ZIP CRC-32 helper must be present');
-assert.match(html, /function zipBytes\\(entries\\)/, 'ZIP packaging must use a single archive builder');
+assert.match(html, /function zipCrc32\(bytes\)/, 'ZIP CRC-32 helper must be present');
+assert.match(html, /function zipBytes\(entries\)/, 'ZIP packaging must use a single archive builder');
 assert.match(html, /data-bundle-format="nugs"/, 'bundle must preserve the editable NUGS project');
 for (const format of ['svg','png','jpg','webp','animated-svg','xml','css','js','html']) {
   assert(html.includes('data-bundle-format="'+format+'"'), 'bundle must expose '+format);
 }
 assert.match(html, /projectExportBundle/, 'multi-format export must live inside the existing project drawer');
-assert.match(html, /projectSnapshot\\(\\)/, 'editable project output must come from the authoritative project snapshot');
+assert.match(html, /projectSnapshot\(\)/, 'editable project output must come from the authoritative project snapshot');
 
 const zipStart = html.indexOf('function zipCrc32(bytes){');
-const zipEnd = html.indexOf("\\nconst bundlePanel=", zipStart);
+const zipEnd = html.indexOf("\nconst bundlePanel=", zipStart);
 assert(zipStart >= 0 && zipEnd > zipStart, 'ZIP helpers must remain independently testable');
 const zipContext = { TextEncoder, Uint8Array, DataView };
 vm.createContext(zipContext);
