@@ -535,3 +535,19 @@ assert.equal(softFill.count,2,'adjustable tolerance must include near-matching a
 assert.deepEqual(Array.from(softFill.data.slice(8,12)),[0,0,0,0]);
 assert.match(html,/layer\.imageData=worldLayerCanvas\.toDataURL\('image\/png'\)/,'bucket output must be stored as an editable project image layer');
 assert.match(html,/worldContext\.scale\(1\/camera\.zoom,1\/camera\.zoom\)/,'bucket output must compensate for the current canvas camera transform');
+
+assert.match(html,/function projectMeshVertex\(vertex,scale,view\)/,'mesh viewport must use a real XYZ camera projection');
+assert.match(html,/sort\(\(a,b\)=>b\.depth-a\.depth\)/,'mesh faces must be depth-sorted for perspective rendering');
+const meshProjectionStart=html.indexOf('function projectMeshVertex(');
+const meshProjectionEnd=html.indexOf('\nfunction worldLayer(',meshProjectionStart);
+assert(meshProjectionStart>=0&&meshProjectionEnd>meshProjectionStart,'mesh camera projection must remain independently testable');
+const meshProjectionContext={Math};
+vm.createContext(meshProjectionContext);
+vm.runInContext(html.slice(meshProjectionStart,meshProjectionEnd),meshProjectionContext);
+const frontVertex=meshProjectionContext.projectMeshVertex([1,0,0],100,{rx:0,ry:0});
+assert.equal(frontVertex.x,100,'unrotated mesh X must preserve local scale');
+assert.equal(frontVertex.y,0,'unrotated mesh Y must preserve local scale');
+const rotatedVertex=meshProjectionContext.projectMeshVertex([1,0,0],100,{rx:0,ry:Math.PI/2});
+assert(Math.abs(rotatedVertex.x)<1e-8,'Y camera rotation must rotate mesh X into depth');
+assert.equal(rotatedVertex.depth,100,'rotated mesh vertex must expose camera-space depth');
+assert(rotatedVertex.perspective<1,'vertices farther from the camera must receive perspective reduction');
