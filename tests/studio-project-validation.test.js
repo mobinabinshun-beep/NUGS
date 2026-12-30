@@ -239,19 +239,21 @@ assert.match(html, /drawer\.dataset\.visibleToolCount=String\(drawer\.querySelec
 assert.match(html, /const setOpen=value=>\{[\s\S]*?document\.body\.classList\.toggle\('nugs-drawer-open',next\)/, "reopening the drawer must preserve the selected category and subgroup without resetting the hierarchy");
 
 assert.match(html, /const buckets=categories\.map/, "all drawer categories must use the same two-level container");
-assert.doesNotMatch(html, /drawer\.addEventListener\('pointerover'/, "hover must never switch drawer categories");
+assert.match(html, /rootPanels\.forEach\(root=>\{[\s\S]*?rootSummary\?\.addEventListener\('pointerenter'/, "hovering a primary category must reveal its own tool groups");
+assert.match(html, /summary\?\.addEventListener\('pointerenter'/, "hovering a second-level group must reveal its tools");
+assert.doesNotMatch(html, /drawer\.addEventListener\('pointerover'/, "bubbling pointerover must not drive category selection");
 assert.doesNotMatch(html, /drawer\.addEventListener\('pointerout'/, "pointer exit must never collapse a tool panel");
-assert.doesNotMatch(html, /rail\.addEventListener\('pointerenter'/, "drawer must not open unexpectedly on hover");
+assert.match(html, /rail\.addEventListener\('pointerenter'/, "hovering the right-edge tab must open the drawer on pointer devices");
 assert.doesNotMatch(html, /document\.addEventListener\('pointermove'/, "pointer movement must not drive drawer visibility");
 assert.match(html, /rail\.addEventListener\('click'/, "drawer must open and close through deliberate handle activation");
-assert.match(html, /Category and subgroup selection is click\/touch\/keyboard only/, "drawer hierarchy must remain stable while moving between controls");
+assert.match(html, /Click\/touch\/keyboard activation follows the same exclusive two-level hierarchy/, "touch and keyboard activation must use the same two-level hierarchy");
 assert.match(html, /drawer\.addEventListener\('click',e=>\{[\s\S]*?e\.preventDefault\(\)[\s\S]*?activateRoot\(current\)/, "click, touch and keyboard activation must open the selected drawer level without native accidental collapse");
 assert.match(html, /#unifiedDrawer>details:not\(\.active-section\)>summary,[\s\S]*?display:flex!important;visibility:visible!important/, "all top-level workspace categories must remain visible and discoverable");
-assert.match(html, /let pinned=false/, "drawer visibility is controlled explicitly, never by hover");
+assert.match(html, /let pinned=false/, "explicit activation may pin the drawer while hover remains transient");
 assert.match(html, /if\(drawer\.parentElement!==document\.body\)document\.body\.appendChild\(drawer\)/, "drawer must be portaled to the viewport root so grid and transformed ancestors cannot shift its fixed position");
 assert.match(html, /if\(rail\.parentElement!==document\.body\)document\.body\.appendChild\(rail\)/, "drawer handle must share the viewport-root coordinate system");
 assert.doesNotMatch(html, /document\.addEventListener\('pointermove'/, "pointer movement must never drive drawer visibility or category state");
-assert.doesNotMatch(html, /drawer\.addEventListener\('pointerleave'/, "animated drawer must not close itself when it moves underneath a stationary pointer");
+assert.match(html, /drawer\.addEventListener\('pointerleave'/, "leaving the open drawer must close transient hover navigation");
 assert.match(html, /transform:translate3d\(100%,0,0\)!important/, "closed drawer must move horizontally off the right viewport edge");
 assert.match(html, /body\.nugs-drawer-open #unifiedDrawer\{transform:translate3d\(0,0,0\)!important\}/, "open drawer must remain anchored flush to the right viewport edge");
 assert.match(html, /rail\.setAttribute\('aria-controls','unifiedDrawer'\)/, "drawer handle must expose its controlled panel");
