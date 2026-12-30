@@ -592,5 +592,5 @@ assert(routedCountAt>timelineRouteAt&&routedCountAt>statusPanelAt&&routedCountAt
   'category counts and empty states must be calculated after late workbench routing');
 assert.match(html,/bucket\.body\.querySelectorAll\('\.drawer-empty'\)\.forEach\(node=>node\.remove\(\)\)/,
   'stale empty notices must be removed before final category counts');
-assert.match(html,/drawer\.dataset\.categoryControlCounts=buckets\.map\(bucket=>bucket\.id\+'\:'+bucket\.node\.dataset\.controlCount\)\.join\(','\)/,
+assert(html.includes("drawer.dataset.categoryControlCounts=buckets.map(bucket=>bucket.id+':'+bucket.node.dataset.controlCount).join(',')"),
   'final counts must describe the fully populated category tree');
