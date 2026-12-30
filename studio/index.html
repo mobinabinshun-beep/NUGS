@@ -499,6 +499,72 @@ body.nugs-drawer-open #nugsDrawerToggle:after{content:"›"}
 #nugsDrawerToggle{display:block!important;position:fixed!important;right:0!important;left:auto!important;width:36px!important;min-width:36px!important;min-height:68px!important;z-index:1004!important}
 #nugsDrawerToggle:before{width:2px!important;min-width:2px!important}
 @media(max-width:700px){#unifiedDrawer{width:min(410px,calc(100vw - 38px))!important}#unifiedDrawer .drawer-content .tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* NUGS-STUDIO-CANONICAL-SHELL-2026-12-31 — authoritative calm RTL canvas and two-level drawer. */
+:root{--nugs-header-height:54px;--nugs-drawer-width:min(420px,calc(100vw - 42px));--cyan:#8fb8c4;--green:#9bb8a4;--red:#c17f82}
+html,body{width:100%;min-height:100%;overflow-x:hidden}
+body{background:#0b111b;color:#e6edf5}
+button{background:#1c2a3b;border-color:#40536a;color:#e6edf5}
+button:hover{background:#24374b}
+button.active{outline:1px solid #8fb8c4;background:#263b4b}
+.studio-header{position:relative!important;z-index:20!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;height:var(--nugs-header-height)!important;min-height:var(--nugs-header-height)!important;padding:5px 12px!important;background:#101a28!important;border-bottom:1px solid #2e4055!important}
+.studio-header .studio-brand{margin-inline-end:auto!important}
+.studio-header-actions{display:none!important}
+body>#studioCommandBar,body>#sessionInfo{display:none!important}
+.layout{display:block!important;position:relative!important;width:100%!important;min-height:calc(100dvh - var(--nugs-header-height))!important;margin:0!important;padding:0!important}
+.layout>.stage{display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;min-height:calc(100dvh - var(--nugs-header-height))!important;margin:0!important;padding:0!important;gap:0!important}
+.stage>.viewport{display:grid!important;place-items:center!important;width:100%!important;height:calc(100dvh - var(--nugs-header-height))!important;min-height:240px!important;max-height:none!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:#080e19!important}
+.stage>.viewport canvas,#view{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;touch-action:none!important}
+.stage>.panel:not(.viewport),.stage>.timeline{display:none!important}
+#unifiedDrawer{direction:rtl!important;text-align:right!important;position:fixed!important;z-index:1002!important;top:var(--nugs-header-height)!important;right:0!important;left:auto!important;bottom:0!important;width:var(--nugs-drawer-width)!important;height:calc(100dvh - var(--nugs-header-height))!important;max-height:none!important;min-width:0!important;margin:0!important;padding:12px!important;display:flex!important;flex-direction:column!important;gap:9px!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;scrollbar-gutter:stable!important;background:#101b2b!important;border:1px solid #34485f!important;border-right:0!important;border-radius:14px 0 0 14px!important;box-shadow:-12px 0 32px #0006!important;transform:translate3d(100%,0,0)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .24s cubic-bezier(.2,.8,.2,1),visibility 0s linear .24s!important;will-change:transform}
+body.nugs-drawer-open #unifiedDrawer{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important;transition:transform .24s cubic-bezier(.2,.8,.2,1),visibility 0s!important}
+#unifiedDrawer>.workspace-brand{position:sticky!important;top:-12px!important;z-index:5!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important;padding:8px 4px 12px!important;background:#101b2b!important;border-bottom:1px solid #34485f!important}
+#unifiedDrawer .workspace-brand b{font-size:15px!important;color:#b5d0d8!important}
+#unifiedDrawer .workspace-brand span{display:block!important;font-size:11px!important;color:#9aabba!important}
+#toolSearch{width:100%!important;min-height:38px!important;background:#0c1521!important;color:#e6edf5!important}
+#unifiedDrawer>details{display:block!important;visibility:visible!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;margin:0!important;border:1px solid #34485f!important;border-radius:9px!important;background:#0d1724!important;overflow:hidden!important}
+#unifiedDrawer>details>summary{display:flex!important;align-items:center!important;visibility:visible!important;opacity:1!important;min-height:44px!important;padding:11px 12px!important;cursor:pointer!important;pointer-events:auto!important;list-style:none!important;direction:rtl!important;text-align:right!important;color:#b5d0d8!important;font-size:14px!important;font-weight:700!important;background:#142235!important}
+#unifiedDrawer>details>summary::-webkit-details-marker{display:none!important}
+#unifiedDrawer>details>summary:after{content:'＋';margin-inline-start:auto;color:#91a4b8}
+#unifiedDrawer>details[open]>summary:after{content:'−'}
+#unifiedDrawer>details>.drawer-content{display:none!important;flex-direction:column!important;gap:9px!important;padding:9px!important}
+#unifiedDrawer>details.active-section>.drawer-content{display:flex!important;visibility:visible!important}
+#unifiedDrawer>details:not(.active-section)>.drawer-content{display:none!important}
+#unifiedDrawer .drawer-content>details{display:block!important;visibility:visible!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;margin:0!important;border:1px solid #34485f!important;border-radius:8px!important;background:#111f30!important;overflow:hidden!important}
+#unifiedDrawer .drawer-content>details>summary{display:flex!important;align-items:center!important;visibility:visible!important;opacity:1!important;min-height:40px!important;padding:9px 10px!important;cursor:pointer!important;pointer-events:auto!important;list-style:none!important;direction:rtl!important;text-align:right!important;color:#d2dee9!important;font-size:12px!important;font-weight:700!important;background:#182a3e!important}
+#unifiedDrawer .drawer-content>details>summary::-webkit-details-marker{display:none!important}
+#unifiedDrawer .drawer-content>details>summary:after{content:'＋';margin-inline-start:auto;color:#91a4b8}
+#unifiedDrawer .drawer-content>details[open]>summary:after{content:'−'}
+#unifiedDrawer .drawer-content>details>.drawer-content{display:none!important;flex-direction:column!important;gap:8px!important;padding:9px!important;border-top:1px solid #34485f!important}
+#unifiedDrawer .drawer-content>details[open]>.drawer-content{display:flex!important;visibility:visible!important}
+#unifiedDrawer .drawer-subgroup{display:flex!important;flex-direction:column!important;gap:7px!important;padding:8px!important;border:1px solid #34485f!important;border-radius:7px!important;background:#0d1825!important}
+#unifiedDrawer .drawer-subtitle{color:#b5d0d8!important;font-size:12px!important;font-weight:700!important}
+#unifiedDrawer .drawer-content .tools{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+#unifiedDrawer .drawer-content button{min-width:0!important;min-height:38px!important;white-space:normal!important}
+#unifiedDrawer .drawer-content input,#unifiedDrawer .drawer-content select,#unifiedDrawer .drawer-content textarea{width:100%!important;max-width:100%!important}
+#unifiedDrawer .layers{max-height:32vh!important;overflow:auto!important}
+#unifiedDrawer .timeline{display:block!important;min-width:0!important}
+#unifiedDrawer .timeline .track{grid-template-columns:minmax(72px,120px) minmax(0,1fr)!important}
+#unifiedDrawer .timeline .cells{min-width:80px!important}
+#unifiedDrawer .workspace-hint,#unifiedDrawer .drawer-empty{color:#9aabba!important;border-color:#34485f!important;background:#0d1825!important}
+#studioFrameControls,#studioLayerControls,#studioTimeline,#cameraDock{direction:rtl!important;text-align:right!important}
+#studioFrameControls,#studioLayerControls,#cameraDock{display:flex!important;flex-wrap:wrap!important;gap:7px!important;align-items:center!important}
+#nugsDrawerToggle{display:block!important;position:fixed!important;z-index:1004!important;top:50%!important;right:0!important;left:auto!important;bottom:auto!important;width:36px!important;min-width:36px!important;height:68px!important;min-height:68px!important;padding:0!important;margin:0!important;transform:translate3d(0,-50%,0)!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:0!important;cursor:ew-resize!important;pointer-events:auto!important;touch-action:pan-y!important}
+#nugsDrawerToggle:before{content:'';position:absolute;top:0;bottom:0;right:0;width:2px!important;min-width:2px!important;background:#8fb8c4!important;border-radius:3px 0 0 3px;box-shadow:none!important}
+#nugsDrawerToggle:after{content:'‹';position:absolute;top:50%;right:2px;transform:translateY(-50%);width:32px;height:44px;display:grid;place-items:center;border:1px solid #506987;border-right:0;border-radius:9px 0 0 9px;background:#1a2a3d;color:#b5d0d8;font-size:18px;box-shadow:none!important}
+body.nugs-drawer-open #nugsDrawerToggle{right:var(--nugs-drawer-width)!important}
+body.nugs-drawer-open #nugsDrawerToggle:after{content:'›'}
+#nugsCategoryRail,#nugsDrawerBackdrop,#nugsDrawerClose{display:none!important}
+#codePreview{direction:ltr!important;text-align:left!important;min-height:240px!important;resize:vertical!important;background:#0a1320!important;color:#dce7f0!important;border:1px solid #34485f!important;border-radius:7px!important;padding:10px!important;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace!important;tab-size:2}
+#codeFileName{direction:ltr!important;text-align:left!important;font-family:ui-monospace,SFMono-Regular,Consolas,monospace!important}
+#codeFileInput{direction:ltr!important;text-align:left!important}
+#codeFileStatus{line-height:1.7!important;color:#9aabba!important}
+#studioCommandBar,#sessionInfo{direction:rtl!important;text-align:right!important}
+:focus-visible{outline:2px solid #8fb8c4!important;outline-offset:2px}
+@media(max-width:700px){:root{--nugs-header-height:48px;--nugs-drawer-width:min(410px,calc(100vw - 38px))}#unifiedDrawer{padding:9px!important}#unifiedDrawer .drawer-content .tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}#nugsDrawerToggle{height:62px!important}.stage>.viewport{height:calc(100dvh - 48px)!important;min-height:220px!important}}
+@media(max-width:360px){:root{--nugs-drawer-width:calc(100vw - 34px)}#unifiedDrawer{padding:7px!important}#unifiedDrawer .drawer-content{padding:6px!important}#unifiedDrawer .drawer-content button{padding:7px 4px!important;font-size:11px!important}}
+@media(prefers-reduced-motion:reduce){#unifiedDrawer{transition:none!important}*{scroll-behavior:auto!important}}
+
 </style></head><body>
 <header class="studio-header">
  <div class="studio-brand"><strong>N.U Game Studio</strong><span class="pill">میزکار تولید</span></div>
@@ -533,7 +599,7 @@ body.nugs-drawer-open #nugsDrawerToggle:after{content:"›"}
 <aside class="panel"><h3>ابزارهای طراحی</h3><div class="tools" id="tools">
 <button data-tool="select" class="active">↖ انتخاب</button><button data-tool="brush">✎ قلم‌مو</button><button data-tool="eraser">⌫ پاک‌کن</button><button data-tool="pixel">▦ پیکسل‌قلم</button><button data-tool="pixel-eraser">▧ پاک‌کن پیکسلی</button><button data-tool="fill">▨ رنگ داخل شکل</button><button data-tool="bucket">▧ سطل رنگ پیوسته</button><button data-tool="picker">◉ نمونه‌بردار رنگ</button><button data-tool="line">／ خط</button><button data-tool="rect">□ مستطیل</button><button data-tool="ellipse">◯ بیضی</button><button data-tool="circle">○ دایره</button><button data-tool="polygon">⬡ چندضلعی</button><button data-tool="text">T نوشته</button><button data-tool="bone">🦴 استخوان</button><button data-tool="cube">◇ حجم 3D</button><button data-tool="camera">◎ دوربین</button></div><hr><h3>قلم و ظاهر</h3><label>رنگ</label><input id="color" type="color" value="#42e7ee" style="width:100%"><div class="row"><label>ضخامت<input id="size" type="range" min="1" max="60" value="6"></label><label>شفافیت<input id="alpha" type="range" min="0.05" max="1" step=".05" value="1"></label></div><label>رنگ داخل</label><input id="fill" type="color" value="#42e7ee" style="width:100%"><label><input id="usefill" type="checkbox"> پرکردن شکل</label><hr><h3>کتابخانهٔ نمونه‌ها</h3><select id="preset" style="width:100%"><option value="nugs">NUGS — مرجع A/B/C و محوشدن</option><option value="bounce">پرش و برخورد نمایشی</option><option value="walk">اسکلت راه‌رونده 2D</option><option value="cube">مکعب ایزومتریک</option><option value="title">موشن‌گرافیک عنوان</option><option value="orbit">مدار سیاره‌ای 2D</option></select><button id="addpreset" style="width:100%;margin-top:6px">بارگذاری نمونه</button><p class="small">نمونه‌ها قابل ویرایش و ذخیره‌اند؛ هر نمونه یک نقطهٔ شروع است.</p><hr><h3>پیکسل‌آرت و تصویر</h3><label>اندازهٔ پیکسل <input id="pixelSize" type="range" min="1" max="32" value="8"></label><label>سطوح رنگ تصویر <input id="colorLevels" type="range" min="2" max="16" value="6"></label><label><input id="pixelGrid" type="checkbox"> نمایش شبکهٔ پیکسل</label><label>واردکردن تصویر <input id="importImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label><div class="row"><button id="pixelizeImage" type="button">پیکسل‌آرت‌سازی تصویر انتخابی</button><button id="restoreImage" type="button">بازگردانی تصویر</button></div><h3>برش غیرمخرب تصویر</h3><div class="row"><label>چپ % <input id="cropLeft" type="number" min="0" max="45" step="1" value="0"></label><label>بالا % <input id="cropTop" type="number" min="0" max="45" step="1" value="0"></label></div><div class="row"><label>راست % <input id="cropRight" type="number" min="0" max="45" step="1" value="0"></label><label>پایین % <input id="cropBottom" type="number" min="0" max="45" step="1" value="0"></label></div><div class="row"><button id="applyImageCrop" type="button">اعمال برش</button><button id="resetImageCrop" type="button">حذف برش</button></div><div class="drawer-subgroup" id="bucketSettings"><div class="drawer-subtitle">تنظیمات سطل رنگ</div><label>تلورانس مرز رنگ <input id="bucketTolerance" type="range" min="0" max="100" value="24"></label><p class="small">پرکردن پیوسته بر اساس رنگ قابل‌مشاهدهٔ بوم؛ نتیجه به‌صورت لایهٔ تصویری مستقل و قابل‌برگشت ثبت می‌شود.</p></div><p class="small" id="imageStatus">تصویر محلی را وارد کنید؛ لایهٔ تصویر قابل جابه‌جایی، تغییر اندازه و ذخیره در پروژه است.</p></aside>
 <main class="stage"><div id="cameraDock"><button id="modeObject" class="mode-on">✥ انتخاب/تغییر شیء</button><button id="modeCamera">◎ حرکت دوربین</button><button id="zoomOut">−</button><button id="zoomIn">＋</button><button id="zoomReset">۱:۱</button><span class="small">دو انگشت: جابه‌جایی و چرخش محیط</span><div id="nugPad" aria-label="کنترل ۹ جهته"><button data-angle="0" title="جهت 1">1</button><button data-angle="1" title="جهت 2">2</button><button data-angle="2" title="جهت 3">3</button><button data-angle="3" title="جهت 4">4</button><button data-angle="4" title="جهت 5">5</button><button data-angle="5" title="جهت 6">6</button><button data-angle="6" title="جهت 7">7</button><button data-angle="7" title="جهت 8">8</button><button data-angle="8" title="جهت 9">9</button></div></div><div class="panel toolbar"><span class="pill" id="status" role="status" aria-live="polite">آماده</span><label>فریم جاری <input id="frame" type="number" min="0" max="600" value="0" style="width:75px"></label><label>نرخ فریم <input id="fps" type="number" value="30" min="1" max="120" style="width:65px"></label><label>مدت (فریم) <input id="duration" type="number" value="180" min="1" max="3600" style="width:75px"></label><label><input id="grid" type="checkbox" checked> شبکه</label><label><input id="onion" type="checkbox"> پوست پیازی</label></div><div class="viewport"><canvas id="view" width="1000" height="560"></canvas></div><div class="panel"><div class="toolbar"><button id="key">◆ ثبت کلیدفریم</button><button id="delkey">حذف کلیدفریم</button><button id="addlayer">＋ لایه</button><button id="duplayer">تکثیر</button><button id="lock">قفل/بازکردن</button><button id="visible">نمایش/پنهان</button><button id="front">جلو</button><button id="back">عقب</button><button id="delete">حذف</button><button id="mask">ماسک شفافیت</button></div><p class="small">روی بوم بکش. برای چندضلعی، هر کلیک یک رأس و دوبارکلیک پایان است. انتخاب یک لایه و ثبت کلیدفریم، وضعیت مکان/اندازه/چرخش/شفافیت را در فریم جاری ذخیره می‌کند.</p></div><div class="panel timeline"><div class="toolbar"><h3 style="margin-inline-end:auto">تایم‌لاین و کلیدفریم دستی</h3><label>درون‌یابی <select id="easing" style="width:120px"><option value="linear">خطی</option><option value="ease-in">شتاب‌گیر</option><option value="ease-out">کاهش سرعت</option><option value="ease-in-out">نرم</option><option value="step">پله‌ای</option></select></label><button id="prev">◀ فریم</button><button id="next">فریم ▶</button><button id="home">ابتدا</button></div><div id="tracks"></div></div></main>
-<aside class="panel"><h3>لایه‌ها</h3><div id="layers" class="layers"></div><div id="projectDrop">فایل پروژهٔ .nugs یا .json را اینجا رها کن تا ادامهٔ کار را باز کنی.</div><hr><h3>ویژگی‌های انتخاب‌شده</h3><div class="row"><label>X<input id="x" type="number"></label><label>Y<input id="y" type="number"></label></div><div class="row"><label>عرض<input id="w" type="number"></label><label>ارتفاع<input id="h" type="number"></label></div><div class="row"><label>چرخش<input id="rot" type="number"></label><label>شفافیت<input id="op" type="number" min="0" max="1" step=".05"></label></div><button id="apply" style="width:100%">اعمال ویژگی‌ها</button><hr><h3>مسیر حرکت</h3><button id="pathmode" style="width:100%">ثبت/پایان مسیر چندنقطه‌ای</button><button id="clearpath" style="width:100%;margin-top:5px">پاک‌کردن مسیر</button><label>تکرار<select id="repeat" style="width:100%"><option value="loop">پیوسته</option><option value="once">یک‌بار</option><option value="pingpong">رفت‌وبرگشت</option></select></label><div class="row"><label>شروع فریم<input id="start" type="number" value="0"></label><label>پایان فریم<input id="end" type="number" value="90"></label></div><button id="applypath" style="width:100%">ثبت تنظیم حرکت</button><hr><h3>ابزارهای 3D و ریگ</h3><button id="addbone" style="width:100%">افزودن استخوان به ریگ</button><button id="addcube" style="width:100%;margin-top:5px">افزودن حجم مکعب</button><label>عمق Z<input id="z" type="range" min="-200" max="200" value="0" style="width:100%"></label><label>مقیاس حجم<input id="scale3d" type="range" min="20" max="200" value="100" style="width:100%"></label><p class="small">نمایش حجم در این نسخه با هندسهٔ ایزومتریک روی بوم دوبعدی انجام می‌شود؛ صحنهٔ سه‌بعدی تعاملی با دوربین/نور و مش هنوز موتور جداگانه می‌خواهد.</p><hr><h3>موشن‌کپچر</h3><label>ورود فایل BVH<input id="bvh" type="file" accept=".bvh,text/plain" style="width:100%"></label><p class="small" id="mocapinfo">فایل BVH اسکلت/حرکت را وارد می‌کند. این ابزار ضبط زندهٔ دوربین نیست.</p></aside>
+<aside class="panel"><h3>لایه‌ها</h3><div id="layers" class="layers"></div><div id="projectDrop">فایل پروژهٔ NUGS/JSON یا فایل کد متنی را اینجا رها کن تا وارد میزکار شود.</div><hr><h3>ویژگی‌های انتخاب‌شده</h3><div class="row"><label>X<input id="x" type="number"></label><label>Y<input id="y" type="number"></label></div><div class="row"><label>عرض<input id="w" type="number"></label><label>ارتفاع<input id="h" type="number"></label></div><div class="row"><label>چرخش<input id="rot" type="number"></label><label>شفافیت<input id="op" type="number" min="0" max="1" step=".05"></label></div><button id="apply" style="width:100%">اعمال ویژگی‌ها</button><hr><h3>مسیر حرکت</h3><button id="pathmode" style="width:100%">ثبت/پایان مسیر چندنقطه‌ای</button><button id="clearpath" style="width:100%;margin-top:5px">پاک‌کردن مسیر</button><label>تکرار<select id="repeat" style="width:100%"><option value="loop">پیوسته</option><option value="once">یک‌بار</option><option value="pingpong">رفت‌وبرگشت</option></select></label><div class="row"><label>شروع فریم<input id="start" type="number" value="0"></label><label>پایان فریم<input id="end" type="number" value="90"></label></div><button id="applypath" style="width:100%">ثبت تنظیم حرکت</button><hr><h3>ابزارهای 3D و ریگ</h3><button id="addbone" style="width:100%">افزودن استخوان به ریگ</button><button id="addcube" style="width:100%;margin-top:5px">افزودن حجم مکعب</button><label>عمق Z<input id="z" type="range" min="-200" max="200" value="0" style="width:100%"></label><label>مقیاس حجم<input id="scale3d" type="range" min="20" max="200" value="100" style="width:100%"></label><p class="small">نمایش حجم در این نسخه با هندسهٔ ایزومتریک روی بوم دوبعدی انجام می‌شود؛ صحنهٔ سه‌بعدی تعاملی با دوربین/نور و مش هنوز موتور جداگانه می‌خواهد.</p><hr><h3>موشن‌کپچر</h3><label>ورود فایل BVH<input id="bvh" type="file" accept=".bvh,text/plain" style="width:100%"></label><p class="small" id="mocapinfo">فایل BVH اسکلت/حرکت را وارد می‌کند. این ابزار ضبط زندهٔ دوربین نیست.</p></aside>
 </div>
 <script src="../src/spatial/nu-spatial-core.js"></script>
 <script>
@@ -572,7 +638,7 @@ sections.forEach(section=>{section.open=false;drawer.append(section)});
 const spatial=document.createElement('details');spatial.id='spatialWorkbench';spatial.innerHTML='<summary>هندسه، توپولوژی و مقیاس‌های جهان</summary><div class="drawer-content"><div class="workspace-hint">هستهٔ فضایی مشترک: نقطه، خط راست، نیم‌خط و پاره‌خط به‌صورت primitives ریاضی مستقل از رندر ذخیره می‌شوند. داده‌ها در XYZ محلی‌اند؛ پیش‌نمایش فعلی شماتیک است.</div><div class="tools spatial-tools"><button data-spatial="point">نقطه</button><button data-spatial="line">خط راست</button><button data-spatial="ray">نیم‌خط</button><button data-spatial="segment">پاره‌خط</button><button data-spatial="surface">سطح</button><button data-spatial="volume">حجم</button><button data-spatial="topology">توپولوژی مش</button><button data-spatial="atom">اتم</button><button data-spatial="atmosphere">اتمسفر</button><button data-spatial="universe">یونیورس</button></div><p class="small" id="spatialInfo">هر عنصر به‌صورت موجودیت داده‌ای با مختصات محلی XYZ ساخته می‌شود. توپولوژی دارای رأس/یال/وجه و اعتبارسنجی اتصال است؛ اتم، اتمسفر و یونیورس نیز دادهٔ سلسله‌مراتبی دارند.</p></div>';const meshEditor=document.createElement('div');meshEditor.className='drawer-subgroup';meshEditor.id='meshEditor';meshEditor.innerHTML='<div class="drawer-subtitle">ویرایش واقعی مش سه‌بعدی</div><label>شمارهٔ وجه <input id="meshFaceIndex" type="number" min="0" step="1" value="0"></label><label>مقدار اکسترود <input id="meshExtrudeDistance" type="number" step=".1" value="0.5"></label><div class="row"><button id="meshExtrude" type="button">اکسترود وجه</button><button id="meshSubdivide" type="button">تقسیم وجه</button></div><label>شمارهٔ رأس <input id="meshVertexIndex" type="number" min="0" step="1" value="0"></label><div class="row"><label>X رأس <input id="meshVertexX" type="number" step=".1" value="0"></label><label>Y رأس <input id="meshVertexY" type="number" step=".1" value="0"></label><label>Z رأس <input id="meshVertexZ" type="number" step=".1" value="0"></label></div><button id="meshMoveVertex" type="button">اعمال مختصات رأس</button><button id="meshValidate" type="button">اعتبارسنجی مش</button><p class="small" id="meshEditorStatus">یک حجم، سطح یا توپولوژی را انتخاب کنید.</p>';
 spatial.querySelector('.drawer-content').append(meshEditor);
 drawer.append(spatial);
-const codeWorkbench=document.createElement('details');codeWorkbench.id='codeWorkbench';codeWorkbench.innerHTML='<summary>بازبینی و استخراج کد</summary><div class="drawer-content"><label>نوع کد <select id="codeKind"><option value="html">HTML کامل</option><option value="xml">XML پروژه</option><option value="css">CSS حرکت</option><option value="js">JavaScript صحنه</option><option value="svg">SVG</option></select></label><textarea id="codePreview" spellcheck="false" readonly placeholder="پیش‌نمایش کد تولیدشده"></textarea><div class="code-actions"><button id="refreshCode">به‌روزرسانی کد</button><button id="copyCode">کپی کد</button></div><p class="small">کدها از وضعیت جاری پروژه تولید می‌شوند؛ فایل‌های جداگانه نیز از نوار خروجی قابل دریافت‌اند.</p></div>';drawer.append(codeWorkbench);
+const codeWorkbench=document.createElement('details');codeWorkbench.id='codeWorkbench';codeWorkbench.innerHTML='<summary>ویرایش، بررسی و خروجی کد</summary><div class="drawer-content"><label>تولید کد از پروژهٔ جاری <select id="codeKind"><option value="html">HTML کامل</option><option value="xml">XML پروژه</option><option value="css">CSS حرکت</option><option value="js">JavaScript صحنه</option><option value="svg">SVG</option></select></label><label>ورود فایل کد <input id="codeFileInput" type="file" accept=".html,.htm,.css,.js,.mjs,.cjs,.ts,.tsx,.jsx,.json,.xml,.svg,.md,.txt,.py,.rs,.toml,.yaml,.yml,.glsl,.vert,.frag,.sh,.sql,.java,.c,.cpp,.h,.hpp,.cs,.go,.php,.rb,.swift,.kt,text/plain,application/json,image/svg+xml"></label><label>نام فایل خروجی <input id="codeFileName" type="text" value="nugs-source.html" maxlength="120" spellcheck="false"></label><textarea id="codePreview" spellcheck="false" placeholder="فایل کد را وارد کنید یا کد پروژه را تولید کنید"></textarea><div class="code-actions"><button id="refreshCode" type="button">تولید مجدد از پروژه</button><button id="saveCodeFile" type="button">ذخیرهٔ فایل ویرایش‌شده</button><button id="copyCode" type="button">کپی کد</button></div><p class="small" id="codeFileStatus" role="status" aria-live="polite">فایل‌های متنی تا ۲ مگابایت قابل ورود و ویرایش‌اند؛ کد واردشده اجرا نمی‌شود.</p></div>';drawer.append(codeWorkbench);
 
 /* Compact category rail + one focused slide-over drawer. */
 const drawerToggle=document.createElement('button');drawerToggle.id='nugsDrawerToggle';drawerToggle.type='button';drawerToggle.setAttribute('aria-label','باز کردن کشوی ابزارها');drawerToggle.textContent='☷';
@@ -840,7 +906,37 @@ function codeFor(kind){
  if(kind==='js')return projectJs();
  return projectHtml();
 }
-function refreshCodePreview(){if(!$('codePreview'))return;$('codePreview').value=codeFor($('codeKind').value);msg('پیش‌نمایش کد به‌روز شد')}
+const CODE_FILE_EXTENSIONS=new Set(['html','htm','css','js','mjs','cjs','ts','tsx','jsx','json','xml','svg','md','txt','py','rs','toml','yaml','yml','glsl','vert','frag','sh','sql','java','c','cpp','h','hpp','cs','go','php','rb','swift','kt']);
+const CODE_FILE_MIME={html:'text/html',htm:'text/html',css:'text/css',js:'text/javascript',mjs:'text/javascript',cjs:'text/javascript',json:'application/json',xml:'application/xml',svg:'image/svg+xml',md:'text/markdown',txt:'text/plain'};
+function codeFileExtension(name){const match=String(name||'').toLowerCase().match(/\.([a-z0-9]+)$/);return match?match[1]:''}
+async function importCodeFile(file){
+ if(!file)return false;
+ const extension=codeFileExtension(file.name);
+ if(!CODE_FILE_EXTENSIONS.has(extension))throw new Error('این پسوند به‌عنوان فایل متنی کد پشتیبانی نمی‌شود');
+ if(file.size>2*1024*1024)throw new Error('حداکثر اندازهٔ فایل متنی برای ورود ۲ مگابایت است');
+ const source=await file.text();
+ if(source.includes('\0'))throw new Error('فایل باینری است؛ فقط متن و کد وارد می‌شود');
+ $('codePreview').value=source;
+ $('codeFileName').value=String(file.name).replace(/[\\/:*?"<>|]/g,'-').slice(0,120);
+ const generatedKind={html:'html',htm:'html',xml:'xml',css:'css',js:'js',mjs:'js',cjs:'js',svg:'svg'}[extension];
+ if(generatedKind)$('codeKind').value=generatedKind;
+ $('codeFileStatus').textContent='فایل '+file.name+' وارد شد؛ ویرایش‌ها تا زمان ذخیره فقط در همین نشست هستند و اجرا نمی‌شوند.';
+ return true;
+}
+function saveCodeFile(){
+ const requested=String($('codeFileName').value||'source.txt').trim().replace(/[\\/:*?"<>|]/g,'-').slice(0,120);
+ const name=requested||'source.txt',extension=codeFileExtension(name);
+ if(!CODE_FILE_EXTENSIONS.has(extension)){msg('پسوند خروجی باید از قالب‌های متنی پشتیبانی‌شده باشد');return}
+ download(name,$('codePreview').value,CODE_FILE_MIME[extension]||'text/plain;charset=utf-8');
+ $('codeFileStatus').textContent='فایل ویرایش‌شدهٔ '+name+' برای دریافت آماده شد.';
+}
+$('codeFileInput').addEventListener('change',async e=>{
+ try{if(await importCodeFile(e.target.files?.[0]))msg('فایل کد وارد شد')}
+ catch(err){$('codeFileStatus').textContent=err?.message||'ورود فایل کد ناموفق بود';msg('ورود فایل کد ناموفق بود')}
+ finally{e.target.value=''}
+});
+$('saveCodeFile').onclick=saveCodeFile;
+function refreshCodePreview(){if(!$('codePreview'))return;$('codePreview').value=codeFor($('codeKind').value);const names={html:'nugs-scene.html',xml:'nugs-project.xml',css:'nugs-scene.css',js:'nugs-scene.js',svg:'nugs-artwork.svg'};$('codeFileName').value=names[$('codeKind').value]||'nugs-source.txt';$('codeFileStatus').textContent='کد از snapshot پروژهٔ فعال تولید شد؛ برای دریافت، «ذخیرهٔ فایل ویرایش‌شده» را بزنید.';msg('کد پروژه تولید شد')}
 $('refreshCode').onclick=refreshCodePreview;
 $('codeKind').onchange=refreshCodePreview;
 $('copyCode').onclick=async()=>{
@@ -868,8 +964,10 @@ if(projectDrop){
  projectDrop.addEventListener('drop',async e=>{
   e.preventDefault();projectDrop.classList.remove('dragover');
   const file=e.dataTransfer?.files?.[0];if(!file)return;
-  try{const data=JSON.parse(await file.text());if(importProjectData(data))msg('پروژهٔ رهاشده وارد شد')}
-  catch(err){msg(err?.message||'فایل رهاشده پروژهٔ معتبر نیست')}
+  try{
+   if(CODE_FILE_EXTENSIONS.has(codeFileExtension(file.name))){if(await importCodeFile(file))msg('فایل کد رهاشده وارد شد');return}
+   const data=JSON.parse(await file.text());if(importProjectData(data))msg('پروژهٔ رهاشده وارد شد')
+  }catch(err){msg(err?.message||'فایل رهاشده پشتیبانی نمی‌شود')}
  });
 }
 
@@ -970,6 +1068,8 @@ document.addEventListener('keydown',e=>{
   [palette,'cat2D'],[language,'catView'],[codeWorkbench,'catProject'],
   [audioWorkbench,'catAudio']
  ].forEach(([panel,category])=>{if(panel)buckets.find(x=>x.id===category).body.append(panel)});
+ const projectDropZone=document.getElementById('projectDrop');
+ if(projectDropZone)addPanel(project,'projectImportPanel','ورود پروژه و فایل‌های متنی',[projectDropZone]);
 
 
 /* One package wrapper over the existing canonical project/image/code generators. */
@@ -1137,7 +1237,7 @@ bundlePanel.body.querySelector('#buildExportBundle').onclick=async()=>{
   hoverCloseTimer=setTimeout(()=>{
    hoverCloseTimer=0;
    if(!pinned&&!drawer.matches(':hover')&&!rail.matches(':hover'))setOpen(false);
-  },180);
+  },420);
  };
  rail.textContent='';
  rail.onclick=null;
@@ -1185,9 +1285,13 @@ bundlePanel.body.querySelector('#buildExportBundle').onclick=async()=>{
   });
  });
  /* Click remains the explicit touch/keyboard fallback and can pin or dismiss the drawer. */
- rail.addEventListener('click',()=>{
+ let lastActivationPointer='mouse';
+ rail.addEventListener('pointerdown',e=>{lastActivationPointer=e.pointerType||'mouse'});
+ rail.addEventListener('click',e=>{
+  const touchOrKeyboard=e.detail===0||lastActivationPointer==='touch';
   pinned=!pinned;
   if(pinned){cancelHoverClose();setOpen(true)}
+  else if(touchOrKeyboard){cancelHoverClose();setOpen(false)}
   else setOpen(drawer.matches(':hover')||rail.matches(':hover'));
  });
  stage.addEventListener('pointerdown',e=>{
