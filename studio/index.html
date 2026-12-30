@@ -972,13 +972,6 @@ document.addEventListener('keydown',e=>{
   [palette,'cat2D'],[language,'catView'],[codeWorkbench,'catProject'],
   [audioWorkbench,'catAudio']
  ].forEach(([panel,category])=>{if(panel)buckets.find(x=>x.id===category).body.append(panel)});
-/* Never leave a selected category visually empty: expose its real control count or an honest status. */
-buckets.forEach(bucket=>{
- const count=bucket.body.querySelectorAll('button,input,select,textarea,[data-tool]').length;
- bucket.node.dataset.controlCount=String(count);
- if(!count){const empty=document.createElement('p');empty.className='drawer-empty';empty.textContent='برای این بخش هنوز کنترل عملیاتی متصل نشده است؛ ابزار نمایشی جایگزین نشده.';bucket.body.append(empty)}
-});
-drawer.dataset.categoryControlCounts=buckets.map(bucket=>bucket.id+':'+bucket.node.dataset.controlCount).join(',');
 
 
 /* One package wrapper over the existing canonical project/image/code generators. */
@@ -1113,15 +1106,40 @@ bundlePanel.body.querySelector('#buildExportBundle').onclick=async()=>{
  }
  const status=document.getElementById('status');
  if(status){
-  const p=addPanel(buckets.find(x=>x.id==='catView'),'liveStatusPanel','وضعیت میزکار',[status]);
+  addPanel(buckets.find(x=>x.id==='catView'),'liveStatusPanel','وضعیت میزکار',[status]);
  }
+ /* Count only after every existing dynamic workbench has been routed into its canonical category. */
+ buckets.forEach(bucket=>{
+  bucket.body.querySelectorAll('.drawer-empty').forEach(node=>node.remove());
+  const count=bucket.body.querySelectorAll('button,input,select,textarea,[data-tool]').length;
+  bucket.node.dataset.controlCount=String(count);
+  if(!count){
+   const empty=document.createElement('p');
+   empty.className='drawer-empty';
+   empty.textContent='برای این بخش هنوز کنترل عملیاتی متصل نشده است؛ ابزار نمایشی جایگزین نشده.';
+   bucket.body.append(empty);
+  }
+ });
+ drawer.dataset.categoryControlCounts=buckets.map(bucket=>bucket.id+':'+bucket.node.dataset.controlCount).join(',');
  const search=document.getElementById('toolSearch');
- let pinned=false;
+ let pinned=false,hoverCloseTimer=0;
+ const cancelHoverClose=()=>{
+  if(hoverCloseTimer){clearTimeout(hoverCloseTimer);hoverCloseTimer=0}
+ };
  const setOpen=value=>{
   const next=!!value;
+  if(next)cancelHoverClose();
   document.body.classList.toggle('nugs-drawer-open',next);
   rail.setAttribute('aria-expanded',next?'true':'false');
   rail.setAttribute('aria-label',next?'بستن کشوی ابزارها':'باز کردن کشوی ابزارها');
+ };
+ /* Allow the pointer to cross the animated gap between the edge tab and drawer. */
+ const scheduleHoverClose=()=>{
+  cancelHoverClose();
+  hoverCloseTimer=setTimeout(()=>{
+   hoverCloseTimer=0;
+   if(!pinned&&!drawer.matches(':hover')&&!rail.matches(':hover'))setOpen(false);
+  },180);
  };
  rail.textContent='';
  rail.onclick=null;
@@ -1130,18 +1148,19 @@ bundlePanel.body.querySelector('#buildExportBundle').onclick=async()=>{
  rail.setAttribute('aria-expanded','false');
  /* Desktop/pen: hover opens the edge drawer; leaving the drawer closes it. Touch keeps click activation. */
  rail.addEventListener('pointerenter',e=>{
-  if(e.pointerType==='touch')return;
-  pinned=false;
+  if(e.pointerType==='touch'||pinned)return;
+  cancelHoverClose();
   setOpen(true);
  });
- /* Leaving the exposed tab closes a hover-open drawer once the pointer is no longer over the drawer. */
+ /* Defer closing so the drawer can finish sliding under the pointer. */
  rail.addEventListener('pointerleave',e=>{
   if(e.pointerType==='touch'||pinned)return;
-  if(!drawer.matches(':hover'))setOpen(false);
+  if(!drawer.matches(':hover'))scheduleHoverClose();
  });
+ drawer.addEventListener('pointerenter',e=>cancelHoverClose());
  drawer.addEventListener('pointerleave',e=>{
   if(e.relatedTarget===rail||(e.relatedTarget&&rail.contains(e.relatedTarget)))return;
-  if(!pinned)setOpen(false);
+  if(!pinned)scheduleHoverClose();
  });
  /* The hierarchy has two hoverable levels: one production category and one group within it. */
  rootPanels.forEach(root=>{
@@ -1169,12 +1188,13 @@ bundlePanel.body.querySelector('#buildExportBundle').onclick=async()=>{
  });
  /* Click remains the explicit touch/keyboard fallback and can pin or dismiss the drawer. */
  rail.addEventListener('click',()=>{
-  pinned=!document.body.classList.contains('nugs-drawer-open');
-  setOpen(pinned);
+  pinned=!pinned;
+  if(pinned){cancelHoverClose();setOpen(true)}
+  else setOpen(drawer.matches(':hover')||rail.matches(':hover'));
  });
  stage.addEventListener('pointerdown',e=>{
   if(e.target.closest('button,input,select,textarea,a,[contenteditable="true"]'))return;
-  pinned=false;
+  pinned=false;cancelHoverClose();
   setOpen(false);
  });
  /* Click/touch/keyboard activation follows the same exclusive two-level hierarchy. */
