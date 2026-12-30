@@ -602,3 +602,47 @@ assert.match(html,/bucket\.body\.querySelectorAll\('\.drawer-empty'\)\.forEach\(
   'stale empty notices must be removed before final category counts');
 assert(html.includes("drawer.dataset.categoryControlCounts=buckets.map(bucket=>bucket.id+':'+bucket.node.dataset.controlCount).join(',')"),
   'final counts must describe the fully populated category tree');
+
+
+/* NUGS-STUDIO-CODE-FILE-EDITOR-001 — editable text-source import/export and drawer handoff regression. */
+assert.match(html,/NUGS-STUDIO-CANONICAL-SHELL-2026-12-31/,'one final calm RTL shell must override historical conflicting drawer rules');
+assert.match(html,/hoverCloseTimer=setTimeout\(\(\)=>\{[\s\S]*?\},420\)/,'hover handoff must outlast the 240ms drawer slide animation');
+assert.match(html,/lastActivationPointer==='touch'/,'touch and keyboard handle activation must be able to close a pinned drawer');
+assert.match(html,/id="codeFileInput"/,'the code workbench must accept external text source files');
+assert.match(html,/id="saveCodeFile"/,'edited source files must have a download action');
+assert.match(html,/async function importCodeFile\(file\)/,'text file import must be handled by the canonical code workbench');
+assert.match(html,/if\(file\.size>2\*1024\*1024\)/,'code import must enforce its bounded file size');
+assert.match(html,/source\.includes\('\\\\0'\)/,'binary files must be rejected instead of treated as source text');
+assert.doesNotMatch(html,/id="codePreview"[^>]*readonly/,'the source editor must be editable');
+assert.match(html,/projectImportPanel/,'project and text-file drop input must be grouped under project operations');
+assert.match(html,/CODE_FILE_EXTENSIONS\.has\(codeFileExtension\(file\.name\)\)/,'drag and drop must route supported text files to the code editor');
+
+const codeEditorStart=html.indexOf('const CODE_FILE_EXTENSIONS=');
+const codeEditorEnd=html.indexOf('\nfunction refreshCodePreview',codeEditorStart);
+assert(codeEditorStart>=0&&codeEditorEnd>codeEditorStart,'the code-file workflow must remain one isolated block in the existing editor');
+const codeEditorSource=html.slice(codeEditorStart,codeEditorEnd);
+const codeEditorElements={
+  codePreview:{value:''},codeFileName:{value:''},codeKind:{value:'html'},codeFileStatus:{textContent:''},
+  codeFileInput:{addEventListener(){}},saveCodeFile:{}
+};
+const codeEditorContext={
+  Set,Error,$:id=>codeEditorElements[id],download(name,data,mime){codeEditorContext.lastDownload={name,data,mime}},
+  msg(message){codeEditorContext.lastMessage=message}
+};
+vm.createContext(codeEditorContext);
+const codeEditorApi=vm.runInContext(codeEditorSource+'\n({CODE_FILE_EXTENSIONS,codeFileExtension,importCodeFile,saveCodeFile})',codeEditorContext);
+assert.equal(codeEditorApi.codeFileExtension('Scene.TS'),'ts','source extensions must be case-insensitive');
+assert.equal(codeEditorApi.CODE_FILE_EXTENSIONS.has('html'),true);
+assert.equal(codeEditorApi.CODE_FILE_EXTENSIONS.has('exe'),false);
+(async()=>{
+  await codeEditorApi.importCodeFile({name:'scene.ts',size:12,text:async()=> 'const answer: number = 42;'});
+  assert.equal(codeEditorElements.codePreview.value,'const answer: number = 42;','imported source must populate the editable editor');
+  assert.equal(codeEditorElements.codeFileName.value,'scene.ts','the imported filename must be preserved');
+  codeEditorElements.codePreview.value+='\n// edited';
+  codeEditorApi.saveCodeFile();
+  assert.equal(codeEditorContext.lastDownload.name,'scene.ts','save must export the edited source using its selected extension');
+  assert.match(codeEditorContext.lastDownload.data,/edited/,'saved source must contain the editor changes');
+  await assert.rejects(()=>codeEditorApi.importCodeFile({name:'payload.exe',size:10,text:async()=> 'not source'}),/پسوند/);
+  await assert.rejects(()=>codeEditorApi.importCodeFile({name:'large.js',size:2*1024*1024+1,text:async()=> ''}),/۲ مگابایت/);
+  console.log('Studio code-file import/export and drawer handoff: PASS');
+})().catch(error=>{console.error(error);process.exitCode=1});
