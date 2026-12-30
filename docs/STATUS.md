@@ -1,3 +1,12 @@
+# Current Studio session policy correction — 2026-12-30
+
+- **Canonical behavior:** Studio starts with a blank active project after every page refresh/navigation/reopen. The temporary `NUGS_STUDIO_SESSION_V1` snapshot is removed on `pagehide` and cleared again during startup; it is never restored automatically.
+- The in-session debounce remains temporary while the page is open. Continuing work after refresh requires the user to save a `.nugs` project file and explicitly import it again.
+- The misleading “بازیابی نشست” action was removed. Remote GitHub repository contents are not touched by this local browser cleanup.
+- Canonical privacy contract: `docs/NUGS-STUDIO-SESSION-PRIVACY-001-fa.md` (version 1.1.0).
+- Regression coverage: `tests/studio-project-validation.test.js`; CI for this change is pending at the time of this record.
+
+---
 # NUGS Studio production-capability implementation — 2026-12-28
 
 - Studio source changes: pressure-aware editable strokes, ink/airbrush presets, selected-layer rename/opacity/blend/reorder, non-destructive image brightness/contrast/saturation/hue.
