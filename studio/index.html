@@ -1070,10 +1070,6 @@ bundlePanel.body.querySelector('#buildExportBundle').onclick=async()=>{
   pinned=false;
   setOpen(true);
  });
- rail.addEventListener('pointerleave',e=>{
-  if(e.relatedTarget&&drawer.contains(e.relatedTarget))return;
-  if(!pinned&&!drawer.matches(':hover'))setOpen(false);
- });
  drawer.addEventListener('pointerleave',e=>{
   if(e.relatedTarget===rail||(e.relatedTarget&&rail.contains(e.relatedTarget)))return;
   if(!pinned)setOpen(false);
