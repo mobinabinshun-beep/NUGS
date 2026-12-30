@@ -616,6 +616,8 @@ assert(html.includes("source.includes('\\0')"),'binary files must be rejected in
 assert.doesNotMatch(html,/id="codePreview"[^>]*readonly/,'the source editor must be editable');
 assert.match(html,/projectImportPanel/,'project and text-file drop input must be grouped under project operations');
 assert.match(html,/CODE_FILE_EXTENSIONS\.has\(codeFileExtension\(file\.name\)\)/,'drag and drop must route supported text files to the code editor');
+assert.match(html,/if\(extension==='nugs'\|\|extension==='json'\)/,'NUGS/JSON project files must be checked by the project importer before code fallback');
+assert.match(html,/#unifiedDrawer \*,#nugsDrawerToggle,\.studio-header \*\{animation:none!important\}/,'flashing interface animations must be disabled without disabling the drawer slide transition');
 
 const codeEditorStart=html.indexOf('const CODE_FILE_EXTENSIONS=');
 const codeEditorEnd=html.indexOf('\nfunction refreshCodePreview',codeEditorStart);
