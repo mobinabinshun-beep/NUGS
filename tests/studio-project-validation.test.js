@@ -584,10 +584,10 @@ assert.match(html,/if\(!count\)\{\s*const empty=document\.createElement\('p'\);\
 assert.match(html,/id:'cat2D'.*?id:'catLayers'.*?id:'catMotion'.*?id:'cat3D'.*?id:'catAudio'.*?id:'catProject'.*?id:'catView'/s,'the complete production hierarchy must remain in one ordered drawer');
 
 /* Empty-state accounting must run after all late-created canonical panels are routed. */
-const routedCountAt=t.indexOf("Count only after every existing dynamic workbench");
-const statusPanelAt=t.indexOf("addPanel(buckets.find(x=>x.id==='catView'),'liveStatusPanel'");
-const timelineRouteAt=t.indexOf("addPanel(buckets.find(x=>x.id==='catMotion'),'timelinePanel'");
-const searchBindAt=t.indexOf("const search=document.getElementById('toolSearch')");
+const routedCountAt=html.indexOf("Count only after every existing dynamic workbench");
+const statusPanelAt=html.indexOf("addPanel(buckets.find(x=>x.id==='catView'),'liveStatusPanel'");
+const timelineRouteAt=html.indexOf("addPanel(buckets.find(x=>x.id==='catMotion'),'timelinePanel'");
+const searchBindAt=html.indexOf("const search=document.getElementById('toolSearch')");
 assert(routedCountAt>timelineRouteAt&&routedCountAt>statusPanelAt&&routedCountAt<searchBindAt,
   'category counts and empty states must be calculated after late workbench routing');
 assert.match(html,/bucket\.body\.querySelectorAll\('\.drawer-empty'\)\.forEach\(node=>node\.remove\(\)\)/,
