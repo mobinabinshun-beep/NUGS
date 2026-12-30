@@ -507,6 +507,7 @@ body{background:#0b111b;color:#e6edf5}
 button{background:#1c2a3b;border-color:#40536a;color:#e6edf5}
 button:hover{background:#24374b}
 button.active{outline:1px solid #8fb8c4;background:#263b4b}
+#unifiedDrawer *,#nugsDrawerToggle,.studio-header *{animation:none!important}
 .studio-header{position:relative!important;z-index:20!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;height:var(--nugs-header-height)!important;min-height:var(--nugs-header-height)!important;padding:5px 12px!important;background:#101a28!important;border-bottom:1px solid #2e4055!important}
 .studio-header .studio-brand{margin-inline-end:auto!important}
 .studio-header-actions{display:none!important}
@@ -965,8 +966,14 @@ if(projectDrop){
   e.preventDefault();projectDrop.classList.remove('dragover');
   const file=e.dataTransfer?.files?.[0];if(!file)return;
   try{
-   if(CODE_FILE_EXTENSIONS.has(codeFileExtension(file.name))){if(await importCodeFile(file))msg('فایل کد رهاشده وارد شد');return}
-   const data=JSON.parse(await file.text());if(importProjectData(data))msg('پروژهٔ رهاشده وارد شد')
+   const extension=codeFileExtension(file.name);
+   if(extension==='nugs'||extension==='json'){
+    const source=await file.text();
+    try{if(importProjectData(JSON.parse(source))){msg('پروژهٔ رهاشده وارد شد');return}return}
+    catch(projectError){if(extension!=='json')throw projectError;if(await importCodeFile(file)){msg('فایل JSON متنی وارد شد');return}throw projectError}
+   }
+   if(CODE_FILE_EXTENSIONS.has(extension)){if(await importCodeFile(file))msg('فایل کد رهاشده وارد شد');return}
+   throw new Error('این قالب در ناحیهٔ ورود پروژه پشتیبانی نمی‌شود')
   }catch(err){msg(err?.message||'فایل رهاشده پشتیبانی نمی‌شود')}
  });
 }
