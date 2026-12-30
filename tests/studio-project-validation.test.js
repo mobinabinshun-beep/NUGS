@@ -156,7 +156,7 @@ assert.equal(removedSession, true, 'empty projects must clear the session autosa
 assert.doesNotMatch(html, /sessionStorage\.getItem\(AUTOSAVE_KEY\)/);
 assert.match(html, /sessionStorage\.removeItem\(AUTOSAVE_KEY\)/);
 assert.match(html, /هر نشست فقط یک پروژه/);
-assert.match(html, /Refresh یا خروج از صفحه نشست را پاک می‌کند/);
+assert.match(html, /با Refresh یا خروج از صفحه پاک می‌شود/);
 assert.match(html, /فایل خروجی رمزگذاری‌شده نیست/);
 assert.match(html, /localStorage\.removeItem\(LEGACY_AUTOSAVE_KEY\)/,
   'legacy persistent autosave must remain separately removable only through explicit user action');
