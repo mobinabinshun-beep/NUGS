@@ -1,3 +1,11 @@
+# Current Studio session behavior — 2026-12-30
+
+- Studio starts with a blank active project after every Refresh or page exit. Both NUGS-owned browser autosave keys are cleared on `pagehide` and again at startup; neither is restored automatically.
+- The temporary in-page debounce exists only while the current page is open. To continue after Refresh, save a `.nugs` file and explicitly import it again.
+- The “restore session” and legacy autosave cleanup controls are not part of the current UI. Downloaded project files remain on the user's device; local cleanup does not affect GitHub repositories.
+- Canonical product policy: `docs/NUGS-STUDIO-SESSION-PRIVACY-001-fa.md`.
+
+---
 ---
 # NUGS Studio production-capability implementation — 2026-12-28
 
