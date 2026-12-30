@@ -481,6 +481,24 @@ body.nugs-drawer-open #nugsDrawerToggle:after{content:"›"}
 @media(max-width:700px){:root{--nugs-header-height:48px;--nugs-drawer-width:min(410px,calc(100vw - 38px))}#unifiedDrawer{padding:9px!important}#unifiedDrawer .drawer-content .tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}#nugsDrawerToggle{height:62px!important}}
 @media(max-width:360px){:root{--nugs-drawer-width:calc(100vw - 34px)}#unifiedDrawer{padding:7px!important}#unifiedDrawer .drawer-content{padding:6px!important}#unifiedDrawer .drawer-content button{padding:7px 4px!important;font-size:11px!important}}
 @media(prefers-reduced-motion:reduce){#unifiedDrawer{transition:none!important}}
+
+
+/* NUGS-DRAWER-CONTENT-READABILITY-003 — final cascade: right-edge overlay, visible two-level contents. */
+#unifiedDrawer{direction:rtl!important;text-align:right!important;right:0!important;left:auto!important;inset-inline-start:auto!important;inset-inline-end:0!important;display:flex!important;flex-direction:column!important;gap:9px!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+#unifiedDrawer>.workspace-brand{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;flex:0 0 auto!important}
+#unifiedDrawer>details{display:block!important;visibility:visible!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;overflow:hidden!important}
+#unifiedDrawer>details>summary{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;direction:rtl!important;text-align:right!important;min-height:44px!important;white-space:normal!important}
+#unifiedDrawer>details.active-section>.drawer-content{display:flex!important;visibility:visible!important;flex-direction:column!important;gap:9px!important;max-height:none!important}
+#unifiedDrawer>details:not(.active-section)>.drawer-content{display:none!important}
+#unifiedDrawer .drawer-content>details{display:block!important;visibility:visible!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;overflow:hidden!important}
+#unifiedDrawer .drawer-content>details>summary{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;direction:rtl!important;text-align:right!important;min-height:40px!important;white-space:normal!important}
+#unifiedDrawer .drawer-content>details[open]>.drawer-content{display:flex!important;visibility:visible!important;flex-direction:column!important;gap:8px!important;max-height:none!important}
+#unifiedDrawer .drawer-subgroup{display:flex!important;visibility:visible!important;flex-direction:column!important;gap:7px!important;width:100%!important;min-width:0!important}
+#unifiedDrawer .drawer-subtitle{display:block!important;color:var(--cyan)!important;font-weight:700!important;line-height:1.7!important}
+#unifiedDrawer .drawer-empty{display:block!important;margin:0!important;padding:10px!important;border:1px dashed var(--line)!important;border-radius:8px!important;color:var(--muted)!important;font-size:12px!important;line-height:1.8!important}
+#nugsDrawerToggle{display:block!important;position:fixed!important;right:0!important;left:auto!important;width:36px!important;min-width:36px!important;min-height:68px!important;z-index:1004!important}
+#nugsDrawerToggle:before{width:2px!important;min-width:2px!important}
+@media(max-width:700px){#unifiedDrawer{width:min(410px,calc(100vw - 38px))!important}#unifiedDrawer .drawer-content .tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style></head><body>
 <header class="studio-header">
  <div class="studio-brand"><strong>N.U Game Studio</strong><span class="pill">میزکار تولید</span></div>
@@ -954,6 +972,14 @@ document.addEventListener('keydown',e=>{
   [palette,'cat2D'],[language,'catView'],[codeWorkbench,'catProject'],
   [audioWorkbench,'catAudio']
  ].forEach(([panel,category])=>{if(panel)buckets.find(x=>x.id===category).body.append(panel)});
+/* Never leave a selected category visually empty: expose its real control count or an honest status. */
+buckets.forEach(bucket=>{
+ const count=bucket.body.querySelectorAll('button,input,select,textarea,[data-tool]').length;
+ bucket.node.dataset.controlCount=String(count);
+ if(!count){const empty=document.createElement('p');empty.className='drawer-empty';empty.textContent='برای این بخش هنوز کنترل عملیاتی متصل نشده است؛ ابزار نمایشی جایگزین نشده.';bucket.body.append(empty)}
+});
+drawer.dataset.categoryControlCounts=buckets.map(bucket=>bucket.id+':'+bucket.node.dataset.controlCount).join(',');
+
 
 /* One package wrapper over the existing canonical project/image/code generators. */
 function zipCrc32(bytes){
