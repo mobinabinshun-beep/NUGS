@@ -158,8 +158,9 @@ assert.match(html, /sessionStorage\.removeItem\(AUTOSAVE_KEY\)/);
 assert.match(html, /هر نشست فقط یک پروژه/);
 assert.match(html, /با Refresh یا خروج از صفحه پاک می‌شود/);
 assert.match(html, /فایل خروجی رمزگذاری‌شده نیست/);
-assert.match(html, /localStorage\.removeItem\(LEGACY_AUTOSAVE_KEY\)/,
-  'legacy persistent autosave must remain separately removable only through explicit user action');
+assert.match(html, /try\{sessionStorage\.removeItem\(AUTOSAVE_KEY\);localStorage\.removeItem\(LEGACY_AUTOSAVE_KEY\)\}catch\(err\)\{\}/,
+  'fresh Studio load must clear both NUGS-owned browser autosave keys');
+assert.doesNotMatch(html, /id="clearOldAutosave"/, 'legacy cleanup must not require another scattered button');
 
 const importStart = html.indexOf('function importProjectData(data){');
 const importEnd = html.indexOf('\nfunction restoreProjectData', importStart);
