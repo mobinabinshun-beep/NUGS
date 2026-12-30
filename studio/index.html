@@ -515,7 +515,7 @@ body.nugs-drawer-open #nugsDrawerToggle:after{content:"›"}
  <input id="file" type="file" accept=".nugs,.json,application/json" hidden>
 </header>
 <section id="studioCommandBar" aria-label="مدیریت پروژه و خروجی">
- <div class="command-group" data-group="project"><span class="command-label">پروژه</span><button id="saveProjectFile">ذخیرهٔ فایل</button><button id="restoreLocal">بازیابی نشست</button><button id="importProject">بازکردن فایل</button><button id="newProject">پروژهٔ تازه</button></div>
+ <div class="command-group" data-group="project"><span class="command-label">پروژه</span><button id="saveProjectFile">ذخیرهٔ فایل</button><button id="importProject">بازکردن فایل</button><button id="newProject">پروژهٔ تازه</button></div>
  <div class="command-group" data-group="image"><span class="command-label">تصویر</span><button id="exportSVG">SVG برداری</button><button id="exportPNG">PNG</button><button id="exportJPG">JPG</button><button id="exportWEBP">WebP</button></div>
  <div class="command-group" data-group="motion"><span class="command-label">متحرک</span><button id="exportAnimatedSVG">SVG متحرک</button><details class="unavailable-exports"><summary>در دست توسعه</summary><button id="exportGIF" disabled title="خروجی GIF هنوز پیاده‌سازی نشده است">GIF</button><button id="exportVideo" disabled title="خروجی ویدیو هنوز پیاده‌سازی نشده است">ویدیو</button></details></div>
  <div class="command-group" data-group="code"><span class="command-label">کد</span><button id="exportXML">XML</button><button id="exportCSS">CSS</button><button id="exportJS">JavaScript</button><button id="exportHTML">HTML</button></div>
@@ -525,7 +525,7 @@ body.nugs-drawer-open #nugsDrawerToggle:after{content:"›"}
 <details id="sessionInfo" class="session-info">
  <summary>مدیریت نشست و حریم خصوصی</summary>
  <div class="session-info-content">
-  <p>در هر نشست فقط یک پروژه فعال است. ذخیرهٔ موقت به همین زبانه محدود است. برای ادامه در نشست یا دستگاه دیگر، فایل NUGS را ذخیره کنید. فایل خروجی رمزگذاری‌شده نیست؛ گذرواژه و کلیدهای محرمانه را در آن قرار ندهید.</p>
+  <p>در هر نشست فقط یک پروژهٔ فعال است. ذخیرهٔ موقت با Refresh یا خروج از صفحه پاک می‌شود. برای ادامه پس از Refresh، فایل NUGS را ذخیره و دوباره وارد کنید. فایل خروجی رمزگذاری‌شده نیست؛ گذرواژه و کلیدهای محرمانه را در آن قرار ندهید.</p>
   <button id="clearOldAutosave">پاک‌سازی ذخیرهٔ قدیمی</button>
  </div>
 </details>
@@ -648,8 +648,8 @@ function redo(){restoreHistory(future,history,'دوباره')}
 const AUTOSAVE_KEY='NUGS_STUDIO_SESSION_V1',LEGACY_AUTOSAVE_KEY='NUGS_STUDIO_AUTOSAVE_V1';let autosaveTimer=0;
 function projectSnapshot(){return{format:'NUGS-PROJECT',version:2,width:c.width,height:c.height,fps,duration,frame,selectedId:sel?.id||null,camera:clone(camera),items:clone(items),bvh:window._bvh||null,savedAt:new Date().toISOString()}}
 function autosaveLocal(){if(!items.length){if(autosaveTimer){clearTimeout(autosaveTimer);autosaveTimer=0}try{sessionStorage.removeItem(AUTOSAVE_KEY)}catch(err){}return}if(autosaveTimer)clearTimeout(autosaveTimer);autosaveTimer=setTimeout(()=>{autosaveTimer=0;try{sessionStorage.setItem(AUTOSAVE_KEY,JSON.stringify(projectSnapshot()));if($('autosaveStatus'))$('autosaveStatus').textContent='ذخیرهٔ موقت این نشست انجام شد'}catch(err){if($('autosaveStatus'))$('autosaveStatus').textContent='ذخیرهٔ موقت در دسترس نیست'}},600)}
-function flushAutosave(){if(autosaveTimer){clearTimeout(autosaveTimer);autosaveTimer=0}try{if(items.length)sessionStorage.setItem(AUTOSAVE_KEY,JSON.stringify(projectSnapshot()));else sessionStorage.removeItem(AUTOSAVE_KEY)}catch(err){if($('autosaveStatus'))$('autosaveStatus').textContent='ذخیرهٔ موقت در دسترس نیست'}}
-window.addEventListener('pagehide',flushAutosave,{once:true});
+function clearSessionAutosave(){if(autosaveTimer){clearTimeout(autosaveTimer);autosaveTimer=0}try{sessionStorage.removeItem(AUTOSAVE_KEY)}catch(err){}}
+window.addEventListener('pagehide',clearSessionAutosave);
 function importProjectData(data){if(items.length&&!window.confirm('پروژهٔ فعال با پروژهٔ واردشده جایگزین شود؟ برای نگهداری ادامهٔ پروژهٔ فعلی، ابتدا فایل NUGS آن را ذخیره کنید.'))return false;restoreProjectData(data);return true}
 function restoreProjectData(data){
  if(!data||typeof data!=='object'||Array.isArray(data)||!Array.isArray(data.items))throw new Error('ساختار پروژه معتبر نیست');
@@ -793,7 +793,6 @@ $('bvh').onchange=async e=>{let f=e.target.files[0];if(!f)return;let text=await 
 function downloadProjectFile(){download('nugs-studio.nugs',JSON.stringify(projectSnapshot(),null,2),'application/json');msg('درخواست ذخیرهٔ فایل NUGS v2 ارسال شد')}
 $('save').onclick=downloadProjectFile;
 $('saveProjectFile').onclick=downloadProjectFile;
-$('restoreLocal').onclick=()=>{try{let raw=sessionStorage.getItem(AUTOSAVE_KEY);if(!raw)return msg('ذخیره‌ای برای این نشست پیدا نشد');restoreProjectData(JSON.parse(raw));msg('پروژهٔ همین نشست بازیابی شد')}catch(err){msg('بازیابی نشست ناموفق بود')}};
 $('importProject').onclick=()=>$('projectImportFile').click();
 $('projectImportFile').onchange=async e=>{let f=e.target.files?.[0];if(!f)return;try{if(importProjectData(JSON.parse(await f.text())))msg('پروژهٔ فعال جایگزین شد')}catch(err){msg(err?.message||'فایل پروژه معتبر نیست')}finally{e.target.value=''}};
 $('newProject').onclick=()=>{if(items.length&&!window.confirm('پروژهٔ فعال پاک و یک پروژهٔ خالی آغاز شود؟ ابتدا فایل NUGS را ذخیره کنید.'))return;items=[];sel=null;frame=0;duration=180;fps=30;history=[];future=[];window._bvh=null;try{sessionStorage.removeItem(AUTOSAVE_KEY)}catch(err){}renderLayers();render();msg('پروژهٔ خالی آغاز شد')};
@@ -1261,6 +1260,6 @@ bundlePanel.body.querySelector('#buildExportBundle').onclick=async()=>{
  setOpen(false);
 })();
 
-try{let saved=sessionStorage.getItem(AUTOSAVE_KEY);if(saved){restoreProjectData(JSON.parse(saved));msg('پروژهٔ فعال این نشست بازیابی شد')}}catch(err){msg('بازیابی موقت نشست در دسترس نیست')}
+try{sessionStorage.removeItem(AUTOSAVE_KEY)}catch(err){}
 })();
 </script></body></html>
