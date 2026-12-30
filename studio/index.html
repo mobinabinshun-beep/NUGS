@@ -1064,7 +1064,45 @@ bundlePanel.body.querySelector('#buildExportBundle').onclick=async()=>{
  rail.setAttribute('aria-controls','unifiedDrawer');
  rail.setAttribute('aria-label','باز کردن کشوی ابزارها');
  rail.setAttribute('aria-expanded','false');
- /* Deliberate activation only: pointer movement never opens, closes, or changes categories. */
+ /* Desktop/pen: hover opens the edge drawer; leaving the drawer closes it. Touch keeps click activation. */
+ rail.addEventListener('pointerenter',e=>{
+  if(e.pointerType==='touch')return;
+  pinned=false;
+  setOpen(true);
+ });
+ rail.addEventListener('pointerleave',e=>{
+  if(e.relatedTarget&&drawer.contains(e.relatedTarget))return;
+  if(!pinned&&!drawer.matches(':hover'))setOpen(false);
+ });
+ drawer.addEventListener('pointerleave',e=>{
+  if(e.relatedTarget===rail||(e.relatedTarget&&rail.contains(e.relatedTarget)))return;
+  if(!pinned)setOpen(false);
+ });
+ /* The hierarchy has two hoverable levels: one production category and one group within it. */
+ rootPanels.forEach(root=>{
+  const rootSummary=root.querySelector(':scope > summary');
+  rootSummary?.addEventListener('pointerenter',e=>{
+   if(e.pointerType==='touch')return;
+   activateRoot(root);
+   setOpen(true);
+  });
+  const body=root.querySelector(':scope > .drawer-content');
+  if(!body)return;
+  Array.from(body.children).filter(node=>node.tagName==='DETAILS').forEach(group=>{
+   const summary=group.querySelector(':scope > summary');
+   summary?.addEventListener('pointerenter',e=>{
+    if(e.pointerType==='touch')return;
+    activateRoot(root);
+    Array.from(body.children).filter(node=>node.tagName==='DETAILS').forEach(sibling=>{
+     const active=sibling===group;
+     sibling.open=active;
+     sibling.setAttribute('aria-expanded',active?'true':'false');
+    });
+    setOpen(true);
+   });
+  });
+ });
+ /* Click remains the explicit touch/keyboard fallback and can pin or dismiss the drawer. */
  rail.addEventListener('click',()=>{
   pinned=!document.body.classList.contains('nugs-drawer-open');
   setOpen(pinned);
@@ -1074,7 +1112,7 @@ bundlePanel.body.querySelector('#buildExportBundle').onclick=async()=>{
   pinned=false;
   setOpen(false);
  });
- /* Category and subgroup selection is click/touch/keyboard only; hover cannot mutate the open hierarchy. */
+ /* Click/touch/keyboard activation follows the same exclusive two-level hierarchy. */
  drawer.addEventListener('click',e=>{
   const summary=e.target.closest('summary');
   if(!summary||!drawer.contains(summary))return;
