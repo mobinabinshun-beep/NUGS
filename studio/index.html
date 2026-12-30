@@ -648,7 +648,7 @@ function redo(){restoreHistory(future,history,'دوباره')}
 const AUTOSAVE_KEY='NUGS_STUDIO_SESSION_V1',LEGACY_AUTOSAVE_KEY='NUGS_STUDIO_AUTOSAVE_V1';let autosaveTimer=0;
 function projectSnapshot(){return{format:'NUGS-PROJECT',version:2,width:c.width,height:c.height,fps,duration,frame,selectedId:sel?.id||null,camera:clone(camera),items:clone(items),bvh:window._bvh||null,savedAt:new Date().toISOString()}}
 function autosaveLocal(){if(!items.length){if(autosaveTimer){clearTimeout(autosaveTimer);autosaveTimer=0}try{sessionStorage.removeItem(AUTOSAVE_KEY)}catch(err){}return}if(autosaveTimer)clearTimeout(autosaveTimer);autosaveTimer=setTimeout(()=>{autosaveTimer=0;try{sessionStorage.setItem(AUTOSAVE_KEY,JSON.stringify(projectSnapshot()));if($('autosaveStatus'))$('autosaveStatus').textContent='ذخیرهٔ موقت این نشست انجام شد'}catch(err){if($('autosaveStatus'))$('autosaveStatus').textContent='ذخیرهٔ موقت در دسترس نیست'}},600)}
-function clearSessionAutosave(){if(autosaveTimer){clearTimeout(autosaveTimer);autosaveTimer=0}try{sessionStorage.removeItem(AUTOSAVE_KEY)}catch(err){}}
+function clearSessionAutosave(){if(autosaveTimer){clearTimeout(autosaveTimer);autosaveTimer=0}try{sessionStorage.removeItem(AUTOSAVE_KEY)}catch(err){}try{localStorage.removeItem(LEGACY_AUTOSAVE_KEY)}catch(err){}}
 window.addEventListener('pagehide',clearSessionAutosave);
 function importProjectData(data){if(items.length&&!window.confirm('پروژهٔ فعال با پروژهٔ واردشده جایگزین شود؟ برای نگهداری ادامهٔ پروژهٔ فعلی، ابتدا فایل NUGS آن را ذخیره کنید.'))return false;restoreProjectData(data);return true}
 function restoreProjectData(data){
