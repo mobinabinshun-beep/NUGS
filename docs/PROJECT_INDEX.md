@@ -580,3 +580,9 @@ The two square elements are persistent scene content. A request to animate the b
 
 
 - Localization boundary: Studio currently exposes Persian as the active interface language. English and Dutch remain disabled until complete localization is verified; standard technical format names remain unchanged.
+
+## 19. S.S — Adrenaline Engine: external human heart model (2026-12-30)
+
+- Canonical specification: [NU-SPEC-HEART-001-fa.md](S.S/NU-SPEC-HEART-001-fa.md).
+- Scope: complete, intact human heart; external anatomical view; major vessels and coronary vessels; dark surgical-field presentation with focused lighting.
+- The specification is stored as the semantic source for a future XML scene/model description. XML generation, schema validation, engine integration and visual acceptance remain pending; this documentation commit does not claim they are implemented.
