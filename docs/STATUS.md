@@ -1,11 +1,3 @@
-# Current Studio session policy correction — 2026-12-30
-
-- **Canonical behavior:** Studio starts with a blank active project after every page refresh/navigation/reopen. The temporary `NUGS_STUDIO_SESSION_V1` sessionStorage key is removed on `pagehide`; both NUGS-owned browser keys (`NUGS_STUDIO_SESSION_V1` and legacy `NUGS_STUDIO_AUTOSAVE_V1`) are cleared on startup. Neither is restored.
-- The in-session debounce remains temporary while the page is open. Continuing work after refresh requires the user to save a `.nugs` project file and explicitly import it again. The restore-session and legacy-cleanup buttons were removed.
-- The misleading “بازیابی نشست” action was removed. Remote GitHub repository contents are not touched by this local browser cleanup.
-- Canonical privacy contract: `docs/NUGS-STUDIO-SESSION-PRIVACY-001-fa.md` (version 1.1.0).
-- Regression coverage: `tests/studio-project-validation.test.js`; GitHub Actions run [52718976796](https://github.com/mobinabinshun-beep/NUGS/actions/runs/52718976796) passed syntax, Studio/persistence, XML, native tests and release build. GitHub Pages run [52718974639](https://github.com/mobinabinshun-beep/NUGS/actions/runs/52718974639) passed build and deploy. Cleanup is limited to NUGS-owned browser keys; downloads and GitHub remote files are untouched.
-
 ---
 # NUGS Studio production-capability implementation — 2026-12-28
 
