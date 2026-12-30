@@ -106,18 +106,20 @@ assert.throws(() => context.restoreProjectData({
 
 const autoStart = html.indexOf('function autosaveLocal(){');
 const autoEnd = html.indexOf('\nfunction importProjectData', autoStart);
-assert(autoStart >= 0 && autoEnd > autoStart, 'session autosave function must be isolated');
+assert(autoStart >= 0 && autoEnd > autoStart, 'session autosave and cleanup functions must remain isolated');
 const autoSource = html.slice(autoStart, autoEnd);
 assert.match(html, /const AUTOSAVE_KEY='NUGS_STUDIO_SESSION_V1'/);
 assert.match(autoSource, /sessionStorage\.setItem\(AUTOSAVE_KEY/);
-assert.match(autoSource, /if\(!items\.length\).*sessionStorage\.removeItem\(AUTOSAVE_KEY\)/);
+assert.match(autoSource, /function clearSessionAutosave\(\)/);
+assert.match(autoSource, /sessionStorage\.removeItem\(AUTOSAVE_KEY\)/);
 assert.doesNotMatch(autoSource, /localStorage/);
-
 assert.match(autoSource, /if\(autosaveTimer\)clearTimeout\(autosaveTimer\)/, 'autosave must use trailing-edge debounce');
-assert.match(autoSource, /function flushAutosave\(\)/, 'session state must be flushable before page exit');
-assert.match(html, /window\.addEventListener\('pagehide',flushAutosave/, 'page exit must flush the current session');
-assert.match(html, /else\{playing=false;autosaveLocal\(\);return\}/, 'natural playback stop must persist the final frame');
-assert.match(html, /\$\('stop'\)\.onclick=\(\)=>\{playing=false;cancelAnimationFrame\(raf\);autosaveLocal\(\)\}/, 'manual playback stop must persist the final frame');
+assert.match(html, /window\.addEventListener\('pagehide',clearSessionAutosave\)/, 'page exit and refresh must clear the temporary session snapshot');
+assert.doesNotMatch(html, /function flushAutosave\(\)/, 'page exit must not persist a project for a later refresh');
+assert.doesNotMatch(html, /sessionStorage\.getItem\(AUTOSAVE_KEY\)/, 'Studio must never restore a project after refresh');
+assert.doesNotMatch(html, /id="restoreLocal"/, 'a restore-session command must not imply persistence across refresh');
+assert.match(html, /else\{playing=false;autosaveLocal\(\);return\}/, 'natural playback stop must persist only within the current session');
+assert.match(html, /\$\('stop'\)\.onclick=\(\)=>\{playing=false;cancelAnimationFrame\(raf\);autosaveLocal\(\)\}/, 'manual playback stop must persist only within the current session');
 
 let nextTimerId = 0, clearedTimers = [], scheduledTimers = new Map(), storedSession = null, removedSession = false, pagehideHandler = null;
 const autosaveContext = {
@@ -140,21 +142,24 @@ autosaveContext.autosaveLocal();
 assert(clearedTimers.includes(firstAutosaveTimer), 'new edits must reset the pending autosave timer');
 assert.equal(scheduledTimers.size, 1, 'continuous edits must retain one pending autosave');
 assert.equal([...scheduledTimers.values()][0].delay, 600, 'autosave debounce must remain 600ms');
-assert.equal(typeof pagehideHandler, 'function', 'pagehide flush handler must be registered');
-autosaveContext.flushAutosave();
-assert.equal(autosaveContext.autosaveTimer, 0, 'flush must clear the pending timer');
-assert.equal(storedSession.key, 'NUGS_STUDIO_SESSION_V1', 'flush must write only the session-scoped project');
-assert.equal(JSON.parse(storedSession.value).frame, 12, 'flush must preserve the latest project snapshot');
+assert.equal(typeof pagehideHandler, 'function', 'pagehide cleanup handler must be registered');
+[...scheduledTimers.values()][0].fn();
+assert.equal(storedSession.key, 'NUGS_STUDIO_SESSION_V1', 'autosave must remain temporary within the active tab');
+assert.equal(JSON.parse(storedSession.value).frame, 12, 'session autosave must preserve the latest in-session snapshot');
+pagehideHandler();
+assert.equal(removedSession, true, 'pagehide/refresh must remove the temporary project snapshot');
+assert.equal(autosaveContext.autosaveTimer, 0, 'pagehide cleanup must cancel pending autosave timers');
 autosaveContext.items = [];
 autosaveContext.autosaveLocal();
 assert.equal(removedSession, true, 'empty projects must clear the session autosave');
 
-assert.match(html, /sessionStorage\.getItem\(AUTOSAVE_KEY\)/);
+assert.doesNotMatch(html, /sessionStorage\.getItem\(AUTOSAVE_KEY\)/);
 assert.match(html, /sessionStorage\.removeItem\(AUTOSAVE_KEY\)/);
-assert.match(html, /هر نشست فقط یک پروژه فعال است/);
+assert.match(html, /هر نشست فقط یک پروژه/);
+assert.match(html, /Refresh یا خروج از صفحه نشست را پاک می‌کند/);
 assert.match(html, /فایل خروجی رمزگذاری‌شده نیست/);
 assert.match(html, /localStorage\.removeItem\(LEGACY_AUTOSAVE_KEY\)/,
-  'legacy persistent autosave must be removable only through explicit user action');
+  'legacy persistent autosave must remain separately removable only through explicit user action');
 
 const importStart = html.indexOf('function importProjectData(data){');
 const importEnd = html.indexOf('\nfunction restoreProjectData', importStart);
