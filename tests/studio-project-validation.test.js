@@ -112,7 +112,7 @@ assert.match(html, /const AUTOSAVE_KEY='NUGS_STUDIO_SESSION_V1'/);
 assert.match(autoSource, /sessionStorage\.setItem\(AUTOSAVE_KEY/);
 assert.match(autoSource, /function clearSessionAutosave\(\)/);
 assert.match(autoSource, /sessionStorage\.removeItem\(AUTOSAVE_KEY\)/);
-assert.doesNotMatch(autoSource, /localStorage/);
+assert.match(autoSource, /localStorage\.removeItem\(LEGACY_AUTOSAVE_KEY\)/, 'page exit must clear the NUGS-owned legacy localStorage key too');
 assert.match(autoSource, /if\(autosaveTimer\)clearTimeout\(autosaveTimer\)/, 'autosave must use trailing-edge debounce');
 assert.match(html, /window\.addEventListener\('pagehide',clearSessionAutosave\)/, 'page exit and refresh must clear the temporary session snapshot');
 assert.doesNotMatch(html, /function flushAutosave\(\)/, 'page exit must not persist a project for a later refresh');
@@ -121,7 +121,7 @@ assert.doesNotMatch(html, /id="restoreLocal"/, 'a restore-session command must n
 assert.match(html, /else\{playing=false;autosaveLocal\(\);return\}/, 'natural playback stop must persist only within the current session');
 assert.match(html, /\$\('stop'\)\.onclick=\(\)=>\{playing=false;cancelAnimationFrame\(raf\);autosaveLocal\(\)\}/, 'manual playback stop must persist only within the current session');
 
-let nextTimerId = 0, clearedTimers = [], scheduledTimers = new Map(), storedSession = null, removedSession = false, pagehideHandler = null;
+let nextTimerId = 0, clearedTimers = [], scheduledTimers = new Map(), storedSession = null, removedSession = false, removedLegacy = false, pagehideHandler = null;
 const autosaveContext = {
   AUTOSAVE_KEY: 'NUGS_STUDIO_SESSION_V1', autosaveTimer: 0, items: [{ id: 'layer-a' }],
   setTimeout(fn, delay) { const id = ++nextTimerId; scheduledTimers.set(id, { fn, delay }); return id; },
@@ -130,6 +130,7 @@ const autosaveContext = {
     setItem(key, value) { storedSession = { key, value }; },
     removeItem(key) { removedSession = key === 'NUGS_STUDIO_SESSION_V1'; }
   },
+  localStorage: { removeItem(key) { removedLegacy = key === 'NUGS_STUDIO_AUTOSAVE_V1'; } },
   projectSnapshot() { return { items: autosaveContext.items, frame: 12 }; },
   $() { return { textContent: '' }; },
   window: { addEventListener(name, fn) { if (name === 'pagehide') pagehideHandler = fn; } }
@@ -148,6 +149,7 @@ assert.equal(storedSession.key, 'NUGS_STUDIO_SESSION_V1', 'autosave must remain 
 assert.equal(JSON.parse(storedSession.value).frame, 12, 'session autosave must preserve the latest in-session snapshot');
 pagehideHandler();
 assert.equal(removedSession, true, 'pagehide/refresh must remove the temporary project snapshot');
+assert.equal(removedLegacy, true, 'pagehide/refresh must remove the NUGS-owned legacy persistent snapshot');
 assert.equal(autosaveContext.autosaveTimer, 0, 'pagehide cleanup must cancel pending autosave timers');
 autosaveContext.items = [];
 autosaveContext.autosaveLocal();
