@@ -534,8 +534,8 @@ assert.match(html,/const scheduleHoverClose=\(\)=>\{[\s\S]*?setTimeout\(\(\)=>\{
   'hover close must wait for the pointer handoff and respect the pinned state');
 assert.match(html,/drawer\.addEventListener\('pointerenter',e=>cancelHoverClose\(\)\)/,
   'entering the sliding drawer must cancel a pending hover close');
-assert.match(html,/rail\.addEventListener\('click',\(\)=>\{\s*pinned=!pinned;/,
-  'clicking a hover-open drawer tab must pin it instead of immediately closing it');
+assert.match(html,/rail\.addEventListener\('click',e=>\{\s*const touchOrKeyboard=e\.detail===0\|\|lastActivationPointer==='touch';\s*pinned=!pinned;/,
+  'mouse, touch and keyboard handle activation must pin or dismiss the drawer correctly');
 assert(html.includes("const commandBar=document.getElementById('studioCommandBar')")&&html.includes("commandBar.remove()"),
   'project and export commands must be moved into the project drawer');
 assert(html.includes(".stage>.panel:not(.viewport),.stage>.timeline{display:none!important}"),
