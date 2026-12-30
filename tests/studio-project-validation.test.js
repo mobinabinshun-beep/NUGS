@@ -529,6 +529,7 @@ assert(html.includes(".stage>.panel:not(.viewport),.stage>.timeline{display:none
 assert(["id:'cat2D'","id:'catLayers'","id:'catMotion'","id:'cat3D'","id:'catAudio'","id:'catProject'","id:'catView'"].every(id=>html.includes(id)),
   'all production domains must remain reachable through the one canonical drawer');
 
+assert(html.includes('قلم حرفه‌ای و تقارن|کتابخانهٔ نمونه‌ها|پیکسل‌آرت و تصویر|برش غیرمخرب تصویر|پالت رنگ'), 'professional brush and image crop groups must route into the 2D production category');
 assert.match(html, /data-tool="bucket"/, 'contiguous canvas bucket must be exposed as a real drawing tool');
 assert.match(html, /id="bucketTolerance"/, 'bucket boundary tolerance must be adjustable');
 assert.match(html, /else if\(tool==='bucket'\)\{bucketFillAt\(e\)\}/, 'bucket activation must invoke the canvas flood-fill pipeline');
