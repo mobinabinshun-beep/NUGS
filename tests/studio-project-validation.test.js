@@ -518,10 +518,16 @@ const railEnter=html.indexOf("rail.addEventListener('pointerenter'");
 const railLeave=html.indexOf("rail.addEventListener('pointerleave'",railEnter);
 const drawerLeave=html.indexOf("drawer.addEventListener('pointerleave'",railLeave);
 assert(railEnter>=0&&railLeave>railEnter&&drawerLeave>railLeave,'hover open/close handlers must be attached to the right-edge rail and drawer');
-assert(html.slice(railLeave,drawerLeave).includes("if(!drawer.matches(':hover'))setOpen(false)"),
-  'leaving the exposed tab must close the drawer when the pointer is no longer over it');
-assert(html.slice(drawerLeave,drawerLeave+500).includes("if(!pinned)setOpen(false)"),
-  'leaving the drawer surface must close a hover-open drawer');
+assert(html.slice(railLeave,drawerLeave).includes("if(!drawer.matches(':hover'))scheduleHoverClose()"),
+  'leaving the exposed tab must defer close while the drawer animates under the pointer');
+assert(html.slice(drawerLeave,drawerLeave+650).includes("if(!pinned)scheduleHoverClose()"),
+  'leaving the drawer surface must defer closing a transient hover-open drawer');
+assert.match(html,/const scheduleHoverClose=\(\)=>\{[\s\S]*?setTimeout\(\(\)=>\{[\s\S]*?!pinned&&!drawer\.matches\(':hover'\)&&!rail\.matches\(':hover'\)/,
+  'hover close must wait for the pointer handoff and respect the pinned state');
+assert.match(html,/drawer\.addEventListener\('pointerenter',e=>cancelHoverClose\(\)\)/,
+  'entering the sliding drawer must cancel a pending hover close');
+assert.match(html,/rail\.addEventListener\('click',\(\)=>\{\s*pinned=!pinned;/,
+  'clicking a hover-open drawer tab must pin it instead of immediately closing it');
 assert(html.includes("const commandBar=document.getElementById('studioCommandBar')")&&html.includes("commandBar.remove()"),
   'project and export commands must be moved into the project drawer');
 assert(html.includes(".stage>.panel:not(.viewport),.stage>.timeline{display:none!important}"),
@@ -576,3 +582,15 @@ assert.match(html,/#unifiedDrawer \.drawer-content>details\[open\]>\.drawer-cont
 assert.match(html,/drawer\.dataset\.categoryControlCounts=buckets\.map/,'the drawer must report actual control counts for every production category');
 assert.match(html,/if\(!count\)\{const empty=document\.createElement\('p'\);empty\.className='drawer-empty'/,'empty categories must show an honest implementation status rather than a blank drawer');
 assert.match(html,/id:'cat2D'.*?id:'catLayers'.*?id:'catMotion'.*?id:'cat3D'.*?id:'catAudio'.*?id:'catProject'.*?id:'catView'/s,'the complete production hierarchy must remain in one ordered drawer');
+
+/* Empty-state accounting must run after all late-created canonical panels are routed. */
+const routedCountAt=t.indexOf("Count only after every existing dynamic workbench");
+const statusPanelAt=t.indexOf("addPanel(buckets.find(x=>x.id==='catView'),'liveStatusPanel'");
+const timelineRouteAt=t.indexOf("addPanel(buckets.find(x=>x.id==='catMotion'),'timelinePanel'");
+const searchBindAt=t.indexOf("const search=document.getElementById('toolSearch')");
+assert(routedCountAt>timelineRouteAt&&routedCountAt>statusPanelAt&&routedCountAt<searchBindAt,
+  'category counts and empty states must be calculated after late workbench routing');
+assert.match(html,/bucket\.body\.querySelectorAll\('\.drawer-empty'\)\.forEach\(node=>node\.remove\(\)\)/,
+  'stale empty notices must be removed before final category counts');
+assert.match(html,/drawer\.dataset\.categoryControlCounts=buckets\.map\(bucket=>bucket\.id\+'\:'+bucket\.node\.dataset\.controlCount\)\.join\(','\)/,
+  'final counts must describe the fully populated category tree');
