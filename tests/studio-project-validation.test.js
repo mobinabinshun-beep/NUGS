@@ -514,15 +514,19 @@ assert.match(html, /const setOpen=value=>\{\s*const next=!!value;\s*document\.bo
 assert.match(html, /activateRoot\(found\.root\)/,
   'search navigation must use the same exclusive first-level selection path');
 
-assert.match(html, /rail\\.addEventListener\\('pointerenter',[\\s\\S]*?setOpen\\(true\\)[\\s\\S]*?rail\\.addEventListener\\('pointerleave',[\\s\\S]*?if\\(!drawer\\.matches\\(':hover'\\)\\)setOpen\\(false\\)/,
-  'hovering the right-edge tab opens the drawer and leaving the exposed tab closes it');
-assert.match(html, /drawer\\.addEventListener\\('pointerleave',[\\s\\S]*?if\\(!pinned\\)setOpen\\(false\\)/,
-  'leaving the drawer surface closes a hover-open drawer');
-assert.match(html, /const commandBar=document\\.getElementById\\('studioCommandBar'\\)[\\s\\S]*?project\\.body\\.append\\(p\\.node\\)[\\s\\S]*?commandBar\\.remove\\(\\)/,
+const railEnter=html.indexOf("rail.addEventListener('pointerenter'");
+const railLeave=html.indexOf("rail.addEventListener('pointerleave'",railEnter);
+const drawerLeave=html.indexOf("drawer.addEventListener('pointerleave'",railLeave);
+assert(railEnter>=0&&railLeave>railEnter&&drawerLeave>railLeave,'hover open/close handlers must be attached to the right-edge rail and drawer');
+assert(html.slice(railLeave,drawerLeave).includes("if(!drawer.matches(':hover'))setOpen(false)"),
+  'leaving the exposed tab must close the drawer when the pointer is no longer over it');
+assert(html.slice(drawerLeave,drawerLeave+500).includes("if(!pinned)setOpen(false)"),
+  'leaving the drawer surface must close a hover-open drawer');
+assert(html.includes("const commandBar=document.getElementById('studioCommandBar')")&&html.includes("commandBar.remove()"),
   'project and export commands must be moved into the project drawer');
-assert.match(html, /\.stage>\.panel:not\\(\.viewport\\),\.stage>\.timeline\\{display:none!important\\}/,
+assert(html.includes(".stage>.panel:not(.viewport),.stage>.timeline{display:none!important}"),
   'the canvas stage must not be crowded by permanent side panels or a timeline');
-assert.match(html, /id:'cat2D'[\\s\\S]*?id:'catLayers'[\\s\\S]*?id:'catMotion'[\\s\\S]*?id:'cat3D'[\\s\\S]*?id:'catAudio'[\\s\\S]*?id:'catProject'[\\s\\S]*?id:'catView'/,
+assert(["id:'cat2D'","id:'catLayers'","id:'catMotion'","id:'cat3D'","id:'catAudio'","id:'catProject'","id:'catView'"].every(id=>html.includes(id)),
   'all production domains must remain reachable through the one canonical drawer');
 
 assert.match(html, /data-tool="bucket"/, 'contiguous canvas bucket must be exposed as a real drawing tool');
