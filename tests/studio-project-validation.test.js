@@ -514,6 +514,17 @@ assert.match(html, /const setOpen=value=>\{\s*const next=!!value;\s*document\.bo
 assert.match(html, /activateRoot\(found\.root\)/,
   'search navigation must use the same exclusive first-level selection path');
 
+assert.match(html, /rail\\.addEventListener\\('pointerenter',[\\s\\S]*?setOpen\\(true\\)[\\s\\S]*?rail\\.addEventListener\\('pointerleave',[\\s\\S]*?if\\(!drawer\\.matches\\(':hover'\\)\\)setOpen\\(false\\)/,
+  'hovering the right-edge tab opens the drawer and leaving the exposed tab closes it');
+assert.match(html, /drawer\\.addEventListener\\('pointerleave',[\\s\\S]*?if\\(!pinned\\)setOpen\\(false\\)/,
+  'leaving the drawer surface closes a hover-open drawer');
+assert.match(html, /const commandBar=document\\.getElementById\\('studioCommandBar'\\)[\\s\\S]*?project\\.body\\.append\\(p\\.node\\)[\\s\\S]*?commandBar\\.remove\\(\\)/,
+  'project and export commands must be moved into the project drawer');
+assert.match(html, /\.stage>\.panel:not\\(\.viewport\\),\.stage>\.timeline\\{display:none!important\\}/,
+  'the canvas stage must not be crowded by permanent side panels or a timeline');
+assert.match(html, /id:'cat2D'[\\s\\S]*?id:'catLayers'[\\s\\S]*?id:'catMotion'[\\s\\S]*?id:'cat3D'[\\s\\S]*?id:'catAudio'[\\s\\S]*?id:'catProject'[\\s\\S]*?id:'catView'/,
+  'all production domains must remain reachable through the one canonical drawer');
+
 assert.match(html, /data-tool="bucket"/, 'contiguous canvas bucket must be exposed as a real drawing tool');
 assert.match(html, /id="bucketTolerance"/, 'bucket boundary tolerance must be adjustable');
 assert.match(html, /else if\(tool==='bucket'\)\{bucketFillAt\(e\)\}/, 'bucket activation must invoke the canvas flood-fill pipeline');
