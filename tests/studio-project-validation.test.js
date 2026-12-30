@@ -513,3 +513,25 @@ assert.match(html, /const setOpen=value=>\{\s*const next=!!value;\s*document\.bo
   'open/close must preserve the current category and subgroup selection');
 assert.match(html, /activateRoot\(found\.root\)/,
   'search navigation must use the same exclusive first-level selection path');
+
+assert.match(html, /data-tool="bucket"/, 'contiguous canvas bucket must be exposed as a real drawing tool');
+assert.match(html, /id="bucketTolerance"/, 'bucket boundary tolerance must be adjustable');
+assert.match(html, /else if\(tool==='bucket'\)\{bucketFillAt\(e\)\}/, 'bucket activation must invoke the canvas flood-fill pipeline');
+const bucketStart=html.indexOf('function floodFillImageData(');
+const bucketEnd=html.indexOf('\nfunction bucketFillAt(',bucketStart);
+assert(bucketStart>=0&&bucketEnd>bucketStart,'flood-fill pixel algorithm must remain independently testable');
+const bucketContext={Uint8ClampedArray,Uint8Array,Int32Array,Math};
+vm.createContext(bucketContext);
+vm.runInContext(html.slice(bucketStart,bucketEnd),bucketContext);
+const width=5,height=5,source=new Uint8ClampedArray(width*height*4);
+for(let y=0;y<height;y++)for(let x=0;x<width;x++){const i=(y*width+x)*4;if(x===2){source[i]=0;source[i+1]=0;source[i+2]=0;source[i+3]=255}else{source[i]=255;source[i+1]=255;source[i+2]=255;source[i+3]=255}}
+const filled=bucketContext.floodFillImageData(source,width,height,0,0,[255,0,0,255],0);
+assert.equal(filled.count,10,'contiguous fill must stop at a hard boundary');
+assert.deepEqual(Array.from(filled.data.slice(0,4)),[255,0,0,255]);
+assert.deepEqual(Array.from(filled.data.slice(8,12)),[0,0,0,0],'pixels outside the connected region must remain transparent');
+const softSource=new Uint8ClampedArray([200,200,200,255,210,210,210,255,0,0,0,255]);
+const softFill=bucketContext.floodFillImageData(softSource,3,1,0,0,[1,2,3,255],10);
+assert.equal(softFill.count,2,'adjustable tolerance must include near-matching anti-aliased pixels without crossing a larger color edge');
+assert.deepEqual(Array.from(softFill.data.slice(8,12)),[0,0,0,0]);
+assert.match(html,/layer\.imageData=worldLayerCanvas\.toDataURL\('image\/png'\)/,'bucket output must be stored as an editable project image layer');
+assert.match(html,/worldContext\.scale\(1\/camera\.zoom,1\/camera\.zoom\)/,'bucket output must compensate for the current canvas camera transform');
