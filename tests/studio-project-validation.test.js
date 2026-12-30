@@ -612,7 +612,7 @@ assert.match(html,/id="codeFileInput"/,'the code workbench must accept external 
 assert.match(html,/id="saveCodeFile"/,'edited source files must have a download action');
 assert.match(html,/async function importCodeFile\(file\)/,'text file import must be handled by the canonical code workbench');
 assert.match(html,/if\(file\.size>2\*1024\*1024\)/,'code import must enforce its bounded file size');
-assert.match(html,/source\.includes\('\\\\0'\)/,'binary files must be rejected instead of treated as source text');
+assert(html.includes("source.includes('\\0')"),'binary files must be rejected instead of treated as source text');
 assert.doesNotMatch(html,/id="codePreview"[^>]*readonly/,'the source editor must be editable');
 assert.match(html,/projectImportPanel/,'project and text-file drop input must be grouped under project operations');
 assert.match(html,/CODE_FILE_EXTENSIONS\.has\(codeFileExtension\(file\.name\)\)/,'drag and drop must route supported text files to the code editor');
