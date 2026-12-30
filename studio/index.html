@@ -1108,6 +1108,11 @@ bundlePanel.body.querySelector('#buildExportBundle').onclick=async()=>{
   pinned=false;
   setOpen(true);
  });
+ /* Leaving the exposed tab closes a hover-open drawer once the pointer is no longer over the drawer. */
+ rail.addEventListener('pointerleave',e=>{
+  if(e.pointerType==='touch'||pinned)return;
+  if(!drawer.matches(':hover'))setOpen(false);
+ });
  drawer.addEventListener('pointerleave',e=>{
   if(e.relatedTarget===rail||(e.relatedTarget&&rail.contains(e.relatedTarget)))return;
   if(!pinned)setOpen(false);
