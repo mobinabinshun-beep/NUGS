@@ -580,7 +580,7 @@ assert.match(html,/NUGS-DRAWER-CONTENT-READABILITY-003/,'the final drawer readab
 assert.match(html,/#unifiedDrawer>details\.active-section>\.drawer-content\{display:flex!important/,'the selected production category must visibly expose its contents');
 assert.match(html,/#unifiedDrawer \.drawer-content>details\[open\]>\.drawer-content\{display:flex!important/,'the selected tool group must visibly expose its controls');
 assert.match(html,/drawer\.dataset\.categoryControlCounts=buckets\.map/,'the drawer must report actual control counts for every production category');
-assert.match(html,/if\(!count\)\{const empty=document\.createElement\('p'\);empty\.className='drawer-empty'/,'empty categories must show an honest implementation status rather than a blank drawer');
+assert.match(html,/if\(!count\)\{\s*const empty=document\.createElement\('p'\);\s*empty\.className='drawer-empty'/,'empty categories must show an honest implementation status rather than a blank drawer');
 assert.match(html,/id:'cat2D'.*?id:'catLayers'.*?id:'catMotion'.*?id:'cat3D'.*?id:'catAudio'.*?id:'catProject'.*?id:'catView'/s,'the complete production hierarchy must remain in one ordered drawer');
 
 /* Empty-state accounting must run after all late-created canonical panels are routed. */
