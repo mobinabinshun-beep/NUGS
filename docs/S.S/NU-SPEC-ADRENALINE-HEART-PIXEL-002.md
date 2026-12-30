@@ -2,7 +2,8 @@
 
 - Document ID: NUGS-SPEC-ADRENALINE-HEART-PIXEL-002
 - Owning product documentation: S.S / M-S.S / Adrenaline Engine
-- Asset: `mobinabinshun-beep/S.S/assets/adrenaline-heart-pixel-120f.svg`
+- Canonical asset: `mobinabinshun-beep/S.S/assets/adrenaline-heart-pixel-red.svg`
+- Versioned candidate: `mobinabinshun-beep/S.S/assets/adrenaline-heart-pixel-120f.svg`
 - Detailed pipeline: `mobinabinshun-beep/S.S/m-ss/docs/ADRENALINE-HEART-PIXEL-PIPELINE-002.md`
 - Status: vector-animation candidate authored; integration and visual acceptance pending
 
