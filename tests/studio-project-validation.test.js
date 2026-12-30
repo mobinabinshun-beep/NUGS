@@ -123,7 +123,7 @@ assert.match(html, /\$\('stop'\)\.onclick=\(\)=>\{playing=false;cancelAnimationF
 
 let nextTimerId = 0, clearedTimers = [], scheduledTimers = new Map(), storedSession = null, removedSession = false, removedLegacy = false, pagehideHandler = null;
 const autosaveContext = {
-  AUTOSAVE_KEY: 'NUGS_STUDIO_SESSION_V1', autosaveTimer: 0, items: [{ id: 'layer-a' }],
+  AUTOSAVE_KEY: 'NUGS_STUDIO_SESSION_V1', LEGACY_AUTOSAVE_KEY: 'NUGS_STUDIO_AUTOSAVE_V1', autosaveTimer: 0, items: [{ id: 'layer-a' }],
   setTimeout(fn, delay) { const id = ++nextTimerId; scheduledTimers.set(id, { fn, delay }); return id; },
   clearTimeout(id) { clearedTimers.push(id); scheduledTimers.delete(id); },
   sessionStorage: {
