@@ -72,3 +72,16 @@ Render-pressure signals can gradually reduce movement speed for bodies explicitl
 ## 8. Acceptance boundary
 
 JavaScript syntax and isolated runtime smoke checks have passed for the new allocation and camera-policy APIs. Browser UI execution, GitHub Pages deployment, target-device performance, true 3D object culling, terrain/building collision, measured renderer backlog and native desktop acceptance remain pending. Do not treat policy scaffolding as a production renderer.
+
+
+## 9. Adrenaline Engine — heart visual asset contract
+
+- **Asset authority:** S.S repository, `assets/adrenaline-heart-pixel-red.svg`.
+- **Reference/trace record:** S.S `m-ss/docs/ADRENALINE-HEART-PIXEL-TRACE-002.md`.
+- **Motion strategy:** S.S `m-ss/docs/ADRENALINE-HEART-REFERENCE-120F-002.md`.
+- **Preview harness:** S.S `docs/adrenaline-heart-preview.html`.
+- **Visual contract:** upright intact external pixel-art heart; black scene; red/crimson/pink-red palette; no sticker border, labels or background elements.
+- **Timing contract:** 120 temporal frame slots over 4 seconds (30 FPS), one Y-axis revolution per 4 seconds, plus an independent 4 Hz pulse (16 beats per turntable loop).
+- **Profiles:** baseline, stress, acute-stress, exertion and recovery.
+- **Rendering boundary:** current asset is layered SVG with CSS pseudo-3D projection. It is not a true 3D mesh and is not yet connected to a production Adrenaline renderer.
+- **Ownership rule:** S.S remains the canonical asset/documentation repository; NUGS registry records discovery and integration contract only. Do not duplicate or fork the canonical SVG in this registry.
