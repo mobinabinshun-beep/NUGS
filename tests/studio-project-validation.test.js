@@ -509,6 +509,10 @@ assert.match(canonicalDrawerShell, /#unifiedDrawer \.drawer-content>details\[ope
   'only the selected second-level subgroup may reveal its tools');
 assert.match(canonicalDrawerShell, /body\.nugs-drawer-open #nugsDrawerToggle\{right:var\(--nugs-drawer-width\)!important\}/,
   'the accessible tab must remain outside the open drawer on its exposed edge');
+assert.match(canonicalDrawerShell, /#nugsDrawerToggle\{display:block!important;position:fixed!important;z-index:1004!important;top:calc\(var\(--nugs-header-height\) \+ 12px\)!important;right:0!important;left:auto!important;bottom:auto!important;width:36px!important;min-width:36px!important;height:68px!important;min-height:68px!important;padding:0!important;margin:0!important;transform:none!important;/,
+  'the pull tab must sit near the right header edge, not float at viewport center');
+assert.doesNotMatch(canonicalDrawerShell, /#nugsDrawerToggle\{[^}]*top:50%!important/,
+  'the canonical pull tab must not be vertically centered over the canvas');
 assert.match(canonicalDrawerShell, /#nugsDrawerToggle:before\{content:"";position:absolute;top:0;bottom:0;right:0;width:2px!important/,
   'the exposed edge rail must remain visually two pixels');
 assert.match(canonicalDrawerShell, /#nugsCategoryRail,#nugsDrawerBackdrop,#nugsDrawerClose\{display:none!important\}/,
