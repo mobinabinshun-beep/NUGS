@@ -1241,8 +1241,8 @@ bundlePanel.body.querySelector('#buildExportBundle').onclick=async()=>{
  };
  const setOpen=value=>{
   const next=!!value;
+  if(next)cancelHoverClose();
   if(next){
-   cancelHoverClose();
    const active=rootPanels.find(panel=>panel.open)||rootPanels[0];
    if(active){
     activateRoot(active);
