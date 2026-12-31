@@ -392,5 +392,5 @@ Studio باید ابزارهایش را واضح، قابل کشف و بدون �
 - Source commit: `2742c41bb70108240b8ddf495b16fdc562843c5f`; source blob: `3e47d1b69102fd171689cfd80a8486d1f4bebafe`.
 - Regression-test commit: `fef1e124fb08bab73418083e20dd3dd7687c519f`; test blob: `fb35f0770192b33e5804806b900a8baba16aceae`.
 - GitHub Actions run `52910633847`: SUCCESS؛ syntax، قرارداد Studio/persistence، regression، XML، native tests و release build همگی PASS.
-- Pages run `52910632235`: هنگام ثبت این سند هنوز در حال اجرا/انتظار است؛ deployment موفق ادعا نمی‌شود.
+- Pages run `52910886587` برای آخرین commit عمومی main یعنی `50fe1b2f3212ba99b907b5fc11eb496dbcf53a12` با SUCCESS build و deploy شد. این فقط انتشار را تأیید می‌کند؛ پذیرش دیداری مرورگر/لمس همچنان NOT VERIFIED است.
 - پذیرش دیداری واقعی در مرورگر و لمس: NOT VERIFIED؛ CSS contract pass جای آزمون واقعی تعامل را نمی‌گیرد.
