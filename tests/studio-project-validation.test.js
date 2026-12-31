@@ -649,3 +649,12 @@ assert.equal(codeEditorApi.CODE_FILE_EXTENSIONS.has('exe'),false);
   await assert.rejects(()=>codeEditorApi.importCodeFile({name:'large.js',size:2*1024*1024+1,text:async()=> ''}),/۲ مگابایت/);
   console.log('Studio code-file import/export and drawer handoff: PASS');
 })().catch(error=>{console.error(error);process.exitCode=1});
+
+
+// Drawer visibility regression: the canonical right drawer must reveal its active category and one group on every open path.
+assert.match(html,/NUGS-DRAWER-CONTENT-VISIBILITY-001/,'the final shell must explicitly expose the two open drawer levels');
+assert.match(html,/#unifiedDrawer>details\[open\]>\.drawer-content>details\[open\]>\.drawer-content\{display:flex!important/,'an opened second-level group must render its actual tools');
+assert.match(html,/const active=rootPanels\.find\(panel=>panel\.open\)\|\|rootPanels\[0\]/,'opening the drawer must recover a selected root category');
+assert.match(html,/if\(groups\.length&&!groups\.some\(group=>group\.open\)\)\{[\s\S]*?groups\[0\]\.open=true/,'opening the drawer must expose a second-level group when none is selected');
+assert.match(html,/rootPanels\.forEach\(root=>\{[\s\S]*?rootSummary\?\.addEventListener\('pointerenter'/,'desktop category hover must remain the primary navigation gesture');
+assert.match(html,/summary\?\.addEventListener\('pointerenter'/,'second-level group hover must reveal its controls');
