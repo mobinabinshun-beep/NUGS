@@ -1261,3 +1261,14 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - مخفی‌سازی به عناصر مستقیم `body` محدود شد تا نوار فرمان پس از route شدن به دستهٔ «پروژه و خروجی» قابل مشاهده بماند.
 - آزمون regression موجود برای این قرارداد گسترش یافت؛ source و test روی `main` موجود ثبت شدند.
 - سورس `studio/index.html` و آزمون regression از GitHub دوباره‌خوانی شدند. GitHub Actions run `52353489078` روی test commit `860ce20755286191bc6e93cd412f0c8f1ef6c0c9` موفق شد: syntax، قرارداد Studio/persistence، regression، XML، native tests و release build همگی PASS. GitHub Pages run `52353486984` برای همان commit با موفقیت build و deploy شد؛ آزمون مرورگر واقعی، بررسی نمایش محتوای همهٔ دسته‌ها و پذیرش مالک هنوز `PENDING / NOT-VERIFIED` هستند.
+
+
+## Studio RTL drawer content visibility — 2026-12-31
+
+- Updated the existing canonical drawer shell so opening it restores the active workspace category and one visible second-level tool group.
+- Added explicit visibility rules for the category body and its open group; retained the two-level maximum, right-side overlay, hover navigation, touch/keyboard activation, and 2px visual edge rail with a separate usable pull tab.
+- Existing tool nodes, IDs, event handlers, project state, persistence, and export paths were preserved; no parallel workbench, registry, schema, or backend was created.
+- Regression assertions were added to the existing Studio project-validation test.
+- Source commit: `69d11ef592f41c1cfad6758d965d365ada5fb7ce`; test commit: `dda1c7e6a8aa7fab8ab3024b48f5cf645ed2b7ca`.
+- CI/Pages results for this change: pending at documentation time. Real-browser and touch-device visual acceptance: NOT VERIFIED.
+- Professional 3D mesh/sculpt/rig, live motion capture, full audio synthesis/editing, video NLE, and engine-grade Unity/Godot integration remain separate incomplete capabilities; this navigation correction does not mark them complete.
