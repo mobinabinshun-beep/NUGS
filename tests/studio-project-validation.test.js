@@ -606,6 +606,7 @@ assert(html.includes("drawer.dataset.categoryControlCounts=buckets.map(bucket=>b
 
 /* NUGS-STUDIO-CODE-FILE-EDITOR-001 — editable text-source import/export and drawer handoff regression. */
 assert.match(html,/NUGS-STUDIO-CANONICAL-SHELL-2026-12-31/,'one final calm RTL shell must override historical conflicting drawer rules');
+assert.match(html,/\.layout>aside\{display:none!important\}/,'legacy tool/property asides must be hidden on first paint before their controls are moved into the canonical right drawer');
 assert.match(html,/hoverCloseTimer=setTimeout\(\(\)=>\{[\s\S]*?\},420\)/,'hover handoff must outlast the 240ms drawer slide animation');
 assert.match(html,/lastActivationPointer==='touch'/,'touch and keyboard handle activation must be able to close a pinned drawer');
 assert.match(html,/id="codeFileInput"/,'the code workbench must accept external text source files');
