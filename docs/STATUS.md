@@ -1282,6 +1282,6 @@ Strictly right-to-left relay: square A point A(right)→B(midpoint), square B A�
 - Removed five obsolete centered handle rules. Regression coverage now rejects any remaining centered `#nugsDrawerToggle` rule in the source.
 - Source commit: `2742c41bb70108240b8ddf495b16fdc562843c5f`; test commit: `fef1e124fb08bab73418083e20dd3dd7687c519f`.
 - GitHub Actions run `52910633847` succeeded: JS syntax, Studio contract/persistence, regression, XML validation, native tests and release build all PASS.
-- Pages run `52910632235` was still in progress at documentation time. Browser/touch visual acceptance remains NOT VERIFIED.
+- Pages run `52910886587` successfully built and deployed main commit `50fe1b2f3212ba99b907b5fc11eb496dbcf53a12`, which contains this source/test correction. Browser/touch visual acceptance remains NOT VERIFIED.
 - CSS debt remains: 54 `#unifiedDrawer` selector blocks and 23 `#nugsDrawerToggle` selector blocks remain in the single stylesheet. The immediate conflicting centered rules are removed; full CSS cascade consolidation is a separate, not-yet-completed standardization task.
 - Evidence-based weighted maturity estimate toward the complete professional Studio target: approximately 28% (reasonable range 24–32%). This is a scope-weighted engineering estimate, not a code-line or control count. See [Studio UX/export maturity audit](NUGS-STUDIO-UX-EXPORT-002-fa.md#24-اصلاح-جایگاه-زبانه-و-ممیزی-بلوغ-میزکار--2026-12-31).
