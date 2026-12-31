@@ -762,5 +762,6 @@ canvasHost.addEventListener("pointerdown", event => {
 - پوستهٔ موجود کشوی راست در `studio/index.html` حفظ شد؛ نمایش محتوای دو سطح صریح شد و بازشدن کشو دسته/گروه فعال را بازیابی می‌کند.
 - آزمون موجود `tests/studio-project-validation.test.js` برای این رفتار گسترش یافت.
 - هیچ صفحه، میزکار، شاخه، registry یا مدل دادهٔ موازی ساخته نشد.
-- CI برای test commit `4979f5ba13b43fe796426f17de539fe2e078a1ea` در حال اجرا/بررسی است؛ نتیجهٔ نهایی و Pages باید جداگانه ثبت شوند. پذیرش واقعی مرورگر و دستگاه لمسی تا مشاهدهٔ مستقل NOT VERIFIED است.
+- CI run `52895645229` برای test commit `4979f5ba13b43fe796426f17de539fe2e078a1ea` با SUCCESS پایان یافت؛ syntax، Studio contract/persistence، regression، XML، native tests و release build PASS شدند.
+- Pages برای commit مستندات جاری `37c3bce1b5b0896d93fcc9f735ce251585f4498a` در انتظار پایان deployment است؛ پذیرش واقعی مرورگر و دستگاه لمسی NOT VERIFIED است.
 - تکمیل حرفه‌ای همهٔ میزکارها یک هدف چندمرحله‌ای است؛ این اصلاحیه به‌تنهایی موتورهای 3D، sculpt/rig، موشن‌کپچر زنده، تدوین ویدیو یا audio production کامل را تأیید نمی‌کند.
