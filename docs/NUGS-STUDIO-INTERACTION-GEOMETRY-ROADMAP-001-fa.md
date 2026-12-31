@@ -763,5 +763,5 @@ canvasHost.addEventListener("pointerdown", event => {
 - آزمون موجود `tests/studio-project-validation.test.js` برای این رفتار گسترش یافت.
 - هیچ صفحه، میزکار، شاخه، registry یا مدل دادهٔ موازی ساخته نشد.
 - CI run `52895645229` برای test commit `4979f5ba13b43fe796426f17de539fe2e078a1ea` با SUCCESS پایان یافت؛ syntax، Studio contract/persistence، regression، XML، native tests و release build PASS شدند.
-- Pages برای commit مستندات جاری `37c3bce1b5b0896d93fcc9f735ce251585f4498a` در انتظار پایان deployment است؛ پذیرش واقعی مرورگر و دستگاه لمسی NOT VERIFIED است.
+- Pages برای آخرین commit مستندات روی main در انتظار تأیید نهایی است؛ پذیرش واقعی مرورگر و دستگاه لمسی NOT VERIFIED است.
 - تکمیل حرفه‌ای همهٔ میزکارها یک هدف چندمرحله‌ای است؛ این اصلاحیه به‌تنهایی موتورهای 3D، sculpt/rig، موشن‌کپچر زنده، تدوین ویدیو یا audio production کامل را تأیید نمی‌کند.
