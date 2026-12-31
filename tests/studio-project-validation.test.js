@@ -497,6 +497,7 @@ assert.match(html, /delete sel\.crop/, 'crop reset must remove only the crop met
 
 
 const canonicalDrawerShell = html.slice(html.lastIndexOf('/* NUGS-OPERATIONAL-SHELL-002'));
+const finalDrawerGeometry = canonicalDrawerShell.slice(canonicalDrawerShell.lastIndexOf('/* NUGS-STUDIO-CANONICAL-SHELL-2026-12-31'));
 assert.match(canonicalDrawerShell, /#unifiedDrawer\{position:fixed!important;z-index:1002!important;top:var\(--nugs-header-height\)!important;right:0!important;left:auto!important/,
   'canonical drawer must be fixed to the viewport right edge, never centered in the canvas');
 assert.match(canonicalDrawerShell, /transform:translate3d\(100%,0,0\)!important;visibility:hidden!important;pointer-events:none!important/,
