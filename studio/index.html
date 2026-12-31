@@ -568,6 +568,12 @@ body.nugs-drawer-open #nugsDrawerToggle:after{content:'›'}
 @media(max-width:360px){:root{--nugs-drawer-width:calc(100vw - 34px)}#unifiedDrawer{padding:7px!important}#unifiedDrawer .drawer-content{padding:6px!important}#unifiedDrawer .drawer-content button{padding:7px 4px!important;font-size:11px!important}}
 @media(prefers-reduced-motion:reduce){#unifiedDrawer{transition:none!important}*{scroll-behavior:auto!important}}
 
+/* NUGS-DRAWER-CONTENT-VISIBILITY-001: make the two visible levels deterministic. */
+#unifiedDrawer>details>.drawer-content{min-width:0!important}
+#unifiedDrawer>details[open]>.drawer-content{display:flex!important;visibility:visible!important;opacity:1!important;max-height:none!important;overflow:visible!important}
+#unifiedDrawer>details[open]>.drawer-content>details{display:block!important;visibility:visible!important;opacity:1!important}
+#unifiedDrawer>details[open]>.drawer-content>details[open]>.drawer-content{display:flex!important;visibility:visible!important;opacity:1!important;max-height:none!important;overflow:visible!important}
+#unifiedDrawer>details>summary,#unifiedDrawer>details>.drawer-content>details>summary{writing-mode:horizontal-tb!important;direction:rtl!important;text-align:right!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 </style></head><body>
 <header class="studio-header">
  <div class="studio-brand"><strong>N.U Game Studio</strong><span class="pill">میزکار تولید</span></div>
@@ -1235,7 +1241,19 @@ bundlePanel.body.querySelector('#buildExportBundle').onclick=async()=>{
  };
  const setOpen=value=>{
   const next=!!value;
-  if(next)cancelHoverClose();
+  if(next){
+   cancelHoverClose();
+   const active=rootPanels.find(panel=>panel.open)||rootPanels[0];
+   if(active){
+    activateRoot(active);
+    const body=active.querySelector(':scope > .drawer-content');
+    const groups=body?Array.from(body.children).filter(node=>node.tagName==='DETAILS'):[];
+    if(groups.length&&!groups.some(group=>group.open)){
+     groups[0].open=true;
+     groups[0].setAttribute('aria-expanded','true');
+    }
+   }
+  }
   document.body.classList.toggle('nugs-drawer-open',next);
   rail.setAttribute('aria-expanded',next?'true':'false');
   rail.setAttribute('aria-label',next?'بستن کشوی ابزارها':'باز کردن کشوی ابزارها');
