@@ -122,5 +122,5 @@
 - **Read-back سورس نهایی:** commit `d1dc63c7ba5a014d31bdb718b568aa0db7fda626`؛ blob `7dd6741667134ecdb955139beb7926059fb66886`.
 - **Read-back آزمون نهایی:** commit `4979f5ba13b43fe796426f17de539fe2e078a1ea`؛ blob `756364ca0e22ea2fde9bb04009a3dde04597a5df`.
 - **CI:** run `52895645229` با SUCCESS؛ syntax، قرارداد Studio/persistence، regression، XML، native tests و release build همگی PASS.
-- **Pages:** deployment برای commit بعدی `37c3bce1b5b0896d93fcc9f735ce251585f4498a` در انتظار است؛ نتیجهٔ نهایی هنوز اعلام نمی‌شود. پذیرش مرورگر واقعی همچنان NOT VERIFIED.
+- **Pages:** اجرای deployment برای commit جاری `d10b545dfa2959de13ef0342b34528ff360dcdd0` در صف/در انتظار است؛ نتیجهٔ نهایی هنوز اعلام نمی‌شود. پذیرش مرورگر واقعی همچنان NOT VERIFIED.
 - **پذیرش دیداری:** بازشدن/بسته‌شدن و مشاهدهٔ همهٔ دسته‌ها در مرورگر واقعی و دستگاه لمسی هنوز نیازمند آزمون مستقل است.
