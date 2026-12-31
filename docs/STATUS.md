@@ -1271,5 +1271,5 @@ Strictly right-to-left relay: square A point A(right)â†’B(midpoint), square B Aâ
 - Regression assertions were added to the existing Studio project-validation test.
 - Final source commit: `d1dc63c7ba5a014d31bdb718b568aa0db7fda626`; final test commit: `4979f5ba13b43fe796426f17de539fe2e078a1ea`.
 - GitHub Actions run `52895645229` succeeded: JavaScript syntax, Studio contract/persistence, regression, XML, native tests and release build all PASS.
-- Pages build for the next mainline commit is pending; browser/touch visual acceptance remains NOT VERIFIED.
+- Pages deployment for current mainline commit `d10b545dfa2959de13ef0342b34528ff360dcdd0` is queued/pending; browser/touch visual acceptance remains NOT VERIFIED.
 - Professional 3D mesh/sculpt/rig, live motion capture, full audio synthesis/editing, video NLE, and engine-grade Unity/Godot integration remain separate incomplete capabilities; this navigation correction does not mark them complete.
