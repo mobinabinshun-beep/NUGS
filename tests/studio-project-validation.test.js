@@ -517,7 +517,7 @@ assert.doesNotMatch(html, /drawer\.addEventListener\('focusin'/,
   'keyboard focus alone must not unexpectedly open the drawer');
 assert.doesNotMatch(html, /drawer\.addEventListener\('focusout'/,
   'moving keyboard focus must not unexpectedly close the drawer');
-assert.match(html, /const setOpen=value=>\{\s*const next=!!value;\s*if\(next\)cancelHoverClose\(\);\s*document\.body\.classList\.toggle\('nugs-drawer-open',next\);/,
+assert.match(html, /const setOpen=value=>\{\s*const next=!!value;\s*if\(next\)cancelHoverClose\(\);\s*if\(next\)\{[\s\S]*?const active=rootPanels\.find\(panel=>panel\.open\)\|\|rootPanels\[0\];[\s\S]*?document\.body\.classList\.toggle\('nugs-drawer-open',next\);/,
   'open/close must preserve selection and cancel stale hover-close timers');
 assert.match(html, /activateRoot\(found\.root\)/,
   'search navigation must use the same exclusive first-level selection path');
