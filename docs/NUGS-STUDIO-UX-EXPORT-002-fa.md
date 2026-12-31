@@ -350,5 +350,5 @@ Studio باید ابزارهایش را واضح، قابل کشف و بدون �
 - Source read-back: commit نهایی d1dc63c7ba5a014d31bdb718b568aa0db7fda626؛ blob 7dd6741667134ecdb955139beb7926059fb66886.
 - Test read-back: commit نهایی 4979f5ba13b43fe796426f17de539fe2e078a1ea؛ blob 756364ca0e22ea2fde9bb04009a3dde04597a5df.
 - CI: run 52895645229 روی test commit نهایی با SUCCESS؛ syntax، Studio persistence/contract، regression tests، XML validation، native tests و release build همگی PASS.
-- Pages: build موفق شد؛ deploy اجرای commit 4979f5 به‌علت commit بعدی لغو شد. اجرای Pages برای commit جاری main در انتظار است؛ SHA نهایی deployment پس از پایان آخرین اجرای Pages ثبت می‌شود.
+- Pages: build موفق شد؛ deploy اجرای commit 4979f5 به‌علت commit بعدی لغو شد. اجرای Pages برای آخرین commit روی main در انتظار تأیید نهایی است؛ SHA و نتیجهٔ انتشار پس از پایان آخرین job ثبت می‌شود.
 - پذیرش دیداری: هنوز screenshot یا آزمون واقعی مرورگر/لمس برای تمام دسته‌ها ثبت نشده؛ وضعیت NOT VERIFIED باقی می‌ماند.
