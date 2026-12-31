@@ -219,7 +219,7 @@ body.nugs-drawer-open #unifiedDrawer{transform:translateX(0);visibility:visible;
 #unifiedDrawer .drawer-content{max-height:none!important;overflow:visible!important;display:flex;flex-direction:column;gap:8px;padding:10px!important}
 #unifiedDrawer .drawer-content .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
 #unifiedDrawer button{min-height:36px}
-#nugsDrawerToggle{position:fixed!important;z-index:1004!important;right:0!important;left:auto!important;top:50%!important;transform:translateY(-50%)!important;width:2px!important;min-width:2px!important;height:112px!important;min-height:112px!important;padding:0!important;border:0!important;border-radius:3px 0 0 3px!important;background:var(--cyan)!important;color:transparent!important;box-shadow:0 0 10px #42e7ee88!important;overflow:visible!important}
+#nugsDrawerToggle{position:fixed!important;z-index:1004!important;right:0!important;left:auto!important;width:2px!important;min-width:2px!important;height:112px!important;min-height:112px!important;padding:0!important;border:0!important;border-radius:3px 0 0 3px!important;background:var(--cyan)!important;color:transparent!important;box-shadow:0 0 10px #42e7ee88!important;overflow:visible!important}
 #nugsDrawerToggle:after{content:"☰";position:absolute;right:2px;top:50%;transform:translate(0,-50%);width:30px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-right:0;border-radius:8px 0 0 8px;background:var(--p2);color:var(--ink);font-size:15px}
 #nugsDrawerToggle[aria-expanded="true"]:after{content:"‹"}
 #nugsCategoryRail,#nugsDrawerBackdrop{display:none!important}
@@ -278,7 +278,7 @@ body.nugs-drawer-open #unifiedDrawer{transform:translateX(0)!important}
 #unifiedDrawer .timeline{display:block!important;min-width:0!important}
 #unifiedDrawer .timeline .track{grid-template-columns:minmax(72px,120px) minmax(0,1fr)!important}
 #unifiedDrawer .timeline .cells{min-width:80px!important}
-#nugsDrawerToggle{display:block!important;position:fixed!important;z-index:90!important;right:0!important;left:auto!important;top:50%!important;transform:translateY(-50%)!important;width:18px!important;min-width:18px!important;height:76px!important;min-height:76px!important;padding:0!important;margin:0!important;border:0!important;border-radius:8px 0 0 8px!important;background:transparent!important;box-shadow:none!important;font-size:0!important;cursor:pointer!important;touch-action:pan-y!important}
+#nugsDrawerToggle{display:block!important;position:fixed!important;z-index:90!important;right:0!important;left:auto!important;width:18px!important;min-width:18px!important;height:76px!important;min-height:76px!important;padding:0!important;margin:0!important;border:0!important;border-radius:8px 0 0 8px!important;background:transparent!important;box-shadow:none!important;font-size:0!important;cursor:pointer!important;touch-action:pan-y!important}
 #nugsDrawerToggle:before{content:'';position:absolute;top:0;bottom:0;right:0;width:2px;min-width:2px;background:var(--cyan);border-radius:3px 0 0 3px;box-shadow:0 0 12px #42e7ee88}
 #nugsDrawerToggle:after{content:'‹';position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--cyan);opacity:.85}
 body.nugs-drawer-open #nugsDrawerToggle:after{content:'›'}
@@ -347,7 +347,7 @@ body.nugs-drawer-open #unifiedDrawer{transform:translateX(0)!important}
 #unifiedDrawer .timeline .track{grid-template-columns:minmax(72px,120px) minmax(0,1fr)!important}
 #unifiedDrawer .timeline .cells{min-width:80px!important}
 /* The visible rail is exactly 2px; the attached pull-tab is a separate usable hit target. */
-#nugsDrawerToggle{display:block!important;position:fixed!important;z-index:1004!important;top:50%!important;right:0!important;left:auto!important;bottom:auto!important;transform:translateY(-50%)!important;width:36px!important;min-width:36px!important;height:68px!important;min-height:68px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:0!important;cursor:ew-resize!important;touch-action:pan-y!important}
+#nugsDrawerToggle{display:block!important;position:fixed!important;z-index:1004!important;right:0!important;left:auto!important;bottom:auto!important;width:36px!important;min-width:36px!important;height:68px!important;min-height:68px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:0!important;cursor:ew-resize!important;touch-action:pan-y!important}
 #nugsDrawerToggle:before{content:"";position:absolute;top:0;bottom:0;right:0;width:2px!important;min-width:2px!important;background:var(--cyan);border-radius:3px 0 0 3px;box-shadow:0 0 12px #42e7ee88}
 #nugsDrawerToggle:after{content:"‹";position:absolute;top:50%;right:2px;transform:translateY(-50%);width:32px;height:44px;display:grid;place-items:center;border:1px solid #506987;border-right:0;border-radius:9px 0 0 9px;background:#1b2b42;color:var(--cyan);font-size:18px;box-shadow:-5px 3px 14px #0007}
 body.nugs-drawer-open #nugsDrawerToggle:after{content:"›"}
@@ -427,9 +427,9 @@ body.nugs-drawer-open #nugsDrawerToggle{right:var(--nugs-drawer-width)!important
 }
 body.nugs-drawer-open #unifiedDrawer{transform:translate3d(0,0,0)!important}
 #nugsDrawerToggle{
- position:fixed!important;top:50%!important;right:0!important;left:auto!important;bottom:auto!important;
+ position:fixed!important;right:0!important;left:auto!important;bottom:auto!important;
  width:36px!important;min-width:36px!important;height:68px!important;min-height:68px!important;
- transform:translate3d(0,-50%,0)!important;z-index:1004!important;pointer-events:auto!important;
+ z-index:1004!important;pointer-events:auto!important;
 }
 #nugsDrawerToggle:before{content:"";position:absolute;top:0;bottom:0;right:0;width:2px!important;min-width:2px!important}
 @media(max-width:700px){#unifiedDrawer{top:48px!important;width:min(410px,calc(100vw - 38px))!important}}
@@ -474,7 +474,7 @@ body.nugs-drawer-open #unifiedDrawer{transform:translate3d(0,0,0)!important;visi
 #unifiedDrawer .drawer-content input,#unifiedDrawer .drawer-content select,#unifiedDrawer .drawer-content textarea{width:100%!important;max-width:100%!important}
 #unifiedDrawer .layers{max-height:32vh!important;overflow:auto!important}
 #unifiedDrawer .timeline{display:block!important;min-width:0!important}
-#nugsDrawerToggle{display:block!important;position:fixed!important;z-index:1004!important;top:50%!important;right:0!important;left:auto!important;bottom:auto!important;width:36px!important;min-width:36px!important;height:68px!important;min-height:68px!important;padding:0!important;margin:0!important;transform:translate3d(0,-50%,0)!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:0!important;cursor:pointer!important;pointer-events:auto!important;touch-action:pan-y!important}
+#nugsDrawerToggle{display:block!important;position:fixed!important;z-index:1004!important;right:0!important;left:auto!important;bottom:auto!important;width:36px!important;min-width:36px!important;height:68px!important;min-height:68px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:0!important;cursor:pointer!important;pointer-events:auto!important;touch-action:pan-y!important}
 #nugsDrawerToggle:before{content:"";position:absolute;top:0;bottom:0;right:0;width:2px!important;min-width:2px!important;background:var(--cyan)!important;border-radius:3px 0 0 3px;box-shadow:0 0 12px #42e7ee88}
 #nugsDrawerToggle:after{content:"‹";position:absolute;top:50%;right:2px;transform:translateY(-50%);width:32px;height:44px;display:grid;place-items:center;border:1px solid #506987;border-right:0;border-radius:9px 0 0 9px;background:#1b2b42;color:var(--cyan);font-size:18px;box-shadow:-5px 3px 14px #0007}
 body.nugs-drawer-open #nugsDrawerToggle{right:var(--nugs-drawer-width)!important}
