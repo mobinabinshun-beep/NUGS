@@ -1269,6 +1269,7 @@ Strictly right-to-left relay: square A point A(right)â†’B(midpoint), square B Aâ
 - Added explicit visibility rules for the category body and its open group; retained the two-level maximum, right-side overlay, hover navigation, touch/keyboard activation, and 2px visual edge rail with a separate usable pull tab.
 - Existing tool nodes, IDs, event handlers, project state, persistence, and export paths were preserved; no parallel workbench, registry, schema, or backend was created.
 - Regression assertions were added to the existing Studio project-validation test.
-- Source commit: `69d11ef592f41c1cfad6758d965d365ada5fb7ce`; test commit: `dda1c7e6a8aa7fab8ab3024b48f5cf645ed2b7ca`.
-- CI/Pages results for this change: pending at documentation time. Real-browser and touch-device visual acceptance: NOT VERIFIED.
+- Final source commit: `d1dc63c7ba5a014d31bdb718b568aa0db7fda626`; final test commit: `4979f5ba13b43fe796426f17de539fe2e078a1ea`.
+- GitHub Actions run `52895645229` succeeded: JavaScript syntax, Studio contract/persistence, regression, XML, native tests and release build all PASS.
+- Pages build for the next mainline commit is pending; browser/touch visual acceptance remains NOT VERIFIED.
 - Professional 3D mesh/sculpt/rig, live motion capture, full audio synthesis/editing, video NLE, and engine-grade Unity/Godot integration remain separate incomplete capabilities; this navigation correction does not mark them complete.
