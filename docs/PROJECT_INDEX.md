@@ -586,3 +586,10 @@ The two square elements are persistent scene content. A request to animate the b
 - Canonical specification: [NU-SPEC-HEART-001-fa.md](S.S/NU-SPEC-HEART-001-fa.md).
 - Scope: complete, intact human heart; external anatomical view; major vessels and coronary vessels; dark surgical-field presentation with focused lighting.
 - The specification is stored as the semantic source for a future XML scene/model description. XML generation, schema validation, engine integration and visual acceptance remain pending; this documentation commit does not claim they are implemented.
+
+
+## NUGS Studio — drawer position and maturity read-back (2026-12-31)
+- The right-side drawer was already viewport-anchored; its pull tab was incorrectly fixed at vertical center. The canonical tab now sits below the header near the right edge; the 2px rail and separate 36×68px hit target remain.
+- Five obsolete centered tab rules were removed and a regression guard added. CI run `52910633847` passed for test commit `fef1e124fb08bab73418083e20dd3dd7687c519f`.
+- Full browser/touch visual acceptance remains NOT VERIFIED; duplicate CSS selector cleanup remains open.
+- Weighted product maturity toward the full professional Studio target is estimated at ~28% (24–32% range). See [UX/Export maturity audit](NUGS-STUDIO-UX-EXPORT-002-fa.md#24-اصلاح-جایگاه-زبانه-و-ممیزی-بلوغ-میزکار--2026-12-31).
